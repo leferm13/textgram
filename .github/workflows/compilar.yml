@@ -72,12 +72,9 @@ jobs:
       - name: Mostrar qué falló
         if: ${{ failure() }}
         run: |
-          {
-            echo "### No compiló"
-            echo '```'
-            grep -hE -A 4 '(^e: |error: |FAILED$|What went wrong)' trabajo/registro.txt 2> /dev/null | tail -n 60 | cut -c 1-300 || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          detalle="$(grep -hE -A 4 '(^e: |error: |FAILED$|What went wrong)' trabajo/registro.txt 2> /dev/null | tail -n 60 | cut -c 1-300 || true)"
+          printf '### No compiló\n```\n%s\n```\n' "$detalle" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=No compiló::$(tail -n 30 <<< "$detalle" | sed 's/%/%25/g' | sed -z 's/\n/%0A/g')"
 
       - name: Guardar lo compilado para la próxima vez
         if: ${{ !cancelled() }}

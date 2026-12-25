@@ -142,12 +142,18 @@ export -n TELEGRAM_API_ID TELEGRAM_API_HASH TEXTGRAM_FIRMA GOOGLE_SERVICES_JSON 
 if command -v ccache > /dev/null; then # si está instalado, recuerda lo ya compilado
   export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache CCACHE_DIR="$TRABAJO/ccache" CCACHE_MAXSIZE=4G
 fi
-gradle() { (cd "$TRABAJO/telegram" && bash ./gradlew "$@" --no-daemon --console=plain) 2>&1 | tee -a "$REGISTRO"; }
+gradle() {
+  # el api_hash no debe quedar en el registro, por si lo compartes
+  (cd "$TRABAJO/telegram" && bash ./gradlew "$@" --no-daemon --console=plain) 2>&1 | sed -u "s/${TELEGRAM_API_HASH:-sin_api_hash}/(oculto)/g" | tee -a "$REGISTRO"
+}
 
+echo "Revisando el código y los recursos"
+# va primero porque es lo rápido: si hay un error, se sabe en minutos
+gradle :TMessagesProj_App:processAfatReleaseResources :TMessagesProj_App:compileAfatReleaseJavaWithJavac || alto "Hay un error en el código o en los recursos. El detalle quedó en trabajo/registro.txt"
 echo "Compilando la parte nativa. Es la más larga."
 # va sola porque ocupa mucha memoria; si algo falla aquí, el paso siguiente lo repite y muestra el error
 gradle :TMessagesProj:externalNativeBuildRelease || true
-echo "Compilando la app"
+echo "Armando el APK"
 gradle :TMessagesProj_App:assembleAfatRelease --stacktrace || alto "No compiló. El detalle quedó en trabajo/registro.txt"
 
 # ---------- 7. El APK ----------

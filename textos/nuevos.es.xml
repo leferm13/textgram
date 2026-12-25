@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextGramNotes">Notas</string>
+    <string name="TextGramNotesSearch">Buscar notas</string>
+    <string name="TextGramNotesEmpty">Aún no hay notas</string>
+    <string name="TextGramNotesEmptyInfo">Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono.</string>
+    <string name="TextGramNote">Nota</string>
+    <string name="TextGramNoteNew">Nota nueva</string>
+    <string name="TextGramNoteTitleHint">Título</string>
+    <string name="TextGramNoteBodyHint">Escribe aquí tu nota</string>
+    <string name="TextGramNoteUntitled">Nota sin título</string>
+    <string name="TextGramNotePinned">Fijada</string>
+    <string name="TextGramNoteSend">Enviar a un chat</string>
+    <string name="TextGramNoteDeleteTitle">Eliminar nota</string>
+    <string name="TextGramNoteDeleteText">¿Eliminar esta nota? No se puede deshacer.</string>
+    <string name="TextGramNoteDeleteScansText">¿Eliminar esta nota y sus documentos escaneados? No se puede deshacer.</string>
+    <string name="TextGramPages_one">%1$d página</string>
+    <string name="TextGramPages_other">%1$d páginas</string>
+    <string name="TextGramScanDocument">Escanear documento</string>
+    <string name="TextGramScanDocumentInfo">Convierte una hoja en PDF con la cámara</string>
+    <string name="TextGramScannedDocument">Documento escaneado</string>
+    <string name="TextGramScanFileName">Escaneo</string>
+    <string name="TextGramScanDeleteTitle">Quitar documento</string>
+    <string name="TextGramScanDeleteText">¿Eliminar de la nota este documento escaneado? No se puede deshacer.</string>
+    <string name="TextGramScanMissing">No se encontró el archivo</string>
+    <string name="TextGramNoPdfApp">Instala un lector de PDF para abrir este documento.</string>
+    <string name="TextGramScanErrorTitle">No se pudo escanear</string>
+    <string name="TextGramScanErrorText">El escáner es parte de los Servicios de Google Play. Revisa que estén actualizados y que tengas internet la primera vez que lo uses.</string>
+</resources>

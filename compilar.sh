@@ -1,0 +1,162 @@
+#!/usr/bin/env bash
+# Compila TextGram en una computadora con Linux y deja el APK en esta carpeta.
+#
+#   bash compilar.sh
+#
+# La primera vez pide tus claves (README.md, paso 1) y las guarda en claves.txt, solo en tu computadora.
+# Todo lo que descarga queda en la carpeta trabajo/: no toca el resto del sistema, y para empezar de cero basta borrarla.
+# GitHub usa este mismo archivo (.github/workflows/compilar.yml); allí las claves llegan como secretos.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+AQUI="$PWD"
+TRABAJO="$AQUI/trabajo"
+SDK="$TRABAJO/sdk"
+REGISTRO="$TRABAJO/registro.txt"
+if [ -n "${CI:-}" ]; then SDK="$ANDROID_HOME"; fi
+
+alto() {
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error::$1"; fi
+  echo "$1" >&2
+  exit 1
+}
+azar() { python3 -c 'import secrets; print(secrets.token_hex(24))'; }
+
+# ---------- 1. Lo que tiene que haber en la computadora ----------
+[ "$(uname -sm)" = "Linux x86_64" ] || alto "Esto funciona en Linux de 64 bits. En otra computadora, compila con GitHub (README.md)."
+
+jdk=""
+for j in "${JAVA_HOME:-/ninguno}" /usr/lib/jvm/* "$HOME"/.jdks/*; do
+  if [ -x "$j/bin/javac" ] && [[ "$("$j/bin/javac" -version 2>&1)" == *"javac 17."* ]]; then jdk="$j"; break; fi
+done
+faltan=()
+for programa in git curl unzip python3; do command -v "$programa" > /dev/null || faltan+=("$programa"); done
+python3 -c 'import ensurepip' 2> /dev/null || faltan+=(python3-venv)
+[ -n "$jdk" ] || faltan+=(openjdk-17-jdk)
+[ ${#faltan[@]} -eq 0 ] || alto "Faltan programas. Instálalos con este comando y vuelve a intentarlo:   sudo apt install ${faltan[*]}"
+
+if [ -z "${CI:-}" ] && [ ! -d "$TRABAJO/telegram" ]; then
+  memoria="$(awk '/^MemTotal/ { print int($2 / 1048576 + 0.5) }' /proc/meminfo)"
+  libre="$(df --output=avail -BG . | tail -n 1 | tr -dc '0-9')"
+  [ "$memoria" -ge 15 ] || alto "Hacen falta 16 GB de memoria y esta computadora tiene $memoria. Compila con GitHub (README.md)."
+  [ "$libre" -ge 30 ] || alto "Hacen falta unos 30 GB libres en el disco y quedan $libre."
+fi
+
+# ---------- 2. Tus claves ----------
+if [ "${TEXTGRAM_COMPROBAR:-}" = true ]; then
+  echo "Solo se comprueba que compila: el APK que salga no podrá conectarse a Telegram."
+  TELEGRAM_API_ID=0
+  TELEGRAM_API_HASH=""
+  TEXTGRAM_FIRMA="$(azar)"
+else
+  if [ -z "${CI:-}" ] && [ -f claves.txt ]; then
+    while IFS= read -r linea || [ -n "$linea" ]; do
+      case "$linea" in
+        TELEGRAM_API_ID=* | TELEGRAM_API_HASH=* | TEXTGRAM_FIRMA=* | GOOGLE_MAPS_KEY=*) declare "${linea%%=*}=${linea#*=}" ;;
+      esac
+    done < claves.txt
+  elif [ -z "${CI:-}" ]; then
+    echo "Tus claves se guardarán en claves.txt, solo en esta computadora. No compartas ese archivo."
+    read -r -p "api_id (te lo da my.telegram.org): " TELEGRAM_API_ID || alto "Falta el api_id."
+    read -r -p "api_hash: " TELEGRAM_API_HASH || alto "Falta el api_hash."
+    read -r -p "Inventa una frase larga para la firma, de 20 letras o más: " TEXTGRAM_FIRMA || alto "Falta la frase."
+  fi
+  TELEGRAM_API_ID="$(tr -d '[:space:]' <<< "${TELEGRAM_API_ID:-}")"
+  TELEGRAM_API_HASH="$(tr -d '[:space:]' <<< "${TELEGRAM_API_HASH:-}")"
+  [[ "$TELEGRAM_API_ID" =~ ^[0-9]+$ ]] || alto "TELEGRAM_API_ID falta o no es un número (README.md, paso 1)."
+  [[ "$TELEGRAM_API_HASH" =~ ^[0-9a-f]{32}$ ]] || alto "TELEGRAM_API_HASH falta o no son 32 letras y números (README.md, paso 1)."
+  [ "$(tr -d '[:space:]' <<< "${TEXTGRAM_FIRMA:-}" | wc -m)" -ge 20 ] || alto "TEXTGRAM_FIRMA falta o tiene menos de 20 letras (README.md, paso 2)."
+  if [ -z "${CI:-}" ] && [ ! -f claves.txt ]; then
+    (umask 077; printf '%s\n' "TELEGRAM_API_ID=$TELEGRAM_API_ID" "TELEGRAM_API_HASH=$TELEGRAM_API_HASH" "TEXTGRAM_FIRMA=$TEXTGRAM_FIRMA" > claves.txt)
+  fi
+fi
+
+# ---------- 3. El código: Telegram con los cambios de TextGram ----------
+mkdir -p "$TRABAJO"
+: > "$REGISTRO"
+# si cambió algo de TextGram desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
+version_textgram="$(find preparar.sh version-base.txt parches nuevo textos herramientas -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
+if [ "$(cat "$TRABAJO/telegram/.textgram" 2> /dev/null)" != "$version_textgram" ]; then
+  rm -f "$TRABAJO/telegram/.textgram"
+  TEXTGRAM_REHACER=1 bash preparar.sh "$TRABAJO/telegram"
+  echo "$version_textgram" > "$TRABAJO/telegram/.textgram"
+fi
+
+# ---------- 4. Las herramientas de Android, en las versiones que usa Telegram ----------
+version() { grep -oP "^ENV $1=\K\S+" "$TRABAJO/telegram/Dockerfile"; }
+ndk="$(version ANDROID_NDK_VERSION)"
+sdkmanager="$SDK/cmdline-tools/latest/bin/sdkmanager"
+export JAVA_HOME="$jdk" ANDROID_HOME="$SDK"
+unset ANDROID_SDK_ROOT
+if [ ! -x "$sdkmanager" ]; then
+  echo "Descargando las herramientas de Android"
+  mkdir -p "$SDK/cmdline-tools"
+  curl -fL --progress-bar -o "$SDK/herramientas.zip" "https://dl.google.com/android/repository/commandlinetools-linux-$(version ANDROID_CMDLINE_TOOLS_VERSION)_latest.zip"
+  unzip -qo "$SDK/herramientas.zip" -d "$SDK/cmdline-tools"
+  mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+  rm "$SDK/herramientas.zip"
+fi
+paquetes=("platform-tools" "platforms;android-$(version ANDROID_VERSION)" "build-tools;$(version ANDROID_BUILD_TOOLS_VERSION)" "ndk;$ndk" "$(grep -oP '"\Kcmake;[^"]+' "$TRABAJO/telegram/Dockerfile")")
+completas() { local p; for p in "${paquetes[@]}"; do [ -f "$SDK/${p//;//}/package.xml" ] || return 1; done; }
+if [ -n "${CI:-}" ]; then
+  yes 2> /dev/null | "$sdkmanager" --sdk_root="$SDK" --licenses > /dev/null || true
+  "$sdkmanager" --sdk_root="$SDK" "${paquetes[@]}" > /dev/null || true
+elif ! completas; then
+  echo "Google pide aceptar sus licencias para usar estas herramientas. Léelas y responde y para aceptar."
+  "$sdkmanager" --sdk_root="$SDK" --licenses || true
+  "$sdkmanager" --sdk_root="$SDK" "${paquetes[@]}" || true
+fi
+completas || alto "No se instalaron todas las herramientas de Android. Vuelve a intentarlo; si pregunta por las licencias, hay que aceptarlas."
+export PATH="$JAVA_HOME/bin:$PATH:$SDK/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+
+# ---------- 5. Firma y claves, donde las busca la compilación ----------
+clave="$(azar)"
+if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::add-mask::$clave"; fi
+# la versión va fija porque el certificado debe salir idéntico cada vez
+[ -x "$TRABAJO/python/bin/pip" ] || python3 -m venv "$TRABAJO/python"
+"$TRABAJO/python/bin/pip" install -q --disable-pip-version-check cryptography==50.0.1
+TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave"
+
+if [ -z "${CI:-}" ] && [ -f google-services.json ]; then GOOGLE_SERVICES_JSON="$(cat google-services.json)"; fi
+export GRADLE_USER_HOME="$TRABAJO/gradle"
+mkdir -p "$GRADLE_USER_HOME"
+rm -f "$GRADLE_USER_HOME/gradle.properties"
+(
+  umask 077
+  {
+    echo "RELEASE_STORE_PASSWORD=$clave"
+    echo "RELEASE_KEY_PASSWORD=$clave"
+    echo "RELEASE_KEY_ALIAS=textgram"
+    echo "TEXTGRAM_API_ID=$TELEGRAM_API_ID"
+    echo "TEXTGRAM_API_HASH=$TELEGRAM_API_HASH"
+    echo "TEXTGRAM_MAPS_KEY=$(tr -d '[:space:]' <<< "${GOOGLE_MAPS_KEY:-}")"
+    echo "TEXTGRAM_UPDATES_URL=${TEXTGRAM_UPDATES_URL:-}"
+    echo "TEXTGRAM_ABIS=${TEXTGRAM_ABIS:-}"
+    if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then echo "TEXTGRAM_PUSH=true"; fi
+  } > "$GRADLE_USER_HOME/gradle.properties"
+)
+if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > "$TRABAJO/telegram/TMessagesProj_App/google-services.json"; fi
+# lo que sigue no necesita las claves sueltas
+export -n TELEGRAM_API_ID TELEGRAM_API_HASH TEXTGRAM_FIRMA GOOGLE_SERVICES_JSON GOOGLE_MAPS_KEY 2> /dev/null || true
+
+# ---------- 6. Compilar ----------
+if command -v ccache > /dev/null; then # si está instalado, recuerda lo ya compilado
+  export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache CCACHE_DIR="$TRABAJO/ccache" CCACHE_MAXSIZE=4G
+fi
+gradle() { (cd "$TRABAJO/telegram" && bash ./gradlew "$@" --no-daemon --console=plain) 2>&1 | tee -a "$REGISTRO"; }
+
+echo "Compilando la parte nativa. Es la más larga."
+# va sola porque ocupa mucha memoria; si algo falla aquí, el paso siguiente lo repite y muestra el error
+gradle :TMessagesProj:externalNativeBuildRelease || true
+echo "Compilando la app"
+gradle :TMessagesProj_App:assembleAfatRelease --stacktrace || alto "No compiló. El detalle quedó en trabajo/registro.txt"
+
+# ---------- 7. El APK ----------
+apk="TextGram-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
+hecho="$(find "$TRABAJO/telegram/TMessagesProj_App/build/outputs/apk/afat/release" -name '*.apk' | head -n 1)"
+[ -n "$hecho" ] || alto "Terminó sin dejar el APK. El detalle quedó en trabajo/registro.txt"
+firma="$("$SDK/build-tools/$(version ANDROID_BUILD_TOOLS_VERSION)/apksigner" verify --print-certs "$hecho")" || alto "El APK salió sin una firma válida."
+mv "$hecho" "$apk"
+echo
+echo "Listo: $AQUI/$apk"
+echo "Pásalo a tu teléfono Android y ábrelo para instalarlo."
+grep 'SHA-256 digest' <<< "$firma" || true

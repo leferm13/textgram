@@ -1,0 +1,78 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+index fae1442..b556766 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+@@ -4784,10 +4784,10 @@ public class LocaleController {
+         final Context context = ApplicationLoader.applicationContext;
+         String value;
+ 
+-        if (BuildVars.USE_CLOUD_STRINGS) {
++        if (BuildVars.USE_CLOUD_STRINGS && !mx.textgram.TextGram.isOwnText(stringRes)) {
+             value = localizationExternal.getByResNameOrResId(context, key, stringRes);
+             if (value != null) {
+-                return value;
++                return mx.textgram.TextGram.brand(stringRes, value); // [TEXTGRAM]
+             }
+ 
+             value = localizationExternal.getByResName(fallback);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index ddf7585..f7e615d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -4670,7 +4670,7 @@ public class NotificationsController extends BaseController implements Notificat
+                     .setGroupSummary(true)
+                     .setShowWhen(true)
+                     .setWhen(((long) lastMessageObject.messageOwner.date) * 1000)
+-                    .setColor(0xff11acfa);
++                    .setColor(mx.textgram.TextGram.COLOR);
+ 
+             long[] vibrationPattern = null;
+             Uri sound = null;
+@@ -5669,7 +5669,7 @@ public class NotificationsController extends BaseController implements Notificat
+                     .setContentText(text.toString())
+                     .setAutoCancel(true)
+                     .setNumber(dialogKey.story ? storyPushMessages.size() : messageObjects.size())
+-                    .setColor(0xff11acfa)
++                    .setColor(mx.textgram.TextGram.COLOR)
+                     .setGroupSummary(false)
+                     .setWhen(date)
+                     .setShowWhen(true)
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index 9a79225..926fdfe 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -3902,7 +3902,7 @@ public class Theme {
+             for (ThemeInfo info : themesDict.values()) {
+                 if (info.assetName != null && info.accentBaseColor != 0) {
+                     String accents = themeConfig.getString("accents_" + info.assetName, null);
+-                    info.currentAccentId = themeConfig.getInt("accent_current_" + info.assetName, info.firstAccentIsDefault ? DEFALT_THEME_ACCENT_ID : 0);
++                    info.currentAccentId = themeConfig.getInt("accent_current_" + info.assetName, mx.textgram.TextGram.getDefaultAccentId(info.assetName)); // [TEXTGRAM]
+                     ArrayList<ThemeAccent> newAccents = new ArrayList<>();
+                     if (!TextUtils.isEmpty(accents)) {
+                         try {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagesView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagesView.java
+index 0315350..87a4f75 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagesView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/BottomPagesView.java
+@@ -71,7 +71,7 @@ public class BottomPagesView extends View {
+         if (selectedColorKey >= 0) {
+             paint.setColor(Theme.getColor(selectedColorKey));
+         } else {
+-            paint.setColor(ThemeColors.TELEGRAM_COLOR);
++            paint.setColor(mx.textgram.TextGram.COLOR); // [TEXTGRAM]
+         }
+         x = currentPage * AndroidUtilities.dp(11);
+         if (progress != 0) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+index 9f8f097..d542cb5 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+@@ -795,7 +795,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+             loadTexture(R.drawable.intro_tg_plane, 21);
+             loadTexture(v -> {
+                 Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+-                paint.setColor(ThemeColors.TELEGRAM_COLOR); // It's logo color, it should not be colored by the theme
++                paint.setColor(mx.textgram.TextGram.COLOR); // [TEXTGRAM] It's logo color, it should not be colored by the theme
+                 int size = dp(ICON_HEIGHT_DP);
+                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+                 Canvas c = new Canvas(bm);

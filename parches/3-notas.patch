@@ -1,0 +1,103 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+index e252496..0127f58 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+@@ -337,6 +337,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+ 
+         if (tabAnimation.iconStatic != -1) {
+             imageView.setImageResource(tabAnimation.iconStatic);
++            imageView.setSelected(isSelected); // [TEXTGRAM] contorno o relleno
+             applyColors();
+             return;
+         }
+@@ -620,6 +621,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+         CALLS(R.raw.tab_calls),
+         CHATS(R.raw.tab_chats),
+         SETTINGS(R.raw.tab_settings),
++        NOTES(TabAnimationType.STATIC, R.drawable.textgram_tab_notes), // [TEXTGRAM]
+ 
+         CHECKLIST(R.raw.tab_checklist, R.raw.tab_checklist_reverse),
+         COLORS(R.raw.tab_colors, R.raw.tab_colors_reverse),
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+index e536dc0..c68ad19 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+@@ -429,7 +429,7 @@ public class LinkManager {
+ 
+             if (mainFragment != null) {
+                 if ("search".equalsIgnoreCase(second)) {
+-                    mainFragment.viewPager.scrollToPosition(2);
++                    mainFragment.viewPager.scrollToPosition(3); // [TEXTGRAM] Ajustes, que ahora va después de Notas
+                     return true;
+                 }
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index ff1bbd6..f98e6c7 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -95,7 +95,7 @@ import me.vkryl.android.animator.FactorAnimator;
+ 
+ public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+ 
+-    public static final int TABS_COUNT = 4;
++    public static final int TABS_COUNT = 5;
+     /**
+      * The first two pages follow the news_feed app config: News, Chats when it lets this user have News; Chats, Contacts
+      * when it doesn't. The app starts at Chats either way ({@link #getStartPosition}).
+@@ -107,8 +107,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return newsTabShown ? 0 : 1;
+     }
+     /** Settings, or Calls when the user asked for that tab; with News there is no Calls tab. */
+-    private static final int POSITION_CALLS_OR_SETTINGS = 2;
+-    private static final int POSITION_PROFILE = 3;
++    private static final int POSITION_CALLS_OR_SETTINGS = 3;
++    private static final int POSITION_PROFILE = 4;
++    /** [TEXTGRAM] La zona de notas, entre Contactos y Ajustes. */
++    private static final int POSITION_NOTES = 2;
+ 
+     private static final int INDEX_CHATS = 0;
+     private static final int INDEX_NEWS = 1;
+@@ -116,15 +118,17 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+     private static final int INDEX_SETTINGS = 3;
+     private static final int INDEX_CALLS = 4;
+     private static final int INDEX_PROFILE = 5;
++    private static final int INDEX_NOTES = 6; // [TEXTGRAM]
+ 
+     /** The tabs left to right: News before Chats, Contacts after it (only one of the two is shown). */
+-    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
++    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_NOTES, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
+ 
+     private int indexToPosition(int index) {
+         switch (index) {
+             case INDEX_CHATS: return positionChats();
+             case INDEX_NEWS:
+             case INDEX_CONTACTS: return positionNewsOrContacts();
++            case INDEX_NOTES: return POSITION_NOTES; // [TEXTGRAM]
+             case INDEX_SETTINGS:
+             case INDEX_CALLS: return POSITION_CALLS_OR_SETTINGS;
+             default: return POSITION_PROFILE;
+@@ -373,13 +377,14 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
+         tabsView.setMaxWidth(dp(328 + DialogsActivity.MAIN_TABS_MARGIN * 2));
+ 
+-        tabs = new GlassTabView[INDEX_PROFILE + 1];
++        tabs = new GlassTabView[INDEX_NOTES + 1];
+         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
+         tabs[INDEX_NEWS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NEWS, R.string.NewsTitle);
+         tabs[INDEX_CONTACTS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CONTACTS, R.string.MainTabsContacts);
+         tabs[INDEX_SETTINGS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.SETTINGS, R.string.Settings);
+         tabs[INDEX_CALLS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CALLS, R.string.MainTabsCalls);
+         tabs[INDEX_PROFILE] = GlassTabView.createAvatar(context, resourceProvider, currentAccount, R.string.MainTabsProfile);
++        tabs[INDEX_NOTES] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NOTES, R.string.TextGramNotes); // [TEXTGRAM]
+         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
+         tabs[INDEX_NEWS].setOnLongClickListener(this::openNewsSettings);
+         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
+@@ -893,6 +898,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             args.putBoolean("needFinishFragment", false);
+             args.putBoolean("hasMainTabs", true);
+             return new ContactsActivity(args);
++        } else if (position == POSITION_NOTES) { // [TEXTGRAM]
++            return new mx.textgram.notes.NotesActivity();
+         } else if (position == POSITION_CALLS_OR_SETTINGS) {
+             if (callsTabShown) {
+                 Bundle args = new Bundle();

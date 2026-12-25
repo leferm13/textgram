@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TextGram: generado por herramientas/iconos.py -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="linear"
+        android:angle="315"
+        android:startColor="#2BC5B4"
+        android:endColor="#0F7F9E" />
+</shape>

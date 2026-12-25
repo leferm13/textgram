@@ -1,0 +1,366 @@
+/*
+ * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
+ */
+package mx.textgram.notes;
+
+import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.LocaleController.getString;
+
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
+import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.LayoutHelper;
+
+import java.io.File;
+
+import mx.textgram.scan.DocScanner;
+import mx.textgram.scan.ScanFiles;
+
+/** Una nota abierta. Se guarda sola mientras se escribe y al salir. */
+public class NoteEditActivity extends BaseFragment {
+
+    private static final int MENU_SCAN = 1;
+    private static final int MENU_SEND = 2;
+    private static final int MENU_PIN = 3;
+    private static final int MENU_COPY = 4;
+    private static final int MENU_DELETE = 5;
+
+    private static final long SAVE_DELAY = 1000;
+
+    private final NotesStore store = NotesStore.getInstance();
+    private final Note note;
+    private final boolean isNew;
+    private boolean deleted;
+
+    private EditTextBoldCursor titleField;
+    private EditTextBoldCursor bodyField;
+    private LinearLayout scansLayout;
+    private ActionBarMenuSubItem pinItem;
+
+    private final Runnable saveRunnable = this::save;
+
+    public NoteEditActivity(Note note) {
+        super();
+        this.note = note;
+        this.isNew = note.id == 0;
+    }
+
+    @Override
+    public View createView(Context context) {
+        actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        actionBar.setAllowOverlayTitle(true);
+        actionBar.setTitle(getString(R.string.TextGramNote));
+        actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                onMenuClick(id);
+            }
+        });
+
+        final ActionBarMenu menu = actionBar.createMenu();
+        menu.addItem(MENU_SCAN, R.drawable.textgram_scan).setContentDescription(getString(R.string.TextGramScanDocument));
+        final ActionBarMenuItem otherItem = menu.addItem(0, R.drawable.ic_ab_other);
+        otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
+        pinItem = otherItem.addSubItem(MENU_PIN, R.drawable.msg_pin, getString(R.string.PinToTop));
+        otherItem.addSubItem(MENU_COPY, R.drawable.msg_copy, getString(R.string.Copy));
+        otherItem.addSubItem(MENU_DELETE, R.drawable.msg_delete, getString(R.string.Delete))
+            .setColors(getThemedColor(Theme.key_text_RedRegular), getThemedColor(Theme.key_text_RedRegular));
+        updatePinItem();
+
+        final FrameLayout contentView = new FrameLayout(context);
+        ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundWhite, getResourceProvider());
+        fragmentView = contentView;
+
+        final ScrollView scrollView = new ScrollView(context);
+        scrollView.setFillViewport(true);
+        contentView.addView(scrollView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+
+        final LinearLayout layout = new LinearLayout(context);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(0, dp(12), 0, dp(16));
+        scrollView.addView(layout, new ScrollView.LayoutParams(ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
+
+        titleField = createField(context, 20, R.string.TextGramNoteTitleHint);
+        titleField.setTypeface(AndroidUtilities.bold());
+        titleField.setSingleLine(true);
+        titleField.setImeOptions(EditorInfo.IME_ACTION_NEXT | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        titleField.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_NEXT) {
+                bodyField.requestFocus();
+                return true;
+            }
+            return false;
+        });
+        layout.addView(titleField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20, 0, 20, 0));
+
+        scansLayout = new LinearLayout(context);
+        scansLayout.setOrientation(LinearLayout.VERTICAL);
+        layout.addView(scansLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 0, 16, 0));
+
+        bodyField = createField(context, 17, R.string.TextGramNoteBodyHint);
+        bodyField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT);
+        bodyField.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        bodyField.setLineSpacing(dp(3), 1f);
+        layout.addView(bodyField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 0, 1f, 20, 0, 20, 0));
+
+        titleField.setText(note.title);
+        bodyField.setText(note.body);
+        bodyField.setSelection(bodyField.length());
+
+        final TextWatcher watcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                AndroidUtilities.cancelRunOnUIThread(saveRunnable);
+                AndroidUtilities.runOnUIThread(saveRunnable, SAVE_DELAY);
+            }
+        };
+        titleField.addTextChangedListener(watcher);
+        bodyField.addTextChangedListener(watcher);
+
+        updateScans();
+        return fragmentView;
+    }
+
+    private EditTextBoldCursor createField(Context context, int textSize, int hint) {
+        final EditTextBoldCursor field = new EditTextBoldCursor(context);
+        field.setTextSize(TypedValue.COMPLEX_UNIT_DIP, textSize);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        field.setBackground(null);
+        field.setPadding(0, dp(8), 0, dp(8));
+        field.setGravity((LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP);
+        field.setHint(getString(hint));
+        field.setCursorSize(dp(textSize + 3));
+        field.setCursorWidth(1.5f);
+        ThemeBind.textColor(field, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
+        ThemeBind.hintTextColor(field, Theme.key_windowBackgroundWhiteHintText, getResourceProvider());
+        ThemeBind.cursorColor(field, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
+        return field;
+    }
+
+    private void onMenuClick(int id) {
+        if (id == -1) {
+            finishFragment();
+        } else if (id == MENU_SCAN) {
+            save();
+            DocScanner.start(getParentActivity(), this::addScan);
+        } else if (id == MENU_SEND) {
+            save();
+            NoteSender.send(this, note);
+        } else if (id == MENU_PIN) {
+            save();
+            note.pinned = !note.pinned;
+            if (!note.isEmpty()) {
+                store.save(note, false);
+            }
+            updatePinItem();
+        } else if (id == MENU_COPY) {
+            save();
+            NotesActivity.copy(this, note);
+        } else if (id == MENU_DELETE) {
+            save();
+            if (note.id == 0) {
+                finishFragment(); // vacía y sin guardar: no hay nada que confirmar
+            } else {
+                NotesActivity.confirmDelete(this, note, () -> {
+                    deleted = true;
+                    finishFragment();
+                });
+            }
+        }
+    }
+
+    private void updatePinItem() {
+        pinItem.setTextAndIcon(getString(note.pinned ? R.string.UnpinFromTop : R.string.PinToTop), note.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin);
+    }
+
+    /* Guardado */
+
+    private void save() {
+        AndroidUtilities.cancelRunOnUIThread(saveRunnable);
+        if (deleted || titleField == null || bodyField == null) {
+            return;
+        }
+        final boolean changed = note.setContent(titleField.getText().toString(), bodyField.getText().toString());
+        if (changed && !note.isEmpty()) {
+            store.save(note, true);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        save();
+    }
+
+    @Override
+    public void clearViews() {
+        save(); // al cambiar de tema se vuelve a crear la pantalla y los campos se llenan desde la nota
+        super.clearViews();
+    }
+
+    @Override
+    public void onFragmentDestroy() {
+        save();
+        if (!deleted && note.id != 0 && note.isEmpty()) {
+            store.delete(note); // se borró todo su contenido
+        }
+        AndroidUtilities.removeAdjustResize(getParentActivity(), classGuid);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public void onTransitionAnimationEnd(boolean isOpen, boolean backward) {
+        super.onTransitionAnimationEnd(isOpen, backward);
+        if (isOpen && !backward && isNew && bodyField != null) {
+            bodyField.requestFocus();
+            AndroidUtilities.showKeyboard(bodyField);
+        }
+    }
+
+    /* Documentos escaneados */
+
+    private void addScan(File pdf, int pages) {
+        if (deleted) {
+            store.createWithScan(pdf, pages);
+            return;
+        }
+        note.scans.add(new Note.Scan(pdf.getName(), pages));
+        store.save(note, true);
+        updateScans();
+    }
+
+    private void updateScans() {
+        if (scansLayout == null) {
+            return;
+        }
+        scansLayout.removeAllViews();
+        for (Note.Scan scan : note.scans) {
+            scansLayout.addView(createScanView(scansLayout.getContext(), scan), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 2));
+        }
+    }
+
+    private View createScanView(Context context, Note.Scan scan) {
+        final LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(12), 0, dp(4), 0);
+        row.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(12), getThemedColor(Theme.key_windowBackgroundGray), getThemedColor(Theme.key_listSelector)));
+        row.setOnClickListener(v -> openScan(scan));
+
+        final ImageView iconView = new ImageView(context);
+        iconView.setImageResource(R.drawable.textgram_document);
+        ThemeBind.colorFilter(iconView, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        row.addView(iconView, LayoutHelper.createLinear(28, 28, Gravity.CENTER_VERTICAL));
+
+        final LinearLayout textLayout = new LinearLayout(context);
+        textLayout.setOrientation(LinearLayout.VERTICAL);
+        row.addView(textLayout, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 12, 10, 0, 10));
+
+        final TextView nameView = new TextView(context);
+        nameView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        nameView.setSingleLine(true);
+        nameView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        nameView.setText(scan.fileName);
+        ThemeBind.textColor(nameView, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
+        textLayout.addView(nameView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
+        final TextView infoView = new TextView(context);
+        infoView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        infoView.setSingleLine(true);
+        final File file = ScanFiles.get(scan.fileName);
+        final String pages = LocaleController.formatPluralString("TextGramPages", scan.pages);
+        infoView.setText(file != null && file.exists() ? pages + " · " + AndroidUtilities.formatFileSize(file.length()) : getString(R.string.TextGramScanMissing));
+        ThemeBind.textColor(infoView, Theme.key_windowBackgroundWhiteGrayText, getResourceProvider());
+        textLayout.addView(infoView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 1, 0, 0));
+
+        final ImageView removeView = new ImageView(context);
+        removeView.setScaleType(ImageView.ScaleType.CENTER);
+        removeView.setImageResource(R.drawable.msg_close);
+        removeView.setContentDescription(getString(R.string.Delete));
+        removeView.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
+        ThemeBind.colorFilter(removeView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        removeView.setOnClickListener(v -> confirmRemoveScan(scan));
+        row.addView(removeView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
+        return row;
+    }
+
+    private void openScan(Note.Scan scan) {
+        final Activity activity = getParentActivity();
+        final File file = ScanFiles.get(scan.fileName);
+        if (activity == null) {
+            return;
+        }
+        if (file == null || !file.exists()) {
+            BulletinFactory.of(this).createErrorBulletin(getString(R.string.TextGramScanMissing)).show();
+            return;
+        }
+        try {
+            AndroidUtilities.openForView(file, file.getName(), "application/pdf", activity, getResourceProvider(), false);
+        } catch (Exception e) {
+            FileLog.e(e);
+            BulletinFactory.of(this).createErrorBulletin(getString(R.string.TextGramNoPdfApp)).show();
+        }
+    }
+
+    private void confirmRemoveScan(Note.Scan scan) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+            .setTitle(getString(R.string.TextGramScanDeleteTitle))
+            .setMessage(getString(R.string.TextGramScanDeleteText))
+            .setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
+                note.scans.remove(scan);
+                store.deleteScanFile(scan);
+                store.save(note, true);
+                updateScans();
+            })
+            .setNegativeButton(getString(R.string.Cancel), null)
+            .makeRed(AlertDialog.BUTTON_POSITIVE)
+            .create());
+    }
+}

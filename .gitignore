@@ -1,0 +1,8 @@
+/trabajo/
+/telegram/
+/claves.txt
+/google-services.json
+*.keystore
+*.jks
+*.apk
+__pycache__/

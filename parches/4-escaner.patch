@@ -1,0 +1,86 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+index db17b42..655dc03 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+@@ -294,6 +294,9 @@ public class SharedDocumentCell extends FrameLayout implements Theme.Colorable,
+                 } else if (resId == R.drawable.files_internal) {
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
++                } else if (resId == R.drawable.textgram_files_scan) { // [TEXTGRAM]
++                    backKey = Theme.key_chat_attachGalleryBackground;
++                    iconKey = Theme.key_chat_attachIcon;
+                 } else {
+                     backKey = Theme.key_files_folderIconBackground;
+                     iconKey = Theme.key_files_folderIcon;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+index 969ef6d..a359fed 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+@@ -445,7 +445,9 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                     }
+                     delegate.startDocumentSelectActivity();
+                 } else if (file == null) {
+-                    if (item.icon == R.drawable.files_gallery) {
++                    if (item.icon == R.drawable.textgram_files_scan) { // [TEXTGRAM]
++                        scanDocument();
++                    } else if (item.icon == R.drawable.files_gallery) {
+                         HashMap<Object, Object> selectedPhotos = new HashMap<>();
+                         ArrayList<Object> selectedPhotosOrder = new ArrayList<>();
+                         ChatActivity chatActivity;
+@@ -1311,6 +1313,29 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+         return true;
+     }
+ 
++    /** [TEXTGRAM] Escanea con la cámara y deja el PDF marcado en la lista: solo falta escribir un comentario o enviar. */
++    private void scanDocument() {
++        mx.textgram.scan.DocScanner.start(AndroidUtilities.findActivity(getContext()), (pdf, pages) -> {
++            if (!isAttachedToWindow()) {
++                // se cerró el chat mientras se escaneaba: queda en las notas
++                mx.textgram.notes.NotesStore.getInstance().createWithScan(pdf, pages);
++                return;
++            }
++            final ListItem item = new ListItem();
++            item.title = pdf.getName();
++            item.ext = "pdf";
++            item.subtitle = AndroidUtilities.formatFileSize(pdf.length());
++            item.file = pdf;
++            listAdapter.recentItems.add(0, item);
++            hasFiles = true;
++            onItemClick(null, item);
++            listAdapter.notifyDataSetChanged();
++            if (listAdapter.history.isEmpty()) {
++                listView.smoothScrollToPosition(listAdapter.items.size() + 2);
++            }
++        });
++    }
++
+     private void showErrorBox(String error) {
+         new AlertDialog.Builder(getContext(), resourcesProvider).setTitle(LocaleController.getString(R.string.AppName)).setMessage(error).setPositiveButton(LocaleController.getString(R.string.OK), null).show();
+     }
+@@ -1321,6 +1346,14 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+         hasFiles = false;
+         listAdapter.items.clear();
+ 
++        if (!isSoundPicker && !allowMusic && !canSelectOnlyImageFiles && (parentAlert == null || !parentAlert.isPollAttach)) { // [TEXTGRAM]
++            ListItem scan = new ListItem();
++            scan.title = LocaleController.getString(R.string.TextGramScanDocument);
++            scan.subtitle = LocaleController.getString(R.string.TextGramScanDocumentInfo);
++            scan.icon = R.drawable.textgram_files_scan;
++            listAdapter.items.add(scan);
++        }
++
+         HashSet<String> paths = new HashSet<>();
+         boolean isExternalStorageManager = false;
+         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index 52638cf..c3e2ddb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -6828,6 +6828,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         }
+         super.onActivityResult(requestCode, resultCode, data);
+         if (GramWalletStorageAuth.onActivityResult(this, requestCode, resultCode)) return;
++        if (mx.textgram.scan.DocScanner.onActivityResult(this, requestCode, resultCode, data)) return; // [TEXTGRAM]
+         if (requestCode == SCREEN_CAPTURE_REQUEST_CODE) {
+             if (resultCode == Activity.RESULT_OK) {
+                 VoIPService service = VoIPService.getSharedInstance();

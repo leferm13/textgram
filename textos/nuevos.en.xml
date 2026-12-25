@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextGramNotes">Notes</string>
+    <string name="TextGramNotesSearch">Search notes</string>
+    <string name="TextGramNotesEmpty">No notes yet</string>
+    <string name="TextGramNotesEmptyInfo">Write with the pencil or scan a document with the camera. Notes are kept only on this phone.</string>
+    <string name="TextGramNote">Note</string>
+    <string name="TextGramNoteNew">New note</string>
+    <string name="TextGramNoteTitleHint">Title</string>
+    <string name="TextGramNoteBodyHint">Write your note here</string>
+    <string name="TextGramNoteUntitled">Untitled note</string>
+    <string name="TextGramNotePinned">Pinned</string>
+    <string name="TextGramNoteSend">Send to a chat</string>
+    <string name="TextGramNoteDeleteTitle">Delete note</string>
+    <string name="TextGramNoteDeleteText">Delete this note? This can\'t be undone.</string>
+    <string name="TextGramNoteDeleteScansText">Delete this note and its scanned documents? This can\'t be undone.</string>
+    <string name="TextGramPages_one">%1$d page</string>
+    <string name="TextGramPages_other">%1$d pages</string>
+    <string name="TextGramScanDocument">Scan document</string>
+    <string name="TextGramScanDocumentInfo">Turn paper into a PDF with the camera</string>
+    <string name="TextGramScannedDocument">Scanned document</string>
+    <string name="TextGramScanFileName">Scan</string>
+    <string name="TextGramScanDeleteTitle">Remove document</string>
+    <string name="TextGramScanDeleteText">Delete this scanned document from the note? This can\'t be undone.</string>
+    <string name="TextGramScanMissing">File not found</string>
+    <string name="TextGramNoPdfApp">Install a PDF reader to open this document.</string>
+    <string name="TextGramScanErrorTitle">Couldn\'t scan</string>
+    <string name="TextGramScanErrorText">The scanner is part of Google Play services. Check that they are up to date and that you are online the first time you use it.</string>
+</resources>

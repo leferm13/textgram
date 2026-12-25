@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TextGram: generado por herramientas/iconos.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:name="splash"
+            android:width="320dp"
+            android:height="320dp"
+            android:viewportWidth="320"
+            android:viewportHeight="320">
+            <path
+                android:name="circle"
+                android:fillAlpha="0"
+                android:fillColor="#7657DA"
+                android:pathData="M160,110 C187.614,110 210,132.386 210,160 C210,187.614 187.614,210 160,210 C132.386,210 110,187.614 110,160 C110,132.386 132.386,110 160,110 Z" />
+            <group
+                android:name="fg"
+                android:pivotX="160"
+                android:pivotY="160"
+                android:scaleX="0.5"
+                android:scaleY="0.5">
+                    <path
+                        android:name="hoja"
+                        android:fillAlpha="0"
+                        android:fillColor="#FFFFFF"
+                        android:pathData="M113.64,133.16 C113.64,122.38 122.38,113.64 133.16,113.64 L186.84,113.64 C197.62,113.64 206.36,122.38 206.36,133.16 L206.36,166.1 L175.86,196.6 L157.22,196.6 C156.65,196.6 156.1,196.8 155.66,197.17 L140.38,209.9 C138,211.88 134.38,210.19 134.38,207.09 L134.38,196.6 L124.01,196.6 C118.28,196.6 113.64,191.96 113.64,186.23 Z" />
+                    <path
+                        android:name="esquina"
+                        android:fillAlpha="0"
+                        android:fillColor="#FFC94A"
+                        android:pathData="M203.24,169.22 C204.39,168.07 203.57,166.1 201.94,166.1 L186.84,166.1 C180.78,166.1 175.86,171.02 175.86,177.08 L175.86,192.18 C175.86,193.81 177.83,194.63 178.98,193.48 Z" />
+                    <path
+                        android:name="renglones"
+                        android:fillAlpha="0"
+                        android:fillColor="#5B3CC4"
+                        android:pathData="M131.94,134.99 C131.94,132.63 133.85,130.72 136.21,130.72 L183.79,130.72 C186.15,130.72 188.06,132.63 188.06,134.99 L188.06,134.99 C188.06,137.35 186.15,139.26 183.79,139.26 L136.21,139.26 C133.85,139.26 131.94,137.35 131.94,134.99 Z M131.94,153.29 C131.94,150.93 133.85,149.02 136.21,149.02 L183.79,149.02 C186.15,149.02 188.06,150.93 188.06,153.29 L188.06,153.29 C188.06,155.65 186.15,157.56 183.79,157.56 L136.21,157.56 C133.85,157.56 131.94,155.65 131.94,153.29 Z M131.94,171.59 C131.94,169.23 133.85,167.32 136.21,167.32 L154.51,167.32 C156.87,167.32 158.78,169.23 158.78,171.59 L158.78,171.59 C158.78,173.95 156.87,175.86 154.51,175.86 L136.21,175.86 C133.85,175.86 131.94,173.95 131.94,171.59 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="circle">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="pathData"
+                    android:startOffset="200"
+                    android:valueFrom="M160,110 C187.614,110 210,132.386 210,160 C210,187.614 187.614,210 160,210 C132.386,210 110,187.614 110,160 C110,132.386 132.386,110 160,110 Z"
+                    android:valueTo="M160,60 C215.228,60 260,104.772 260,160 C260,215.228 215.228,260 160,260 C104.772,260 60,215.228 60,160 C60,104.772 104.772,60 160,60 Z"
+                    android:valueType="pathType" />
+                <objectAnimator
+                    android:duration="100"
+                    android:interpolator="@android:anim/linear_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:startOffset="200"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="fg">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleX"
+                    android:startOffset="200"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleY"
+                    android:startOffset="200"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="hoja">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="100"
+                android:interpolator="@android:anim/linear_interpolator"
+                android:propertyName="fillAlpha"
+                android:startOffset="250"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="esquina">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="100"
+                android:interpolator="@android:anim/linear_interpolator"
+                android:propertyName="fillAlpha"
+                android:startOffset="250"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="renglones">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="100"
+                android:interpolator="@android:anim/linear_interpolator"
+                android:propertyName="fillAlpha"
+                android:startOffset="250"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

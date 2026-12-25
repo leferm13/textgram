@@ -1,0 +1,3 @@
+# Versión de Telegram para Android sobre la que se arma TextGram: 13.4.6 (7421), del 8 de diciembre de 2026.
+# Para pasar a una más nueva, cambia el código de abajo por el de esa versión en https://github.com/DrKLO/Telegram/commits/master
+4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7

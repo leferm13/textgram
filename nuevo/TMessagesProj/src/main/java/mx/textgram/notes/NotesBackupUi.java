@@ -1,0 +1,464 @@
+/*
+ * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
+ */
+package mx.textgram.notes;
+
+import static org.telegram.messenger.LocaleController.formatPluralString;
+import static org.telegram.messenger.LocaleController.formatString;
+import static org.telegram.messenger.LocaleController.getString;
+
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.provider.DocumentsContract;
+
+import org.telegram.messenger.AccountInstance;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.BulletinFactory;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+
+import mx.textgram.scan.ScanFiles;
+
+/**
+ * Lo que la persona ve del respaldo: a dónde mandarlo y de dónde restaurarlo. El archivo lo arma y lo lee {@link NotesBackup}.
+ *
+ * Se restaura desde el menú de Notas o tocando el archivo en cualquier chat.
+ */
+public final class NotesBackupUi {
+
+    /** No deben coincidir con otros códigos de LaunchActivity.onActivityResult. */
+    private static final int REQUEST_SAVE = 7411;
+    private static final int REQUEST_OPEN = 7412;
+
+    private static final String MIME_TYPE = "application/zip";
+    private static final String KEY_LAST_BACKUP = "lastNotesBackup";
+
+    /** El respaldo que espera a que se elija dónde guardarlo. */
+    private static File pendingFile;
+
+    private NotesBackupUi() {
+    }
+
+    /* Crear */
+
+    static void create(BaseFragment fragment) {
+        final NotesStore store = NotesStore.getInstance();
+        store.whenLoaded(() -> {
+            final Activity activity = fragment.getParentActivity();
+            if (activity == null) {
+                return;
+            }
+            final ArrayList<Note> notes = store.snapshot();
+            if (!store.isLoaded()) {
+                showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
+                return;
+            }
+            if (notes.isEmpty()) {
+                BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.TextGramBackupNothing)).show();
+                return;
+            }
+            int scans = 0;
+            long size = 0;
+            for (Note note : notes) {
+                for (Note.Scan scan : note.scans) {
+                    final File file = ScanFiles.get(scan.fileName);
+                    if (file != null && file.isFile()) {
+                        scans++;
+                        size += file.length();
+                    }
+                }
+            }
+            String info = formatString(R.string.TextGramBackupInfo, describe(notes.size(), scans, size));
+            final long last = getPreferences().getLong(KEY_LAST_BACKUP, 0);
+            if (last > 0) {
+                info += "\n\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
+            }
+            fragment.showDialog(new BottomSheet.Builder(activity, false, fragment.getResourceProvider())
+                .setTitle(info)
+                .setTitleMultipleLines(true)
+                .setItems(new CharSequence[]{
+                    getString(R.string.TextGramBackupToSaved),
+                    getString(R.string.TextGramBackupToFile)
+                }, new int[]{
+                    R.drawable.msg_saved,
+                    R.drawable.msg_download
+                }, (dialog, which) -> write(fragment, notes, which == 0))
+                .create());
+        });
+    }
+
+    private static void write(BaseFragment fragment, ArrayList<Note> notes, boolean toSavedMessages) {
+        final Activity activity = fragment.getParentActivity();
+        if (activity == null) {
+            return;
+        }
+        final String prefix = getString(R.string.TextGramBackupFileName);
+        final String untitled = getString(R.string.TextGramNoteUntitled);
+        final String documents = getString(R.string.TextGramBackupDocuments);
+        final AlertDialog progress = showProgress(activity);
+        Utilities.globalQueue.postRunnable(() -> {
+            File file = null;
+            try {
+                final File folder = getFolder();
+                if (folder == null) {
+                    throw new IOException("sin almacenamiento");
+                }
+                deleteOld(folder);
+                final Date now = new Date();
+                file = new File(folder, prefix + " " + new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.US).format(now) + ".zip");
+                final DateFormat dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
+                NotesBackup.write(file, notes, ScanFiles::get, now.getTime(), dates, untitled, documents);
+            } catch (Exception e) {
+                FileLog.e(e);
+                file = null;
+            }
+            final File result = file;
+            AndroidUtilities.runOnUIThread(() -> {
+                progress.dismiss();
+                if (result == null) {
+                    showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
+                } else if (toSavedMessages) {
+                    send(fragment, result, notes.size());
+                } else {
+                    chooseFolder(activity, result);
+                }
+            });
+        });
+    }
+
+    private static void send(BaseFragment fragment, File file, int notes) {
+        final int account = fragment.getCurrentAccount();
+        final String path = file.getAbsolutePath();
+        final String caption = formatString(R.string.TextGramBackupCaption, formatPluralString("TextGramNotesCount", notes));
+        SendMessagesHelper.prepareSendingDocument(AccountInstance.getInstance(account), path, path, null, caption, MIME_TYPE, UserConfig.getInstance(account).getClientUserId(), null, null, null, null, null, true, 0, null, null, false);
+        saveLastBackup();
+        (BulletinFactory.canShowBulletin(fragment) ? BulletinFactory.of(fragment) : BulletinFactory.global())
+            .createSimpleBulletin(R.raw.saved_messages, getString(R.string.TextGramBackupSent)).show();
+    }
+
+    private static void chooseFolder(Activity activity, File file) {
+        pendingFile = file;
+        final Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType(MIME_TYPE);
+        intent.putExtra(Intent.EXTRA_TITLE, file.getName());
+        try {
+            activity.startActivityForResult(intent, REQUEST_SAVE);
+        } catch (Exception e) {
+            FileLog.e(e);
+            showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
+        }
+    }
+
+    private static void saveTo(Activity activity, File file, Uri uri) {
+        final AlertDialog progress = showProgress(activity);
+        Utilities.globalQueue.postRunnable(() -> {
+            final ContentResolver resolver = ApplicationLoader.applicationContext.getContentResolver();
+            boolean ok = false;
+            // si Android cerró la app mientras se elegía la carpeta ya no se sabe cuál era: es el último que se hizo
+            final File source = file != null ? file : getLatest();
+            if (source != null) {
+                try (InputStream in = new FileInputStream(source); OutputStream out = resolver.openOutputStream(uri)) {
+                    if (out == null) {
+                        throw new IOException("no se puede escribir ahí");
+                    }
+                    NotesBackup.copy(in, out);
+                    ok = true;
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+            if (ok) {
+                //noinspection ResultOfMethodCallIgnored
+                source.delete(); // la copia ya está donde se pidió
+            } else {
+                try {
+                    DocumentsContract.deleteDocument(resolver, uri); // no dejar un respaldo a medias que parezca bueno
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+            final boolean success = ok;
+            AndroidUtilities.runOnUIThread(() -> {
+                progress.dismiss();
+                if (success) {
+                    saveLastBackup();
+                    BulletinFactory.global().createSimpleBulletin(R.raw.contact_check, getString(R.string.TextGramBackupSaved)).show();
+                } else {
+                    showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
+                }
+            });
+        });
+    }
+
+    /* Restaurar */
+
+    static void chooseFile(BaseFragment fragment) {
+        final Activity activity = fragment.getParentActivity();
+        if (activity == null) {
+            return;
+        }
+        final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*"); // no todos los teléfonos reconocen un .zip por su tipo; si no es un respaldo se avisa después
+        try {
+            activity.startActivityForResult(intent, REQUEST_OPEN);
+        } catch (Exception e) {
+            FileLog.e(e);
+            showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupInvalidText);
+        }
+    }
+
+    /** La llama LaunchActivity con cada resultado. Devuelve true si era del respaldo. */
+    public static boolean onActivityResult(Activity activity, int requestCode, int resultCode, Intent data) {
+        if (requestCode != REQUEST_SAVE && requestCode != REQUEST_OPEN) {
+            return false;
+        }
+        final Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
+        if (requestCode == REQUEST_SAVE) {
+            final File file = pendingFile;
+            pendingFile = null;
+            if (uri != null) {
+                saveTo(activity, file, uri);
+            }
+        } else if (uri != null) {
+            restoreFrom(activity, uri);
+        }
+        return true;
+    }
+
+    /** La llama Telegram al abrir un archivo de un chat. Devuelve true si era un respaldo de notas: ya se encargó de él. */
+    public static boolean openFromChat(File file, String fileName, Activity activity) {
+        if (file == null || activity == null || !isZip(fileName) && !isZip(file.getName()) || !NotesBackup.isBackup(file)) {
+            return false;
+        }
+        confirmRestore(activity, file, false);
+        return true;
+    }
+
+    private static boolean isZip(String fileName) {
+        return fileName != null && fileName.toLowerCase(Locale.ROOT).endsWith(".zip");
+    }
+
+    private static void restoreFrom(Activity activity, Uri uri) {
+        final AlertDialog progress = showProgress(activity);
+        Utilities.globalQueue.postRunnable(() -> {
+            // el archivo puede estar en Drive o en otra app: se trae una copia para poder leerlo por partes
+            final File copy = new File(AndroidUtilities.getCacheDir(), "respaldo.zip");
+            boolean ok = false;
+            try (InputStream in = ApplicationLoader.applicationContext.getContentResolver().openInputStream(uri); OutputStream out = new FileOutputStream(copy)) {
+                if (in == null) {
+                    throw new IOException("sin datos");
+                }
+                NotesBackup.copy(in, out);
+                ok = true;
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            final boolean success = ok;
+            AndroidUtilities.runOnUIThread(() -> {
+                progress.dismiss();
+                if (success) {
+                    confirmRestore(activity, copy, true);
+                } else {
+                    delete(copy, true);
+                    showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
+                }
+            });
+        });
+    }
+
+    private static void confirmRestore(Activity activity, File file, boolean temporary) {
+        final AlertDialog progress = showProgress(activity);
+        Utilities.globalQueue.postRunnable(() -> {
+            NotesBackup.Content read = null;
+            try {
+                read = NotesBackup.read(file);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            final NotesBackup.Content content = read;
+            AndroidUtilities.runOnUIThread(() -> {
+                progress.dismiss();
+                if (content == null || content.notes.isEmpty()) {
+                    delete(file, temporary);
+                    showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupInvalidText);
+                    return;
+                }
+                if (activity.isFinishing()) {
+                    delete(file, temporary);
+                    return;
+                }
+                new AlertDialog.Builder(activity)
+                    .setTitle(getString(R.string.TextGramBackupRestoreTitle))
+                    .setMessage(formatString(R.string.TextGramBackupRestoreText, LocaleController.formatDateChat(content.created / 1000), describe(content.notes.size(), content.scans, content.scansSize)))
+                    .setPositiveButton(getString(R.string.TextGramBackupRestoreButton), (dialog, which) -> restore(activity, file, content, temporary))
+                    .setNegativeButton(getString(R.string.Cancel), (dialog, which) -> delete(file, temporary))
+                    .setOnCancelListener(dialog -> delete(file, temporary))
+                    .show();
+            });
+        });
+    }
+
+    private static void restore(Activity activity, File file, NotesBackup.Content content, boolean temporary) {
+        final NotesStore store = NotesStore.getInstance();
+        final AlertDialog progress = showProgress(activity);
+        store.whenLoaded(() -> {
+            if (!store.isLoaded()) {
+                progress.dismiss();
+                delete(file, temporary);
+                showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
+                return;
+            }
+            final HashMap<Long, Long> current = new HashMap<>();
+            for (Note note : store.snapshot()) {
+                current.put(note.id, note.updated);
+            }
+            Utilities.globalQueue.postRunnable(() -> {
+                ArrayList<Note> extracted = null;
+                try {
+                    extracted = NotesBackup.extract(file, content, current, ScanFiles::get);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                delete(file, temporary);
+                final ArrayList<Note> notes = extracted;
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (notes == null) {
+                        progress.dismiss();
+                        showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
+                        return;
+                    }
+                    store.merge(notes, success -> {
+                        progress.dismiss();
+                        if (!success) {
+                            showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
+                            return;
+                        }
+                        BulletinFactory.global().createSimpleBulletin(R.raw.contact_check, notes.isEmpty()
+                            ? getString(R.string.TextGramBackupUpToDate)
+                            : formatPluralString("TextGramBackupRestored", notes.size())).show();
+                    });
+                });
+            });
+        });
+    }
+
+    /* Piezas comunes */
+
+    /** «12 notas» o «12 notas y 5 documentos (8.4 MB)». */
+    private static String describe(int notes, int scans, long scansSize) {
+        final String text = formatPluralString("TextGramNotesCount", notes);
+        return scans == 0 ? text : formatString(R.string.TextGramBackupWithScans, text, formatPluralString("TextGramScansCount", scans), AndroidUtilities.formatFileSize(scansSize));
+    }
+
+    /** Como los escaneos: en el espacio de la app en el almacenamiento compartido, para que Telegram acepte enviarlo. */
+    private static File getFolder() {
+        final File root = ApplicationLoader.applicationContext.getExternalFilesDir(null);
+        if (root == null) {
+            return null;
+        }
+        final File folder = new File(root, "respaldos");
+        return folder.isDirectory() || folder.mkdirs() ? folder : null;
+    }
+
+    private static File[] listNewestFirst(File folder) {
+        final File[] files = folder == null ? null : folder.listFiles();
+        if (files == null) {
+            return new File[0];
+        }
+        Arrays.sort(files, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        return files;
+    }
+
+    private static File getLatest() {
+        for (File file : listNewestFirst(getFolder())) {
+            if (isZip(file.getName())) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    /** Conserva solo el más reciente, que todavía puede estar subiendo a Mensajes guardados. */
+    private static void deleteOld(File folder) {
+        final File[] files = listNewestFirst(folder);
+        for (int i = 1; i < files.length; i++) {
+            delete(files[i], true);
+        }
+    }
+
+    /** Quita del teléfono las copias de respaldos ya enviados. Se les da un día, por si todavía se están subiendo. */
+    static void deleteSent() {
+        Utilities.globalQueue.postRunnable(() -> {
+            for (File file : listNewestFirst(getFolder())) {
+                if (Math.abs(System.currentTimeMillis() - file.lastModified()) > 24 * 60 * 60 * 1000L) {
+                    delete(file, true);
+                }
+            }
+        });
+    }
+
+    private static void delete(File file, boolean really) {
+        if (really && file.exists() && !file.delete()) {
+            FileLog.d("textgram: no se pudo borrar una copia del respaldo");
+        }
+    }
+
+    private static SharedPreferences getPreferences() {
+        return ApplicationLoader.applicationContext.getSharedPreferences("textgram", Context.MODE_PRIVATE);
+    }
+
+    private static void saveLastBackup() {
+        getPreferences().edit().putLong(KEY_LAST_BACKUP, System.currentTimeMillis()).apply();
+    }
+
+    private static AlertDialog showProgress(Activity activity) {
+        final AlertDialog progress = new AlertDialog(activity, AlertDialog.ALERT_TYPE_SPINNER);
+        progress.setCanCancel(false);
+        progress.showDelayed(300); // casi siempre termina antes y no hace falta mostrarlo
+        return progress;
+    }
+
+    private static void showError(Activity activity, int title, int text) {
+        if (activity.isFinishing()) {
+            return;
+        }
+        try {
+            new AlertDialog.Builder(activity)
+                .setTitle(getString(title))
+                .setMessage(getString(text))
+                .setPositiveButton(getString(R.string.OK), null)
+                .show();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+}

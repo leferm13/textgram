@@ -3,6 +3,7 @@
 App de mensajería **no oficial** para Android, hecha sobre el [código abierto de Telegram](https://github.com/DrKLO/Telegram). Usa tu cuenta y tus chats de siempre, y añade:
 
 - **Notas.** Una pestaña propia para escribir, buscar, fijar y mandar notas a cualquier chat. Se guardan solo en tu teléfono.
+- **Respaldo.** Junta tus notas y sus PDF en un archivo. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
 
 TextGram no pertenece a Telegram ni está avalada por Telegram.
@@ -71,8 +72,9 @@ Desde enero de 2027, Google irá exigiendo en todo el mundo que las apps vengan 
 
 ## Límites
 
-- Las notas no se respaldan. Si cambias de teléfono o desinstalas, se pierden. Para conservar una, mándala a Mensajes guardados.
-- En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
+- El respaldo no es automático. Antes de cambiar de teléfono o desinstalar, haz uno desde el menú de la pestaña Notas.
+- El respaldo no lleva contraseña: quien tenga el archivo puede leer las notas.
+- En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados y los respaldos recientes.
 - Telegram pone en observación las cuentas que entran desde apps no oficiales. El spam o las automatizaciones pueden hacer que la bloqueen.
 - No incluye lo que solo funciona con la firma oficial: llaves de acceso, compra de Premium con Google Play y verificación automática por SMS.
 
@@ -84,7 +86,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
 | `preparar.sh` | descarga Telegram y lo convierte en TextGram |
-| `nuevo/` | archivos propios: notas, escáner, íconos |
+| `nuevo/` | archivos propios: notas, respaldo, escáner, íconos |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `herramientas/` | cambio de nombre, firma y dibujo de los íconos |
@@ -97,3 +99,12 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 ## Licencia
 
 GNU GPL versión 2 o posterior, igual que Telegram para Android (ver `LICENSE`). Si le pasas el APK a alguien, dile también dónde está este código.
+
+De dónde sale cada parte:
+
+| Parte | Origen | Condiciones |
+|---|---|---|
+| Chats, llamadas y el resto de la app | [Telegram para Android](https://github.com/DrKLO/Telegram) | GNU GPL v2 o posterior |
+| Notas, respaldo y manejo de los PDF escaneados | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
+| Cámara del escáner, recorte y creación del PDF | [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
+| Letra del logotipo | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 |

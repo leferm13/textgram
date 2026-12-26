@@ -31,6 +31,7 @@ import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.SimpleActionBarMenu;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.Bulletin;
@@ -52,6 +53,9 @@ import mx.textgram.scan.DocScanner;
 public class NotesActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotesStore.Listener {
 
     private static final int MENU_SEARCH = 1;
+    private static final int MENU_OTHER = 2;
+    private static final int MENU_BACKUP = 3;
+    private static final int MENU_RESTORE = 4;
 
     private final NotesStore store = NotesStore.getInstance();
     private ArrayList<Note> items = new ArrayList<>();
@@ -74,6 +78,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
         store.addListener(this);
+        NotesBackupUi.deleteSent();
         return true;
     }
 
@@ -104,7 +109,18 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         scrollingDown = false;
 
         simpleActionBar.setTitle(getString(R.string.TextGramNotes));
-        final ActionBarMenuItem searchItem = simpleActionBar.createMenu().addItem(MENU_SEARCH, R.drawable.outline_header_search);
+        simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                if (id == MENU_BACKUP) {
+                    NotesBackupUi.create(NotesActivity.this);
+                } else if (id == MENU_RESTORE) {
+                    NotesBackupUi.chooseFile(NotesActivity.this);
+                }
+            }
+        });
+        final SimpleActionBarMenu menu = simpleActionBar.createMenu();
+        final ActionBarMenuItem searchItem = menu.addItem(MENU_SEARCH, R.drawable.outline_header_search);
         searchItem.setIsSearchField(true).setActionBarMenuItemSearchListener(new ActionBarMenuItem.ActionBarMenuItemSearchListener() {
             @Override
             public void onSearchExpand() {
@@ -125,6 +141,11 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
             }
         });
         searchItem.setSearchFieldHint(getString(R.string.TextGramNotesSearch));
+
+        final ActionBarMenuItem otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
+        otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
+        otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
 
         final FrameLayout contentView = new FrameLayout(context) {
             @Override

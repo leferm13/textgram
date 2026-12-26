@@ -1,0 +1,32 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+index 918eeb7..c2cd72c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+@@ -4306,6 +4306,7 @@ public class AndroidUtilities {
+         if (f == null || f != null && !f.exists()) {
+             f = FileLoader.getInstance(UserConfig.selectedAccount).getPathToMessage(message.messageOwner);
+         }
++        if (mx.textgram.notes.NotesBackupUi.openFromChat(f, fileName, activity)) return; // [TEXTGRAM] un respaldo de notas
+         if (f != null && f.exists()) {
+             if (parentFragment != null && f.getName().toLowerCase().endsWith("attheme")) {
+                 Theme.ThemeInfo themeInfo = Theme.applyThemeFile(f, message.getDocumentName(), null, true);
+@@ -4381,6 +4382,7 @@ public class AndroidUtilities {
+     }
+ 
+     public static boolean openForView(File f, String fileName, String mimeType, final Activity activity, Theme.ResourcesProvider resourcesProvider, boolean restrict) {
++        if (mx.textgram.notes.NotesBackupUi.openFromChat(f, fileName, activity)) return true; // [TEXTGRAM] un respaldo de notas
+         if (f != null && f.exists()) {
+             String realMimeType = null;
+             Intent intent = new Intent(Intent.ACTION_VIEW);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index c3e2ddb..11dfc7d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -6829,6 +6829,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         super.onActivityResult(requestCode, resultCode, data);
+         if (GramWalletStorageAuth.onActivityResult(this, requestCode, resultCode)) return;
+         if (mx.textgram.scan.DocScanner.onActivityResult(this, requestCode, resultCode, data)) return; // [TEXTGRAM]
++        if (mx.textgram.notes.NotesBackupUi.onActivityResult(this, requestCode, resultCode, data)) return; // [TEXTGRAM]
+         if (requestCode == SCREEN_CAPTURE_REQUEST_CODE) {
+             if (resultCode == Activity.RESULT_OK) {
+                 VoIPService service = VoIPService.getSharedInstance();

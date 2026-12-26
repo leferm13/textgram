@@ -39,6 +39,19 @@ public class Note {
         return title.trim().isEmpty() && body.trim().isEmpty() && scans.isEmpty();
     }
 
+    /** Una copia aparte, para usarla en otro hilo mientras la original puede seguir cambiando. */
+    public Note copy() {
+        final Note copy = new Note();
+        copy.id = id;
+        copy.title = title;
+        copy.body = body;
+        copy.pinned = pinned;
+        copy.created = created;
+        copy.updated = updated;
+        copy.scans.addAll(scans);
+        return copy;
+    }
+
     /** Cambia el contenido. Devuelve false si quedó igual, para no reescribir ni reordenar la nota sin motivo. */
     public boolean setContent(String newTitle, String newBody) {
         final String t = newTitle == null ? "" : newTitle;
@@ -96,6 +109,15 @@ public class Note {
             }
         }
         return true;
+    }
+
+    public boolean hasScan(String fileName) {
+        for (Scan scan : scans) {
+            if (scan.fileName.equals(fileName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public int getScannedPages() {

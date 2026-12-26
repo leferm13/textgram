@@ -14,9 +14,11 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.Utilities;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 import mx.textgram.scan.ScanFiles;
 
@@ -44,6 +46,7 @@ public class NotesStore {
     private final DispatchQueue queue = new DispatchQueue("textgramNotes");
     private final ArrayList<Note> notes = new ArrayList<>();
     private final ArrayList<Listener> listeners = new ArrayList<>();
+    private final ArrayList<Runnable> waiting = new ArrayList<>();
     private boolean loading;
     private boolean loaded;
     private long lastId;
@@ -66,6 +69,25 @@ public class NotesStore {
 
     public boolean isLoaded() {
         return loaded;
+    }
+
+    /** Corre la acción cuando termine de leer las notas; de inmediato si ya las tiene. Si no se pudieron leer, isLoaded() es false. */
+    public void whenLoaded(Runnable action) {
+        if (loaded) {
+            action.run();
+            return;
+        }
+        waiting.add(action);
+        load();
+    }
+
+    /** Una copia de todas las notas, para usarla fuera del hilo principal. */
+    public ArrayList<Note> snapshot() {
+        final ArrayList<Note> result = new ArrayList<>(notes.size());
+        for (Note note : notes) {
+            result.add(note.copy());
+        }
+        return result;
     }
 
     /** Las notas que contienen el texto buscado (todas si es vacío), en el orden de la lista. */
@@ -94,6 +116,18 @@ public class NotesStore {
         if (!notes.contains(note)) {
             notes.add(note);
         }
+        final ContentValues values = toValues(note);
+        queue.postRunnable(() -> {
+            try {
+                getDatabase().insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        });
+        notifyChanged();
+    }
+
+    private static ContentValues toValues(Note note) {
         final ContentValues values = new ContentValues();
         values.put("id", note.id);
         values.put("title", note.title);
@@ -102,12 +136,52 @@ public class NotesStore {
         values.put("pinned", note.pinned ? 1 : 0);
         values.put("created", note.created);
         values.put("updated", note.updated);
+        return values;
+    }
+
+    /**
+     * Agrega las notas de un respaldo. Si alguna ya existe toma el contenido del respaldo, pero conserva también los
+     * documentos que solo están aquí: restaurar nunca quita nada.
+     */
+    public void merge(List<Note> restored, Utilities.Callback<Boolean> onDone) {
+        final ArrayList<ContentValues> rows = new ArrayList<>();
+        for (Note note : restored) {
+            Note target = findById(note.id);
+            if (target == null) {
+                target = note;
+                notes.add(note);
+                lastId = Math.max(lastId, note.id);
+            } else {
+                target.setContent(note.title, note.body);
+                target.pinned = note.pinned;
+                target.updated = note.updated;
+                for (Note.Scan scan : note.scans) {
+                    if (!target.hasScan(scan.fileName)) {
+                        target.scans.add(scan);
+                    }
+                }
+            }
+            rows.add(toValues(target));
+        }
         queue.postRunnable(() -> {
+            boolean ok = false;
             try {
-                getDatabase().insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+                final SQLiteDatabase db = getDatabase();
+                db.beginTransaction();
+                try {
+                    for (ContentValues values : rows) {
+                        db.insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+                    }
+                    db.setTransactionSuccessful();
+                } finally {
+                    db.endTransaction();
+                }
+                ok = true;
             } catch (Exception e) {
                 FileLog.e(e);
             }
+            final boolean success = ok;
+            AndroidUtilities.runOnUIThread(() -> onDone.run(success));
         });
         notifyChanged();
     }
@@ -177,22 +251,27 @@ public class NotesStore {
                 loaded = success;
                 for (Note note : stored) {
                     lastId = Math.max(lastId, note.id);
-                    if (!containsId(note.id)) {
+                    if (findById(note.id) == null) {
                         notes.add(note);
                     }
                 }
                 notifyChanged();
+                final ArrayList<Runnable> actions = new ArrayList<>(waiting);
+                waiting.clear();
+                for (Runnable action : actions) {
+                    action.run();
+                }
             });
         });
     }
 
-    private boolean containsId(long id) {
+    private Note findById(long id) {
         for (Note note : notes) {
             if (note.id == id) {
-                return true;
+                return note;
             }
         }
-        return false;
+        return null;
     }
 
     private void notifyChanged() {

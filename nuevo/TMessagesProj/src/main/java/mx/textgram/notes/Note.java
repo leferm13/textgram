@@ -178,9 +178,13 @@ public class Note {
         return false;
     }
 
+    /** Las páginas de todos sus documentos, o 0 si de alguno no se sabe: los PDF que llegan de un chat no se abren para contarlas. */
     public int getScannedPages() {
         int pages = 0;
         for (Scan scan : scans) {
+            if (scan.pages == 0) {
+                return 0;
+            }
             pages += scan.pages;
         }
         return pages;

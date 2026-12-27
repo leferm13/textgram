@@ -13,7 +13,7 @@
     <string name="TextGramNoteSend">Enviar a un chat</string>
     <string name="TextGramNoteDeleteTitle">Eliminar nota</string>
     <string name="TextGramNoteDeleteText">¿Eliminar esta nota? No se puede deshacer.</string>
-    <string name="TextGramNoteDeleteScansText">¿Eliminar esta nota y sus documentos escaneados? No se puede deshacer.</string>
+    <string name="TextGramNoteDeleteScansText">¿Eliminar esta nota y sus documentos? No se puede deshacer.</string>
     <string name="TextGramNoteSave">Guardar en Notas</string>
     <string name="TextGramNoteSaved">Guardado en Notas</string>
     <string name="TextGramNoteSaveError">No se pudo guardar en Notas</string>
@@ -30,7 +30,7 @@
     <string name="TextGramScannedDocument">Documento escaneado</string>
     <string name="TextGramScanFileName">Escaneo</string>
     <string name="TextGramScanDeleteTitle">Quitar documento</string>
-    <string name="TextGramScanDeleteText">¿Eliminar de la nota este documento escaneado? No se puede deshacer.</string>
+    <string name="TextGramScanDeleteText">¿Eliminar este documento de la nota? No se puede deshacer.</string>
     <string name="TextGramScanMissing">No se encontró el archivo</string>
     <string name="TextGramNoPdfApp">Instala un lector de PDF para abrir este documento.</string>
     <string name="TextGramScanErrorTitle">No se pudo escanear</string>

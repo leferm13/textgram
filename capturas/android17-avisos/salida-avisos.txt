@@ -1,0 +1,11 @@
+Android 37, 1080x2400, 420 ppp
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_6008493569246580747 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_9113618139331683794 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_9113618139331683794 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-4574068840644183453 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_9113618139331683794 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 122 s
+terminó con 0 en 124 s

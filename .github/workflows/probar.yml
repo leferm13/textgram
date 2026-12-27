@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # [temporal] para dejar las capturas en un borrador
 
 concurrency:
   group: probar
@@ -87,6 +87,11 @@ jobs:
           path: prueba.apk
           retention-days: 5
 
+      - name: "[temporal] Borrador para las capturas"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view capturas > /dev/null 2>&1 || gh release create capturas --draft --title "Capturas de prueba" --notes "Pantallas de la versión de prueba. Este borrador se borra al terminar."
+
   telefono:
     needs: compilar
     runs-on: ubuntu-24.04
@@ -121,8 +126,9 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -change-locale es-MX > emulador.txt 2>&1 &
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
           timeout 900 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -n 40 emulador.txt; exit 1; }
-          sleep 15
-          adb install -g prueba.apk
+          sleep 30
+          for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
+          adb shell pm path mx.textgram.messenger
 
       - name: Recorrer la app
         run: python3 pruebas/recorrido.py capturas
@@ -136,3 +142,13 @@ jobs:
             capturas
             emulador.txt
           retention-days: 14
+
+      - name: "[temporal] Dejar las capturas en el borrador"
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -n 60 emulador.txt
+          free -h
+          zip -qr capturas-android-${{ matrix.android }}.zip capturas emulador.txt
+          gh release upload capturas capturas-android-${{ matrix.android }}.zip --clobber

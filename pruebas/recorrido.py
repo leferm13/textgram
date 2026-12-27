@@ -553,14 +553,10 @@ def pdf_de_prueba():
     return "/tmp/contrato.pdf"
 
 
-def mensaje(texto, desde_abajo, **k):
-    """Toca un mensaje del chat. Si no dicen su texto a los servicios de accesibilidad, por el lugar que ocupa, en dp."""
-    try:
-        n = [x for x in nodos() if texto.lower() in (x["texto"] + " " + x["desc"]).lower() and x["clase"] != "EditText"]
-        x0, y0, x1, y1 = n[-1]["caja"]
-        toca(x0 + dp(70), (y0 + y1) // 2, **k)
-    except IndexError:
-        toca(ANCHO * 0.25, busca(None, clase="EditText")["caja"][1] - dp(desde_abajo), **k)
+def mensaje(desde_abajo, mio=False, **k):
+    """Toca un mensaje del chat por el lugar que ocupa, en dp sobre el cuadro para escribir: no dicen su texto a los servicios de accesibilidad."""
+    borde = [n for n in nodos() if n["clase"] == "EditText" or n["texto"] in ("Reply", "Responder", "Forward", "Reenviar")]
+    toca(ANCHO * (0.8 if mio else 0.2), borde[0]["caja"][1] - dp(desde_abajo), **k)
 
 
 def campo(i):
@@ -586,31 +582,31 @@ def parte_mensajes():
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
     # uno solo, desde su menú
-    paso("chat", lambda: toca(*fila(0), pausa=3))
-    paso("menu-del-mensaje", lambda: mensaje("Nos vemos a las 6", 40, pausa=2), lambda: busca(A_NOTAS))
+    paso("chat", lambda: toca(*fila(4), pausa=3))
+    paso("menu-del-mensaje", lambda: mensaje(26, pausa=2), lambda: busca(A_NOTAS))
     paso("guardado", lambda: toca(A_NOTAS, pausa=1), lambda: busca(ABRIR, exacto=True))
     paso("nota-del-mensaje", lambda: toca(ABRIR, exacto=True, pausa=2.5))
-    comprobar("la nota lleva el texto del mensaje", "Nos vemos a las 6" in campo(1), repr(campo(1)))
-    paso("de-vuelta-al-mensaje", lambda: toca("Ana Torres", abajo=True, pausa=3), lambda: busca(None, clase="EditText"))
+    comprobar("la nota lleva el texto del mensaje", campo(1) == "Gracias, me sirvió mucho 😊", repr(campo(1)))
+    paso("de-vuelta-al-mensaje", lambda: toca("Sofía Ruiz", abajo=True, pausa=3), lambda: busca(None, clase="EditText"))
     atras(2)
     paso("otra-vez-la-nota")
     atras(2)
     atras(2)
 
     # varios de un grupo, marcándolos
-    paso("grupo", lambda: toca(*fila(1), pausa=3))
-    paso("marcados", lambda: mensaje("Quién lleva el pastel", 330, largo=True, pausa=1.5), lambda: mensaje("Yo paso por él", 270), lambda: mensaje("Yo llevo platos", 210), lambda: mensaje("Y yo el hielo", 120), lambda: busca(A_NOTAS))
+    paso("grupo", lambda: toca(*fila(5), pausa=3))
+    paso("marcados", lambda: mensaje(270, largo=True, pausa=1.5), lambda: mensaje(200, mio=True), lambda: mensaje(140), lambda: mensaje(85), lambda: busca(A_NOTAS))
     paso("grupo-guardado", lambda: toca(A_NOTAS, pausa=1), lambda: busca(ABRIR, exacto=True))
     paso("nota-del-grupo", lambda: toca(ABRIR, exacto=True, pausa=2.5))
-    comprobar("el título es el grupo", campo(0) == "Familia Torres", repr(campo(0)))
+    comprobar("el título es el grupo", campo(0) == "Ventas Bajío", repr(campo(0)))
     texto = campo(1)
-    comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Ana Torres: ¿Quién lleva el pastel? Persona De Prueba: Yo paso por él a las 5 Sofía Ruiz: Va. Yo llevo platos y vasos Carlos Méndez: Y yo el hielo. La dirección está aquí (https://maps.example/calle-5)", repr(texto))
+    comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Diego Luna: ¿Quién visita al cliente de León? Persona De Prueba: Yo voy el martes Luis Herrera: Va. Le mando la cotización hoy Valeria Peña: La dirección está aquí (https://maps.example/leon)", repr(texto))
     atras(2)
     atras(2)
 
     # un PDF y una foto
     paso("archivos", lambda: toca(*fila(2), pausa=4))
-    paso("archivos-marcados", lambda: mensaje("contrato", 520, largo=True, pausa=1.5), lambda: mensaje("fachada", 330), lambda: busca(A_NOTAS))
+    paso("archivos-marcados", lambda: mensaje(500, largo=True, pausa=1.5), lambda: mensaje(330), lambda: busca(A_NOTAS))
     paso("archivos-guardados", lambda: toca(A_NOTAS, pausa=1.5), lambda: busca(ABRIR, exacto=True))
     paso("nota-con-archivos", lambda: toca(ABRIR, exacto=True, pausa=2.5), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
     atras(2)
@@ -619,18 +615,18 @@ def parte_mensajes():
     paso("lista-de-notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
     guardadas = base_de_notas("SELECT title, replace(scans, char(9), ' '), replace(origin, char(9), '|') FROM notes ORDER BY id")
     anotar(f"{parte}: en la base de datos quedó:\n    " + guardadas.replace("\n", "\n    "))
-    comprobar("la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron", len(re.findall(r"9000\|-?[89]00\d\|0\|\d+\|\d+\|", guardadas)) == 3 and "Nota de la versión anterior" in guardadas, guardadas)
+    comprobar("la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron", [x for x in ("9000|9003|0|", "9000|-8002|0|40|", "9000|9002|0|56|") if x not in guardadas] == [] and "Nota de la versión anterior" in guardadas, guardadas)
     pdf = sh(f"ls -la '/sdcard/Android/data/{APP}/files/escaneos/'")
     anotar(f"{parte}: archivos de las notas:\n    " + pdf.strip().replace("\n", "\n    "))
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
-    # un canal que no deja guardar nada
-    paso("canal-protegido", lambda: toca(*fila(3), pausa=3), lambda: mensaje("Camelinas", 90, pausa=2))
+    # uno protegido
+    paso("mensaje-protegido", lambda: toca(*fila(6), pausa=3), lambda: mensaje(26, mio=True, pausa=2))
     try:
         busca(A_NOTAS, espera=1)
         anotar(f"FALTÓ {parte}: un mensaje protegido se puede guardar")
     except LookupError:
-        anotar(f"{parte}: de un canal protegido no se ofrece guardar")
+        anotar(f"{parte}: un mensaje protegido no se puede guardar")
 
 
 def avisos_a_la_vista():
@@ -653,7 +649,7 @@ def parte_avisos():
         sh("input keyevent 3")
         time.sleep(3)
         for i, (chat, texto) in enumerate(((9001, "Primer mensaje"), (9003, "Segundo, de otro chat"), (-8001, "Tercero, de un grupo"), (9001, "Cuarto, otra vez del primero")), 1):
-            sh(f"am broadcast -a mx.textgram.pruebas.MENSAJE -p {APP} --el chat {chat} --es texto '{texto}'")
+            sh(f"am broadcast -n {APP}/mx.textgram.pruebas.MensajeNuevo --el chat {chat} --es texto '{texto}'")
             time.sleep(1.8)
             captura(f"{modo}-{i}")
             time.sleep(7)  # que se esconda antes del siguiente

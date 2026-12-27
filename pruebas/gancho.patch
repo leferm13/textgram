@@ -1,3 +1,15 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -767,6 +767,8 @@
+             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+             android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
+ 
++        <receiver android:name="mx.textgram.pruebas.MensajeNuevo" android:exported="true" />
++
+     </application>
+ 
+ </manifest>
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index a2ad8f3..3d40f4e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java

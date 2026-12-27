@@ -4,12 +4,6 @@
  */
 package mx.textgram.pruebas;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
@@ -54,7 +48,6 @@ public final class DatosDePrueba {
             if (config.getCurrentUser() == null) {
                 crear(config);
             }
-            esperarMensajes();
             if ("si".equals(leer("debug.feraga.historias"))) {
                 AndroidUtilities.runOnUIThread(DatosDePrueba::ponerHistorias, 2500);
             }
@@ -72,12 +65,11 @@ public final class DatosDePrueba {
         chat(usuario(9001, "Ana", "Torres", true), "¿Nos vemos a las 6 en el café de siempre?", 2, 4, true, false);
         chat(grupo(8001, "Familia Torres", false), "Mamá: Ya puse el pastel en el horno", 7, 11, true, false);
         chat(usuario(9002, "Luis", "Herrera", true), "Te mandé el contrato firmado en PDF", 0, 19, false, true);
-        final TLRPC.TL_channel protegido = canal(7001, "Noticias de Morelia");
-        protegido.noforwards = true; // de este canal no se puede copiar, reenviar ni guardar nada
-        chat(protegido, "Mañana habrá cierre en la avenida Camelinas de 7 a 11 de la mañana", 14, 26, false, false);
+        chat(canal(7001, "Noticias de Morelia"), "Mañana habrá cierre en la avenida Camelinas de 7 a 11 de la mañana", 14, 26, false, false);
         chat(usuario(9003, "Sofía", "Ruiz", true), "Gracias, me sirvió mucho 😊", 0, 41, false, false);
-        chat(grupo(8002, "Ventas Bajío", false), "Diego: El cliente de León confirmó el pedido", 3, 55, false, false);
+        chat(grupo(8002, "Ventas Bajío", false), "El cliente de León confirmó el pedido", 0, 55, false, false);
         chat(usuario(9004, "Diego", "Luna", true), "Sale, lo reviso y te digo", 0, 73, false, true);
+        datos.messages.get(datos.messages.size() - 1).noforwards = true; // protegido: no se puede copiar, reenviar ni guardar
         chat(usuario(9005, "Valeria", "Peña", true), "Foto de la fachada nueva", 1, 95, false, false);
         final TLRPC.TL_channel conTemas = grupo(8003, "Vecinos Calle 5", false);
         conTemas.forum = true; // al tocarlo, la lista se hace angosta y los temas se abren a un lado
@@ -95,16 +87,16 @@ public final class DatosDePrueba {
         for (int i = 0; i < textos.length - 1; i++) {
             conversacion.add(crearMensaje(9001, false, textos[i], 90 - i * 12, i % 2 == 1, 50 + i));
         }
-        // una plática entre varios en el grupo de la familia
-        final String[] familia = {"¿Quién lleva el pastel?", "Yo paso por él a las 5", "Va. Yo llevo platos y vasos", "Y yo el hielo. La dirección está aquí"};
-        for (int i = 0; i < familia.length; i++) {
-            final TLRPC.Message m = crearMensaje(8001, true, familia[i], 60 - i * 9, i == 1, 40 + i);
-            m.from_id.user_id = new long[]{9001, YO, 9003, 9006}[i];
+        // una plática entre varios en el grupo de ventas
+        final String[] ventas = {"¿Quién visita al cliente de León?", "Yo voy el martes", "Va. Le mando la cotización hoy", "La dirección está aquí"};
+        for (int i = 0; i < ventas.length; i++) {
+            final TLRPC.Message m = crearMensaje(8002, true, ventas[i], 99 - i * 9, i == 1, 40 + i);
+            m.from_id.user_id = new long[]{9004, YO, 9002, 9005}[i];
             if (i == 3) {
                 final TLRPC.TL_messageEntityTextUrl enlace = new TLRPC.TL_messageEntityTextUrl();
-                enlace.offset = familia[i].indexOf("aquí");
+                enlace.offset = ventas[i].indexOf("aquí");
                 enlace.length = 4;
-                enlace.url = "https://maps.example/calle-5";
+                enlace.url = "https://maps.example/leon";
                 m.entities.add(enlace);
                 m.flags |= 128;
             }
@@ -232,7 +224,7 @@ public final class DatosDePrueba {
     private static void darPorCompletos() {
         try {
             for (String tabla : new String[]{"messages_holes", "media_holes_v2"}) {
-                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, -8001, -7001)").stepThis().dispose();
+                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, 9003, 9004, -8002)").stepThis().dispose();
             }
         } catch (Exception e) {
             FileLog.e(e);
@@ -293,29 +285,14 @@ public final class DatosDePrueba {
         return m;
     }
 
-    /** Para ver los avisos: am broadcast -a mx.textgram.pruebas.MENSAJE -p mx.feraga.app --el chat 9001 --es texto Hola */
-    private static void esperarMensajes() {
-        final BroadcastReceiver receptor = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                llegar(intent.getLongExtra("chat", 9001), intent.getStringExtra("texto"));
-            }
-        };
-        final IntentFilter filtro = new IntentFilter("mx.textgram.pruebas.MENSAJE");
-        if (Build.VERSION.SDK_INT >= 33) {
-            ApplicationLoader.applicationContext.registerReceiver(receptor, filtro, Context.RECEIVER_EXPORTED);
-        } else {
-            ApplicationLoader.applicationContext.registerReceiver(receptor, filtro);
-        }
-    }
-
-    private static void llegar(long chat, String texto) {
+    /** Un mensaje nuevo, como los que llegan por Firebase (ver MensajeNuevo). */
+    static void llegar(long chat, String texto) {
         ahora = (int) (System.currentTimeMillis() / 1000);
         final TLRPC.Message m = crearMensaje(Math.abs(chat), chat < 0, texto, 0, false, 1_000_000 + (int) (System.currentTimeMillis() / 100 % 100_000_000));
         m.unread = true;
         final ArrayList<MessageObject> nuevos = new ArrayList<>();
         nuevos.add(new MessageObject(0, m, true, true));
-        NotificationsController.getInstance(0).processNewMessages(nuevos, true, false, null);
+        NotificationsController.getInstance(0).processNewMessages(nuevos, true, true, null);
     }
 
     private static void ponerHistorias() {

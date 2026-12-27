@@ -3,6 +3,7 @@
 App de mensajería **no oficial** para Android, hecha sobre el [código abierto de Telegram](https://github.com/DrKLO/Telegram). Usa tu cuenta y tus chats de siempre, y añade:
 
 - **Notas.** Una pestaña propia para escribir, buscar, fijar y mandar notas a cualquier chat. Se guardan solo en tu teléfono.
+- **De un mensaje a una nota.** Toca un mensaje, o marca varios, y elige Guardar en Notas. La nota lleva el texto, las fotos y los PDF que ya hayas descargado, y un enlace que regresa a ese mensaje.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
 - **Búsqueda y carpetas abajo.** En la lista de chats quedan al alcance del pulgar, sobre las pestañas principales.
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
@@ -81,6 +82,15 @@ Las notas viven solo en tu teléfono. Si lo pierdes, si desinstalas la app o si 
 
 **Sin la app.** En una computadora, `python3 herramientas/abrir_respaldo.py "Notas 2026-12-27 10.15.00.feraga"` pide la contraseña y deja un `.zip` normal, con las notas en texto y los PDF. Cómo es el archivo por dentro está en [`BackupCrypto.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/notes/BackupCrypto.java).
 
+## Guardar mensajes en las notas
+
+- **Uno.** Toca el mensaje y elige Guardar en Notas.
+- **Varios.** Deja el dedo sobre uno, toca los demás y luego el botón de la nota, arriba. Si los escribieron varias personas, la nota dice quién dijo cada cosa.
+
+Las fotos se juntan en un PDF. Lo que la nota no puede llevar, como los videos, las notas de voz o un archivo que no has descargado, queda mencionado entre corchetes: sigue en el chat, y desde la nota se llega a él. No se le avisa a nadie.
+
+No se puede guardar lo que Telegram tampoco deja copiar o reenviar: canales y chats protegidos, fotos y audios de una sola vista, y chats secretos.
+
 ## Traer las notas de Google Keep
 
 Google solo deja que otras apps lean Keep en cuentas de empresa, así que no se puede sincronizar. Lo que sí entrega es una copia de todo:
@@ -112,6 +122,7 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.
 - Valen las mismas reglas que en cualquier app de Telegram: el spam o las automatizaciones pueden hacer que bloqueen la cuenta.
 - No incluye lo que solo funciona con la firma oficial: llaves de acceso, compra de Premium con Google Play y verificación automática por SMS.
+- Tampoco pide permiso para leer el registro de llamadas, que Google Play ya no acepta para entrar a una cuenta. Si Telegram confirma tu número con una llamada, escribe tú los dígitos que pide.
 
 ## Qué hay aquí
 
@@ -143,6 +154,7 @@ De dónde sale cada parte:
 |---|---|---|
 | Chats, llamadas y el resto de la app | [Telegram para Android](https://github.com/DrKLO/Telegram) | GNU GPL v2 o posterior |
 | Notas, respaldo, Drive, Keep y manejo de los PDF | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
+| Avisos en ColorOS 16 y posteriores (`parches/11-avisos-coloros.patch`) | adaptado del arreglo de Artur Terkazarian para Telegram, [DrKLO/Telegram#2251](https://github.com/DrKLO/Telegram/pull/2251) | GNU GPL v2 o posterior |
 | Cámara del escáner, recorte y creación del PDF | [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
 | Nombre, monograma e íconos | del autor de la app, en `arte/` | |
 | Letra del logotipo | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 |

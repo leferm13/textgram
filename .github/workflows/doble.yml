@@ -1,4 +1,4 @@
-name: "[temporal] La app definitiva al lado de la anterior"
+name: "[temporal] La versión con avisos sobre la anterior"
 on:
   push:
     branches: [pruebas-doble]
@@ -10,7 +10,7 @@ concurrency:
 jobs:
   telefono:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -21,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          gh release download v13.4.6-7 -p '*.apk' -O anterior.apk
-          gh release download v13.4.6-8 -p '*.apk' -O nueva.apk
+          gh release download v13.4.6-8 -p '*.apk' -O anterior.apk
+          gh release download v13.4.6-9 -p '*.apk' -O nueva.apk
           sha256sum *.apk
       - name: Encender
         run: |
@@ -36,32 +36,16 @@ jobs:
           echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           bash pruebas/telefono.sh -change-locale es-MX
-          sleep 30
-      - name: Instalar una al lado de la otra y abrir
-        run: |
-          mkdir -p capturas
-          N=capturas/notas.txt
-          foto() { adb exec-out screencap -p > "capturas/$1.png"; }
-          abrir() { adb shell monkey -p "$1" -c android.intent.category.LAUNCHER 1 > /dev/null; sleep 20; }
-          sha256sum *.apk | tee "$N"
-          for i in 1 2 3 4; do adb install -g anterior.apk && break; sleep 20; done 2>&1 | tail -n 1 | tee -a "$N"
-          adb install -g nueva.apk 2>&1 | tail -n 1 | tee -a "$N"
-          adb shell pm list packages | grep ':mx' | tee -a "$N"
-          abrir mx.feraga.app; foto 1-nueva; adb shell pidof mx.feraga.app | tee -a "$N"
-          adb shell cmd uimode night yes; sleep 5; foto 2-nueva-oscuro
-          adb shell input keyevent 3; sleep 2; adb shell input swipe 540 1900 540 500 250; sleep 4; foto 3-apps-oscuro
-          adb shell cmd uimode night no; sleep 6; foto 4-apps-claro
-          adb shell input keyevent 3; sleep 1; abrir mx.textgram.messenger; foto 5-anterior; adb shell pidof mx.textgram.messenger | tee -a "$N"
-          for p in mx.feraga.app mx.textgram.messenger; do adb shell dumpsys package $p | grep -E 'versionCode|versionName' | tee -a "$N"; done
-          adb logcat -d -b crash > capturas/cierres.txt
-          ! grep -q -E 'mx.feraga|mx.textgram' capturas/cierres.txt
-      - name: Dejar las capturas en esta rama
+          sleep 40
+      - name: Actualizar y pedir el permiso de avisos
+        run: python3 pruebas/avisos.py
+      - name: Dejar el resultado en esta rama
         if: ${{ !cancelled() }}
         run: |
           pip install -q --break-system-packages pillow
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/definitiva-${{ matrix.android }}"
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/avisos-${{ matrix.android }}"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "La app definitiva en Android ${{ matrix.android }}"
+          git add -A capturas; git commit -q -m "La versión con avisos en Android ${{ matrix.android }}"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

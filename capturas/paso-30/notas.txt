@@ -1,0 +1,4 @@
+Android 30
+respaldo de la anterior: ['/sdcard/Download/Notas 2026-12-27 06.38.32.zip']
+instalar FERAGA: Performing Streamed Install Success
+instaladas: package:mx.feraga.app package:mx.textgram.messenger 

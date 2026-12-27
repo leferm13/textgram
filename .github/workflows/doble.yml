@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [30, 35]
+        android: [34, 35]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       GH_TOKEN: ${{ github.token }}

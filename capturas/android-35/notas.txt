@@ -1,18 +1,31 @@
 Android 35, 1080x2400, 420 ppp
 FALTÓ mensajes: la nota lleva el texto del mensaje. '(no hay una nota abierta)'
-FALTÓ mensajes de-vuelta-al-mensaje: LookupError: no encontré «Sofía Ruiz»; había: Copiar, Eliminar, Guardar en Notas, Reenviar, Responder
-FALTÓ mensajes marcados: IndexError: list index out of range
-FALTÓ mensajes nota-del-grupo: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 7:37 PM , Diego Luna ¿Quién visita al cliente de León? Received at 6:53 PM , Go back, Luis Herrera Va. Le mando la cotización hoy Received at 7:11 PM , More options, The admins of this group have restricted you from writing here., Valeria Peña La dirección está aquí Received at 7:20 PM , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 7:02 PM, Seen 
-FALTÓ mensajes: el título es el grupo. '(no hay una nota abierta)'
+FALTÓ mensajes de-vuelta-al-mensaje: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: Copiar, Eliminar, Guardar en Notas, Reenviar, Responder
+FALTÓ mensajes otra-vez-la-nota: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 8:29 PM , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
+FALTÓ mensajes nota-del-grupo: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 8:15 PM , Attach media, Diego Luna ¿Quién visita al cliente de León? Received at 7:31 PM , Emoji, stickers, and GIFs, Go back, Luis Herrera Va. Le mando la cotización hoy Received at 7:49 PM , Message, More options, Record voice message, Valeria Peña La dirección está aquí Received at 7:58 PM , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 7:40 PM, Seen 
+FALTÓ mensajes: el título es el grupo. 'Message'
 FALTÓ mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace. '(no hay una nota abierta)'
-FALTÓ mensajes archivos-marcados: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 7:59 PM, Seen , Foto Received at 7:40 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Message, More options, PDF file, Contrato firmado.pdf Downloaded 0 KB of 2,0 KB, 2,0 KB Aquí va el contrato Received at 7:34 PM , Record voice message, Te mandé el contrato firmado en PDF Sent at 8:13 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.z
-FALTÓ mensajes nota-con-archivos: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 7:59 PM, Seen , Foto Received at 7:40 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Message, More options, PDF file, Contrato firmado.pdf Downloaded 0 KB of 2,0 KB, 2,0 KB Aquí va el contrato Received at 7:34 PM , Record voice message, Te mandé el contrato firmado en PDF Sent at 8:13 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.z
+FALTÓ mensajes de-vuelta-al-grupo: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 8:15 PM , Attach media, Diego Luna ¿Quién visita al cliente de León? Received at 7:31 PM , Emoji, stickers, and GIFs, Go back, Luis Herrera Va. Le mando la cotización hoy Received at 7:49 PM , Message, More options, Record voice message, Valeria Peña La dirección está aquí Received at 7:58 PM , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 7:40 PM, Seen 
+FALTÓ mensajes archivos-marcados: LookupError: no encontré «('Foto Received', 'Photo Received', 'Foto Recibid')»; había: 0_56.pdf, Agregar a Drive, Anotación, Atrás, Buscar, Más opciones, Página 1
+FALTÓ mensajes nota-con-archivos: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: 0_56.pdf, Agregar a Drive, Anotación, Atrás, Buscar, Más opciones, Página 1
+FALTÓ mensajes: el texto es el que acompañaba al contrato. '(no hay una nota abierta)'
 mensajes: en la base de datos quedó:
     Nota de la versión anterior||
-    ||9000|9003|0|600|1798401112|Sofía Ruiz
+    ||9000|9003|0|600|1798403386|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798399906|Ventas Bajío
 FALTÓ mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron. Nota de la versión anterior||
-||9000|9003|0|600|1798401112|Sofía Ruiz
+||9000|9003|0|600|1798403386|Sofía Ruiz
+Ventas Bajío||9000|-8002|0|40|1798399906|Ventas Bajío
 mensajes: archivos de las notas:
     
 mensajes: un mensaje protegido no se puede guardar
---- mensajes: 234 s
+--- mensajes: 338 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-585217989799759979 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_4105723677844358499 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_4105723677844358499 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_4248888579724749801 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_4105723677844358499 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 158 s

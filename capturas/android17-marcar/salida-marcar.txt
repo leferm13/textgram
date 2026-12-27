@@ -1,3 +1,0 @@
-Android 37, 1080x2400, 420 ppp
---- marcar: 29 s
-terminó con 0 en 31 s

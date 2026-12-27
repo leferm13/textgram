@@ -1,0 +1,88 @@
+### android-37.0;google_apis swiftshader_indirect 
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+encendió: 0
+23:16:23
+      00:18 surfaceflinger
+      00:17 system_server
+      00:14 com.android.systemui
+12.41 3.34 1.14 70/1792 5424
+23:16:54
+      00:02 surfaceflinger
+      00:02 system_server
+16.59 5.25 1.84 6/655 8164
+23:17:24
+      00:09 surfaceflinger
+      00:08 system_server
+      00:06 com.android.systemui
+20.27 7.23 2.61 2/1078 10843
+23:17:54
+      00:15 surfaceflinger
+      00:14 system_server
+      00:12 com.android.systemui
+23.02 9.21 3.42 59/1502 13549
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Failure calling service package: Broken pipe (32)
+
+instalar: 9 s
+ver la pantalla: 0 s
+args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+  bash arg: 1
+-rw-r--r-- 1 runner runner 72 Dec 27 23:18 p.png
+      00:12 surfaceflinger
+      00:11 system_server
+      00:09 com.android.systemui
+--- cierres
+12-27 23:18:23.727 16320 16320 F DEBUG   :       #09 pc 000000000042059b  /system/bin/surfaceflinger (android::RegionSamplingThread::threadMain()+2571) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+12-27 23:18:23.727 16320 16320 F DEBUG   :       #10 pc 00000000004c9727  /system/bin/surfaceflinger (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struc
+12-27 23:18:23.727 16320 16320 F DEBUG   :       #11 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-27 23:18:23.727 16320 16320 F DEBUG   :       #12 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-27 23:18:23.727 16320 16320 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-27 23:18:23.727 16320 16320 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-27 23:18:35.211 16356 16356 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 16356 (screencap), pid 16356 (screencap)
+12-27 23:18:35.506 17278 17278 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-27 23:18:35.506 17278 17278 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-27 23:18:35.506 17278 17278 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-27 23:18:35.506 17278 17278 F DEBUG   : Revision: '0'
+12-27 23:18:35.506 17278 17278 F DEBUG   : ABI: 'x86_64'
+12-27 23:18:35.506 17278 17278 F DEBUG   : Timestamp: 2026-12-27 23:18:35.307353933+0000
+12-27 23:18:35.506 17278 17278 F DEBUG   : Process uptime: 12s
+12-27 23:18:35.506 17278 17278 F DEBUG   : Executable: /system/bin/screencap
+12-27 23:18:35.506 17278 17278 F DEBUG   : Cmdline: screencap -p
+12-27 23:18:35.506 17278 17278 F DEBUG   : pid: 16356, ppid: 16354, tid: 16356, name: screencap  >>> screencap <<<
+12-27 23:18:35.506 17278 17278 F DEBUG   : uid: 2000
+12-27 23:18:35.506 17278 17278 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-27 23:18:35.506 17278 17278 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-27 23:18:35.506 17278 17278 F DEBUG   :     rax 0000000000000000  rbx 0000000000003fe4  rcx 00007ee1c1062add  rdx 0000000000000006
+12-27 23:18:35.506 17278 17278 F DEBUG   :     r8  00007ffe34a08480  r9  00007ffe34a08480  r10 00007ffe34a08420  r11 0000000000000217
+12-27 23:18:35.506 17278 17278 F DEBUG   :     r12 0000000000000000  r13 00007ee1ca2b9010  r14 0000000000003fe4  r15 00007ffe34a08420
+12-27 23:18:35.506 17278 17278 F DEBUG   :     rdi 0000000000003fe4  rsi 0000000000003fe4
+12-27 23:18:35.506 17278 17278 F DEBUG   :     rbp 00007ffe34a084d0  rsp 00007ffe34a08420  rip 00007ee1c1062add  err 0000000000000000
+12-27 23:18:35.506 17278 17278 F DEBUG   : 11 total frames
+12-27 23:18:35.506 17278 17278 F DEBUG   : backtrace:
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle cons
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4df
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId:
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-27 23:18:35.506 17278 17278 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-27 23:18:35.506 17278 17278 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-27 23:18:35.506 17278 17278 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+--- emulador
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2950.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 44501 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.

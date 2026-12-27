@@ -100,11 +100,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { android: 35, imagen: google_apis }
-          - { android: 34, imagen: google_apis_playstore } # trae las apps de Google
-          - { android: 30, imagen: google_apis }
+          - { nombre: 35-sin-vulkan, android: 35, imagen: google_apis, gpu: "swiftshader_indirect -feature -Vulkan" }
+          - { nombre: 35-swangle, android: 35, imagen: google_apis, gpu: "swangle_indirect" }
+          - { nombre: 35-lavapipe, android: 35, imagen: google_apis, gpu: "lavapipe" }
+          - { nombre: 35-sin-composicion, android: 35, imagen: google_apis, gpu: "swiftshader_indirect -feature -HostComposition" }
+          - { nombre: 34-sin-vulkan, android: 34, imagen: google_apis, gpu: "swiftshader_indirect -feature -Vulkan" }
+          - { nombre: 34-tienda-sin-vulkan, android: 34, imagen: google_apis_playstore, gpu: "swiftshader_indirect -feature -Vulkan" }
+          - { nombre: 36-sin-vulkan, android: 36, imagen: google_apis, gpu: "swiftshader_indirect -feature -Vulkan" }
+          - { nombre: 30, android: 30, imagen: google_apis, gpu: "swiftshader_indirect" }
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
+      TEXTGRAM_GPU: ${{ matrix.gpu }}
     steps:
       - uses: actions/checkout@v7
 
@@ -123,6 +129,7 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$herramientas/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/emulator/emulator" -version | head -n 2 > emulador.txt; "$ANDROID_HOME/emulator/emulator" -help-gpu >> emulador.txt 2>&1 || true
           bash pruebas/telefono.sh ${{ matrix.imagen == 'google_apis' && '-change-locale es-MX' || '' }}
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
           for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
@@ -135,7 +142,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: capturas-android-${{ matrix.android }}
+          name: capturas-android-${{ matrix.nombre }}
           path: |
             capturas
             emulador.txt
@@ -146,5 +153,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip -qr capturas-android-${{ matrix.android }}.zip capturas emulador.txt
-          gh release upload capturas capturas-android-${{ matrix.android }}.zip --clobber
+          zip -qr capturas-android-${{ matrix.nombre }}.zip capturas emulador.txt
+          gh release upload capturas capturas-android-${{ matrix.nombre }}.zip --clobber

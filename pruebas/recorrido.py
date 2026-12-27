@@ -194,6 +194,10 @@ def reiniciar(historias=False, clase="", conservar=True):
 
 
 def video(nombre, *acciones, segundos=4):
+    if API > 30:  # en los Android nuevos grabar la pantalla apaga el teléfono virtual
+        for a in acciones:
+            a()
+        return
     p = subprocess.Popen(["adb", "shell", f"screenrecord --bit-rate 16000000 --time-limit {segundos} /sdcard/v.mp4"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.2)
     try:
@@ -227,13 +231,20 @@ def cajon(nombre):
         anotar(f"FALTÓ {nombre}: {e}")
 
 
+def girar(cuanto):
+    sh(f"settings put system accelerometer_rotation 0; settings put system user_rotation {cuanto}")
+    sh(f"cmd window {'user-rotation' if API >= 33 else 'set-user-rotation'} lock {cuanto}")
+    time.sleep(4)
+    anotar(f"giro {cuanto}: " + " ".join(sorted(set(re.findall(r"mCurrentRotation=\S+|mRotation=\S+|SurfaceOrientation: \d", sh("dumpsys window displays; dumpsys input"))))))
+
+
 def al_frente():
     return " ".join(re.findall(r"(?:mResumedActivity|topResumedActivity|ResumedActivity)[:=] *ActivityRecord\{\S+ \S+ (\S+)", sh("dumpsys activity activities")))
 
 
 # ---------- Las partes del recorrido. Cada una abre la app de nuevo, así puede repetirse sola ----------
 
-def lista():
+def lista(jalones=6):
     paso("lista")
     n = nodos()
     with open(f"{SALIDA}/{parte}-lista.json", "w", encoding="utf-8") as f:
@@ -247,7 +258,7 @@ def lista():
     anotar(f"{parte}: carpetas " + ", ".join(f"{(c['texto'] or c['desc'])!r} {c['caja']}" for c in carpetas()))
     paso("lista-deslizada", lambda: arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.25, 300))
     paso("lista-final", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)])
-    paso("lista-arriba", lambda: [arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.68, 120, 0.7) for _ in range(6)])
+    paso("lista-arriba", lambda: [arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.68, 120, 0.7) for _ in range(jalones)])
 
 
 def buscar():
@@ -328,17 +339,21 @@ def elegir_archivo():
     """En el selector de archivos de Android."""
     time.sleep(3)
     captura("selector-del-sistema")
-    for intento in (("Mostrar raíces", "Show roots"), ("Descargas", "Downloads")):
-        try:
-            toca("keep-de-prueba", pausa=3, espera=2)
-            return
-        except LookupError:
-            pass
-        try:
-            toca(intento, espera=3, pausa=2, abajo=True)
-        except LookupError:
-            pass
-    toca("keep-de-prueba", pausa=3)
+    for intento in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads"), None):
+        if intento:
+            try:
+                toca(intento, espera=3, pausa=2, abajo=True)
+            except LookupError:
+                continue
+        for donde in (0.45, 0.3, 0.6):
+            archivo = [n for n in nodos() if n["texto"].startswith("keep-de-prueba")]
+            if not archivo:
+                break
+            y = centro(archivo[0])[1]
+            arrastra(ANCHO * donde, y, ANCHO * donde, y, 90, 3)
+            if not any("documentsui" in (n["app"] or "") for n in nodos()):
+                return
+    raise LookupError("no se pudo elegir el archivo")
 
 
 def parte_notas():
@@ -354,7 +369,7 @@ def parte_notas():
     paso("sin-keep", lambda: toca(("Enviar a Google Keep", "Send to Google Keep"), pausa=2))
     atras()
     atras()
-    paso("nota-compartida", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Desde otra app' --es android.intent.extra.TEXT 'Texto\\ que\\ llega' -n {APP}/mx.textgram.SaveToNotes"), lambda: time.sleep(3), lambda: busca("Desde otra app"))
+    paso("nota-compartida", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Desde otra app' --es android.intent.extra.TEXT 'Texto que llega' -n {APP}/mx.textgram.SaveToNotes"), lambda: time.sleep(3), lambda: busca("Desde otra app"))
 
 
 def abrir_iconos():
@@ -374,54 +389,48 @@ def parte_iconos():
     paso("para-elegir", abrir_iconos)
     cajon("cajon-claro")
     sh("cmd uimode night yes")
-    time.sleep(4)
+    time.sleep(8)
     cajon("cajon-oscuro")
-    abrir(6)
 
     def morado():
+        abrir_iconos()
         x, y = centro(busca(MARINO, exacto=True))
         arrastra(x, y, x - dp(220), y, 400)
         toca(MORADO, exacto=True, pausa=3)
     paso("morado", morado)
     cajon("cajon-morado")
-    abrir(5)
 
     def automatico():
+        abrir_iconos()
         x, y = centro(busca(MARINO, exacto=True))
         for _ in range(2):
             arrastra(ANCHO * 0.3, y, ANCHO * 0.9, y, 400)
         toca(AUTOMATICO, exacto=True, pausa=3)
     paso("automatico", automatico)
     sh("cmd uimode night no")
-    time.sleep(3)
+    time.sleep(8)
     cajon("cajon-de-dia-otra-vez")
 
 
 def parte_oscuro():
     sh("cmd uimode night yes")
     reiniciar(historias=True)
-    lista()
+    lista(jalones=3)
     buscar()
-    sh("settings put system user_rotation 1")
-    time.sleep(4)
-    paso("acostado")
-    sh("settings put system user_rotation 0")
-    time.sleep(3)
-    paso("de-pie-otra-vez")
+    reiniciar()
+    paso("acostado", lambda: girar(1))
+    paso("acostado-deslizado", lambda: arrastra(ALTO / 2, ANCHO * 0.6, ALTO / 2, ANCHO * 0.3, 300))
+    paso("acostado-busqueda", lambda: toca(("Search Chats", "Buscar chats", "Search", "Buscar"), pausa=3))
+    paso("de-pie-otra-vez", atras, atras, lambda: girar(0))
     sh("cmd uimode night no")
 
 
-def parte_sinefectos():
-    reiniciar()
-    lista()
-
-
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "iconos": parte_iconos, "oscuro": parte_oscuro, "sinefectos": parte_sinefectos}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():
     sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")
-    sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1")
+    sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()
     time.sleep(2)
 

@@ -60,8 +60,17 @@ r.con_permisos_de_raiz()
 
 # la pantalla de entrada, sin conexión
 r.parte = "entrar"
-r.sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")
-time.sleep(5)
+# con el modo avión no hay tarjeta SIM y la app no pide nada: se apagan las redes y además se corta la salida de la app
+r.sh("cmd connectivity airplane-mode disable; svc wifi disable; svc data disable")
+uid = re.search(r"userId=(\d+)", r.sh(f"dumpsys package {APP}"))[1]
+for tabla in ("iptables", "ip6tables"):
+    r.sh(f"{tabla} -I OUTPUT -m owner --uid-owner {uid} -j DROP")
+cortada = all(re.search(rf"DROP.*(owner UID match {uid}|{uid})", r.sh(f"{t} -L OUTPUT -n -v")) for t in ("iptables", "ip6tables"))
+time.sleep(8)
+comprobar("la app no puede mandar nada", cortada, r.sh("iptables -L OUTPUT -n -v")[:400])
+r.anotar("tarjeta SIM: " + r.sh("getprop gsm.sim.state").strip())
+if not cortada:
+    raise SystemExit("no se pudo cortar la salida de la app")
 comprobar("sin conexión", "100%" in r.sh("ping -c 2 -W 2 8.8.8.8 2>&1") or "unreachable" in r.sh("ping -c 1 -W 2 8.8.8.8 2>&1"), r.sh("ping -c 1 -W 2 8.8.8.8 2>&1")[-200:])
 if not malas or malas[-1] != "sin conexión":
     r.sh(f"am force-stop {APP}; pm clear {APP}")

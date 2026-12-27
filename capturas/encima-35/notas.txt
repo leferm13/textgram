@@ -1,0 +1,25 @@
+Android 35
+la anterior: bien
+notas en la anterior: 1798411581729|Una nota|hecha en la versión anterior / 1798411588235|Otra más|con acentos: ñandú y camión
+bien: la anterior guardó dos notas y no conoce la columna nueva
+la nueva encima: bien
+bien: se instaló sin quitar la anterior y con la misma firma
+permisos que ya no pide: android.permission.CALL_PHONE, android.permission.READ_CALL_LOG; que pide de más: ninguno
+bien: ya no pide el registro de llamadas ni hacer llamadas
+notas en la nueva: 1798411581729|Una nota|hecha en la versión anterior / 1798411588235|Otra más|con acentos: ñandú y camión / 1798411621649|Con la nueva|hecha después de actualizar
+bien: las notas de antes siguen iguales y se agregó la otra
+bien: la base ya guarda de qué mensaje salió cada nota
+bien: Firebase dio el permiso para avisar (142 letras)
+bien: un aviso despierta a la app cerrada
+la anterior otra vez: bien
+bien: la anterior todavía abre las notas y puede guardar
+la nueva otra vez: bien
+bien: y la nueva las vuelve a abrir todas
+bien: sin conexión
+campos: ['', '']
+FALTÓ entrar por-que-lo-pide: LookupError: no encontré «('Continuar', 'Continue')»; había: +, 1, 202 555 0143, Código de país, Listo, Número de teléfono, País, Por favor, confirma el código de tu país y pon tu número de teléfono., Tu número de teléfono, Web tabs , 🇺🇸 Estados Unidos
+dice: Tu número de teléfono | Por favor, confirma el código de tu
+país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Listo | Web tabs 
+bien: no menciona el registro de llamadas
+bien: la app sigue abierta
+bien: la app no se cerró sola ni una vez

@@ -1,0 +1,12 @@
+Android 36
+la nueva: bien
+bien: sin conexión
+campos: ['', '']
+confirmar dice: Listo | ¿El número está correcto? | +1 202 555 0143 | Editar | Sí | Tu número de teléfono | Por favor, confirma el código de tu país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Web tabs 
+explica: Tu número de teléfono | Por favor, confirma el código de tu país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Listo | Web tabs 
+MAL: explica para qué pide el teléfono y no menciona el registro de llamadas. Tu número de teléfono | Por favor, confirma el código de tu país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Listo | Web tabs 
+FALTÓ entrar dialogo-del-telefono: LookupError: no encontré «('Continuar', 'Continue')»; había: +, 1, 202 555 0143, Código de país, Listo, Número de teléfono, País, Por favor, confirma el código de tu país y pon tu número de teléfono., Tu número de teléfono, Web tabs , 🇺🇸 Estados Unidos
+al final dice: Tu número de teléfono | Por favor, confirma el código de tu país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Listo | Web tabs 
+bien: la app sigue abierta
+bien: sigue sin conexión
+bien: la app no se cerró sola ni una vez

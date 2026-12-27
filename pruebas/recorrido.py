@@ -635,6 +635,10 @@ def parte_mensajes():
     comprobar("la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron", [x for x in ("9000|9003|0|", "9000|-8002|0|40|", "9000|9002|0|56|") if x not in guardadas] == [] and "Nota de la versión anterior" in guardadas, guardadas)
     pdf = sh(f"ls -la '/sdcard/Android/data/{APP}/files/escaneos/'")
     anotar(f"{parte}: archivos de las notas:\n    " + pdf.strip().replace("\n", "\n    "))
+    try:
+        busca(("2 documentos", "2 documents"), espera=2)  # del contrato no se sabe cuántas páginas tiene
+    except LookupError as e:
+        anotar(f"FALTÓ {parte}: la lista no dice cuántos documentos tiene la nota: {e}")
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
     # uno protegido: la captura sale negra, porque Telegram tampoco deja capturar esos chats

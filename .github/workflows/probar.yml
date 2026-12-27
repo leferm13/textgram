@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [36, 35, 30]
+        android: [36, 35, 34, 30]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -124,7 +124,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas respaldo
+          python3 pruebas/recorrido.py capturas mensajes respaldo
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

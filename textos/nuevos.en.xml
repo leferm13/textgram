@@ -13,7 +13,7 @@
     <string name="TextGramNoteSend">Send to a chat</string>
     <string name="TextGramNoteDeleteTitle">Delete note</string>
     <string name="TextGramNoteDeleteText">Delete this note? This can\'t be undone.</string>
-    <string name="TextGramNoteDeleteScansText">Delete this note and its scanned documents? This can\'t be undone.</string>
+    <string name="TextGramNoteDeleteScansText">Delete this note and its documents? This can\'t be undone.</string>
     <string name="TextGramNoteSave">Save to Notes</string>
     <string name="TextGramNoteSaved">Saved to Notes</string>
     <string name="TextGramNoteSaveError">Couldn\'t save to Notes</string>
@@ -30,7 +30,7 @@
     <string name="TextGramScannedDocument">Scanned document</string>
     <string name="TextGramScanFileName">Scan</string>
     <string name="TextGramScanDeleteTitle">Remove document</string>
-    <string name="TextGramScanDeleteText">Delete this scanned document from the note? This can\'t be undone.</string>
+    <string name="TextGramScanDeleteText">Delete this document from the note? This can\'t be undone.</string>
     <string name="TextGramScanMissing">File not found</string>
     <string name="TextGramNoPdfApp">Install a PDF reader to open this document.</string>
     <string name="TextGramScanErrorTitle">Couldn\'t scan</string>

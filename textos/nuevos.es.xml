@@ -14,6 +14,15 @@
     <string name="TextGramNoteDeleteTitle">Eliminar nota</string>
     <string name="TextGramNoteDeleteText">¿Eliminar esta nota? No se puede deshacer.</string>
     <string name="TextGramNoteDeleteScansText">¿Eliminar esta nota y sus documentos escaneados? No se puede deshacer.</string>
+    <string name="TextGramNoteSave">Guardar en Notas</string>
+    <string name="TextGramNoteSaved">Guardado en Notas</string>
+    <string name="TextGramNoteSaveError">No se pudo guardar en Notas</string>
+    <string name="TextGramNoteOpen">Abrir</string>
+    <string name="TextGramNoteOrigin">Abrir el mensaje en el chat: %1$s</string>
+    <string name="TextGramNoteOriginMissing">Este chat ya no está disponible</string>
+    <string name="TextGramNoteOriginOtherAccount">Esta nota es de una cuenta que no está abierta en la app</string>
+    <string name="TextGramNotePhotos">Fotos</string>
+    <string name="TextGramNotePhotoMissing">[Foto]</string>
     <string name="TextGramPages_one">%1$d página</string>
     <string name="TextGramPages_other">%1$d páginas</string>
     <string name="TextGramScanDocument">Escanear documento</string>
@@ -49,6 +58,7 @@
     <string name="TextGramBackupToFile">Guardar en el teléfono o en Drive</string>
     <string name="TextGramBackupFileName">Notas</string>
     <string name="TextGramBackupDocuments">Documentos</string>
+    <string name="TextGramBackupOrigin">Del chat</string>
     <string name="TextGramBackupCaption">Respaldo de %1$s, con contraseña. Para restaurarlo, abre este archivo desde la app.</string>
     <string name="TextGramBackupSent">Enviando el respaldo a Mensajes guardados</string>
     <string name="TextGramBackupSaved">Respaldo guardado</string>

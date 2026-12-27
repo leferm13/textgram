@@ -125,6 +125,10 @@ public class NoteEditActivity extends BaseFragment {
         });
         layout.addView(titleField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20, 0, 20, 0));
 
+        if (note.getOrigin() != null) {
+            layout.addView(createOriginView(context, note.getOrigin()), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 6, 16, 2));
+        }
+
         scansLayout = new LinearLayout(context);
         scansLayout.setOrientation(LinearLayout.VERTICAL);
         layout.addView(scansLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 0, 16, 0));
@@ -289,15 +293,54 @@ public class NoteEditActivity extends BaseFragment {
     }
 
     private View createScanView(Context context, Note.Scan scan) {
+        final File file = ScanFiles.get(scan.fileName);
+        String info = getString(R.string.TextGramScanMissing);
+        if (file != null && file.exists()) {
+            // de un PDF que llegó por un chat no se sabe cuántas páginas tiene
+            info = (scan.pages > 0 ? LocaleController.formatPluralString("TextGramPages", scan.pages) + " · " : "") + AndroidUtilities.formatFileSize(file.length());
+        }
+        final LinearLayout row = createRow(context, R.drawable.textgram_document, scan.fileName, TextUtils.TruncateAt.MIDDLE, info);
+        row.setOnClickListener(v -> openScan(scan));
+
+        final ImageView removeView = new ImageView(context);
+        removeView.setScaleType(ImageView.ScaleType.CENTER);
+        removeView.setImageResource(R.drawable.msg_close);
+        removeView.setContentDescription(getString(R.string.Delete));
+        removeView.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
+        ThemeBind.colorFilter(removeView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        removeView.setOnClickListener(v -> confirmRemoveScan(scan));
+        row.addView(removeView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
+        return row;
+    }
+
+    /** De qué chat salió la nota. Al tocarlo se abre en ese mensaje. */
+    private View createOriginView(Context context, Note.Origin origin) {
+        final LinearLayout row = createRow(context, R.drawable.msg_msgbubble3, origin.name, TextUtils.TruncateAt.END, LocaleController.formatDateTime(origin.date, true));
+        row.setContentDescription(LocaleController.formatString(R.string.TextGramNoteOrigin, origin.name));
+        row.setOnClickListener(v -> {
+            save();
+            MessageNotes.openOrigin(this, origin);
+        });
+
+        final ImageView arrowView = new ImageView(context);
+        arrowView.setScaleType(ImageView.ScaleType.CENTER);
+        arrowView.setImageResource(R.drawable.msg_arrowright);
+        arrowView.setScaleX(LocaleController.isRTL ? -1 : 1);
+        ThemeBind.colorFilter(arrowView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        row.addView(arrowView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
+        return row;
+    }
+
+    /** Un renglón con ícono, nombre y una línea de datos. Quien lo pide agrega lo que va al final. */
+    private LinearLayout createRow(Context context, int icon, String name, TextUtils.TruncateAt ellipsize, String info) {
         final LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(12), 0, dp(4), 0);
         row.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(12), getThemedColor(Theme.key_windowBackgroundGray), getThemedColor(Theme.key_listSelector)));
-        row.setOnClickListener(v -> openScan(scan));
 
         final ImageView iconView = new ImageView(context);
-        iconView.setImageResource(R.drawable.textgram_document);
+        iconView.setImageResource(icon);
         ThemeBind.colorFilter(iconView, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider(), PorterDuff.Mode.SRC_IN);
         row.addView(iconView, LayoutHelper.createLinear(28, 28, Gravity.CENTER_VERTICAL));
 
@@ -308,28 +351,17 @@ public class NoteEditActivity extends BaseFragment {
         final TextView nameView = new TextView(context);
         nameView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         nameView.setSingleLine(true);
-        nameView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        nameView.setText(scan.fileName);
+        nameView.setEllipsize(ellipsize);
+        nameView.setText(name);
         ThemeBind.textColor(nameView, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
         textLayout.addView(nameView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
         final TextView infoView = new TextView(context);
         infoView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
         infoView.setSingleLine(true);
-        final File file = ScanFiles.get(scan.fileName);
-        final String pages = LocaleController.formatPluralString("TextGramPages", scan.pages);
-        infoView.setText(file != null && file.exists() ? pages + " · " + AndroidUtilities.formatFileSize(file.length()) : getString(R.string.TextGramScanMissing));
+        infoView.setText(info);
         ThemeBind.textColor(infoView, Theme.key_windowBackgroundWhiteGrayText, getResourceProvider());
         textLayout.addView(infoView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 1, 0, 0));
-
-        final ImageView removeView = new ImageView(context);
-        removeView.setScaleType(ImageView.ScaleType.CENTER);
-        removeView.setImageResource(R.drawable.msg_close);
-        removeView.setContentDescription(getString(R.string.Delete));
-        removeView.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
-        ThemeBind.colorFilter(removeView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        removeView.setOnClickListener(v -> confirmRemoveScan(scan));
-        row.addView(removeView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
         return row;
     }
 

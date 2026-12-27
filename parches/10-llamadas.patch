@@ -1,0 +1,65 @@
+diff --git a/TMessagesProj/config/release/AndroidManifest_SDK23.xml b/TMessagesProj/config/release/AndroidManifest_SDK23.xml
+index 4e250e0..4d3f49a 100644
+--- a/TMessagesProj/config/release/AndroidManifest_SDK23.xml
++++ b/TMessagesProj/config/release/AndroidManifest_SDK23.xml
+@@ -14,7 +14,6 @@
+     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+-    <uses-permission android:name="android.permission.CALL_PHONE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+@@ -22,7 +21,6 @@
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+-    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+ 
+     <permission android:name="${applicationId}.permission.MAPS_RECEIVE" android:protectionLevel="signature"/>
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 55e4650..03e6ff1 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -2948,8 +2948,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && AndroidUtilities.isSimAvailable()) {
+                             boolean allowCall = getParentActivity().checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
+-                            boolean allowCancelCall = getParentActivity().checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED;
+-                            boolean allowReadCallLog = Build.VERSION.SDK_INT < Build.VERSION_CODES.P || getParentActivity().checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;
++                            boolean allowCancelCall = true, allowReadCallLog = true; // [TEXTGRAM] Google Play no los permite: no se piden (ver allow_flashcall)
+                             boolean allowReadPhoneNumbers = Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getParentActivity().checkSelfPermission(Manifest.permission.READ_PHONE_NUMBERS) == PackageManager.PERMISSION_GRANTED;;
+                             if (codeField != null && "888".equals(codeField.getText())) {
+                                 allowCall = true;
+@@ -3029,8 +3028,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && simcardAvailable) {
+                 allowCall = getParentActivity().checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
+-                allowCancelCall = getParentActivity().checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED;
+-                allowReadCallLog = Build.VERSION.SDK_INT < Build.VERSION_CODES.P || getParentActivity().checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;
+                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                     allowReadPhoneNumbers = getParentActivity().checkSelfPermission(Manifest.permission.READ_PHONE_NUMBERS) == PackageManager.PERMISSION_GRANTED;
+                 }
+@@ -3120,7 +3117,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+             }
+ 
+             TLRPC.TL_codeSettings settings = new TLRPC.TL_codeSettings();
+-            settings.allow_flashcall = simcardAvailable && allowCall && allowCancelCall && allowReadCallLog;
++            settings.allow_flashcall = false; // [TEXTGRAM] entrar con una llamada que la app contesta sola exige leer el registro de llamadas
+             settings.allow_missed_call = simcardAvailable && allowCall;
+             settings.allow_app_hash = settings.allow_firebase = PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices();
+             if (forceDisableSafetyNet || TextUtils.isEmpty(BuildVars.SAFETYNET_KEY)) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
+index 31e3a7b..d45ac4b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PassportActivity.java
+@@ -6306,7 +6306,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
+         final TL_account.sendVerifyPhoneCode req = new TL_account.sendVerifyPhoneCode();
+         req.phone_number = phone;
+         req.settings = new TLRPC.TL_codeSettings();
+-        req.settings.allow_flashcall = simcardAvailable && allowCall;
++        req.settings.allow_flashcall = false; // [TEXTGRAM] exige leer el registro de llamadas
+         req.settings.allow_app_hash = PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices();
+         SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
+         if (req.settings.allow_app_hash) {

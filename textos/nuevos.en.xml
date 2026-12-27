@@ -14,6 +14,15 @@
     <string name="TextGramNoteDeleteTitle">Delete note</string>
     <string name="TextGramNoteDeleteText">Delete this note? This can\'t be undone.</string>
     <string name="TextGramNoteDeleteScansText">Delete this note and its scanned documents? This can\'t be undone.</string>
+    <string name="TextGramNoteSave">Save to Notes</string>
+    <string name="TextGramNoteSaved">Saved to Notes</string>
+    <string name="TextGramNoteSaveError">Couldn\'t save to Notes</string>
+    <string name="TextGramNoteOpen">Open</string>
+    <string name="TextGramNoteOrigin">Open the message in the chat: %1$s</string>
+    <string name="TextGramNoteOriginMissing">This chat is no longer available</string>
+    <string name="TextGramNoteOriginOtherAccount">This note is from an account that isn\'t signed in on this app</string>
+    <string name="TextGramNotePhotos">Photos</string>
+    <string name="TextGramNotePhotoMissing">[Photo]</string>
     <string name="TextGramPages_one">%1$d page</string>
     <string name="TextGramPages_other">%1$d pages</string>
     <string name="TextGramScanDocument">Scan document</string>
@@ -49,6 +58,7 @@
     <string name="TextGramBackupToFile">Save to your phone or Drive</string>
     <string name="TextGramBackupFileName">Notes</string>
     <string name="TextGramBackupDocuments">Documents</string>
+    <string name="TextGramBackupOrigin">From the chat</string>
     <string name="TextGramBackupCaption">Password-protected backup of %1$s. To restore it, open this file from the app.</string>
     <string name="TextGramBackupSent">Sending the backup to Saved Messages</string>
     <string name="TextGramBackupSaved">Backup saved</string>

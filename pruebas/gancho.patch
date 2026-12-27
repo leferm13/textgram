@@ -10,6 +10,19 @@ index a2ad8f3..3d40f4e 100644
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
              UserConfig.getInstance(a).loadConfig();
              MessagesController.getInstance(a);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index 5901951..65743d0 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -4857,7 +4857,7 @@ public class NotificationsController extends BaseController implements Notificat
+ 
+     /** [TEXTGRAM] La versión llega como «V17.0.0». En otras marcas no existe. */
+     private static boolean isColorOS16OrNewer() {
+-        final String version = AndroidUtilities.getSystemProperty("ro.build.version.oplusrom");
++        final String version = "si".equals(AndroidUtilities.getSystemProperty("debug.feraga.coloros")) ? "V17.0.0" : AndroidUtilities.getSystemProperty("ro.build.version.oplusrom");
+         if (TextUtils.isEmpty(version)) {
+             return false;
+         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 index 56b762c..0dd2f33 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
@@ -23,7 +36,7 @@ index 56b762c..0dd2f33 100644
              AccountInstance accountInstance = AccountInstance.getInstance(currentAccount);
              if (accountInstance.getUserConfig().getClientUserId() != 0) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index dc88e5c..cf85ed3 100644
+index 7e3b6ac..ab2b962 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 @@ -8493,7 +8493,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati

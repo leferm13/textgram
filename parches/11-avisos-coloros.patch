@@ -1,0 +1,136 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index f7e615d..5901951 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -106,6 +106,13 @@ public class NotificationsController extends BaseController implements Notificat
+     public static final String EXTRA_VOICE_REPLY = "extra_voice_reply";
+     public static String OTHER_NOTIFICATIONS_CHANNEL = null;
+ 
++    /**
++     * [TEXTGRAM] Desde ColorOS 16 (OPPO, OnePlus, realme), cuando hay mensajes sin leer en varios chats, ni el aviso que los junta
++     * ni los que van en el canal «Otros» salen arriba de la pantalla. Ahí avisa el del chat que recibió el mensaje, en su propio
++     * canal, y los demás se quedan como estaban. El arreglo es de Artur Terkazarian: github.com/DrKLO/Telegram/pull/2251
++     */
++    private static final boolean CHILD_ALERTS = Build.VERSION.SDK_INT >= 26 && isColorOS16OrNewer();
++
+     private static final DispatchQueue2 notificationsQueue = new DispatchQueue2("notificationsQueue");
+     private final ArrayList<MessageObject> pushMessages = new ArrayList<>();
+     private final ArrayList<MessageObject> delayedPushMessages = new ArrayList<>();
+@@ -4668,6 +4675,7 @@ public class NotificationsController extends BaseController implements Notificat
+                     .setContentIntent(contentIntent)
+                     .setGroup(notificationGroup)
+                     .setGroupSummary(true)
++                    .setGroupAlertBehavior(CHILD_ALERTS ? NotificationCompat.GROUP_ALERT_CHILDREN : NotificationCompat.GROUP_ALERT_ALL) // [TEXTGRAM]
+                     .setShowWhen(true)
+                     .setWhen(((long) lastMessageObject.messageOwner.date) * 1000)
+                     .setColor(mx.textgram.TextGram.COLOR);
+@@ -4836,7 +4844,7 @@ public class NotificationsController extends BaseController implements Notificat
+                     mBuilder.addAction(R.drawable.ic_ab_reply, LocaleController.getString(R.string.Reply), PendingIntent.getBroadcast(ApplicationLoader.applicationContext, 2, replyIntent, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+                 }
+             }
+-            showExtraNotifications(mBuilder, detailText, dialog_id, topicId, chatName, vibrationPattern, ledColor, sound, configImportance, isDefault, isInApp, notifyDisabled, chatType);
++            showExtraNotifications(mBuilder, detailText, dialog_id, topicId, chatName, vibrationPattern, ledColor, sound, configImportance, isDefault, isInApp, notifyDisabled, chatType, notifyAboutLast);
+             scheduleNotificationRepeat();
+         } catch (Exception e) {
+             FileLog.e(e);
+@@ -4847,6 +4855,33 @@ public class NotificationsController extends BaseController implements Notificat
+         return messageObject.messageOwner.silent || messageObject.isReactionPush;
+     }
+ 
++    /** [TEXTGRAM] La versión llega como «V17.0.0». En otras marcas no existe. */
++    private static boolean isColorOS16OrNewer() {
++        final String version = AndroidUtilities.getSystemProperty("ro.build.version.oplusrom");
++        if (TextUtils.isEmpty(version)) {
++            return false;
++        }
++        try {
++            return Integer.parseInt(version.replaceAll("^\\D*(\\d+).*$", "$1")) >= 16;
++        } catch (NumberFormatException e) {
++            return false;
++        }
++    }
++
++    /** [TEXTGRAM] En qué canal está cada aviso que ya se ve, por su número. */
++    @TargetApi(26)
++    private static SparseArray<String> getShownChannels() {
++        final SparseArray<String> channels = new SparseArray<>();
++        try {
++            for (android.service.notification.StatusBarNotification shown : systemNotificationManager.getActiveNotifications()) {
++                channels.put(shown.getId(), shown.getNotification().getChannelId());
++            }
++        } catch (Exception e) {
++            FileLog.e(e);
++        }
++        return channels;
++    }
++
+     @SuppressLint("NewApi")
+     private void setNotificationChannel(Notification mainNotification, NotificationCompat.Builder builder, boolean useSummaryNotification) {
+         if (useSummaryNotification) {
+@@ -4902,13 +4937,18 @@ public class NotificationsController extends BaseController implements Notificat
+     }
+ 
+     @SuppressLint("InlinedApi")
+-    private void showExtraNotifications(NotificationCompat.Builder notificationBuilder, String summary, long lastDialogId, long lastTopicId, String chatName, long[] vibrationPattern, int ledColor, Uri sound, int importance, boolean isDefault, boolean isInApp, boolean isSilent, int chatType) {
++    private void showExtraNotifications(NotificationCompat.Builder notificationBuilder, String summary, long lastDialogId, long lastTopicId, String chatName, long[] vibrationPattern, int ledColor, Uri sound, int importance, boolean isDefault, boolean isInApp, boolean isSilent, int chatType, boolean notifyAboutLast) {
+         FileLog.d("showExtraNotifications pushMessages.size()=" + pushMessages.size());
+         if (Build.VERSION.SDK_INT >= 26) {
+             notificationBuilder.setChannelId(validateChannelId(lastDialogId, lastTopicId, chatName, vibrationPattern, ledColor, sound, importance, isDefault, isInApp, isSilent, chatType));
+         }
+         notificationBuilder.setOnlyAlertOnce(isSilent);
+         Notification mainNotification = notificationBuilder.build();
++        // [TEXTGRAM] ver CHILD_ALERTS
++        final SparseArray<String> shownChannels = CHILD_ALERTS ? getShownChannels() : null;
++        final ArrayList<NotificationCompat.Builder> withoutChannel = new ArrayList<>();
++        String loudestChannel = null;
++        int loudestImportance = -1;
+         if (Build.VERSION.SDK_INT <= 19) {
+             notificationManager.notify(notificationId, mainNotification);
+             if (BuildVars.LOGS_ENABLED) {
+@@ -5698,7 +5738,7 @@ public class NotificationsController extends BaseController implements Notificat
+ 
+             if (useSummaryNotification) {
+                 builder.setGroup(notificationGroup);
+-                builder.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY);
++                builder.setGroupAlertBehavior(CHILD_ALERTS && notifyAboutLast && dialogId == lastDialogId && topicId == lastTopicId ? NotificationCompat.GROUP_ALERT_CHILDREN : NotificationCompat.GROUP_ALERT_SUMMARY); // [TEXTGRAM]
+             }
+ 
+             TL_keyboard.KeyboardInlineButton copybutton = null;
+@@ -5772,6 +5812,22 @@ public class NotificationsController extends BaseController implements Notificat
+                 builder.addPerson("tel:+" + user.phone);
+             }
+ 
++            if (CHILD_ALERTS && useSummaryNotification) { // [TEXTGRAM]
++                String channelId = mainNotification.getChannelId();
++                if (!notifyAboutLast || dialogId != lastDialogId || topicId != lastTopicId) {
++                    channelId = shownChannels.get(internalId);
++                    if (channelId == null || channelId.equals(OTHER_NOTIFICATIONS_CHANNEL)) {
++                        channelId = null;
++                        withoutChannel.add(builder);
++                    }
++                }
++                final NotificationChannel channel = channelId == null ? null : systemNotificationManager.getNotificationChannel(channelId);
++                if (channel != null && channel.getImportance() > loudestImportance) {
++                    loudestImportance = channel.getImportance();
++                    loudestChannel = channelId;
++                }
++                builder.setChannelId(channel != null ? channelId : mainNotification.getChannelId());
++            } else
+             if (Build.VERSION.SDK_INT >= 26) {
+                 setNotificationChannel(mainNotification, builder, useSummaryNotification);
+             }
+@@ -5780,6 +5836,14 @@ public class NotificationsController extends BaseController implements Notificat
+             wearNotificationsIds.put(dialogId, internalId);
+         }
+ 
++        if (useSummaryNotification && loudestChannel != null) { // [TEXTGRAM]
++            // en el canal de un mensaje sin sonido, el aviso que los junta se llevaría a todos a la sección de los silenciosos
++            notificationBuilder.setChannelId(loudestChannel);
++            mainNotification = notificationBuilder.build();
++            for (NotificationCompat.Builder builder : withoutChannel) {
++                builder.setChannelId(loudestChannel);
++            }
++        }
+         if (useSummaryNotification) {
+             if (BuildVars.LOGS_ENABLED) {
+                 FileLog.d("show summary with id " + notificationId);

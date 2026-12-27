@@ -128,6 +128,7 @@ public final class NotesBackupUi {
         final String prefix = getString(R.string.TextGramBackupFileName);
         final String untitled = getString(R.string.TextGramNoteUntitled);
         final String documents = getString(R.string.TextGramBackupDocuments);
+        final String origin = getString(R.string.TextGramBackupOrigin);
         final AlertDialog progress = showProgress(activity);
         Utilities.globalQueue.postRunnable(() -> {
             File file = null;
@@ -140,7 +141,7 @@ public final class NotesBackupUi {
                 final Date now = new Date();
                 file = new File(folder, prefix + " " + new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.US).format(now) + EXTENSION);
                 final DateFormat dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
-                NotesBackup.write(file, password, KEY_DERIVATION, notes, ScanFiles::get, now.getTime(), dates, untitled, documents);
+                NotesBackup.write(file, password, KEY_DERIVATION, notes, ScanFiles::get, now.getTime(), dates, untitled, documents, origin);
             } catch (Exception e) {
                 FileLog.e(e);
                 file = null;

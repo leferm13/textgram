@@ -17,7 +17,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - run: gh run download 52173282093 -n apk-de-prueba && sha256sum *.apk && rm -rf capturas
+      - run: gh run download 52184935386 -n apk-de-prueba && sha256sum *.apk && rm -rf capturas
       - name: Encender
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
@@ -40,6 +40,7 @@ jobs:
           pip install -q --break-system-packages pillow cryptography
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
           git -C /tmp/rama config user.name "github-actions[bot]"; git -C /tmp/rama config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
           for p in mensajes avisos claro carpetas busqueda marcar notas; do
             s=$SECONDS
             timeout 700 python3 pruebas/recorrido.py "capturas/$p" "$p" > "salida-$p.txt" 2>&1; echo "terminó con $? en $((SECONDS - s)) s" >> "salida-$p.txt"

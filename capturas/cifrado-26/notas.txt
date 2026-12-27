@@ -1,0 +1,2 @@
+Android 26: bien 43, mal 0; clave de verdad en 5127 ms
+abierto en la computadora igual: True

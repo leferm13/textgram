@@ -1,0 +1,25 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+index a2ad8f3..3d40f4e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+@@ -249,6 +249,7 @@ public class ApplicationLoader extends Application {
+ 
+         SharedConfig.loadConfig();
+         SharedPrefsHelper.init(applicationContext);
++        mx.textgram.pruebas.DatosDePrueba.preparar();
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
+             UserConfig.getInstance(a).loadConfig();
+             MessagesController.getInstance(a);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index dc88e5c..cf85ed3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -8493,7 +8493,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+     }
+ 
+     private void updateCurrentConnectionState(int account) {
+-        if (actionBarLayout == null) {
++        if (actionBarLayout == null || true) { // en las pruebas no hay red: que el título no diga siempre «Esperando red»
+             return;
+         }
+         String title = null;

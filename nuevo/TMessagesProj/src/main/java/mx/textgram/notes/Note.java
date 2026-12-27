@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -34,6 +34,20 @@ public class Note {
     public final ArrayList<Scan> scans = new ArrayList<>();
 
     private String searchText;
+
+    /**
+     * Los id de las notas creadas aquí son milisegundos del reloj. Los de las que vienen de Google Keep son los microsegundos
+     * en que se crearon, mil veces más grandes: no se confunden con las de aquí, y al importar otra vez se reconocen.
+     */
+    private static final long IMPORTED_FROM = 1_000_000_000_000_000L;
+
+    static long getImportedId(long createdMicros) {
+        return Math.max(createdMicros, IMPORTED_FROM);
+    }
+
+    boolean isImported() {
+        return id >= IMPORTED_FROM;
+    }
 
     public boolean isEmpty() {
         return title.trim().isEmpty() && body.trim().isEmpty() && scans.isEmpty();

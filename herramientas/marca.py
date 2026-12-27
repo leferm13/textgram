@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cambia el nombre, los identificadores y las claves de la app oficial por los de TextGram.
+"""Cambia el nombre, los identificadores y las claves de la app oficial por los de Ferraga.
 
     python3 herramientas/marca.py <carpeta con el código de Telegram>
 
@@ -12,19 +12,19 @@ import sys
 
 APP_ID = "mx.textgram.messenger"
 BASE = "Telegram"
-NOMBRE = "TextGram"
+NOMBRE = "Ferraga"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 # Textos que se reescriben completos. En los idiomas que no están aquí se quita el original y queda el inglés.
 PROPIOS = {
-    "Page1Title": {"en": "TextGram", "es": "TextGram"},
+    "Page1Title": {"en": "Ferraga", "es": "Ferraga"},
     "Page1Message": {
         "en": "An **unofficial** app for the **Telegram** network,\\nwith notes and a document scanner.",
         "es": "App **no oficial** para la red de **Telegram**,\\ncon notas y escáner de documentos.",
     },
     "TelegramVersion": {
-        "en": "TextGram %1$s\\nUnofficial app based on Telegram",
-        "es": "TextGram %1$s\\nApp no oficial basada en Telegram",
+        "en": "Ferraga %1$s\\nUnofficial app based on Telegram",
+        "es": "Ferraga %1$s\\nApp no oficial basada en Telegram",
     },
 }
 
@@ -118,7 +118,7 @@ def textos(c):
 
 
 def identificadores(c):
-    """Sin esto TextGram no podría instalarse junto al Telegram oficial, o se mezclarían sus cuentas y contactos."""
+    """Sin esto Ferraga no podría instalarse junto al Telegram oficial, o se mezclarían sus cuentas y contactos."""
     java = "TMessagesProj/src/main/java/org/telegram"
     xml = "TMessagesProj/src/main/res/xml"
     viejo, tipo = "org.telegram.messenger", "vnd.android.cursor.item/vnd."
@@ -163,6 +163,17 @@ def colores(c):
         c.cambiar(f"TMessagesProj/src/main/res/{carpeta}/styles.xml", [("#527da3", "#7657DA", None), ("#426482", "#5636C2", None)])
 
 
+def imagenes(c):
+    """Quita las capas de los íconos de Telegram. Los propios están en nuevo/ con otros nombres (ver iconos.py)."""
+    res = os.path.join(c.raiz, "TMessagesProj/src/main/res")
+    sobran = [os.path.join(carpeta, archivo) for carpeta in sorted(os.listdir(res)) for archivo in sorted(os.listdir(os.path.join(res, carpeta)))
+              if carpeta.startswith(("drawable", "mipmap")) and re.fullmatch(r"icon_(\d_)?(background|foreground)(_round|_sa)?\.\w+|icon_plane\.xml", archivo)]
+    if len(sobran) < 60:
+        c.fallas.append(f"solo encontré {len(sobran)} imágenes de los íconos de Telegram: cambiaron de nombre o de lugar")
+    for ruta in sobran:
+        os.remove(os.path.join(res, ruta))
+
+
 def main():
     if len(sys.argv) != 2 or not os.path.isdir(os.path.join(sys.argv[1], "TMessagesProj")):
         sys.exit(__doc__)
@@ -171,9 +182,10 @@ def main():
     identificadores(c)
     claves(c)
     colores(c)
+    imagenes(c)
     if c.fallas:
-        sys.exit("No pude aplicar la marca TextGram:\n  - " + "\n  - ".join(c.fallas))
-    print("Marca TextGram aplicada")
+        sys.exit("No pude aplicar la marca Ferraga:\n  - " + "\n  - ".join(c.fallas))
+    print("Marca Ferraga aplicada")
 
 
 if __name__ == "__main__":

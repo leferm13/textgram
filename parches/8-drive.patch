@@ -1,0 +1,68 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 53aba7c..988c671 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -86,6 +86,7 @@
+ 
+     <queries>
+         <package android:name="com.google.android.apps.maps"/>
++        <package android:name="com.google.android.apps.docs"/> <!-- [TEXTGRAM] Google Drive -->
+         <intent>
+             <action android:name="android.intent.action.VIEW"/>
+             <data android:scheme="ton"/>
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+index 655dc03..d9ff020 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+@@ -297,6 +297,9 @@ public class SharedDocumentCell extends FrameLayout implements Theme.Colorable,
+                 } else if (resId == R.drawable.textgram_files_scan) { // [TEXTGRAM]
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
++                } else if (resId == R.drawable.textgram_files_cloud) {
++                    backKey = Theme.key_chat_attachLocationBackground;
++                    iconKey = Theme.key_chat_attachIcon;
+                 } else {
+                     backKey = Theme.key_files_folderIconBackground;
+                     iconKey = Theme.key_files_folderIcon;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 64cc01d..05109ea 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -21716,6 +21716,7 @@ public class ChatActivity extends BaseFragment implements
+                     chatAttachAlert.dismiss();
+                 }
+                 afterMessageSend();
++                mx.textgram.DriveFiles.onPicked(this, data); // [TEXTGRAM]
+             } else if (requestCode == 28) {
+                 if (chatAttachAlert != null) {
+                     chatAttachAlert.onPollAttachFilePicker(data);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+index a359fed..2af09fe 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+@@ -447,6 +447,10 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                 } else if (file == null) {
+                     if (item.icon == R.drawable.textgram_files_scan) { // [TEXTGRAM]
+                         scanDocument();
++                    } else if (item.icon == R.drawable.textgram_files_cloud) {
++                        if (parentAlert.checkEditingCaptionLimit()) {
++                            mx.textgram.DriveFiles.choose(parentAlert.baseFragment, 21);
++                        }
+                     } else if (item.icon == R.drawable.files_gallery) {
+                         HashMap<Object, Object> selectedPhotos = new HashMap<>();
+                         ArrayList<Object> selectedPhotosOrder = new ArrayList<>();
+@@ -1352,6 +1356,14 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+             scan.subtitle = LocaleController.getString(R.string.TextGramScanDocumentInfo);
+             scan.icon = R.drawable.textgram_files_scan;
+             listAdapter.items.add(scan);
++
++            if (parentAlert != null && parentAlert.baseFragment instanceof ChatActivity) {
++                ListItem drive = new ListItem();
++                drive.title = LocaleController.getString(R.string.TextGramDrive);
++                drive.subtitle = LocaleController.getString(R.string.TextGramDriveInfo);
++                drive.icon = R.drawable.textgram_files_cloud;
++                listAdapter.items.add(drive);
++            }
+         }
+ 
+         HashSet<String> paths = new HashSet<>();

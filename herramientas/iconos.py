@@ -338,11 +338,12 @@ def logotipo(ruta_letra):
     xs = [q[0] for _, pts in total.ops for q in pts]
     baja = max(q[1] for _, pts in total.ops for q in pts)  # lo que la g baja del renglón
     mayuscula = f["OS/2"].sCapHeight
-    # (archivo, ancho, alto, altura de la T en el original, tamaño en dp)
-    for nombre, an, al, alto_t, dp in (("telegram_logo", 249, 57, 43, (83, 19)), ("telegram_logo_2", 269, 61, 46, (90, 20.4))):
-        e = min(alto_t / mayuscula, an / (max(xs) - min(xs)), (al - 1.5) / (mayuscula + baja))
-        # las medidas del marco no cambian, para que quede alineado donde estaba el original
-        escribir(f"{RES}/drawable/{nombre}.xml", vector(an, al, [(total.mover(e, -min(xs) * e, 1 + mayuscula * e), "#FFFFFF")], dp))
+    # (archivo, ancho, alto, altura de la T en el original, tamaño en dp, dónde va en su marco)
+    for nombre, an, al, alto_t, dp, lugar in (("telegram_logo", 249, 57, 43, (83, 19), 0.5), ("telegram_logo_2", 269, 61, 46, (90, 20.4), 0)):
+        largo = max(xs) - min(xs)
+        e = min(alto_t / mayuscula, an / largo, (al - 1.5) / (mayuscula + baja))
+        # las medidas del marco no cambian: en la bienvenida la palabra va al centro y en la lista de chats, al principio
+        escribir(f"{RES}/drawable/{nombre}.xml", vector(an, al, [(total.mover(e, (an - largo * e) * lugar - min(xs) * e, 1 + mayuscula * e), "#FFFFFF")], dp))
 
 
 if __name__ == "__main__":

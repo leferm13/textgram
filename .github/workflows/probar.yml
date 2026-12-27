@@ -123,10 +123,8 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$herramientas/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -change-locale es-MX > emulador.txt 2>&1 &
+          bash pruebas/telefono.sh ${{ matrix.imagen == 'google_apis' && '-change-locale es-MX' || '' }}
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
-          timeout 900 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -n 40 emulador.txt; exit 1; }
-          sleep 30
           for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
           adb shell pm path mx.textgram.messenger
 
@@ -148,7 +146,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tail -n 60 emulador.txt
-          free -h
           zip -qr capturas-android-${{ matrix.android }}.zip capturas emulador.txt
           gh release upload capturas capturas-android-${{ matrix.android }}.zip --clobber

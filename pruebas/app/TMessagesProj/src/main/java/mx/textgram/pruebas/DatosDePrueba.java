@@ -66,7 +66,9 @@ public final class DatosDePrueba {
         chat(grupo(8002, "Ventas Bajío", false), "Diego: El cliente de León confirmó el pedido", 3, 55, false, false);
         chat(usuario(9004, "Diego", "Luna", true), "Sale, lo reviso y te digo", 0, 73, false, true);
         chat(usuario(9005, "Valeria", "Peña", true), "Foto de la fachada nueva", 1, 95, false, false);
-        chat(grupo(8003, "Vecinos Calle 5", false), "Rosa: ¿Alguien tiene el número del plomero?", 0, 130, false, false);
+        final TLRPC.TL_channel conTemas = grupo(8003, "Vecinos Calle 5", false);
+        conTemas.forum = true; // al tocarlo, la lista se hace angosta y los temas se abren a un lado
+        chat(conTemas, "Rosa: ¿Alguien tiene el número del plomero?", 0, 130, false, false);
         chat(canal(7002, "Recetas de la semana"), "Caldo tlalpeño en 40 minutos, paso a paso", 0, 170, false, false);
         chat(usuario(9006, "Carlos", "Méndez", true), "Llego en 10 minutos", 0, 215, false, false);
         chat(grupo(8004, "Fut de los jueves", false), "Beto: Faltan dos para completar", 0, 260, false, false);

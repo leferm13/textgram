@@ -117,13 +117,13 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           bash pruebas/telefono.sh -change-locale es-MX
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
-          for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
+          for intento in 1 2 3 4 5 6; do adb install -g prueba.apk 2>&1 | tee -a emulador.txt | grep Success && break; sleep 20; done
           adb shell pm path mx.feraga.app
 
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas mensajes avisos
+          python3 pruebas/recorrido.py capturas 
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}
@@ -140,6 +140,7 @@ jobs:
         run: |
           pip install -q --break-system-packages pillow
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          mkdir -p capturas
           python3 pruebas/reducir.py capturas "/tmp/rama/capturas/android-${{ matrix.android }}"
           tail -n 60 emulador.txt > "/tmp/rama/capturas/android-${{ matrix.android }}/emulador.txt"
           cd /tmp/rama

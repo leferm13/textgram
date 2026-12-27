@@ -275,7 +275,7 @@ public final class DatosDePrueba {
         medida.size = 40_000;
         medida.location = new TLRPC.TL_fileLocationToBeDeprecated();
         medida.location.volume_id = -numero;
-        medida.location.local_id = numero;
+        medida.location.local_id = medida.type.charAt(0); // así la reconstruye la app al leerla de su base de datos
         final TLRPC.TL_photo foto = new TLRPC.TL_photo();
         foto.id = numero;
         foto.access_hash = numero;

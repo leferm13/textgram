@@ -20,7 +20,7 @@ APP = os.environ.get("APP", "mx.feraga.app")
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = sys.argv[1]
 os.makedirs(SALIDA, exist_ok=True)
-notas, numero, parte = [], 0, ""
+notas, numero, parte, cuadro = [], 0, "", 0
 
 
 class SeApago(Exception):
@@ -137,7 +137,7 @@ def centro(n):
 def toca(x, y=None, largo=False, pausa=1.3, **k):
     if not isinstance(x, (int, float)):
         x, y = centro(busca(x, **k))
-    sh(f"input swipe {round(x)} {round(y)} {round(x)} {round(y)} 900" if largo else f"input tap {round(x)} {round(y)}")
+    sh(f"input swipe {round(x)} {round(y)} {round(x)} {round(y)} 1500" if largo else f"input tap {round(x)} {round(y)}")
     time.sleep(pausa)
 
 
@@ -564,14 +564,21 @@ def campo(i):
     return campos[i]["texto"] if i < len(campos) else "(no hay una nota abierta)"
 
 
+def abrir_chat(i):
+    global cuadro
+    toca(*fila(i), pausa=3)
+    cuadro = busca(None, clase="EditText")["caja"][1]
+
+
 def a_notas(nombre):
-    """Toca «Guardar en Notas» y, antes de que se esconda el aviso, lo captura y abre desde ahí la nota."""
-    toca(A_NOTAS, pausa=1)  # en lo que el aviso termina de subir
-    try:
-        boton = centro(busca(ABRIR, exacto=True, espera=1))
-    finally:
-        captura(f"{nombre}-guardado")
-    toca(*boton, pausa=2.5)
+    """Toca «Guardar en Notas» y abre la nota desde el aviso que sale.
+
+    El aviso se va en cinco segundos, y a veces la lista de lo que hay en la pantalla tarda más en llegar: «Abrir» se toca por
+    su lugar, arriba del cuadro para escribir."""
+    toca(A_NOTAS, pausa=1.5)
+    captura(f"{nombre}-guardado")
+    toca(ANCHO * 0.875, cuadro - dp(36), pausa=2.5)
+    busca(AL_CHAT)
 
 
 def comprobar(que, bien, detalle=""):
@@ -593,28 +600,28 @@ def parte_mensajes():
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
     # uno solo, desde su menú
-    paso("chat", lambda: toca(*fila(4), pausa=3))
+    paso("chat", lambda: abrir_chat(4))
     paso("menu-del-mensaje", lambda: mensaje("Gracias, me sirvió", pausa=2), lambda: busca(A_NOTAS))
     paso("nota-del-mensaje", lambda: a_notas("mensaje"))
     comprobar("la nota lleva el texto del mensaje", campo(1) == "Gracias, me sirvió mucho 😊", repr(campo(1)))
-    paso("de-vuelta-al-mensaje", lambda: toca(AL_CHAT, pausa=3), lambda: busca("Gracias, me sirvió mucho 😊 "))
+    paso("de-vuelta-al-mensaje", lambda: toca(AL_CHAT, pausa=3), lambda: busca("Gracias, me sirvió mucho"), lambda: busca(None, clase="EditText"))
     atras(2)
     paso("otra-vez-la-nota", lambda: busca(AL_CHAT))
 
     # varios de un grupo, marcándolos
     reiniciar()
-    paso("grupo", lambda: toca(*fila(5), pausa=3))
+    paso("grupo", lambda: abrir_chat(5))
     paso("marcados", lambda: mensaje("¿Quién visita", largo=True, pausa=1.5), lambda: mensaje("Yo voy el martes", mio=True), lambda: mensaje("Va. Le mando"), lambda: mensaje("La dirección está"), lambda: busca(A_NOTAS))
     paso("nota-del-grupo", lambda: a_notas("grupo"))
     comprobar("el título es el grupo", campo(0) == "Ventas Bajío", repr(campo(0)))
     texto = campo(1)
     comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Diego Luna: ¿Quién visita al cliente de León? Persona De Prueba: Yo voy el martes Luis Herrera: Va. Le mando la cotización hoy Valeria Peña: La dirección está aquí (https://maps.example/leon)", repr(texto))
-    paso("de-vuelta-al-grupo", lambda: toca(AL_CHAT, pausa=1.5), lambda: busca("¿Quién visita al cliente de León? "))
+    paso("de-vuelta-al-grupo", lambda: toca(AL_CHAT, pausa=1.5), lambda: busca("Yo voy el martes"), lambda: busca(None, clase="EditText"))
 
     # un PDF y una foto que ya se descargaron
     reiniciar()
-    paso("archivos", lambda: toca(*fila(2), pausa=4))
-    paso("archivos-marcados", lambda: mensaje("Contrato firmado.pdf", largo=True, pausa=1.5), lambda: mensaje(("Foto Received", "Photo Received", "Foto Recibid")), lambda: busca(A_NOTAS))
+    paso("archivos", lambda: abrir_chat(2))
+    paso("archivos-marcados", lambda: mensaje("Contrato firmado.pdf", largo=True, pausa=1.5), lambda: mensaje(("Foto\n", "Photo\n")), lambda: busca(A_NOTAS))
     paso("nota-con-archivos", lambda: a_notas("archivos"), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
     comprobar("el texto es el que acompañaba al contrato", campo(1) == "Aquí va el contrato", repr(campo(1)))
 
@@ -627,8 +634,8 @@ def parte_mensajes():
     anotar(f"{parte}: archivos de las notas:\n    " + pdf.strip().replace("\n", "\n    "))
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
-    # uno protegido
-    paso("mensaje-protegido", lambda: toca(*fila(6), pausa=3), lambda: mensaje("Sale, lo reviso", mio=True, pausa=2), lambda: busca(("Eliminar", "Delete")))
+    # uno protegido: la captura sale negra, porque Telegram tampoco deja capturar esos chats
+    paso("mensaje-protegido", lambda: abrir_chat(6), lambda: mensaje("Sale, lo reviso", mio=True, pausa=2), lambda: busca(("Eliminar", "Delete")))
     try:
         busca(A_NOTAS, espera=1)
         anotar(f"FALTÓ {parte}: un mensaje protegido se puede guardar")

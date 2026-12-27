@@ -1,0 +1,80 @@
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAGd1rEupKT84EkNn7ZtiDzBfVwRs/H2qgrSDuTOtLXW7+iD4ylAhL1udipMpDgFNlZ+WtjT3oYrycxtNG4sWUUaKXZMvUFGci5vLA+AelG69tSiZndKiVD7MGczQgwE8VUYaQ0yrgGO9nux2DiEgFoSfHu2VvTVaTrQZHt6Z2MIjMS3P7N+e7CndsK9PrPYwP0Ei/WZHDtGMDf1M/LcOBTLRF1QifUx2XB08ChfBQikd7lnPasLnBv7w7tAIViRKXop+wO6vSPQclh1LJLaOqYVM7qlODk3ypUWDKc0iL6v+1j0bAQk5cViheCHuPuUgO/kvecBPCrvKkexiDXNcPOTGe1HEyeDcWFDYYC7nwlP4tT3Zii2062H66kDIMHQ+31qFjNXsoprGtTEbfUN9kXH+4ptXW8DLY/nhiAARBrMtn5qEfDzxz2hFpy8+MPX/pwKA1NbI+HstJA1pnRT0DClr96LRzKm21/gxFtrrto+sWV0lU5jbQ+UTFdFVcLpNRsCXx62XvJb0rfQ5HRN5WG8FGWQ/TLG5THgbzZ0+LnxFWBXHMNdAIVGVw3bJiLRl5T5Tb7GItm+9AMI2+3Kg2qV9BdCRmITZmYSHwLqmXXpvJIvI5u84WJYyLVPxk5Hqb9+IzmsW8amlGTAXE8U7RacOXgZTVjTFHXnUkz79+Iu63gFUwQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b486c947d336ef3fcf9dd40bb66aa55c11e4f3a512918e5df104b5d805430ffd
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6848
+WARNING: cannnot unmap ptr 0x7f1989601000 as it is in the protected range from 0x7f1889600000 to 0x7f1989800000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2498/jwks/77d678e5-890a-4052-a3d3-c56a26dbfde6/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2498/jwks/77d678e5-890a-4052-a3d3-c56a26dbfde6 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2498.ini
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 49063 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Changing language, country or locale...
+INFO         | Changing locale to es-MX
+INFO         | Restarting framework.
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Can't find service: package
+
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Failure calling service package: Broken pipe (32)
+
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Can't find service: package
+
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Failure calling service package: Broken pipe (32)
+
+Performing Streamed Install
+adb: failed to install prueba.apk: 
+Exception occurred while executing 'install':
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference
+	at com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:4274)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2311)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2389)
+	at com.android.server.pm.PackageInstallerSession.doWriteInternal(PackageInstallerSession.java:2245)
+	at com.android.server.pm.PackageInstallerSession.write(PackageInstallerSession.java:2147)
+	at android.content.pm.PackageInstaller$Session.write(PackageInstaller.java:1987)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplit(PackageManagerShellCommand.java:4377)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplits(PackageManagerShellCommand.java:4326)
+	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1651)
+	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1577)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:7069)
+	at android.os.Binder.shellCommand(Binder.java:1088)
+	at android.os.Binder.onTransact(Binder.java:946)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4786)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:7053)
+	at android.os.Binder.execTransactInternal(Binder.java:1369)
+	at android.os.Binder.execTransact(Binder.java:1323)
+
+Performing Streamed Install
+adb: failed to install prueba.apk: cmd: Failure calling service package: Broken pipe (32)
+

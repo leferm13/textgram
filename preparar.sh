@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Descarga el código oficial de Telegram para Android, en la versión de version-base.txt, y lo convierte en Ferraga.
+# Descarga el código oficial de Telegram para Android, en la versión de version-base.txt, y lo convierte en FERAGA.
 #
 #   bash preparar.sh [carpeta]      (por omisión: telegram)
 #
@@ -39,7 +39,7 @@ else
   echo "2/4 Componentes omitidos: así sirve para revisar los cambios, no para compilar"
 fi
 
-echo "3/4 Aplicando los cambios de Ferraga"
+echo "3/4 Aplicando los cambios de FERAGA"
 for parche in "$AQUI"/parches/*.patch; do
   if ! git apply --whitespace=nowarn "$parche"; then
     echo "No se pudo aplicar $(basename "$parche"): Telegram cambió esa parte del código y hay que ajustar el parche." >&2

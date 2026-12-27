@@ -1,4 +1,4 @@
-# Ferraga
+# FERAGA
 
 App de mensajería **no oficial** para Android, hecha sobre el [código abierto de Telegram](https://github.com/DrKLO/Telegram). Usa tu cuenta y tus chats de siempre, y añade:
 
@@ -7,23 +7,23 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Búsqueda y carpetas abajo.** En la lista de chats quedan al alcance del pulgar, sobre las pestañas principales.
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
 - **Google Keep.** Importa todas tus notas de Keep de una vez, manda una nota a Keep y guarda en Notas lo que compartas desde ahí o desde cualquier app.
-- **Respaldo.** Junta tus notas y sus PDF en un archivo. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
+- **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
-Ferraga no pertenece a Telegram ni a Google, ni está avalada por ellos.
+FERAGA no pertenece a Telegram ni a Google, ni está avalada por ellos.
 
-El proyecto se llamaba TextGram: el repositorio, el código y los nombres de las claves conservan ese nombre.
+El proyecto empezó como TextGram y se llamó Ferraga por unos días: el repositorio, el código y los nombres de las claves conservan el primer nombre.
 
 ## Cómo obtener el APK
 
 Hace falta:
 
 - un teléfono con Android 6 o posterior y Google Play (en iPhone no funciona);
-- tu cuenta de Telegram abierta en la app oficial, porque el código para entrar a Ferraga te llega ahí.
+- tu cuenta de Telegram abierta en la app oficial, porque el código para entrar a FERAGA te llega ahí.
 
 ### 1. Pide tus claves de Telegram
 
-Toda app que use la red de Telegram necesita las suyas. En [my.telegram.org](https://my.telegram.org) entra con tu número, abre **API development tools** y llena el formulario: título `Ferraga`, nombre corto `ferraga`, plataforma Android. Te da dos datos, `api_id` y `api_hash`. No los publiques ni los compartas.
+Toda app que use la red de Telegram necesita las suyas. En [my.telegram.org](https://my.telegram.org) entra con tu número, abre **API development tools** y llena el formulario: título `FERAGA`, nombre corto `feraga`, plataforma Android. Te da dos datos, `api_id` y `api_hash`. No los publiques ni los compartas.
 
 ### 2. Inventa una frase para la firma
 
@@ -48,20 +48,38 @@ GitHub lo compila gratis en sus computadoras, y se puede hacer todo desde el tel
 1. Crea una cuenta en [GitHub](https://github.com) y un repositorio **público**. Público, porque así la compilación es gratis y sin límite, y porque la licencia pide que el código esté disponible para quien reciba la app. Tus claves y el APK no quedan a la vista.
 2. En *Settings → Secrets and variables → Actions → New repository secret*, guarda tres secretos: `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` y `TEXTGRAM_FIRMA` (la frase).
 3. Sube el proyecto.
-   - Desde el teléfono: sube `Ferraga.zip` tal cual (*Add file → Upload files*). Luego crea el archivo `.github/workflows/compilar.yml` (*Add file → Create new file*) y pega el contenido de ese mismo archivo, que viene dentro del ZIP.
+   - Desde el teléfono: sube `FERAGA.zip` tal cual (*Add file → Upload files*). Luego crea el archivo `.github/workflows/compilar.yml` (*Add file → Create new file*) y pega el contenido de ese mismo archivo, que viene dentro del ZIP.
    - Desde una computadora: descomprime el ZIP y sube la carpeta con `git` o con GitHub Desktop.
 4. La compilación empieza sola y se ve en la pestaña *Actions*. Al terminar, el APK queda en *Releases*, en un borrador que solo tú puedes ver.
 
-Si subes el proyecto antes de guardar los secretos, GitHub solo comprueba que compila. Guárdalos y elige *Actions → Compilar Ferraga → Run workflow*.
+Si subes el proyecto antes de guardar los secretos, GitHub solo comprueba que compila. Guárdalos y elige *Actions → Compilar FERAGA → Run workflow*.
 
 ### 4. Instala
 
-Pasa el APK a tu teléfono y ábrelo. Android te pedirá permiso para instalar apps de esa fuente. Ferraga queda junto al Telegram oficial, no lo reemplaza.
+Pasa el APK a tu teléfono y ábrelo. Android te pedirá permiso para instalar apps de esa fuente. FERAGA queda junto al Telegram oficial, no lo reemplaza.
 
 Desde enero de 2027, Google irá exigiendo en todo el mundo que las apps vengan de un desarrollador registrado. Si por eso tu teléfono no deja instalarla, hay dos salidas:
 
-- conéctalo por cable a la computadora donde compilaste, activa la depuración USB y escribe `trabajo/sdk/platform-tools/adb install -r Ferraga-13.4.6.apk`;
+- conéctalo por cable a la computadora donde compilaste, activa la depuración USB y escribe `trabajo/sdk/platform-tools/adb install -r FERAGA-13.4.6.apk`;
 - o abre una [cuenta gratuita de distribución limitada](https://developer.android.com/developer-verification/guides), que sirve para hasta 50 dispositivos.
+
+## Respaldar y recuperar tus notas
+
+Las notas viven solo en tu teléfono. Si lo pierdes, si desinstalas la app o si borras sus datos, se recuperan únicamente desde un respaldo.
+
+**Hacer uno.** Notas → ⋮ → Crear respaldo. Elige a dónde va (Mensajes guardados, el teléfono o Drive) y ponle una contraseña de 8 caracteres o más. El archivo termina en `.feraga` y nadie puede leerlo sin ella. **Si la olvidas no hay forma de abrirlo:** guárdala donde guardes las demás.
+
+**Restaurarlo.** Toca el archivo en el chat, o entra a Notas → ⋮ → Restaurar respaldo, y escribe la contraseña. Las notas que ya están en el teléfono no se borran ni se repiten; si una cambió, queda la versión más reciente.
+
+**En otro teléfono.** Instala la app, entra con tu cuenta y restaura. Si el respaldo está en Mensajes guardados, ya lo tienes ahí.
+
+**Si vienes de TextGram o Ferraga.** FERAGA tiene otro identificador (`mx.feraga.app`), así que Android la instala como una app aparte, vacía:
+
+1. En la app anterior, haz un respaldo y mándalo a Mensajes guardados. Esos no llevaban contraseña y FERAGA los abre igual.
+2. Instala FERAGA, entra con tu cuenta y toca ese archivo en Mensajes guardados.
+3. Revisa que estén todas tus notas. Entonces desinstala la anterior y borra del chat el respaldo sin contraseña.
+
+**Sin la app.** En una computadora, `python3 herramientas/abrir_respaldo.py "Notas 2026-12-27 10.15.00.feraga"` pide la contraseña y deja un `.zip` normal, con las notas en texto y los PDF. Cómo es el archivo por dentro está en [`BackupCrypto.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/notes/BackupCrypto.java).
 
 ## Traer las notas de Google Keep
 
@@ -75,9 +93,9 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 
 ## Opcional
 
-**Avisos con la app cerrada.** Los avisos de Android pasan por Firebase, de Google, y cada app necesita el suyo (es gratis). Sin él, Ferraga avisa mientras siga abierta en segundo plano, y muchos teléfonos la cierran al rato.
+**Avisos con la app cerrada.** Los avisos de Android pasan por Firebase, de Google, y cada app necesita el suyo (es gratis). Sin él, FERAGA avisa mientras siga abierta en segundo plano, y muchos teléfonos la cierran al rato.
 
-1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto y agrégale una app Android con el nombre de paquete `mx.textgram.messenger`.
+1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto y agrégale una app Android con el nombre de paquete `mx.feraga.app`.
 2. Descarga `google-services.json`. En tu computadora, déjalo en la carpeta del proyecto; en GitHub, guarda todo su contenido en el secreto `GOOGLE_SERVICES_JSON`.
 3. En Firebase, *Configuración del proyecto → Cuentas de servicio*, genera una clave privada. Súbela a tu app en my.telegram.org, en el apartado de credenciales de FCM.
 4. Compila de nuevo.
@@ -89,10 +107,10 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 ## Límites
 
 - El respaldo no es automático. Antes de cambiar de teléfono o desinstalar, haz uno desde el menú de la pestaña Notas.
-- El respaldo no lleva contraseña: quien tenga el archivo puede leer las notas.
-- En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados y los respaldos recientes.
+- La contraseña protege el respaldo, no las notas que están en el teléfono: a esas las cuidan el bloqueo de la pantalla y el código de acceso de la app.
+- En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.
-- Telegram pone en observación las cuentas que entran desde apps no oficiales. El spam o las automatizaciones pueden hacer que la bloqueen.
+- Valen las mismas reglas que en cualquier app de Telegram: el spam o las automatizaciones pueden hacer que bloqueen la cuenta.
 - No incluye lo que solo funciona con la firma oficial: llaves de acceso, compra de Premium con Google Play y verificación automática por SMS.
 
 ## Qué hay aquí
@@ -102,18 +120,18 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 | | |
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
-| `preparar.sh` | descarga Telegram y lo convierte en Ferraga |
+| `preparar.sh` | descarga Telegram y lo convierte en FERAGA |
 | `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, íconos |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `arte/` | el monograma de cada ícono, de donde salen todas las imágenes |
-| `herramientas/` | cambio de nombre, firma y dibujo de los íconos |
+| `herramientas/` | cambio de nombre, firma, dibujo de los íconos y lector de respaldos |
 | `pruebas/` | versión de prueba con datos inventados y recorrido en un teléfono virtual |
 | `.github/workflows/` | para que GitHub compile y pruebe la app |
 
 **Ver o cambiar el código.** Ejecuta `bash preparar.sh` y abre la carpeta `telegram` con Android Studio. Tus claves van en `~/.gradle/gradle.properties` como `TEXTGRAM_API_ID` y `TEXTGRAM_API_HASH`.
 
-**Pasar a una versión nueva de Telegram.** Cambia el código en `version-base.txt` y compila. Si Telegram movió algo que Ferraga modifica, el proceso se detiene y dice qué parche hay que ajustar.
+**Pasar a una versión nueva de Telegram.** Cambia el código en `version-base.txt` y compila. Si Telegram movió algo que FERAGA modifica, el proceso se detiene y dice qué parche hay que ajustar.
 
 ## Licencia
 

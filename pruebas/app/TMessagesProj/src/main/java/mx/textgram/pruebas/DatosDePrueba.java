@@ -1,10 +1,11 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.pruebas;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
@@ -14,6 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 
@@ -36,7 +38,7 @@ public final class DatosDePrueba {
     /** Antes de que la app lea la cuenta guardada. */
     public static void preparar() {
         try {
-            if ("alta".equals(leer("debug.ferraga.clase"))) {
+            if ("alta".equals(leer("debug.feraga.clase"))) {
                 SharedConfig.overrideDevicePerformanceClass(SharedConfig.PERFORMANCE_CLASS_HIGH);
             }
             final UserConfig config = UserConfig.getInstance(0);
@@ -44,7 +46,7 @@ public final class DatosDePrueba {
             if (config.getCurrentUser() == null) {
                 crear(config);
             }
-            if ("si".equals(leer("debug.ferraga.historias"))) {
+            if ("si".equals(leer("debug.feraga.historias"))) {
                 AndroidUtilities.runOnUIThread(DatosDePrueba::ponerHistorias, 2500);
             }
         } catch (Exception e) {
@@ -82,6 +84,10 @@ public final class DatosDePrueba {
         for (int i = 0; i < textos.length - 1; i++) {
             conversacion.add(crearMensaje(9001, false, textos[i], 90 - i * 12, i % 2 == 1, 50 + i));
         }
+        // y dos respaldos mandados a la segunda
+        conversacion.add(crearMensaje(9002, false, "¿Me pasas tus notas?", 40, false, 58));
+        conversacion.add(crearArchivo(9002, "Notas viejas.zip", 36, 60));
+        conversacion.add(crearArchivo(9002, "Notas.feraga", 33, 61));
 
         datos.users.add(yo);
         config.setCurrentUser(yo);
@@ -95,6 +101,7 @@ public final class DatosDePrueba {
         storage.putUsersAndChats(datos.users, datos.chats, true, true);
         storage.putDialogs(datos, 0);
         storage.putMessages(conversacion, true, true, true, 0, 0, 0);
+        storage.getStorageQueue().postRunnable(DatosDePrueba::darPorCompletos);
         carpeta(storage, 2, "Familia", 0, 9001L, -8001L, 9003L);
         carpeta(storage, 3, "Trabajo", 0, 9002L, 9004L, -8002L);
         carpeta(storage, 4, "Grupos", MessagesController.DIALOG_FILTER_FLAG_GROUPS);
@@ -190,6 +197,38 @@ public final class DatosDePrueba {
         m.flags = 256 | 512;
         m.attachPath = "";
         m.dialog_id = grupo ? -id : id;
+        return m;
+    }
+
+    /** Que esos dos chats se abran con lo que hay en el teléfono, sin pedirle al servidor los mensajes que podrían faltar. */
+    private static void darPorCompletos() {
+        try {
+            for (String tabla : new String[]{"messages_holes", "media_holes_v2"}) {
+                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002)").stepThis().dispose();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    /** Un archivo mandado a alguien. El recorrido lo pone en esa carpeta antes de tocarlo. */
+    private static TLRPC.Message crearArchivo(long para, String nombre, int minutos, int numero) {
+        final TLRPC.Message m = crearMensaje(para, false, "", minutos, true, numero);
+        final TLRPC.TL_documentAttributeFilename atributo = new TLRPC.TL_documentAttributeFilename();
+        atributo.file_name = nombre;
+        final TLRPC.TL_document documento = new TLRPC.TL_document();
+        documento.id = numero;
+        documento.access_hash = numero;
+        documento.file_reference = new byte[0];
+        documento.date = m.date;
+        documento.mime_type = "application/octet-stream";
+        documento.size = 2048;
+        documento.attributes.add(atributo);
+        final TLRPC.TL_messageMediaDocument media = new TLRPC.TL_messageMediaDocument();
+        media.flags |= 1;
+        media.document = documento;
+        m.media = media;
+        m.attachPath = new File(ApplicationLoader.applicationContext.getFilesDir(), "recibidos/" + nombre).getAbsolutePath();
         return m;
     }
 

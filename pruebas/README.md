@@ -8,7 +8,7 @@ En tu computadora, con un teléfono virtual abierto:
 
 ```bash
 TEXTGRAM_PRUEBAS=1 TEXTGRAM_ABIS=x86_64 bash compilar.sh
-adb install -g Ferraga-*.apk
+adb install -g FERAGA-*.apk
 python3 pruebas/recorrido.py capturas
 ```
 

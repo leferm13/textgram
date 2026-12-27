@@ -25,6 +25,7 @@ ORDEN_P256 = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 def crear(frase):
     # La clave pública va en el APK, así que alguien podría probar frases: scrypt hace que cada intento cueste mucho
+    # Los nombres de aquí y de más abajo son los del principio del proyecto. No se cambian: con otros saldría otra firma
     semilla = hashlib.scrypt(frase.encode("utf-8"), salt=b"mx.textgram.messenger firma v1", n=2 ** 18, r=8, p=1, maxmem=2 ** 29, dklen=64)
     clave = ec.derive_private_key(int.from_bytes(semilla, "big") % (ORDEN_P256 - 1) + 1, ec.SECP256R1())
     # Android compara el certificado byte por byte: fechas, número de serie y firma tienen que salir siempre iguales

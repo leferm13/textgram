@@ -1,6 +1,6 @@
-# Compila Ferraga en las computadoras de GitHub y deja el APK en un borrador de «Releases» que solo tú ves.
+# Compila FERAGA en las computadoras de GitHub y deja el APK en un borrador de «Releases» que solo tú ves.
 # Los pasos para usarlo están en README.md
-name: Compilar Ferraga
+name: Compilar FERAGA
 
 on:
   push: # empieza sola al subir el proyecto o un cambio
@@ -29,13 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Desempacar el proyecto, si se subió como Ferraga.zip
+      - name: Desempacar el proyecto, si se subió como FERAGA.zip
         run: |
-          if [ ! -f compilar.sh ] && [ -f Ferraga.zip ]; then
-            unzip -q Ferraga.zip -d "$RUNNER_TEMP/zip"
+          if [ ! -f compilar.sh ] && [ -f FERAGA.zip ]; then
+            unzip -q FERAGA.zip -d "$RUNNER_TEMP/zip"
             cp -R "$(dirname "$(find "$RUNNER_TEMP/zip" -name compilar.sh | head -n 1)")/." .
           fi
-          [ -f compilar.sh ] || { echo "::error::No encuentro el proyecto: sube Ferraga.zip a la página principal del repositorio"; exit 1; }
+          [ -f compilar.sh ] || { echo "::error::No encuentro el proyecto: sube FERAGA.zip a la página principal del repositorio"; exit 1; }
 
       - name: Preparar la computadora
         run: |
@@ -92,10 +92,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          hecho="$(ls Ferraga-*.apk)"
+          hecho="$(ls FERAGA-*.apk)"
           version="$(basename "$hecho" .apk | cut -d - -f 2)"
-          apk="Ferraga-$version-$GITHUB_RUN_NUMBER.apk"
+          apk="FERAGA-$version-$GITHUB_RUN_NUMBER.apk"
           mv "$hecho" "$apk"
-          gh release create "v$version-$GITHUB_RUN_NUMBER" "$apk" --draft --target "$GITHUB_SHA" --title "Ferraga $version ($GITHUB_RUN_NUMBER)" \
+          gh release create "v$version-$GITHUB_RUN_NUMBER" "$apk" --draft --target "$GITHUB_SHA" --title "FERAGA $version ($GITHUB_RUN_NUMBER)" \
             --notes "Este borrador solo lo ves tú. Descarga $apk en tu teléfono Android e instálalo."
           echo "### Listo: [descarga $apk]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)" >> "$GITHUB_STEP_SUMMARY"

@@ -62,7 +62,7 @@ jobs:
           TEXTGRAM_ABIS: x86_64
         run: |
           bash compilar.sh
-          mv Ferraga-*.apk prueba.apk
+          mv FERAGA-*.apk prueba.apk
 
       - name: Mostrar qué falló
         if: ${{ failure() }}
@@ -118,10 +118,12 @@ jobs:
           bash pruebas/telefono.sh -change-locale es-MX
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
           for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
-          adb shell pm path mx.textgram.messenger
+          adb shell pm path mx.feraga.app
 
       - name: Recorrer la app
-        run: python3 pruebas/recorrido.py capturas
+        run: |
+          python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
+          python3 pruebas/recorrido.py capturas
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

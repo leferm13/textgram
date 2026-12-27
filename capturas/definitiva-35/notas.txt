@@ -1,0 +1,12 @@
+04a2b4156710692a1b86279dba091f7c1b40a734eb1ea7c5f0c1815c485bba86  anterior.apk
+f56b041faf996d15b4b6680d998f95a13d44d52885c61551969ac7d3e6e84b93  nueva.apk
+Success
+Success
+package:mx.textgram.messenger
+package:mx.feraga.app
+6002
+6315
+    versionCode=74219 minSdk=23 targetSdk=36
+    versionName=13.4.6
+    versionCode=74219 minSdk=23 targetSdk=36
+    versionName=13.4.6

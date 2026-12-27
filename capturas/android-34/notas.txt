@@ -1,0 +1,6 @@
+Android 34, 1080x2400, 420 ppp
+FALTÓ mensajes menu-del-mensaje: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ mensajes guardado: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ mensajes nota-del-mensaje: LookupError: no encontré «('Abrir', 'Open')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ mensajes: IndexError: list index out of range
+--- avisos: 136 s

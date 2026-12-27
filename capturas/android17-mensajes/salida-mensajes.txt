@@ -1,0 +1,21 @@
+Android 37, 1080x2400, 420 ppp
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798412146|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798408666|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-27 23.39.22.pdf|9000|9002|0|56|1798411126|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a113 ext_data_rw  4096 2026-12-27 23:39 .
+    drwxrws--- 6 u0_a113 ext_data_rw  4096 2026-12-27 23:39 ..
+    -rw-rw---- 1 u0_a113 ext_data_rw   512 2026-12-27 23:39 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a113 ext_data_rw 17606 2026-12-27 23:39 Fotos 2026-12-27 23.39.22.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 231 s
+terminó con 0 en 234 s

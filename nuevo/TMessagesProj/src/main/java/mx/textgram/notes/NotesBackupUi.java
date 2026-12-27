@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -98,7 +98,7 @@ public final class NotesBackupUi {
             String info = formatString(R.string.TextGramBackupInfo, describe(notes.size(), scans, size));
             final long last = getPreferences().getLong(KEY_LAST_BACKUP, 0);
             if (last > 0) {
-                info += "\n\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
+                info += "\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
             }
             fragment.showDialog(new BottomSheet.Builder(activity, false, fragment.getResourceProvider())
                 .setTitle(info)
@@ -236,9 +236,9 @@ public final class NotesBackupUi {
         }
     }
 
-    /** La llama LaunchActivity con cada resultado. Devuelve true si era del respaldo. */
+    /** La llama LaunchActivity con cada resultado. Devuelve true si era del respaldo o de Google Keep. */
     public static boolean onActivityResult(Activity activity, int requestCode, int resultCode, Intent data) {
-        if (requestCode != REQUEST_SAVE && requestCode != REQUEST_OPEN) {
+        if (requestCode != REQUEST_SAVE && requestCode != REQUEST_OPEN && requestCode != KeepUi.REQUEST_OPEN) {
             return false;
         }
         final Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
@@ -248,6 +248,8 @@ public final class NotesBackupUi {
             if (uri != null) {
                 saveTo(activity, file, uri);
             }
+        } else if (uri != null && requestCode == KeepUi.REQUEST_OPEN) {
+            KeepUi.onFileChosen(activity, uri);
         } else if (uri != null) {
             restoreFrom(activity, uri);
         }
@@ -426,7 +428,7 @@ public final class NotesBackupUi {
         });
     }
 
-    private static void delete(File file, boolean really) {
+    static void delete(File file, boolean really) {
         if (really && file.exists() && !file.delete()) {
             FileLog.d("textgram: no se pudo borrar una copia del respaldo");
         }
@@ -440,14 +442,14 @@ public final class NotesBackupUi {
         getPreferences().edit().putLong(KEY_LAST_BACKUP, System.currentTimeMillis()).apply();
     }
 
-    private static AlertDialog showProgress(Activity activity) {
+    static AlertDialog showProgress(Activity activity) {
         final AlertDialog progress = new AlertDialog(activity, AlertDialog.ALERT_TYPE_SPINNER);
         progress.setCanCancel(false);
         progress.showDelayed(300); // casi siempre termina antes y no hace falta mostrarlo
         return progress;
     }
 
-    private static void showError(Activity activity, int title, int text) {
+    static void showError(Activity activity, int title, int text) {
         if (activity.isFinishing()) {
             return;
         }

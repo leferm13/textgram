@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -56,6 +56,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     private static final int MENU_OTHER = 2;
     private static final int MENU_BACKUP = 3;
     private static final int MENU_RESTORE = 4;
+    private static final int MENU_KEEP = 5;
 
     private final NotesStore store = NotesStore.getInstance();
     private ArrayList<Note> items = new ArrayList<>();
@@ -116,6 +117,8 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
                     NotesBackupUi.create(NotesActivity.this);
                 } else if (id == MENU_RESTORE) {
                     NotesBackupUi.chooseFile(NotesActivity.this);
+                } else if (id == MENU_KEEP) {
+                    KeepUi.showImport(NotesActivity.this);
                 }
             }
         });
@@ -146,6 +149,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
         otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
+        otherItem.addSubItem(MENU_KEEP, R.drawable.msg_download, getString(R.string.TextGramKeepImport));
 
         final FrameLayout contentView = new FrameLayout(context) {
             @Override
@@ -296,6 +300,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
                 store.save(note, false);
             })
             .add(R.drawable.msg_forward, getString(R.string.TextGramNoteSend), () -> NoteSender.send(this, note))
+            .addIf(!note.getShareText().isEmpty(), R.drawable.msg_openin, getString(R.string.TextGramKeepSend), () -> KeepUi.send(this, note))
             .addIf(!note.getShareText().isEmpty(), R.drawable.msg_copy, getString(R.string.Copy), () -> copy(this, note))
             .add(R.drawable.msg_delete, getString(R.string.Delete), true, () -> confirmDelete(this, note, null))
             .show();

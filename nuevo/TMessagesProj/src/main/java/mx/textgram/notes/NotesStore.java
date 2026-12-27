@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -140,8 +140,8 @@ public class NotesStore {
     }
 
     /**
-     * Agrega las notas de un respaldo. Si alguna ya existe toma el contenido del respaldo, pero conserva también los
-     * documentos que solo están aquí: restaurar nunca quita nada.
+     * Agrega las notas de un respaldo o de Google Keep. Si alguna ya existe toma el contenido que llega, pero conserva
+     * también los documentos que solo están aquí: esto nunca quita nada.
      */
     public void merge(List<Note> restored, Utilities.Callback<Boolean> onDone) {
         final ArrayList<ContentValues> rows = new ArrayList<>();
@@ -150,7 +150,7 @@ public class NotesStore {
             if (target == null) {
                 target = note;
                 notes.add(note);
-                lastId = Math.max(lastId, note.id);
+                countId(note);
             } else {
                 target.setContent(note.title, note.body);
                 target.pinned = note.pinned;
@@ -250,7 +250,7 @@ public class NotesStore {
                 loading = false;
                 loaded = success;
                 for (Note note : stored) {
-                    lastId = Math.max(lastId, note.id);
+                    countId(note);
                     if (findById(note.id) == null) {
                         notes.add(note);
                     }
@@ -263,6 +263,13 @@ public class NotesStore {
                 }
             });
         });
+    }
+
+    /** Para que la siguiente nota nueva no repita un id. Las importadas no cuentan: los suyos son de otra escala. */
+    private void countId(Note note) {
+        if (!note.isImported()) {
+            lastId = Math.max(lastId, note.id);
+        }
     }
 
     private Note findById(long id) {

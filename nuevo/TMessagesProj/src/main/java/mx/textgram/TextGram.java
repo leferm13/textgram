@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram;
@@ -9,7 +9,7 @@ import org.telegram.messenger.R;
 import java.util.HashSet;
 
 /**
- * Lo que el resto de la app necesita saber de TextGram.
+ * Lo que el resto de la app necesita saber de Ferraga. El código conserva el nombre con el que empezó el proyecto, TextGram.
  *
  * Telegram descarga de su servidor las traducciones y con ellas reemplaza los textos locales. Sin este ajuste, la app
  * volvería a llamarse «Telegram» en cuanto se conecta. Solo se cambian los textos que hablan de la app instalada en el
@@ -17,11 +17,11 @@ import java.util.HashSet;
  */
 public final class TextGram {
 
-    public static final String NAME = "TextGram";
+    public static final String NAME = "Ferraga";
     private static final String BASE_NAME = "Telegram";
 
-    /** El color del ícono. Se usa donde la app no sigue el color del tema: la bienvenida y los avisos. */
-    public static final int COLOR = 0xFF7657DA;
+    /** El morado del ícono. Se usa donde la app no sigue el color del tema: la bienvenida y los avisos. */
+    public static final int COLOR = 0xFF6D15E4;
 
     private TextGram() {
     }
@@ -151,7 +151,7 @@ public final class TextGram {
         return set;
     }
 
-    /** true si el texto es propio de TextGram y no debe tomarse de la traducción del servidor. */
+    /** true si el texto es propio de Ferraga y no debe tomarse de la traducción del servidor. */
     public static boolean isOwnText(int resId) {
         return resId != 0 && OWN.contains(resId);
     }
@@ -162,7 +162,7 @@ public final class TextGram {
             return text;
         }
         if (resId == R.string.ContactsPermissionAlert) {
-            // pide el permiso TextGram, pero los contactos se guardan en los servidores de Telegram: eso no debe cambiar
+            // pide el permiso Ferraga, pero los contactos se guardan en los servidores de Telegram: eso no debe cambiar
             return text.replaceFirst(BASE_NAME, NAME);
         }
         return text.replace(BASE_NAME, NAME);

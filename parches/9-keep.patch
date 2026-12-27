@@ -1,0 +1,47 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 988c671..3e6afe1 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -87,6 +87,7 @@
+     <queries>
+         <package android:name="com.google.android.apps.maps"/>
+         <package android:name="com.google.android.apps.docs"/> <!-- [TEXTGRAM] Google Drive -->
++        <package android:name="com.google.android.keep"/>
+         <intent>
+             <action android:name="android.intent.action.VIEW"/>
+             <data android:scheme="ton"/>
+@@ -141,6 +142,21 @@
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+             android:exported="false" />
+ 
++        <!-- [TEXTGRAM] guardar en las notas lo que comparte otra app (ver NotesShare.java) -->
++        <activity-alias
++            android:name="mx.textgram.SaveToNotes"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:label="@string/TextGramNotesApp"
++            android:icon="@mipmap/ic_launcher"
++            android:roundIcon="@mipmap/ic_launcher_round"
++            android:exported="true">
++            <intent-filter>
++                <action android:name="android.intent.action.SEND" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <data android:mimeType="text/plain" />
++            </intent-filter>
++        </activity-alias>
++
+         <activity-alias
+             android:enabled="false"
+             android:name="org.telegram.messenger.VintageIcon"
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index 11dfc7d..dc88e5c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -1589,6 +1589,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+                 return false;
+             }
+         }
++        mx.textgram.notes.NotesShare.receive(this, intent, restore); // [TEXTGRAM]
++        action = intent.getAction();
+         boolean pushOpened = false;
+         long push_user_id = 0;
+         long push_chat_id = 0;

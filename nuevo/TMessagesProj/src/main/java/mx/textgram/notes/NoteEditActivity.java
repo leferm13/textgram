@@ -1,5 +1,5 @@
 /*
- * TextGram: app no oficial basada en el código de Telegram para Android.
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -53,6 +53,7 @@ public class NoteEditActivity extends BaseFragment {
     private static final int MENU_PIN = 3;
     private static final int MENU_COPY = 4;
     private static final int MENU_DELETE = 5;
+    private static final int MENU_KEEP = 6;
 
     private static final long SAVE_DELAY = 1000;
 
@@ -91,6 +92,7 @@ public class NoteEditActivity extends BaseFragment {
         final ActionBarMenuItem otherItem = menu.addItem(0, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
+        otherItem.addSubItem(MENU_KEEP, R.drawable.msg_openin, getString(R.string.TextGramKeepSend));
         pinItem = otherItem.addSubItem(MENU_PIN, R.drawable.msg_pin, getString(R.string.PinToTop));
         otherItem.addSubItem(MENU_COPY, R.drawable.msg_copy, getString(R.string.Copy));
         otherItem.addSubItem(MENU_DELETE, R.drawable.msg_delete, getString(R.string.Delete))
@@ -184,6 +186,9 @@ public class NoteEditActivity extends BaseFragment {
         } else if (id == MENU_SEND) {
             save();
             NoteSender.send(this, note);
+        } else if (id == MENU_KEEP) {
+            save();
+            KeepUi.send(this, note);
         } else if (id == MENU_PIN) {
             save();
             note.pinned = !note.pinned;

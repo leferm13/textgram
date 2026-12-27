@@ -1,0 +1,221 @@
+/*
+ * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
+ */
+package mx.textgram.pruebas;
+
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+
+/**
+ * Solo existe en la versión de prueba (ver pruebas/): una cuenta y unos chats inventados que se escriben en la base de datos
+ * de la app, para ver las pantallas en un teléfono virtual sin entrar a Telegram ni usar la cuenta de nadie.
+ */
+public final class DatosDePrueba {
+
+    private static final long YO = 9000;
+
+    private static final TLRPC.TL_messages_dialogs datos = new TLRPC.TL_messages_dialogs();
+    private static final ArrayList<TLRPC.Message> conversacion = new ArrayList<>();
+    private static int ahora;
+    private static int mensaje = 100;
+
+    private DatosDePrueba() {
+    }
+
+    /** Antes de que la app lea la cuenta guardada. */
+    public static void preparar() {
+        try {
+            if ("alta".equals(leer("debug.ferraga.clase"))) {
+                SharedConfig.overrideDevicePerformanceClass(SharedConfig.PERFORMANCE_CLASS_HIGH);
+            }
+            final UserConfig config = UserConfig.getInstance(0);
+            config.loadConfig();
+            if (config.getCurrentUser() == null) {
+                crear(config);
+            }
+            if ("si".equals(leer("debug.ferraga.historias"))) {
+                AndroidUtilities.runOnUIThread(DatosDePrueba::ponerHistorias, 2500);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void crear(UserConfig config) {
+        ahora = (int) (System.currentTimeMillis() / 1000);
+        final TLRPC.TL_user yo = usuario(YO, "Persona", "De Prueba", false);
+        yo.self = true;
+
+        chat(usuario(9001, "Ana", "Torres", true), "¿Nos vemos a las 6 en el café de siempre?", 2, 4, true, false);
+        chat(grupo(8001, "Familia Torres", false), "Mamá: Ya puse el pastel en el horno", 7, 11, true, false);
+        chat(usuario(9002, "Luis", "Herrera", true), "Te mandé el contrato firmado en PDF", 0, 19, false, true);
+        chat(canal(7001, "Noticias de Morelia"), "Mañana habrá cierre en la avenida Camelinas de 7 a 11 de la mañana", 14, 26, false, false);
+        chat(usuario(9003, "Sofía", "Ruiz", true), "Gracias, me sirvió mucho 😊", 0, 41, false, false);
+        chat(grupo(8002, "Ventas Bajío", false), "Diego: El cliente de León confirmó el pedido", 3, 55, false, false);
+        chat(usuario(9004, "Diego", "Luna", true), "Sale, lo reviso y te digo", 0, 73, false, true);
+        chat(usuario(9005, "Valeria", "Peña", true), "Foto de la fachada nueva", 1, 95, false, false);
+        final TLRPC.TL_channel conTemas = grupo(8003, "Vecinos Calle 5", false);
+        conTemas.forum = true; // al tocarlo, la lista se hace angosta y los temas se abren a un lado
+        chat(conTemas, "Rosa: ¿Alguien tiene el número del plomero?", 0, 130, false, false);
+        chat(canal(7002, "Recetas de la semana"), "Caldo tlalpeño en 40 minutos, paso a paso", 0, 170, false, false);
+        chat(usuario(9006, "Carlos", "Méndez", true), "Llego en 10 minutos", 0, 215, false, false);
+        chat(grupo(8004, "Fut de los jueves", false), "Beto: Faltan dos para completar", 0, 260, false, false);
+        chat(usuario(9007, "Doctora", "Ramírez", false), "Su cita quedó para el lunes a las 9:30", 0, 330, false, false);
+        for (int i = 1; i <= 14; i++) {
+            chat(usuario(9100 + i, "Contacto", String.valueOf(i), i % 2 == 0), "Mensaje de prueba número " + i, i % 5 == 0 ? i : 0, 400 + i * 190, false, i % 3 == 0);
+        }
+
+        // una conversación con la primera persona
+        final String[] textos = {"Hola, ¿ya saliste del trabajo?", "Todavía no, me falta cerrar un reporte", "Va, avísame", "Terminé. ¿Quieres café?", "Sí, y pan", "¿Nos vemos a las 6 en el café de siempre?"};
+        for (int i = 0; i < textos.length - 1; i++) {
+            conversacion.add(crearMensaje(9001, false, textos[i], 90 - i * 12, i % 2 == 1, 50 + i));
+        }
+
+        datos.users.add(yo);
+        config.setCurrentUser(yo);
+        for (int carpeta = 0; carpeta < 2; carpeta++) {
+            config.setDialogsLoadOffset(carpeta, Integer.MAX_VALUE, 0, 0, 0, 0, 0); // ya no hay más que pedirle al servidor
+            config.setTotalDialogsCount(carpeta, carpeta == 0 ? datos.dialogs.size() : 0);
+        }
+        config.saveConfig(true);
+
+        final MessagesStorage storage = MessagesStorage.getInstance(0);
+        storage.putUsersAndChats(datos.users, datos.chats, true, true);
+        storage.putDialogs(datos, 0);
+        storage.putMessages(conversacion, true, true, true, 0, 0, 0);
+        carpeta(storage, 2, "Familia", 0, 9001L, -8001L, 9003L);
+        carpeta(storage, 3, "Trabajo", 0, 9002L, 9004L, -8002L);
+        carpeta(storage, 4, "Grupos", MessagesController.DIALOG_FILTER_FLAG_GROUPS);
+        carpeta(storage, 5, "Canales", MessagesController.DIALOG_FILTER_FLAG_CHANNELS);
+        carpeta(storage, 6, "No leídos", MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ);
+    }
+
+    private static void carpeta(MessagesStorage storage, int id, String nombre, int que, Long... chats) {
+        final MessagesController.DialogFilter filtro = new MessagesController.DialogFilter();
+        filtro.id = id;
+        filtro.order = id;
+        filtro.name = nombre;
+        filtro.flags = que;
+        filtro.color = -1;
+        for (Long chat : chats) {
+            filtro.alwaysShow.add(chat);
+        }
+        storage.saveDialogFilter(filtro, false, true);
+    }
+
+    private static TLRPC.TL_user usuario(long id, String nombre, String apellido, boolean contacto) {
+        final TLRPC.TL_user user = new TLRPC.TL_user();
+        user.id = id;
+        user.access_hash = id;
+        user.first_name = nombre;
+        user.last_name = apellido;
+        user.phone = "5200000" + id;
+        user.contact = contacto;
+        user.photo = new TLRPC.TL_userProfilePhotoEmpty();
+        user.status = new TLRPC.TL_userStatusRecently();
+        user.flags = 1 | 2 | 4 | 16 | 32 | 64;
+        return user;
+    }
+
+    private static TLRPC.TL_channel grupo(long id, String nombre, boolean canal) {
+        final TLRPC.TL_channel chat = new TLRPC.TL_channel();
+        chat.id = id;
+        chat.access_hash = id;
+        chat.title = nombre;
+        chat.megagroup = !canal;
+        chat.broadcast = canal;
+        chat.photo = new TLRPC.TL_chatPhotoEmpty();
+        chat.date = 1_700_000_000;
+        chat.participants_count = 24;
+        chat.flags = 8192 | 131072;
+        return chat;
+    }
+
+    private static TLRPC.TL_channel canal(long id, String nombre) {
+        return grupo(id, nombre, true);
+    }
+
+    private static void chat(Object con, String texto, int sinLeer, int minutos, boolean fijado, boolean mio) {
+        final boolean persona = con instanceof TLRPC.User;
+        final long id = persona ? ((TLRPC.User) con).id : ((TLRPC.Chat) con).id;
+        if (persona) {
+            datos.users.add((TLRPC.User) con);
+        } else {
+            datos.chats.add((TLRPC.Chat) con);
+        }
+        final TLRPC.Message ultimo = crearMensaje(id, !persona, texto, minutos, mio, mensaje += 100);
+        datos.messages.add(ultimo);
+        final TLRPC.TL_dialog dialogo = new TLRPC.TL_dialog();
+        dialogo.id = persona ? id : -id;
+        dialogo.peer = ultimo.peer_id;
+        dialogo.top_message = ultimo.id;
+        dialogo.last_message_date = ultimo.date;
+        dialogo.read_inbox_max_id = sinLeer > 0 ? ultimo.id - 1 : ultimo.id;
+        dialogo.read_outbox_max_id = ultimo.id;
+        dialogo.unread_count = sinLeer;
+        dialogo.pinned = fijado;
+        dialogo.pinnedNum = fijado ? 1000 - datos.dialogs.size() : 0;
+        dialogo.notify_settings = new TLRPC.TL_peerNotifySettings();
+        datos.dialogs.add(dialogo);
+    }
+
+    private static TLRPC.Message crearMensaje(long id, boolean grupo, String texto, int minutos, boolean mio, int numero) {
+        final TLRPC.TL_message m = new TLRPC.TL_message();
+        m.id = numero;
+        m.date = ahora - minutos * 60;
+        m.message = texto;
+        m.out = mio;
+        if (grupo) {
+            m.peer_id = new TLRPC.TL_peerChannel();
+            m.peer_id.channel_id = id;
+        } else {
+            m.peer_id = new TLRPC.TL_peerUser();
+            m.peer_id.user_id = id;
+        }
+        m.from_id = new TLRPC.TL_peerUser();
+        m.from_id.user_id = mio ? YO : grupo ? 9001 : id;
+        m.media = new TLRPC.TL_messageMediaEmpty();
+        m.flags = 256 | 512;
+        m.attachPath = "";
+        m.dialog_id = grupo ? -id : id;
+        return m;
+    }
+
+    private static void ponerHistorias() {
+        final int t = (int) (System.currentTimeMillis() / 1000);
+        for (int i = 1; i <= 5; i++) {
+            final TL_stories.TL_storyItem historia = new TL_stories.TL_storyItem();
+            historia.id = i;
+            historia.date = t - 600 * i;
+            historia.expire_date = t + 80_000;
+            historia.media = new TLRPC.TL_messageMediaEmpty();
+            final TL_stories.TL_updateStory aviso = new TL_stories.TL_updateStory();
+            aviso.peer = new TLRPC.TL_peerUser();
+            aviso.peer.user_id = 9000 + i;
+            aviso.story = historia;
+            MessagesStorage.getInstance(0).getStorageQueue().postRunnable(() -> MessagesController.getInstance(0).getStoriesController().processUpdate(aviso));
+        }
+    }
+
+    /** Lo que el recorrido pide con «adb shell setprop». */
+    private static String leer(String propiedad) {
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(Runtime.getRuntime().exec(new String[]{"getprop", propiedad}).getInputStream()))) {
+            final String valor = r.readLine();
+            return valor == null ? "" : valor.trim();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+}

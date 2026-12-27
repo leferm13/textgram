@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""Recorre la app en un teléfono virtual y guarda una captura de cada paso.
+
+    python3 pruebas/recorrido.py <carpeta de salida> [parte...]
+
+Necesita la versión de prueba ya instalada (pruebas/README.md) y un teléfono virtual abierto. Si algo no aparece donde se
+espera lo anota y sigue con lo demás; al final falla si la app se cerró sola o si faltó algún paso.
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+
+APP = "mx.textgram.messenger"
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SALIDA = sys.argv[1]
+os.makedirs(SALIDA, exist_ok=True)
+notas, numero, parte = [], 0, ""
+
+
+class SeApago(Exception):
+    """El teléfono virtual dejó de responder."""
+
+
+def adb(*args, binario=False, limite=60):
+    try:
+        r = subprocess.run(["adb", *args], capture_output=True, timeout=limite)
+    except subprocess.TimeoutExpired:
+        if args[0] != "get-state" and not encendido():
+            raise SeApago(" ".join(args)[:80])
+        return b"" if binario else ""
+    if r.returncode and args[0] != "get-state" and re.search(rb"no devices|offline|not found|closed", r.stderr) and not encendido():
+        raise SeApago(" ".join(args)[:80])
+    return r.stdout if binario else r.stdout.decode(errors="replace")
+
+
+def encendido():
+    for _ in range(3):
+        if adb("get-state", limite=15).strip() == "device":
+            return True
+        time.sleep(4)
+    return False
+
+
+def sh(orden, **k):
+    return adb("shell", orden, **k)
+
+
+def anotar(texto):
+    print(texto, flush=True)
+    notas.append(texto)
+
+
+def revivir():
+    """Anota por qué se apagó, en lo posible, y lo vuelve a encender."""
+    for orden in ("adb devices", "pgrep -af 'emulator.*-avd' | cut -c 1-160", "sudo dmesg | tail -n 8", "free -m | head -n 2", "tail -n 4 emulador.txt"):
+        r = subprocess.run(orden, shell=True, capture_output=True, text=True)
+        anotar(f"  $ {orden}\n    " + (r.stdout + r.stderr).strip().replace("\n", "\n    ")[:1500])
+    subprocess.run(["bash", os.path.join(AQUI, "telefono.sh")], check=True, timeout=700)
+    preparar_telefono()
+
+
+ANCHO, ALTO = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+DPI = int(re.findall(r"(\d+)", sh("wm density"))[-1])
+API = int(sh("getprop ro.build.version.sdk").strip())
+
+
+def dp(v):
+    return round(v * DPI / 160)
+
+
+def captura(nombre):
+    global numero
+    numero += 1
+    datos = adb("exec-out", "screencap", "-p", binario=True)
+    with open(f"{SALIDA}/{parte}-{numero:02d}-{nombre}.png", "wb") as f:
+        f.write(datos)
+
+
+def nodos():
+    """Lo que hay en la pantalla, según los servicios de accesibilidad."""
+    for _ in range(4):
+        sh("rm -f /sdcard/v.xml; uiautomator dump /sdcard/v.xml", limite=40)
+        xml = adb("exec-out", "cat", "/sdcard/v.xml")
+        try:
+            raiz = ET.fromstring(xml[xml.index("<?xml"):])
+        except (ValueError, ET.ParseError):
+            time.sleep(1)
+            continue
+        lista = []
+        for n in raiz.iter("node"):
+            x0, y0, x1, y1 = map(int, re.findall(r"-?\d+", n.get("bounds")))
+            if x1 > x0 and y1 > y0:  # lo que quedó fuera de la pantalla viene con la caja al revés
+                lista.append(dict(texto=n.get("text") or "", desc=n.get("content-desc") or "", clase=(n.get("class") or "").split(".")[-1], app=n.get("package"), caja=(x0, y0, x1, y1), foco=n.get("focused") == "true"))
+        return lista
+    return []
+
+
+# sin conexión, casi todos los textos de Telegram salen en inglés: las traducciones las baja de su servidor
+ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"), ("Más opciones", "More options"), ("Chats",)
+NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Google Keep", "Import from Google Keep"), ("Elegir el archivo", "Choose the file", "Choose file"), ("Importar", "Import")
+AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
+
+
+def busca(que, clase=None, exacto=False, abajo=False, espera=6):
+    """El primer elemento con ese texto (o con cualquiera, si son varios); con abajo=True, el último."""
+    fin = time.time() + espera
+    opciones = [que] if que is None or isinstance(que, str) else que
+    while True:
+        r = []
+        for n in nodos():
+            t = (n["texto"], n["desc"])
+            if clase and n["clase"] != clase:
+                continue
+            if que is None or any(q in t if exacto else any(q.lower() in x.lower() for x in t) for q in opciones):
+                r.append(n)
+        if r:
+            return r[-1] if abajo else r[0]
+        if time.time() > fin:
+            raise LookupError(f"no encontré «{que or clase}»; había: " + ", ".join(sorted({x.replace("\n", " ") for n in nodos() for x in (n["texto"], n["desc"]) if x})[:40])[:500])
+        time.sleep(0.6)
+
+
+def centro(n):
+    x0, y0, x1, y1 = n["caja"]
+    return (x0 + x1) // 2, (y0 + y1) // 2
+
+
+def toca(x, y=None, largo=False, pausa=1.3, **k):
+    if not isinstance(x, (int, float)):
+        x, y = centro(busca(x, **k))
+    sh(f"input swipe {round(x)} {round(y)} {round(x)} {round(y)} 900" if largo else f"input tap {round(x)} {round(y)}")
+    time.sleep(pausa)
+
+
+def fila(i):
+    """Dónde está el chat número i de la lista (desde 0): las filas no dicen su texto a los servicios de accesibilidad."""
+    return ANCHO // 2, centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
+
+
+def arrastra(x0, y0, x1, y1, ms=250, pausa=1.2):
+    sh(f"input swipe {round(x0)} {round(y0)} {round(x1)} {round(y1)} {ms}")
+    time.sleep(pausa)
+
+
+def atras(pausa=1.3):
+    sh("input keyevent 4")
+    time.sleep(pausa)
+
+
+def paso(nombre, *acciones):
+    """Hace las acciones y captura el resultado, salga como salga."""
+    try:
+        for a in acciones:
+            a()
+        bien = True
+    except SeApago:
+        raise
+    except Exception as e:
+        anotar(f"FALTÓ {parte} {nombre}: {type(e).__name__}: {e}")
+        bien = False
+    captura(nombre)
+    if not sh(f"pidof {APP}").strip():
+        anotar(f"SE CERRÓ LA APP en {parte} {nombre}")
+        abrir()
+    return bien
+
+
+def abrir(pausa=5):
+    sh(f"monkey -p {APP} -c android.intent.category.LAUNCHER 1")
+    time.sleep(pausa)
+
+
+def en_espanol():
+    if API >= 33:
+        sh(f"cmd locale set-app-locales {APP} --locales es-MX")
+
+
+def reiniciar(historias=False, clase="", conservar=True):
+    sh(f"am force-stop {APP}")
+    if not conservar:
+        sh(f"pm clear {APP}")
+        for p in ("POST_NOTIFICATIONS", "READ_CONTACTS", "WRITE_CONTACTS", "GET_ACCOUNTS", "READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE", "CALL_PHONE", "READ_CALL_LOG", "ACCESS_FINE_LOCATION"):
+            sh(f"pm grant {APP} android.permission.{p}")
+        en_espanol()
+    sh(f"setprop debug.ferraga.historias {'si' if historias else 'no'}")
+    sh(f"setprop debug.ferraga.clase {clase or 'normal'}")
+    abrir(9)
+
+
+def video(nombre, *acciones, segundos=4):
+    if API > 30:  # en los Android nuevos grabar la pantalla apaga el teléfono virtual
+        for a in acciones:
+            a()
+        return
+    p = subprocess.Popen(["adb", "shell", f"screenrecord --bit-rate 16000000 --time-limit {segundos} /sdcard/v.mp4"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.2)
+    try:
+        for a in acciones:
+            a()
+    except SeApago:
+        raise
+    except Exception as e:
+        anotar(f"FALTÓ {parte} {nombre}: {e}")
+    p.wait(timeout=60)
+    time.sleep(0.5)
+    adb("pull", "/sdcard/v.mp4", f"{SALIDA}/{parte}-{nombre}.mp4")
+
+
+def carpetas():
+    """Las pestañas de carpetas que se ven, de izquierda a derecha."""
+    nombres = ("Todo", "All Chats", "Familia", "Trabajo", "Grupos", "Canales", "No leídos")
+    return sorted((n for n in nodos() if any(n["texto"].startswith(x) or n["desc"].startswith(x) for x in nombres) and n["caja"][3] - n["caja"][1] < dp(60) and n["caja"][1] > ALTO * 0.6), key=lambda n: n["caja"][0])
+
+
+def cajon(nombre):
+    """El ícono en la lista de apps del teléfono."""
+    for _ in range(4):
+        sh("input keyevent 3")
+        time.sleep(2)
+        arrastra(ANCHO / 2, ALTO * 0.8, ANCHO / 2, ALTO * 0.2, 250, 3)
+        if any(n["texto"] in ("Calendario", "Calendar") for n in nodos()):
+            break
+    captura(nombre)
+    try:
+        n = busca("Ferraga", exacto=True, espera=8)
+        anotar(f"{nombre}: ícono en {n['caja']}")
+    except LookupError as e:
+        anotar(f"FALTÓ {nombre}: {e}")
+
+
+def girar(cuanto):
+    sh(f"settings put system accelerometer_rotation 0; settings put system user_rotation {cuanto}")
+    sh(f"cmd window {'user-rotation' if API >= 33 else 'set-user-rotation'} lock {cuanto}")
+    time.sleep(4)
+    anotar(f"giro {cuanto}: " + " ".join(sorted(set(re.findall(r"mCurrentRotation=\S+|mRotation=\S+|SurfaceOrientation: \d", sh("dumpsys window displays; dumpsys input"))))))
+
+
+def al_frente():
+    return " ".join(re.findall(r"(?:mResumedActivity|topResumedActivity|ResumedActivity)[:=] *ActivityRecord\{\S+ \S+ (\S+)", sh("dumpsys activity activities")))
+
+
+# ---------- Las partes del recorrido. Cada una abre la app de nuevo, así puede repetirse sola ----------
+
+def lista(volver=True):
+    paso("lista")
+    n = nodos()
+    with open(f"{SALIDA}/{parte}-lista.json", "w", encoding="utf-8") as f:
+        json.dump(n, f, ensure_ascii=False, indent=0)
+    campo = [x for x in n if x["clase"] == "EditText"]
+    if campo:
+        y = campo[0]["caja"]
+        anotar(f"{parte}: búsqueda en {y}, {(ALTO - y[3]) * 160 // DPI} dp sobre el borde inferior")
+    else:
+        anotar(f"FALTÓ {parte}: la búsqueda no está en la pantalla")
+    anotar(f"{parte}: carpetas " + ", ".join(f"{(c['texto'] or c['desc'])!r} {c['caja']}" for c in carpetas()))
+    paso("lista-deslizada", lambda: arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.25, 300))
+    paso("lista-final", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)])
+    if volver:
+        paso("lista-arriba", lambda: [arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.68, 120, 0.7) for _ in range(6)])
+
+
+def buscar():
+    video("abrir-busqueda", lambda: toca(None, clase="EditText", pausa=2))
+    paso("busqueda-abierta")
+    paso("busqueda-escrita", lambda: sh("input text Ana"), lambda: time.sleep(2))
+    atras(1.5)  # el primero esconde el teclado
+    video("cerrar-busqueda", lambda: atras(1))
+    paso("busqueda-cerrada")
+    if busca(None, clase="EditText")["caja"][1] < ALTO / 2:
+        anotar(f"FALTÓ {parte}: la búsqueda no se cerró con «atrás»")
+
+
+def parte_claro(clase="alta" if API >= 33 else ""):
+    reiniciar(conservar=False)  # la primera vez escribe los datos inventados
+    reiniciar(clase=clase)
+    lista()
+
+
+def parte_carpetas():
+    reiniciar()
+    paso("menu-de-carpeta", lambda: toca(*centro(carpetas()[1]), largo=True))
+    atras()
+    paso("otra-carpeta", lambda: toca(*centro(carpetas()[2]), pausa=2))
+    paso("con-el-dedo", lambda: arrastra(ANCHO * 0.85, ALTO * 0.4, ANCHO * 0.15, ALTO * 0.4, 200, 2))
+    paso("carpeta-inicial", lambda: toca(*centro(carpetas()[0]), pausa=2))
+    paso("solo-no-leidos", lambda: toca(*centro(carpetas()[2]), pausa=2), lambda: toca(*centro(carpetas()[2]), largo=True), lambda: toca(("Show Unread", "Mostrar no leídos"), pausa=2.5))
+
+
+def parte_busqueda():
+    reiniciar()
+    buscar()
+
+
+def parte_marcar():
+    reiniciar()
+    paso("chat-marcado", lambda: toca(*fila(2), largo=True, pausa=2))
+    paso("sin-marcar", atras)
+    paso("grupo-con-temas", lambda: toca(*fila(8), pausa=3))
+    paso("de-vuelta-de-los-temas", lambda: atras(2.5))
+    paso("escoger-un-chat", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Hola -n {APP}/org.telegram.ui.LaunchActivity"), lambda: time.sleep(4))
+
+
+def parte_adjuntar():
+    reiniciar()
+    paso("chat", lambda: toca(*fila(0), pausa=3))
+    paso("adjuntar", lambda: toca(ADJUNTAR, pausa=2.5))
+    paso("archivo", lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5))
+    anotar("Drive y Keep en el teléfono: " + (sh("pm list packages | grep -E 'apps.docs|android.keep'").replace("\n", " ").strip() or "no están"))
+    if paso("drive", lambda: toca("Google Drive", pausa=5)):
+        anotar("Al tocar Google Drive se abrió: " + (al_frente() or "?"))
+    sh("am force-stop com.google.android.apps.docs")
+    sh("pm disable-user --user 0 com.google.android.apps.docs")
+    reiniciar()
+    paso("sin-drive", lambda: toca(*fila(0), pausa=3), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca("Google Drive", pausa=4))
+    sh("pm enable com.google.android.apps.docs")
+
+
+def zip_keep():
+    """Un archivo como el que entrega Google Takeout."""
+    from base64 import b64decode
+    punto = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for i, (t, extra) in enumerate((("Lista del súper", {"listContent": [{"text": "Tortillas", "isChecked": False}, {"text": "Aguacate", "isChecked": True}], "labels": [{"name": "Casa"}], "isPinned": True}),
+                                        ("Ideas para el libro", {"textContent": "Un zorro que colecciona nubes.\nPrimera página: la tormenta."}),
+                                        ("Recibo de la luz", {"textContent": "Vence el 15", "attachments": [{"filePath": "foto.png", "mimetype": "image/png"}]}))):
+            z.writestr(f"Takeout/Keep/{t}.json", json.dumps({"isTrashed": False, "isPinned": False, "isArchived": False, "title": t, "textContent": "", "userEditedTimestampUsec": 1766000000000000 + i * 10 ** 9, "createdTimestampUsec": 1765000000000000 + i * 10 ** 9, **extra}))
+        z.writestr("Takeout/Keep/foto.png", punto)
+    with open("/tmp/keep-de-prueba.zip", "wb") as f:
+        f.write(b.getvalue())
+    adb("push", "/tmp/keep-de-prueba.zip", "/sdcard/Download/keep-de-prueba.zip")
+    sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/keep-de-prueba.zip")
+    sh("content call --method scan_volume --uri content://media --arg external_primary")
+
+
+def elegir_archivo():
+    """En el selector de archivos de Android."""
+    time.sleep(3)
+    captura("selector-del-sistema")
+
+    def renglon():
+        return next((centro(n)[1] for n in nodos() if n["texto"].startswith("keep-de-prueba")), None)
+
+    def sigue_abierto():
+        return any("documentsui" in (n["app"] or "") for n in nodos())
+    for raiz in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads")):
+        if raiz:
+            toca(raiz, espera=3, pausa=2, abajo=True)
+        y = renglon()
+        if y is None:
+            continue
+        toca(ANCHO * 0.45, y, pausa=3)
+        if not sigue_abierto():
+            return
+        for _ in range(12):  # hasta Android 11 el selector no hace caso a los toques simulados, pero sí al teclado
+            sh("input keyevent 20")
+            if any(n["foco"] and n["caja"][1] <= y <= n["caja"][3] and n["caja"][3] - n["caja"][1] < dp(120) for n in nodos()):
+                sh("input keyevent 66")
+                time.sleep(3)
+                break
+        if not sigue_abierto():
+            return
+    raise LookupError("no se pudo elegir el archivo")
+
+
+def parte_notas():
+    zip_keep()
+    reiniciar()
+    paso("notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
+    paso("menu", lambda: toca(MAS, exacto=True))
+    paso("keep-pasos", lambda: toca(IMPORTAR_KEEP))
+    paso("keep-archivo", lambda: toca(ELEGIR, pausa=1), elegir_archivo)
+    paso("keep-listas", lambda: toca(IMPORTAR, exacto=True, abajo=True, pausa=3))
+    paso("nota-abierta", lambda: toca("Recibo de la luz", pausa=2))
+    paso("nota-menu", lambda: toca(MAS, exacto=True))
+    paso("sin-keep", lambda: toca(("Enviar a Google Keep", "Send to Google Keep"), pausa=2))
+    atras()
+    atras()
+    paso("nota-compartida", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Desde otra app' --es android.intent.extra.TEXT 'Texto que llega' -n {APP}/mx.textgram.SaveToNotes"), lambda: time.sleep(3), lambda: busca("Desde otra app"))
+
+
+def abrir_iconos():
+    """Ajustes → Chats, con el selector de íconos a la vista. Devuelve a qué altura están los íconos."""
+    sh(f"am start -a android.intent.action.VIEW -d tg://settings/themes {APP}")
+    time.sleep(4)
+    for _ in range(12):
+        n = [x for x in nodos() if x["texto"] in AZUL and x["caja"][3] < ALTO * 0.88]
+        if n:
+            return centro(n[0])[1] - dp(42)
+        arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.45, 400, 0.8)
+    raise LookupError("no apareció el selector de íconos")
+
+
+def elegir_icono(nombre, hacia):
+    y = abrir_iconos()
+    for _ in range(2):
+        arrastra(ANCHO * (0.8 if hacia > 0 else 0.25), y, ANCHO * (0.25 if hacia > 0 else 0.8), y, 350)
+    toca(nombre, exacto=True, pausa=1.5)
+
+
+def parte_iconos():
+    sh("cmd uimode night no")
+    reiniciar()
+    paso("para-elegir", abrir_iconos)
+    cajon("cajon-claro")
+    sh("cmd uimode night yes")
+    time.sleep(8)
+    cajon("cajon-oscuro")
+    paso("morado", lambda: elegir_icono(MORADO, 1))
+    cajon("cajon-morado")
+    paso("automatico", lambda: elegir_icono(AUTOMATICO, -1))
+    sh("cmd uimode night no")
+    time.sleep(8)
+    cajon("cajon-de-dia-otra-vez")
+
+
+def parte_oscuro():
+    sh("cmd uimode night yes")
+    reiniciar(historias=True)
+    lista(volver=False)  # con historias, jalar de más abre la primera
+    reiniciar(historias=True)
+    paso("historias", lambda: arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.42, 700, 2))
+    buscar()
+    reiniciar()
+    paso("acostado", lambda: girar(1))
+    paso("acostado-deslizado", lambda: arrastra(ALTO / 2, ANCHO * 0.6, ALTO / 2, ANCHO * 0.3, 300))
+    paso("acostado-busqueda", lambda: toca(("Search Chats", "Buscar chats", "Search", "Buscar"), pausa=3))
+    paso("de-pie-otra-vez", atras, atras, lambda: girar(0))
+    sh("cmd uimode night no")
+
+
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "iconos": parte_iconos, "oscuro": parte_oscuro}
+
+
+def preparar_telefono():
+    sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")
+    sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
+    en_espanol()
+    time.sleep(2)
+
+
+def main():
+    global parte
+    anotar(f"Android {API}, {ANCHO}x{ALTO}, {DPI} ppp")
+    preparar_telefono()
+    adb("logcat", "-c")
+    fallas = ""
+    for parte in sys.argv[2:] or PARTES:
+        for intento in (1, 2):
+            try:
+                inicio = time.time()
+                PARTES[parte]()
+                anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
+                break
+            except SeApago as e:
+                anotar(f"EL TELÉFONO SE APAGÓ en {parte}, después de la captura {numero}, con «{e}»")
+                if intento == 2:
+                    anotar(f"FALTÓ {parte}: el teléfono virtual se apagó dos veces")
+                revivir()
+            except Exception as e:
+                anotar(f"FALTÓ {parte}: {type(e).__name__}: {e}")
+                break
+        try:
+            fallas += adb("logcat", "-d", "-b", "crash", limite=60)
+            with open(f"{SALIDA}/registro-{parte}.txt", "w", encoding="utf-8") as f:
+                f.write(adb("logcat", "-d", "-v", "time", limite=120))
+            adb("logcat", "-c")
+            adb("logcat", "-b", "crash", "-c")
+        except SeApago:
+            revivir()
+
+    with open(f"{SALIDA}/cierres.txt", "w", encoding="utf-8") as f:
+        f.write(fallas)
+    if APP in fallas:
+        anotar("LA APP SE CERRÓ SOLA. Detalle en cierres.txt")
+    with open(f"{SALIDA}/notas.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(notas) + "\n")
+    malas = [n for n in notas if n.startswith(("FALTÓ", "SE CERRÓ", "LA APP"))]
+    if malas:
+        sys.exit("\nHubo pasos con problemas:\n" + "\n".join(malas))
+
+
+if __name__ == "__main__":
+    main()

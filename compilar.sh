@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila TextGram en una computadora con Linux y deja el APK en esta carpeta.
+# Compila Ferraga en una computadora con Linux y deja el APK en esta carpeta.
 #
 #   bash compilar.sh
 #
@@ -42,6 +42,8 @@ if [ -z "${CI:-}" ] && [ ! -d "$TRABAJO/telegram" ]; then
 fi
 
 # ---------- 2. Tus claves ----------
+# la versión de prueba (pruebas/) trae datos inventados: nunca lleva claves ni se conecta a Telegram
+if [ -n "${TEXTGRAM_PRUEBAS:-}" ]; then TEXTGRAM_COMPROBAR=true; fi
 if [ "${TEXTGRAM_COMPROBAR:-}" = true ]; then
   echo "Solo se comprueba que compila: el APK que salga no podrá conectarse a Telegram."
   TELEGRAM_API_ID=0
@@ -70,11 +72,11 @@ else
   fi
 fi
 
-# ---------- 3. El código: Telegram con los cambios de TextGram ----------
+# ---------- 3. El código: Telegram con los cambios de Ferraga -----------
 mkdir -p "$TRABAJO"
 : > "$REGISTRO"
-# si cambió algo de TextGram desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
-version_textgram="$(find preparar.sh version-base.txt parches nuevo textos herramientas -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
+# si cambió algo de Ferraga desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
+version_textgram="${TEXTGRAM_PRUEBAS:+prueba-}$(find preparar.sh version-base.txt parches nuevo textos herramientas ${TEXTGRAM_PRUEBAS:+pruebas/app pruebas/gancho.patch} -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
 if [ "$(cat "$TRABAJO/telegram/.textgram" 2> /dev/null)" != "$version_textgram" ]; then
   rm -f "$TRABAJO/telegram/.textgram"
   TEXTGRAM_REHACER=1 bash preparar.sh "$TRABAJO/telegram"
@@ -157,7 +159,7 @@ echo "Armando el APK"
 gradle :TMessagesProj_App:assembleAfatRelease --stacktrace || alto "No compiló. El detalle quedó en trabajo/registro.txt"
 
 # ---------- 7. El APK ----------
-apk="TextGram-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
+apk="Ferraga-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
 hecho="$(find "$TRABAJO/telegram/TMessagesProj_App/build/outputs/apk/afat/release" -name '*.apk' | head -n 1)"
 [ -n "$hecho" ] || alto "Terminó sin dejar el APK. El detalle quedó en trabajo/registro.txt"
 firma="$("$SDK/build-tools/$(version ANDROID_BUILD_TOOLS_VERSION)/apksigner" verify --print-certs "$hecho")" || alto "El APK salió sin una firma válida."

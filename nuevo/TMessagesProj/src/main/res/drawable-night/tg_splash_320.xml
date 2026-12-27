@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ferraga: generado por herramientas/iconos.py -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:name="splash"
+            android:width="320dp"
+            android:height="320dp"
+            android:viewportWidth="320"
+            android:viewportHeight="320">
+            <group
+                android:name="monograma"
+                android:pivotX="160"
+                android:pivotY="160"
+                android:scaleX="0.6"
+                android:scaleY="0.6">
+                <path
+                    android:name="cinta0"
+                    android:fillAlpha="0"
+                    android:pathData="M114.72,207.38 L109.89,204.38 L102.63,199.71 L101.1,198.62 L99.69,197.39 L98.65,196.3 L97.44,194.82 L96.58,193.57 L95.83,192.23 L95.16,190.85 L94.63,189.46 L94.12,187.74 L93.92,186.7 L93.74,185.66 L93.59,182.72 L93.62,134.86 L93.78,132.95 L94.1,131.05 L94.63,128.98 L95.19,127.42 L96.06,125.52 L97.07,123.8 L98.13,122.26 L99.31,120.86 L101.65,118.61 L104.53,116.52 L138.92,96.64 L156.2,86.78 L157.75,86.08 L158.79,85.73 L161.21,85.22 L163.63,85.08 L165.18,85.18 L166.39,85.37 L168.47,85.91 L170.66,86.81 L184.88,95.25 L204.93,107.36 L215.99,114.07 L218.24,115.56 L219.58,116.71 L220.66,117.92 L221.73,119.48 L222.47,121.03 L223.08,123.1 L223.26,124.31 L223.29,125.7 L223.23,126.56 L222.94,128.12 L222.3,130.02 L221.36,131.75 L220.13,133.3 L219.18,134.16 L218.24,134.87 L216.16,135.92 L214.95,136.29 L213.74,136.51 L212.53,136.61 L211.5,136.59 L210.46,136.5 L209.25,136.26 L207.87,135.81 L206.66,135.28 L201.82,132.51 L186.44,123.38 L168.99,113.19 L167.6,112.47 L166.22,112.01 L165.01,111.78 L163.46,111.67 L162.07,111.79 L161.04,112 L160,112.35 L158.27,113.22 L143.58,121.66 L121.98,134.29 L119.94,135.72 L118.5,137.1 L117.28,138.66 L116.25,140.56 L115.74,141.94 L115.52,142.81 L115.22,145.22 L115.22,206.75 L115.15,207.26 L114.9,207.43 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="116.71"
+                            android:startY="106.54"
+                            android:endX="170.74"
+                            android:endY="173.26">
+                                <item android:offset="0" android:color="#01FBFD" />
+                                <item android:offset="0.1667" android:color="#00E8FD" />
+                                <item android:offset="0.3333" android:color="#00C2FD" />
+                                <item android:offset="0.5" android:color="#008FFD" />
+                                <item android:offset="0.6667" android:color="#006CFD" />
+                                <item android:offset="0.8333" android:color="#0253FC" />
+                                <item android:offset="1" android:color="#073EF8" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path
+                    android:name="cinta1"
+                    android:fillAlpha="0"
+                    android:pathData="M194.15,138.66 L194.24,139 L194.19,139.35 L193.7,140.35 L184.54,153.12 L183.33,154.43 L182.08,155.59 L180.3,156.8 L179.18,157.39 L177.45,158.05 L176.07,158.4 L174.86,158.59 L172.96,158.74 L150.84,158.82 L149.63,158.92 L148.08,159.22 L146.35,159.9 L144.97,160.76 L143.76,161.86 L142.87,163.02 L142.17,164.41 L141.78,165.79 L141.66,167 L141.59,223.68 L141.51,224.6 L141.34,224.73 L141.16,224.7 L140.65,224.42 L128.38,216.83 L121.29,212.4 L120.85,211.93 L120.74,211.41 L120.66,164.23 L120.74,159.57 L120.91,158.01 L121.25,156.11 L121.77,154.21 L122.31,152.66 L123.27,150.58 L123.85,149.54 L124.92,147.9 L126.06,146.43 L127.7,144.71 L129.09,143.5 L130.97,142.11 L132.87,141 L134.94,140.03 L136.84,139.33 L138.92,138.79 L140.99,138.47 L142.37,138.35 L144.45,138.3 L193.01,138.3 L193.87,138.37 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="151.75"
+                            android:startY="134.62"
+                            android:endX="177.24"
+                            android:endY="213.05">
+                                <item android:offset="0" android:color="#FEFEFE" />
+                                <item android:offset="0.1667" android:color="#FEFDFD" />
+                                <item android:offset="0.3333" android:color="#F9F9FD" />
+                                <item android:offset="0.5" android:color="#EEF0FD" />
+                                <item android:offset="0.6667" android:color="#E3E7FC" />
+                                <item android:offset="0.8333" android:color="#DCE1FC" />
+                                <item android:offset="1" android:color="#E0E4FD" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path
+                    android:name="cinta2"
+                    android:fillAlpha="0"
+                    android:pathData="M225.32,151.89 L225.68,152.31 L226.06,153 L226.26,153.69 L226.36,154.56 L226.34,186.7 L226.06,189.29 L225.71,190.85 L225.32,192.05 L224.68,193.61 L223.98,194.99 L223.25,196.19 L222.38,197.35 L220.58,199.31 L219.27,200.42 L217.89,201.44 L181.95,223.73 L166.15,233.36 L164.15,234.27 L162.42,234.78 L160.52,234.94 L158.79,234.8 L156.89,234.26 L154.99,233.37 L149.63,230.03 L148.94,229.44 L148.4,228.69 L148.07,227.83 L147.96,227.14 L147.97,215.73 L148.23,214.69 L148.86,213.66 L149.63,213.04 L150.5,212.74 L151.36,212.72 L152.05,212.85 L154.3,214.03 L155.68,214.48 L156.54,214.56 L157.24,214.53 L157.93,214.42 L158.59,214.18 L161.21,212.65 L171.92,205.98 L172.62,205.54 L172.96,205.19 L173.02,205.02 L172.96,204.68 L172.62,204.32 L164.49,199.14 L150.55,190.16 L149.34,188.95 L148.36,187.39 L147.87,185.84 L147.69,184.11 L147.84,182.21 L148.21,180.65 L148.9,179.09 L149.8,177.58 L151.01,176.17 L152.22,175.1 L153.43,174.33 L154.82,173.68 L156.2,173.2 L157.41,172.96 L159.14,172.85 L160.86,173 L162.25,173.31 L163.46,173.73 L165.18,174.57 L166.57,175.43 L191.11,191.41 L191.8,191.77 L192.49,191.94 L193.01,191.97 L193.7,191.84 L194.22,191.62 L195.77,190.71 L205.22,184.8 L206.14,184.1 L206.89,183.24 L207.2,182.72 L207.56,181.86 L207.78,180.65 L207.8,170.97 L207.7,170.62 L207.52,170.52 L207.18,170.49 L181.95,170.53 L181.43,170.46 L181.08,170.28 L180.83,169.94 L180.79,169.42 L180.94,168.9 L181.42,168.04 L186.88,160.6 L190.76,155.49 L192.14,153.99 L193.35,152.97 L194.22,152.39 L196.46,151.38 L197.67,151.04 L198.88,150.82 L200.26,150.76 L222.73,150.77 L223.42,150.85 L224.11,151.08 L224.78,151.45 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="160.00"
+                            android:startY="150.93"
+                            android:endX="160.00"
+                            android:endY="234.74">
+                                <item android:offset="0" android:color="#B349FB" />
+                                <item android:offset="0.1667" android:color="#B245FC" />
+                                <item android:offset="0.3333" android:color="#B751FC" />
+                                <item android:offset="0.5" android:color="#A540FC" />
+                                <item android:offset="0.6667" android:color="#9534FC" />
+                                <item android:offset="0.8333" android:color="#812FFB" />
+                                <item android:offset="1" android:color="#7C2CFC" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="monograma">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="350"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleX"
+                    android:startOffset="150"
+                    android:valueFrom="0.6"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="350"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleY"
+                    android:startOffset="150"
+                    android:valueFrom="0.6"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="cinta0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="150"
+                    android:interpolator="@android:anim/linear_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:startOffset="150"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="cinta1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="150"
+                    android:interpolator="@android:anim/linear_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:startOffset="200"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="cinta2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="150"
+                    android:interpolator="@android:anim/linear_interpolator"
+                    android:propertyName="fillAlpha"
+                    android:startOffset="250"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

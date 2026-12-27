@@ -78,8 +78,9 @@ def captura(nombre):
     global numero
     numero += 1
     datos = adb("exec-out", "screencap", "-p", binario=True)
-    with open(f"{SALIDA}/{parte}-{numero:02d}-{nombre}.png", "wb") as f:
-        f.write(datos)
+    if datos.startswith(b"\x89PNG"):  # el Android 17 de pruebas automáticas no deja sacar capturas
+        with open(f"{SALIDA}/{parte}-{numero:02d}-{nombre}.png", "wb") as f:
+            f.write(datos)
 
 
 def nodos():

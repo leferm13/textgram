@@ -72,9 +72,9 @@ final class NotesBackup {
     /**
      * Escribe el respaldo, cifrado desde el primer byte. Si algo falla no deja un archivo a medias.
      *
-     * @param dates, untitled, documents para la copia en texto: ver {@link #writeText}
+     * @param dates, untitled, documents, origin para la copia en texto: ver {@link #writeText}
      */
-    static void write(File target, String password, BackupCrypto.KeyDerivation derivation, List<Note> notes, Scans scans, long now, DateFormat dates, String untitled, String documents) throws IOException {
+    static void write(File target, String password, BackupCrypto.KeyDerivation derivation, List<Note> notes, Scans scans, long now, DateFormat dates, String untitled, String documents, String origin) throws IOException {
         final File temp = new File(target.getPath() + ".tmp");
         boolean ok = false;
         try {
@@ -98,18 +98,23 @@ final class NotesBackup {
                         }
                         noteScans.put(new JSONObject().put("file", scan.fileName).put("pages", scan.pages));
                     }
-                    lines.add(new JSONObject()
+                    final JSONObject line = new JSONObject()
                         .put("id", note.id)
                         .put("title", note.title)
                         .put("body", note.body)
                         .put("pinned", note.pinned)
                         .put("created", note.created)
                         .put("updated", note.updated)
-                        .put("scans", noteScans));
+                        .put("scans", noteScans);
+                    final Note.Origin from = note.getOrigin();
+                    if (from != null) {
+                        line.put("origin", new JSONObject().put("account", from.account).put("chat", from.chat).put("topic", from.topic).put("message", from.message).put("date", from.date).put("name", from.name));
+                    }
+                    lines.add(line);
                 }
                 final Writer out = new OutputStreamWriter(zip, StandardCharsets.UTF_8);
                 zip.putNextEntry(new ZipEntry(TEXT));
-                writeText(out, notes, dates, untitled, documents);
+                writeText(out, notes, dates, untitled, documents, origin);
                 out.flush();
                 zip.closeEntry();
                 zip.putNextEntry(new ZipEntry(INDEX));
@@ -179,6 +184,10 @@ final class NotesBackup {
                     note.pinned = item.optBoolean("pinned");
                     note.created = item.optLong("created");
                     note.updated = item.optLong("updated");
+                    final JSONObject from = item.optJSONObject("origin");
+                    if (from != null) {
+                        note.setOrigin(Note.Origin.of(from.optLong("account"), from.optLong("chat"), from.optLong("topic"), from.optInt("message"), from.optInt("date"), from.optString("name")));
+                    }
                     final JSONArray noteScans = item.optJSONArray("scans");
                     for (int i = 0; noteScans != null && i < noteScans.length(); i++) {
                         final JSONObject scan = noteScans.getJSONObject(i);
@@ -275,7 +284,7 @@ final class NotesBackup {
     }
 
     /** Las notas en texto simple y en el orden de la lista, para leerlas en cualquier aparato sin la app. */
-    private static void writeText(Writer out, List<Note> notes, DateFormat dates, String untitled, String documents) throws IOException {
+    private static void writeText(Writer out, List<Note> notes, DateFormat dates, String untitled, String documents, String origin) throws IOException {
         final ArrayList<Note> sorted = new ArrayList<>(notes);
         Note.sort(sorted);
         boolean first = true;
@@ -288,6 +297,10 @@ final class NotesBackup {
             final String body = note.body.trim();
             out.append(title.isEmpty() ? untitled : title).append('\n');
             out.append(dates.format(new Date(note.updated))).append('\n');
+            final Note.Origin from = note.getOrigin();
+            if (from != null) {
+                out.append(origin).append(": ").append(from.name).append(" (").append(dates.format(new Date(from.date * 1000L))).append(")\n");
+            }
             if (!body.isEmpty()) {
                 out.append('\n').append(body).append('\n');
             }

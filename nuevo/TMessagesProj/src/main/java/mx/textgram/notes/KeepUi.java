@@ -10,10 +10,6 @@ import static org.telegram.messenger.LocaleController.getString;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Color;
 import android.net.Uri;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -25,9 +21,6 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
 
-import java.io.BufferedOutputStream;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -57,8 +50,6 @@ final class KeepUi {
     private static final String TAKEOUT = "https://takeout.google.com/settings/takeout";
     /** Lo más que acepta una nota de Keep. */
     private static final int KEEP_LIMIT = 19_999;
-    /** Las fotos que no son JPEG se convierten; con esto se lee bien hasta una hoja completa. */
-    private static final int MAX_IMAGE_SIDE = 2560;
 
     private KeepUi() {
     }
@@ -244,71 +235,9 @@ final class KeepUi {
         if (target == null) {
             throw new IOException("sin almacenamiento");
         }
-        int pages = 0;
-        boolean ok = false;
-        try (ImagesPdf pdf = new ImagesPdf(new BufferedOutputStream(new FileOutputStream(target)))) {
-            for (String image : images) {
-                final byte[] data = KeepImport.readImage(zip, image);
-                if (data != null && !pdf.add(data, getRotation(data))) {
-                    final byte[] jpeg = toJpeg(data);
-                    if (jpeg != null) {
-                        pdf.add(jpeg, 0);
-                    }
-                }
-            }
-            pages = pdf.getPages();
-            ok = true;
-        } finally {
-            if (!ok || pages == 0) {
-                NotesBackupUi.delete(target, true);
-            }
-        }
+        final int pages = NoteImages.write(target, images.size(), i -> KeepImport.readImage(zip, images.get(i)));
         if (pages > 0) {
             note.scans.add(new Note.Scan(name, pages));
-        }
-    }
-
-    private static int getRotation(byte[] jpeg) {
-        try {
-            return AndroidUtilities.getImageOrientation(new ByteArrayInputStream(jpeg)).first;
-        } catch (Throwable e) {
-            return 0;
-        }
-    }
-
-    /** Una imagen PNG, GIF o WEBP pasada a JPEG, con lo transparente en blanco. null si no se puede leer. */
-    private static byte[] toJpeg(byte[] data) {
-        Bitmap source = null;
-        Bitmap page = null;
-        try {
-            final BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(data, 0, data.length, options);
-            options.inJustDecodeBounds = false;
-            options.inSampleSize = 1;
-            while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > MAX_IMAGE_SIDE) {
-                options.inSampleSize *= 2;
-            }
-            source = BitmapFactory.decodeByteArray(data, 0, data.length, options);
-            if (source == null) {
-                return null;
-            }
-            page = Bitmap.createBitmap(source.getWidth(), source.getHeight(), Bitmap.Config.ARGB_8888);
-            final Canvas canvas = new Canvas(page);
-            canvas.drawColor(Color.WHITE);
-            canvas.drawBitmap(source, 0, 0, null);
-            final ByteArrayOutputStream out = new ByteArrayOutputStream();
-            return page.compress(Bitmap.CompressFormat.JPEG, 90, out) ? out.toByteArray() : null;
-        } catch (Throwable e) {
-            FileLog.e(e);
-            return null;
-        } finally {
-            if (source != null) {
-                source.recycle();
-            }
-            if (page != null) {
-                page.recycle();
-            }
         }
     }
 }

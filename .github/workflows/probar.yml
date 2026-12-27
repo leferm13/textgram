@@ -114,10 +114,11 @@ jobs:
           "$herramientas/sdkmanager" emulator platform-tools "$imagen" > /dev/null
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$herramientas/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
+          sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/prueba.avd/config.ini"; echo disk.dataPartition.size=8G >> "$ANDROID_AVD_HOME/prueba.avd/config.ini" # en Android 17 no cabe la app en el de siempre
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           bash pruebas/telefono.sh -change-locale es-MX
           export PATH="$PATH:$ANDROID_HOME/platform-tools"
-          for intento in 1 2 3 4 5 6; do adb install -g prueba.apk && break; sleep 20; done
+          for intento in 1 2 3 4 5 6; do adb install -g prueba.apk 2>&1 | tee -a emulador.txt | grep Success && break; sleep 20; done
           adb shell pm path mx.feraga.app
 
       - name: Recorrer la app

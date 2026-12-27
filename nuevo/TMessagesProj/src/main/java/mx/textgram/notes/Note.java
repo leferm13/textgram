@@ -25,6 +25,38 @@ public class Note {
         }
     }
 
+    /** El mensaje del que salió la nota, para poder volver a él. No se manda con la nota: solo lo ve quien la guardó. */
+    public static class Origin {
+        /** El id de la cuenta con la que se guardó: el mismo grupo puede verse desde varias. */
+        public final long account;
+        /** Positivo si el chat es con una persona; negativo si es un grupo o un canal. */
+        public final long chat;
+        /** El tema, si el grupo los tiene; 0 si no. */
+        public final long topic;
+        public final int message;
+        /** Cuándo se mandó, en segundos. */
+        public final int date;
+        /** Cómo se llamaba el chat al guardar la nota. */
+        public final String name;
+
+        private Origin(long account, long chat, long topic, int message, int date, String name) {
+            this.account = account;
+            this.chat = chat;
+            this.topic = topic;
+            this.message = message;
+            this.date = date;
+            this.name = name;
+        }
+
+        /** null si con esos datos no se puede llegar a ningún mensaje. */
+        public static Origin of(long account, long chat, long topic, int message, int date, String name) {
+            if (account <= 0 || chat == 0 || message <= 0) {
+                return null;
+            }
+            return new Origin(account, chat, Math.max(0, topic), message, Math.max(0, date), oneLine(name == null ? "" : name));
+        }
+    }
+
     public long id;
     public String title = "";
     public String body = "";
@@ -32,6 +64,7 @@ public class Note {
     public long created;
     public long updated;
     public final ArrayList<Scan> scans = new ArrayList<>();
+    private Origin origin;
 
     private String searchText;
 
@@ -63,7 +96,18 @@ public class Note {
         copy.created = created;
         copy.updated = updated;
         copy.scans.addAll(scans);
+        copy.origin = origin;
         return copy;
+    }
+
+    /** null si la nota no salió de un mensaje. */
+    public Origin getOrigin() {
+        return origin;
+    }
+
+    public void setOrigin(Origin newOrigin) {
+        origin = newOrigin;
+        searchText = null;
     }
 
     /** Cambia el contenido. Devuelve false si quedó igual, para no reescribir ni reordenar la nota sin motivo. */
@@ -108,14 +152,14 @@ public class Note {
         return b.trim().isEmpty() ? t : t + "\n\n" + b;
     }
 
-    /** Busca sin distinguir mayúsculas ni acentos; todas las palabras deben estar, en cualquier orden. */
+    /** Busca en el texto y en el nombre del chat del que salió, sin distinguir mayúsculas ni acentos; deben estar todas las palabras. */
     public boolean matches(String query) {
         final String q = normalize(query);
         if (q.trim().isEmpty()) {
             return true;
         }
         if (searchText == null) {
-            searchText = normalize(title + "\n" + body);
+            searchText = normalize(title + "\n" + body + (origin == null ? "" : "\n" + origin.name));
         }
         for (String word : q.trim().split("\\s+")) {
             if (!searchText.contains(word)) {
@@ -171,6 +215,25 @@ public class Note {
             } catch (NumberFormatException ignore) {
                 // línea dañada: se conserva el resto de la nota
             }
+        }
+    }
+
+    /* El origen también va en una sola columna, con tabuladores entre los datos y el nombre al final. */
+
+    public String encodeOrigin() {
+        return origin == null ? "" : origin.account + "\t" + origin.chat + "\t" + origin.topic + "\t" + origin.message + "\t" + origin.date + "\t" + origin.name;
+    }
+
+    public void decodeOrigin(String value) {
+        setOrigin(null);
+        final String[] parts = value == null ? new String[0] : value.split("\t", 6);
+        if (parts.length < 6) {
+            return;
+        }
+        try {
+            setOrigin(Origin.of(Long.parseLong(parts[0]), Long.parseLong(parts[1]), Long.parseLong(parts[2]), Integer.parseInt(parts[3]), Integer.parseInt(parts[4]), parts[5]));
+        } catch (NumberFormatException ignore) {
+            // dato dañado: se conserva el resto de la nota
         }
     }
 

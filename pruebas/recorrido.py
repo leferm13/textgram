@@ -20,7 +20,7 @@ APP = os.environ.get("APP", "mx.feraga.app")
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = sys.argv[1]
 os.makedirs(SALIDA, exist_ok=True)
-notas, numero, parte = [], 0, ""
+notas, numero, parte, cuadro = [], 0, "", 0
 
 
 class SeApago(Exception):
@@ -106,6 +106,7 @@ ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"
 NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Google Keep", "Import from Google Keep"), ("Elegir el archivo", "Choose the file", "Choose file"), ("Importar", "Import")
 AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
 CREAR_RESPALDO, RESTAURAR_RESPALDO, RESTAURAR = ("Crear respaldo", "Create backup"), ("Restaurar respaldo", "Restore backup"), ("Restaurar", "Restore")
+A_NOTAS, AL_CHAT = ("Guardar en Notas", "Save to Notes"), ("Abrir el mensaje en el chat", "Open the message in the chat")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -136,7 +137,7 @@ def centro(n):
 def toca(x, y=None, largo=False, pausa=1.3, **k):
     if not isinstance(x, (int, float)):
         x, y = centro(busca(x, **k))
-    sh(f"input swipe {round(x)} {round(y)} {round(x)} {round(y)} 900" if largo else f"input tap {round(x)} {round(y)}")
+    sh(f"input swipe {round(x)} {round(y)} {round(x)} {round(y)} 1500" if largo else f"input tap {round(x)} {round(y)}")
     time.sleep(pausa)
 
 
@@ -187,7 +188,7 @@ def reiniciar(historias=False, clase="", conservar=True):
     sh(f"am force-stop {APP}")
     if not conservar:
         sh(f"pm clear {APP}")
-        for p in ("POST_NOTIFICATIONS", "READ_CONTACTS", "WRITE_CONTACTS", "GET_ACCOUNTS", "READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE", "CALL_PHONE", "READ_CALL_LOG", "ACCESS_FINE_LOCATION"):
+        for p in ("POST_NOTIFICATIONS", "READ_CONTACTS", "WRITE_CONTACTS", "GET_ACCOUNTS", "READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE", "READ_PHONE_NUMBERS", "ACCESS_FINE_LOCATION"):
             sh(f"pm grant {APP} android.permission.{p}")
         en_espanol()
     sh(f"setprop debug.feraga.historias {'si' if historias else 'no'}")
@@ -397,11 +398,15 @@ CLAVE = "Luna-llena-27"
 
 
 def escribir(texto, campo=0):
-    """Cambia lo que haya en uno de los campos de la pantalla."""
-    toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
-    sh("input keyevent 123" + " 67" * 24)
-    sh(f"input text '{texto}'")
-    time.sleep(1)
+    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite."""
+    for _ in range(4):
+        toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
+        sh("input keyevent 123" + " 67" * 24)
+        for i in range(0, len(texto), 5):
+            sh(f"input text '{texto[i:i + 5]}'")
+        time.sleep(1)
+        if len([n for n in nodos() if n["clase"] == "EditText"][campo]["texto"]) == len(texto):
+            return
 
 
 def guardar_archivo():
@@ -438,6 +443,21 @@ def revisar_respaldo(ruta):
     with zipfile.ZipFile(io.BytesIO(modulo.abrir(datos, CLAVE))) as z:
         renglones = [json.loads(x) for x in z.read("notas.jsonl").decode().splitlines()]
         anotar(f"{parte}: el respaldo pesa {len(datos)} bytes, no se puede leer sin la contraseña y con ella trae {', '.join(z.namelist())}: " + ", ".join(repr(x["title"]) for x in renglones[1:]))
+
+
+def con_permisos_de_raiz():
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+
+
+def recibidos(**archivos):
+    """Los archivos que «llegaron» al chat de Luis. El contrato y la foto van siempre."""
+    carpeta = f"/data/data/{APP}/files/recibidos"
+    sh(f"mkdir -p {carpeta}")
+    for nombre, origen in {"Contrato firmado.pdf": pdf_de_prueba(), "fachada.jpg": os.path.join(AQUI, "foto.jpg"), **archivos}.items():
+        adb("push", origen, f"{carpeta}/{nombre}")
+    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
 
 
 def restaurar(clave=CLAVE):
@@ -487,14 +507,8 @@ def parte_respaldo():
     paso("nota-con-su-pdf", lambda: toca("Recibo de la luz", pausa=2))
 
     # los mismos archivos, recibidos en un chat
-    adb("root")
-    time.sleep(3)
-    adb("wait-for-device")
-    carpeta = f"/data/data/{APP}/files/recibidos"
-    sh(f"mkdir -p {carpeta}")
-    adb("push", propio, f"{carpeta}/Notas.feraga")
-    adb("push", viejo, f"{carpeta}/Notas viejas.zip")
-    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
+    con_permisos_de_raiz()
+    recibidos(**{"Notas.feraga": propio, "Notas viejas.zip": viejo})
     reiniciar()
     paso("en-un-chat", lambda: toca(*fila(2), pausa=3))
     paso("chat-pide-la-clave", lambda: toca_archivo("Notas.feraga", 1), lambda: busca(ABRIR, exacto=True))
@@ -509,6 +523,167 @@ def parte_respaldo():
 
     paso("a-guardados", lambda: toca(MAS, exacto=True), lambda: toca(CREAR_RESPALDO, exacto=True, pausa=2.5), lambda: toca(EN_GUARDADOS, exacto=True, pausa=2.5), lambda: escribir(CLAVE), lambda: escribir(CLAVE, 1), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=3))
     paso("en-guardados", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: toca(*fila(2), pausa=3), lambda: busca(".feraga"))
+
+
+def base_de_notas(orden):
+    """Lo que la app guardó de verdad, directo de su base de datos."""
+    return sh(f'sqlite3 /data/data/{APP}/databases/textgram_notas.db "{orden}"').strip()
+
+
+def notas_de_antes():
+    """La base de datos como la dejaba la versión que no guardaba de qué mensaje salió cada nota."""
+    import sqlite3
+    ruta = "/tmp/textgram_notas.db"
+    if os.path.exists(ruta):
+        os.remove(ruta)
+    c = sqlite3.connect(ruta)
+    c.execute("CREATE TABLE notes(id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, scans TEXT NOT NULL DEFAULT '', pinned INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)")
+    c.execute("INSERT INTO notes VALUES(1766600000000, 'Nota de la versión anterior', 'Tiene que seguir aquí', '', 1, 1766600000000, 1766600000000)")
+    c.execute("PRAGMA user_version = 1")
+    c.commit()
+    c.close()
+    sh(f"am force-stop {APP}; mkdir -p /data/data/{APP}/databases; rm -f /data/data/{APP}/databases/textgram_notas.db*")
+    adb("push", ruta, f"/data/data/{APP}/databases/textgram_notas.db")
+    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) /data/data/{APP}/databases; restorecon -R /data/data/{APP}/databases")
+
+
+def pdf_de_prueba():
+    objetos = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Count 1/Kids[3 0 R]>>", b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]/Contents 4 0 R/Resources<</Font<</F <</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>>>", b"<</Length 47>>\nstream\nBT /F 18 Tf 40 100 Td (Contrato firmado) Tj ET\nendstream"]
+    datos, lugares = b"%PDF-1.4\n", []
+    for n, o in enumerate(objetos, 1):
+        lugares.append(len(datos))
+        datos += b"%d 0 obj\n%s\nendobj\n" % (n, o)
+    fin = len(datos)
+    datos += b"xref\n0 5\n0000000000 65535 f \n" + b"".join(b"%010d 00000 n \n" % x for x in lugares) + b"trailer\n<</Size 5/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n" % fin
+    with open("/tmp/contrato.pdf", "wb") as f:
+        f.write(datos)
+    return "/tmp/contrato.pdf"
+
+
+def mensaje(texto, mio=False, **k):
+    """Toca un mensaje del chat del lado de quien lo escribió, donde no hay enlaces."""
+    toca(ANCHO * (0.8 if mio else 0.2), centro(busca(texto, abajo=True))[1], **k)
+
+
+def campo(i):
+    """Lo escrito en el título (0) o en el texto (1) de la nota abierta."""
+    campos = [n for n in nodos() if n["clase"] == "EditText"]
+    return campos[i]["texto"] if i < len(campos) else "(no hay una nota abierta)"
+
+
+def abrir_chat(i):
+    global cuadro
+    toca(*fila(i), pausa=3)
+    cuadro = busca(None, clase="EditText")["caja"][1]
+
+
+def a_notas(nombre):
+    """Toca «Guardar en Notas» y abre la nota desde el aviso que sale.
+
+    El aviso se va en cinco segundos, y a veces la lista de lo que hay en la pantalla tarda más en llegar: «Abrir» se toca por
+    su lugar, arriba del cuadro para escribir."""
+    toca(A_NOTAS, pausa=1.5)
+    captura(f"{nombre}-guardado")
+    toca(ANCHO * 0.875, cuadro - dp(36), pausa=2.5)
+    busca(AL_CHAT)
+
+
+def comprobar(que, bien, detalle=""):
+    anotar(f"{parte}: {que}" if bien else f"FALTÓ {parte}: {que}. {detalle}")
+
+
+def parte_mensajes():
+    """De un mensaje a una nota, y de la nota al mensaje."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    notas_de_antes()
+    recibidos()
+    reiniciar()
+    paso("nota-de-antes", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2), lambda: busca("Nota de la versión anterior"))
+    toca(CHATS, exacto=True, abajo=True, pausa=2)
+
+    # uno solo, desde su menú
+    paso("chat", lambda: abrir_chat(4))
+    paso("menu-del-mensaje", lambda: mensaje("Gracias, me sirvió", pausa=2), lambda: busca(A_NOTAS))
+    paso("nota-del-mensaje", lambda: a_notas("mensaje"))
+    comprobar("la nota lleva el texto del mensaje", campo(1) == "Gracias, me sirvió mucho 😊", repr(campo(1)))
+    paso("de-vuelta-al-mensaje", lambda: toca(AL_CHAT, pausa=3), lambda: busca("Gracias, me sirvió mucho"), lambda: busca(None, clase="EditText"))
+    atras(2)
+    paso("otra-vez-la-nota", lambda: busca(AL_CHAT))
+
+    # varios de un grupo, marcándolos
+    reiniciar()
+    paso("grupo", lambda: abrir_chat(5))
+    paso("marcados", lambda: mensaje("¿Quién visita", largo=True, pausa=1.5), lambda: mensaje("Yo voy el martes", mio=True), lambda: mensaje("Va. Le mando"), lambda: mensaje("La dirección está"), lambda: busca(A_NOTAS))
+    paso("nota-del-grupo", lambda: a_notas("grupo"))
+    comprobar("el título es el grupo", campo(0) == "Ventas Bajío", repr(campo(0)))
+    texto = campo(1)
+    comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Diego Luna: ¿Quién visita al cliente de León? Persona De Prueba: Yo voy el martes Luis Herrera: Va. Le mando la cotización hoy Valeria Peña: La dirección está aquí (https://maps.example/leon)", repr(texto))
+    paso("de-vuelta-al-grupo", lambda: toca(AL_CHAT, pausa=1.5), lambda: busca("Yo voy el martes"), lambda: busca(None, clase="EditText"))
+
+    # un PDF y una foto que ya se descargaron
+    reiniciar()
+    paso("archivos", lambda: abrir_chat(2))
+    paso("archivos-marcados", lambda: mensaje("Contrato firmado.pdf", largo=True, pausa=1.5), lambda: mensaje(("Foto\n", "Photo\n")), lambda: busca(A_NOTAS))
+    paso("nota-con-archivos", lambda: a_notas("archivos"), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
+    comprobar("el texto es el que acompañaba al contrato", campo(1) == "Aquí va el contrato", repr(campo(1)))
+
+    reiniciar()
+    paso("lista-de-notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
+    guardadas = base_de_notas("SELECT title, replace(scans, char(9), ' '), replace(origin, char(9), '|') FROM notes ORDER BY id")
+    anotar(f"{parte}: en la base de datos quedó:\n    " + guardadas.replace("\n", "\n    "))
+    comprobar("la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron", [x for x in ("9000|9003|0|", "9000|-8002|0|40|", "9000|9002|0|56|") if x not in guardadas] == [] and "Nota de la versión anterior" in guardadas, guardadas)
+    pdf = sh(f"ls -la '/sdcard/Android/data/{APP}/files/escaneos/'")
+    anotar(f"{parte}: archivos de las notas:\n    " + pdf.strip().replace("\n", "\n    "))
+    toca(CHATS, exacto=True, abajo=True, pausa=2)
+
+    # uno protegido: la captura sale negra, porque Telegram tampoco deja capturar esos chats
+    paso("mensaje-protegido", lambda: abrir_chat(6), lambda: mensaje("Sale, lo reviso", mio=True, pausa=2), lambda: busca(("Eliminar", "Delete")))
+    try:
+        busca(A_NOTAS, espera=1)
+        anotar(f"FALTÓ {parte}: un mensaje protegido se puede guardar")
+    except LookupError:
+        anotar(f"{parte}: un mensaje protegido no se puede guardar")
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("lista-oscura", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
+    paso("nota-oscura", lambda: toca("Ventas Bajío", abajo=True, pausa=2), lambda: busca(AL_CHAT))
+    sh("cmd uimode night no")
+
+
+def avisos_a_la_vista():
+    """Los avisos de la app que hay en el teléfono, con su canal, qué tan notorios son y cómo avisan."""
+    r = []
+    for bloque in sh("dumpsys notification --noredact", limite=60).split("NotificationRecord(")[1:]:
+        if f"pkg={APP}" in bloque[:300]:
+            titulo = re.search(r"android\.title=\w+ \((.*?)\)", bloque)
+            r.append(f"«{titulo[1] if titulo else '?'}» " + " ".join(re.findall(r"(?:importance=\d|channel=\S+|flags=\S+|groupKey=\S+|mGroupAlertBehavior=\S+|groupAlertBehavior=\S+)", bloque[:1500])[:7]))
+    return r
+
+
+def parte_avisos():
+    """Mensajes que llegan con la app cerrada a la vista. La segunda vez, como si el teléfono tuviera ColorOS 17."""
+    for modo in ("normal", "coloros"):
+        sh(f"setprop debug.feraga.coloros {'si' if modo == 'coloros' else 'no'}")
+        sh("cmd notification set_dnd off")
+        reiniciar(conservar=False)
+        reiniciar()
+        sh("input keyevent 3")
+        time.sleep(3)
+        for i, (chat, texto) in enumerate(((9001, "Primer mensaje"), (9003, "Segundo, de otro chat"), (-8001, "Tercero, de un grupo"), (9001, "Cuarto, otra vez del primero")), 1):
+            sh(f"am broadcast -n {APP}/mx.textgram.pruebas.MensajeNuevo --el chat {chat} --es texto '{texto}'")
+            time.sleep(1.8)
+            captura(f"{modo}-{i}")
+            time.sleep(7)  # que se esconda antes del siguiente
+        for a in avisos_a_la_vista():
+            anotar(f"{parte} {modo}: {a}")
+        sh("cmd statusbar expand-notifications")
+        time.sleep(2)
+        captura(f"{modo}-cortina")
+        sh("cmd statusbar collapse")
+        time.sleep(1)
+    sh("setprop debug.feraga.coloros no")
 
 
 def abrir_iconos():
@@ -563,7 +738,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():

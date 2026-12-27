@@ -1,18 +1,16 @@
-name: "[temporal] Pasar las notas de la app anterior"
+name: "[temporal] La app definitiva al lado de la anterior"
 on:
   push:
     branches: [pruebas-doble]
 permissions:
   contents: write
-  actions: read
 concurrency:
   group: doble
   cancel-in-progress: true
 jobs:
   telefono:
-    if: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -23,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          gh run download 52050668874 -n apk-de-prueba -D /tmp/vieja && mv /tmp/vieja/prueba.apk vieja.apk
-          gh run download 52066192672 -n apk-de-prueba -D /tmp/nueva && mv /tmp/nueva/prueba.apk nueva.apk
+          gh release download v13.4.6-7 -p '*.apk' -O anterior.apk
+          gh release download v13.4.6-8 -p '*.apk' -O nueva.apk
           sha256sum *.apk
       - name: Encender
         run: |
@@ -38,65 +36,32 @@ jobs:
           echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           bash pruebas/telefono.sh -change-locale es-MX
-          for i in 1 2 3 4 5 6; do "$ANDROID_HOME/platform-tools/adb" install -g vieja.apk && break; sleep 20; done
-      - name: Pasar las notas
-        run: python3 pruebas/migrar.py
+          sleep 30
+      - name: Instalar una al lado de la otra y abrir
+        run: |
+          mkdir -p capturas
+          N=capturas/notas.txt
+          foto() { adb exec-out screencap -p > "capturas/$1.png"; }
+          abrir() { adb shell monkey -p "$1" -c android.intent.category.LAUNCHER 1 > /dev/null; sleep 20; }
+          sha256sum *.apk | tee "$N"
+          for i in 1 2 3 4; do adb install -g anterior.apk && break; sleep 20; done 2>&1 | tail -n 1 | tee -a "$N"
+          adb install -g nueva.apk 2>&1 | tail -n 1 | tee -a "$N"
+          adb shell pm list packages | grep ':mx' | tee -a "$N"
+          abrir mx.feraga.app; foto 1-nueva; adb shell pidof mx.feraga.app | tee -a "$N"
+          adb shell cmd uimode night yes; sleep 5; foto 2-nueva-oscuro
+          adb shell input keyevent 3; sleep 2; adb shell input swipe 540 1900 540 500 250; sleep 4; foto 3-apps-oscuro
+          adb shell cmd uimode night no; sleep 6; foto 4-apps-claro
+          adb shell input keyevent 3; sleep 1; abrir mx.textgram.messenger; foto 5-anterior; adb shell pidof mx.textgram.messenger | tee -a "$N"
+          for p in mx.feraga.app mx.textgram.messenger; do adb shell dumpsys package $p | grep -E 'versionCode|versionName' | tee -a "$N"; done
+          adb logcat -d -b crash > capturas/cierres.txt
+          ! grep -q -E 'mx.feraga|mx.textgram' capturas/cierres.txt
       - name: Dejar las capturas en esta rama
         if: ${{ !cancelled() }}
         run: |
           pip install -q --break-system-packages pillow
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/paso-${{ matrix.android }}"
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/definitiva-${{ matrix.android }}"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "Capturas del paso de notas en Android ${{ matrix.android }}"
-          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done
-
-  viejos:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        android: [23, 24]
-    env:
-      ANDROID_AVD_HOME: /home/runner/.android/avd
-    steps:
-      - uses: actions/checkout@v7
-      - name: Encender
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          imagen="system-images;android-${{ matrix.android }};google_apis;x86_64"
-          h="$ANDROID_HOME/cmdline-tools/latest/bin"
-          yes 2> /dev/null | "$h/sdkmanager" --licenses > /dev/null || true
-          "$h/sdkmanager" emulator platform-tools "$imagen" > /dev/null
-          mkdir -p "$ANDROID_AVD_HOME"
-          echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 2048 -cores 2 -accel on > emulador.txt 2>&1 &
-          for i in $(seq 1 60); do sleep 5; e="$(timeout 10 "$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed 2>&1 | tr -d '\r')"; echo "$i $e $("$ANDROID_HOME/platform-tools/adb" devices | tail -n +2 | tr '\n' ' ')" >> arranque.txt; [ "$e" = 1 ] && break; done
-          tail -n 3 arranque.txt; [ "$e" = 1 ]
-      - name: Probar el cifrado
-        run: |
-          mkdir -p clases salida
-          javac --release 8 -d clases pruebas/viejos/mx/textgram/notes/*.java
-          "$(ls -d "$ANDROID_HOME"/build-tools/*/ | tail -1)d8" --min-api 23 --output salida $(find clases -name '*.class')
-          adb push salida/classes.dex /data/local/tmp/t.dex
-          adb shell "CLASSPATH=/data/local/tmp/t.dex app_process /data/local/tmp mx.textgram.notes.PruebaAndroid /data/local/tmp/r.feraga ${{ matrix.android }}" | tee salida/notas.txt
-          adb pull /data/local/tmp/r.feraga salida/ && adb pull /data/local/tmp/r.feraga.claro salida/
-          python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography
-          python3 - <<'P' | tee -a salida/notas.txt
-          import sys; sys.path.insert(0, "herramientas")
-          import abrir_respaldo as a
-          print("abierto en la computadora igual:", a.abrir(open("salida/r.feraga", "rb").read(), "Contraseña ñandú 1") == open("salida/r.feraga.claro", "rb").read())
-          P
-      - name: Dejar el resultado en esta rama
-        if: ${{ !cancelled() }}
-        run: |
-          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          mkdir -p "/tmp/rama/capturas/cifrado-${{ matrix.android }}"; cp salida/notas.txt "/tmp/rama/capturas/cifrado-${{ matrix.android }}/" || (tail -n 60 emulador.txt; tail -n 5 arranque.txt) > "/tmp/rama/capturas/cifrado-${{ matrix.android }}/no-encendio.txt"
-          cd /tmp/rama
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "Cifrado en Android ${{ matrix.android }}"
+          git add -A capturas; git commit -q -m "La app definitiva en Android ${{ matrix.android }}"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

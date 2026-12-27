@@ -1,0 +1,9 @@
+anterior: Success
+versión 74219, instalada 2026-12-27 16:38:53
+nueva encima: Success
+versión 74219, instalada 2026-12-27 16:38:53
+intento 1: Firebase dio el permiso (142 letras)
+registro en Firebase: []
+cerrada: sí
+aviso de mentira: Broadcast completed: result=403 → la app despertó
+cierres: sí

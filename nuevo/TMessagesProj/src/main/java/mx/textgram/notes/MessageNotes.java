@@ -27,6 +27,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.Forum.ForumUtilities;
 
@@ -138,8 +139,8 @@ public final class MessageNotes {
                     return;
                 }
                 NotesStore.getInstance().save(note, true);
-                if (BulletinFactory.canShowBulletin(fragment)) {
-                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.saved_messages, getString(R.string.TextGramNoteSaved), getString(R.string.TextGramNoteOpen), () -> fragment.presentFragment(new NoteEditActivity(note))).show();
+                if (BulletinFactory.canShowBulletin(fragment)) { // cinco segundos: lo de siempre no alcanza para leerlo y tocar «Abrir»
+                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.saved_messages, getString(R.string.TextGramNoteSaved), getString(R.string.TextGramNoteOpen), Bulletin.DURATION_PROLONG, () -> fragment.presentFragment(new NoteEditActivity(note))).show();
                 }
             });
         });

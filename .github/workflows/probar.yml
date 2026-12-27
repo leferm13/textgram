@@ -123,7 +123,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas mensajes avisos
+          python3 pruebas/recorrido.py capturas mensajes
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

@@ -560,7 +560,19 @@ def mensaje(desde_abajo, mio=False, **k):
 
 
 def campo(i):
-    return [n for n in nodos() if n["clase"] == "EditText"][i]["texto"]
+    """Lo escrito en el título (0) o en el texto (1) de la nota abierta."""
+    campos = [n for n in nodos() if n["clase"] == "EditText"]
+    return campos[i]["texto"] if i < len(campos) else "(no hay una nota abierta)"
+
+
+def a_notas(nombre):
+    """Toca «Guardar en Notas» y, antes de que se esconda el aviso, lo captura y abre desde ahí la nota."""
+    toca(A_NOTAS, pausa=0.4)
+    try:
+        boton = centro(busca(ABRIR, exacto=True, espera=2))
+    finally:
+        captura(f"{nombre}-guardado")
+    toca(*boton, pausa=2.5)
 
 
 def comprobar(que, bien, detalle=""):
@@ -584,34 +596,28 @@ def parte_mensajes():
     # uno solo, desde su menú
     paso("chat", lambda: toca(*fila(4), pausa=3))
     paso("menu-del-mensaje", lambda: mensaje(26, pausa=2), lambda: busca(A_NOTAS))
-    paso("guardado", lambda: toca(A_NOTAS, pausa=1), lambda: busca(ABRIR, exacto=True))
-    paso("nota-del-mensaje", lambda: toca(ABRIR, exacto=True, pausa=2.5))
+    paso("nota-del-mensaje", lambda: a_notas("mensaje"))
     comprobar("la nota lleva el texto del mensaje", campo(1) == "Gracias, me sirvió mucho 😊", repr(campo(1)))
     paso("de-vuelta-al-mensaje", lambda: toca("Sofía Ruiz", abajo=True, pausa=3), lambda: busca(None, clase="EditText"))
     atras(2)
-    paso("otra-vez-la-nota")
-    atras(2)
-    atras(2)
+    paso("otra-vez-la-nota", lambda: busca("Gracias, me sirvió mucho"))
 
     # varios de un grupo, marcándolos
+    reiniciar()
     paso("grupo", lambda: toca(*fila(5), pausa=3))
     paso("marcados", lambda: mensaje(270, largo=True, pausa=1.5), lambda: mensaje(200, mio=True), lambda: mensaje(140), lambda: mensaje(85), lambda: busca(A_NOTAS))
-    paso("grupo-guardado", lambda: toca(A_NOTAS, pausa=1), lambda: busca(ABRIR, exacto=True))
-    paso("nota-del-grupo", lambda: toca(ABRIR, exacto=True, pausa=2.5))
+    paso("nota-del-grupo", lambda: a_notas("grupo"))
     comprobar("el título es el grupo", campo(0) == "Ventas Bajío", repr(campo(0)))
     texto = campo(1)
     comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Diego Luna: ¿Quién visita al cliente de León? Persona De Prueba: Yo voy el martes Luis Herrera: Va. Le mando la cotización hoy Valeria Peña: La dirección está aquí (https://maps.example/leon)", repr(texto))
-    atras(2)
-    atras(2)
 
     # un PDF y una foto
+    reiniciar()
     paso("archivos", lambda: toca(*fila(2), pausa=4))
     paso("archivos-marcados", lambda: mensaje(500, largo=True, pausa=1.5), lambda: mensaje(330), lambda: busca(A_NOTAS))
-    paso("archivos-guardados", lambda: toca(A_NOTAS, pausa=1.5), lambda: busca(ABRIR, exacto=True))
-    paso("nota-con-archivos", lambda: toca(ABRIR, exacto=True, pausa=2.5), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
-    atras(2)
-    atras(2)
+    paso("nota-con-archivos", lambda: a_notas("archivos"), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
 
+    reiniciar()
     paso("lista-de-notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
     guardadas = base_de_notas("SELECT title, replace(scans, char(9), ' '), replace(origin, char(9), '|') FROM notes ORDER BY id")
     anotar(f"{parte}: en la base de datos quedó:\n    " + guardadas.replace("\n", "\n    "))

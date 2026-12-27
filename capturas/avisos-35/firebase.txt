@@ -1,8 +1,0 @@
-I/TRuntime.CctTransportBackend( 5920): Making request to: https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3
-I/ActivityManager( 2440): Broadcasting: Intent { act=com.google.android.c2dm.intent.RECEIVE flg=0x10400020 cmp=mx.feraga.app/com.google.firebase.iid.(…) (has extras) }
-I/ActivityManager( 2440): Enqueued broadcast Intent { act=com.google.android.c2dm.intent.RECEIVE flg=0x10400020 cmp=mx.feraga.app/com.google.firebase.iid.(…) (has extras) }: 0
-I/ActivityManager( 2440): Start proc 6105:mx.feraga.app/u0a209 for broadcast {mx.feraga.app/com.google.firebase.iid.(…)}
-I/FirebaseApp( 6105): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
-I/FirebaseInitProvider( 6105): FirebaseApp initialization successful
-W/ActivityManager( 2440): Background start not allowed: service Intent { act=com.google.firebase.MESSAGING_EVENT pkg=mx.feraga.app cmp=mx.feraga.app/org.telegram.messenger.GcmPushListenerService (has extras) } to mx.feraga.app/org.telegram.messenger.GcmPushListenerService from pid=6105 uid=10209 pkg=mx.feraga.app startFg?=false
-E/FirebaseMessaging( 6105): Failed to start service while in background: android.app.(…) Not allowed to start service Intent { act=com.google.firebase.MESSAGING_EVENT pkg=mx.feraga.app cmp=mx.feraga.app/org.telegram.messenger.GcmPushListenerService (has extras) }: app is in background uid UidRecord{145612a u0a209 RCVR bg:+183ms idle (…) procs:0 seq(11181,11181)} caps=-------

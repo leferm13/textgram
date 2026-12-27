@@ -1,6 +1,13 @@
 Android 30, 1080x2400, 420 ppp
-FALTÓ mensajes menu-del-mensaje: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
-FALTÓ mensajes guardado: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
-FALTÓ mensajes nota-del-mensaje: LookupError: no encontré «('Abrir', 'Open')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ mensajes guardado: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 19:14 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
+FALTÓ mensajes nota-del-mensaje: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 19:14 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
 FALTÓ mensajes: IndexError: list index out of range
---- avisos: 126 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_5564881795281028591 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_5146493424415169505 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 131 s

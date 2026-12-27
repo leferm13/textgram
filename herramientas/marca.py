@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cambia el nombre, los identificadores y las claves de la app oficial por los de Ferraga.
+"""Cambia el nombre, los identificadores y las claves de la app oficial por los de FERAGA.
 
     python3 herramientas/marca.py <carpeta con el código de Telegram>
 
@@ -10,21 +10,21 @@ import os
 import re
 import sys
 
-APP_ID = "mx.textgram.messenger"
+APP_ID = "mx.feraga.app"
 BASE = "Telegram"
-NOMBRE = "Ferraga"
+NOMBRE = "FERAGA"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 # Textos que se reescriben completos. En los idiomas que no están aquí se quita el original y queda el inglés.
 PROPIOS = {
-    "Page1Title": {"en": "Ferraga", "es": "Ferraga"},
+    "Page1Title": {"en": "FERAGA", "es": "FERAGA"},
     "Page1Message": {
         "en": "An **unofficial** app for the **Telegram** network,\\nwith notes and a document scanner.",
         "es": "App **no oficial** para la red de **Telegram**,\\ncon notas y escáner de documentos.",
     },
     "TelegramVersion": {
-        "en": "Ferraga %1$s\\nUnofficial app based on Telegram",
-        "es": "Ferraga %1$s\\nApp no oficial basada en Telegram",
+        "en": "FERAGA %1$s\\nUnofficial app based on Telegram",
+        "es": "FERAGA %1$s\\nApp no oficial basada en Telegram",
     },
 }
 
@@ -118,7 +118,7 @@ def textos(c):
 
 
 def identificadores(c):
-    """Sin esto Ferraga no podría instalarse junto al Telegram oficial, o se mezclarían sus cuentas y contactos."""
+    """Sin esto FERAGA no podría instalarse junto al Telegram oficial, o se mezclarían sus cuentas y contactos."""
     java = "TMessagesProj/src/main/java/org/telegram"
     xml = "TMessagesProj/src/main/res/xml"
     viejo, tipo = "org.telegram.messenger", "vnd.android.cursor.item/vnd."
@@ -184,8 +184,8 @@ def main():
     colores(c)
     imagenes(c)
     if c.fallas:
-        sys.exit("No pude aplicar la marca Ferraga:\n  - " + "\n  - ".join(c.fallas))
-    print("Marca Ferraga aplicada")
+        sys.exit("No pude aplicar la marca FERAGA:\n  - " + "\n  - ".join(c.fallas))
+    print("Marca FERAGA aplicada")
 
 
 if __name__ == "__main__":

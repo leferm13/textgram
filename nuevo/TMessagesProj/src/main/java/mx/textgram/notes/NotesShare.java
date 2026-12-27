@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 /** Lo que otra app comparte con las notas: por ejemplo, una nota de Google Keep o el texto de una página. */
 public final class NotesShare {
 
-    /** El nombre en el manifiesto de la entrada «Ferraga Notas» del menú de compartir. */
+    /** El nombre en el manifiesto de la entrada «FERAGA Notas» del menú de compartir. */
     private static final String ENTRY = "mx.textgram.SaveToNotes";
 
     private NotesShare() {

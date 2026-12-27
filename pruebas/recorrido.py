@@ -16,7 +16,7 @@ import time
 import xml.etree.ElementTree as ET
 import zipfile
 
-APP = "mx.textgram.messenger"
+APP = os.environ.get("APP", "mx.feraga.app")
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = sys.argv[1]
 os.makedirs(SALIDA, exist_ok=True)
@@ -105,6 +105,8 @@ def nodos():
 ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"), ("Más opciones", "More options"), ("Chats",)
 NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Google Keep", "Import from Google Keep"), ("Elegir el archivo", "Choose the file", "Choose file"), ("Importar", "Import")
 AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
+CREAR_RESPALDO, RESTAURAR_RESPALDO, RESTAURAR = ("Crear respaldo", "Create backup"), ("Restaurar respaldo", "Restore backup"), ("Restaurar", "Restore")
+EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
 def busca(que, clase=None, exacto=False, abajo=False, espera=6):
@@ -188,8 +190,8 @@ def reiniciar(historias=False, clase="", conservar=True):
         for p in ("POST_NOTIFICATIONS", "READ_CONTACTS", "WRITE_CONTACTS", "GET_ACCOUNTS", "READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE", "CALL_PHONE", "READ_CALL_LOG", "ACCESS_FINE_LOCATION"):
             sh(f"pm grant {APP} android.permission.{p}")
         en_espanol()
-    sh(f"setprop debug.ferraga.historias {'si' if historias else 'no'}")
-    sh(f"setprop debug.ferraga.clase {clase or 'normal'}")
+    sh(f"setprop debug.feraga.historias {'si' if historias else 'no'}")
+    sh(f"setprop debug.feraga.clase {clase or 'normal'}")
     abrir(9)
 
 
@@ -228,7 +230,7 @@ def cajon(nombre):
             break
     captura(nombre)
     try:
-        n = busca("Ferraga", exacto=True, espera=8)
+        n = busca("FERAGA", exacto=True, espera=8)
         anotar(f"{nombre}: ícono en {n['caja']}")
     except LookupError as e:
         anotar(f"FALTÓ {nombre}: {e}")
@@ -339,16 +341,17 @@ def zip_keep():
     sh("content call --method scan_volume --uri content://media --arg external_primary")
 
 
-def elegir_archivo():
+def en_el_selector():
+    return any("documentsui" in (n["app"] or "") for n in nodos())
+
+
+def elegir_archivo(nombre="keep-de-prueba"):
     """En el selector de archivos de Android."""
     time.sleep(3)
     captura("selector-del-sistema")
 
     def renglon():
-        return next((centro(n)[1] for n in nodos() if n["texto"].startswith("keep-de-prueba")), None)
-
-    def sigue_abierto():
-        return any("documentsui" in (n["app"] or "") for n in nodos())
+        return next((centro(n)[1] for n in nodos() if n["texto"].startswith(nombre)), None)
     for raiz in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads")):
         if raiz:
             toca(raiz, espera=3, pausa=2, abajo=True)
@@ -356,7 +359,7 @@ def elegir_archivo():
         if y is None:
             continue
         toca(ANCHO * 0.45, y, pausa=3)
-        if not sigue_abierto():
+        if not en_el_selector():
             return
         for _ in range(12):  # hasta Android 11 el selector no hace caso a los toques simulados, pero sí al teclado
             sh("input keyevent 20")
@@ -364,12 +367,12 @@ def elegir_archivo():
                 sh("input keyevent 66")
                 time.sleep(3)
                 break
-        if not sigue_abierto():
+        if not en_el_selector():
             return
     raise LookupError("no se pudo elegir el archivo")
 
 
-def parte_notas():
+def importar_de_keep():
     zip_keep()
     reiniciar()
     paso("notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
@@ -377,12 +380,126 @@ def parte_notas():
     paso("keep-pasos", lambda: toca(IMPORTAR_KEEP))
     paso("keep-archivo", lambda: toca(ELEGIR, pausa=1), elegir_archivo)
     paso("keep-listas", lambda: toca(IMPORTAR, exacto=True, abajo=True, pausa=3))
+
+
+def parte_notas():
+    importar_de_keep()
     paso("nota-abierta", lambda: toca("Recibo de la luz", pausa=2))
     paso("nota-menu", lambda: toca(MAS, exacto=True))
     paso("sin-keep", lambda: toca(("Enviar a Google Keep", "Send to Google Keep"), pausa=2))
     atras()
     atras()
     paso("nota-compartida", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Desde otra app' --es android.intent.extra.TEXT 'Texto que llega' -n {APP}/mx.textgram.SaveToNotes"), lambda: time.sleep(3), lambda: busca("Desde otra app"))
+
+
+CLAVE = "Luna-llena-27"
+
+
+def escribir(texto, campo=0):
+    """Cambia lo que haya en uno de los campos de la pantalla."""
+    toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
+    sh("input keyevent 123" + " 67" * 24)
+    sh(f"input text '{texto}'")
+    time.sleep(1)
+
+
+def guardar_archivo():
+    """En el selector de Android, donde lo proponga. Devuelve dónde quedó."""
+    time.sleep(3)
+    captura("selector-para-guardar")
+    toca(("GUARDAR", "Guardar", "SAVE", "Save"), exacto=True, abajo=True, pausa=3)
+    if en_el_selector():
+        raise LookupError("no se pudo guardar el archivo")
+
+
+def en_descargas(origen, nombre):
+    """Deja en Descargas una copia, con otro nombre, para encontrarla en el selector."""
+    adb("push", origen, f"/sdcard/Download/{nombre}")
+    sh("content call --method scan_volume --uri content://media --arg external_primary")
+
+
+def revisar_respaldo(ruta):
+    """Abre con herramientas/abrir_respaldo.py el archivo que hizo la app: son dos programas distintos y deben coincidir."""
+    import importlib.util
+    origen = importlib.util.spec_from_file_location("abrir_respaldo", os.path.join(AQUI, "..", "herramientas", "abrir_respaldo.py"))
+    modulo = importlib.util.module_from_spec(origen)
+    origen.loader.exec_module(modulo)
+    with open(ruta, "rb") as f:
+        datos = f.read()
+    for legible in (b"PK\x03\x04", b"notas.jsonl", "Lista del súper".encode(), b"%PDF"):
+        if legible in datos:
+            anotar(f"FALTÓ {parte}: en el respaldo se puede leer {legible}")
+    try:
+        modulo.abrir(datos, "otra contraseña")
+        anotar(f"FALTÓ {parte}: el respaldo se abre con otra contraseña")
+    except modulo.NoSeAbre:
+        pass
+    with zipfile.ZipFile(io.BytesIO(modulo.abrir(datos, CLAVE))) as z:
+        renglones = [json.loads(x) for x in z.read("notas.jsonl").decode().splitlines()]
+        anotar(f"{parte}: el respaldo pesa {len(datos)} bytes, no se puede leer sin la contraseña y con ella trae {', '.join(z.namelist())}: " + ", ".join(repr(x["title"]) for x in renglones[1:]))
+
+
+def restaurar(clave=CLAVE):
+    """Desde el cuadro de la contraseña hasta que las notas quedan en la lista."""
+    paso("clave-equivocada", lambda: escribir("no-es-esta"), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=4))
+    paso("confirmar", lambda: escribir(clave), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=5), lambda: busca(RESTAURAR, exacto=True))
+
+
+def respaldo_anterior(ruta):
+    """Uno sin contraseña, como los que hacían las primeras versiones."""
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr("Notas.txt", "Nota de antes")
+        z.writestr("notas.jsonl", json.dumps({"format": "notes-backup", "version": 1, "created": 1766700000000, "notes": 1}) + "\n" + json.dumps({"id": 1766600000000, "title": "Nota de la app anterior", "body": "Llegó en un .zip sin contraseña", "pinned": False, "created": 1766600000000, "updated": 1766600000000, "scans": []}) + "\n")
+
+
+def parte_respaldo():
+    sh("rm -f /sdcard/Download/*.feraga /sdcard/Documents/*.feraga")
+    reiniciar(conservar=False)
+    importar_de_keep()
+    paso("respaldo-menu", lambda: toca(MAS, exacto=True), lambda: toca(CREAR_RESPALDO, exacto=True, pausa=2.5))
+    paso("respaldo-clave", lambda: toca(EN_EL_TELEFONO, exacto=True, pausa=2.5))
+    paso("respaldo-corta", lambda: escribir("corta"), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True))
+    paso("respaldo-distinta", lambda: escribir(CLAVE), lambda: escribir("Luna-llena-28", 1), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True))
+    paso("respaldo-a-la-vista", lambda: toca(("Mostrar contraseña", "Show password")), lambda: escribir(CLAVE, 1))
+    paso("respaldo-guardado", lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=1), guardar_archivo)
+    hecho = sh("find /sdcard/Download /sdcard/Documents -name '*.feraga'").strip().split("\n")[0]
+    anotar(f"{parte}: quedó en {hecho or '?'}")
+    propio, viejo = f"{SALIDA}/respaldo.feraga", f"{SALIDA}/anterior.zip"
+    adb("pull", hecho, propio)
+    paso("respaldo-revisado", lambda: revisar_respaldo(propio))
+    respaldo_anterior(viejo)
+    en_descargas(propio, "mi respaldo.feraga")
+
+    reiniciar(conservar=False)  # como un teléfono nuevo
+    paso("sin-notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
+    paso("pide-la-clave", lambda: toca(MAS, exacto=True), lambda: toca(RESTAURAR_RESPALDO, exacto=True, pausa=1), lambda: elegir_archivo("mi respaldo"), lambda: time.sleep(2))
+    restaurar()
+    paso("restauradas", lambda: toca(RESTAURAR, exacto=True, abajo=True, pausa=3), lambda: busca("Lista del súper"), lambda: busca("Recibo de la luz"))
+    paso("nota-con-su-pdf", lambda: toca("Recibo de la luz", pausa=2))
+
+    # los mismos archivos, recibidos en un chat
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+    carpeta = f"/data/data/{APP}/files/recibidos"
+    sh(f"mkdir -p {carpeta}")
+    adb("push", propio, f"{carpeta}/Notas.feraga")
+    adb("push", viejo, f"{carpeta}/Notas viejas.zip")
+    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
+    reiniciar()
+    paso("en-un-chat", lambda: toca(*fila(0), pausa=3))
+    paso("chat-pide-la-clave", lambda: toca("Notas.feraga", pausa=3))
+    restaurar()
+    paso("ya-estaban", lambda: toca(RESTAURAR, exacto=True, abajo=True, pausa=1.5))
+    paso("chat-anterior", lambda: toca("Notas viejas.zip", pausa=3), lambda: busca(RESTAURAR, exacto=True))
+    paso("anterior-restaurada", lambda: toca(RESTAURAR, exacto=True, abajo=True, pausa=1.5))
+    atras(2)
+    paso("con-la-anterior", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2), lambda: busca("Nota de la app anterior"))
+    sobras = sh(f"ls /data/data/{APP}/cache | grep -i respaldo; ls /sdcard/Android/data/{APP}/cache | grep -i respaldo").strip()
+    anotar(f"FALTÓ {parte}: quedaron copias abiertas: {sobras}" if sobras else f"{parte}: no quedó ninguna copia abierta del respaldo")
+
+    paso("a-guardados", lambda: toca(MAS, exacto=True), lambda: toca(CREAR_RESPALDO, exacto=True, pausa=2.5), lambda: toca(EN_GUARDADOS, exacto=True, pausa=2.5), lambda: escribir(CLAVE), lambda: escribir(CLAVE, 1), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=3))
+    paso("en-guardados", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: toca(*fila(2), pausa=3), lambda: busca(".feraga"))
 
 
 def abrir_iconos():
@@ -399,7 +516,9 @@ def abrir_iconos():
 
 def elegir_icono(nombre, hacia):
     y = abrir_iconos()
-    for _ in range(2):
+    for _ in range(3):
+        if any(n["texto"] in nombre for n in nodos()):  # deslizar de más hacia la derecha regresa a la pantalla anterior
+            break
         arrastra(ANCHO * (0.8 if hacia > 0 else 0.25), y, ANCHO * (0.25 if hacia > 0 else 0.8), y, 350)
     toca(nombre, exacto=True, pausa=1.5)
 
@@ -435,7 +554,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():

@@ -8,11 +8,12 @@ En tu computadora, con un teléfono virtual abierto:
 
 ```bash
 TEXTGRAM_PRUEBAS=1 TEXTGRAM_ABIS=x86_64 bash compilar.sh
-adb install -g Ferraga-*.apk
+adb install -g FERAGA-*.apk
 python3 pruebas/recorrido.py capturas
 ```
 
 | | |
 |---|---|
 | `app/` y `gancho.patch` | la cuenta y los chats inventados; solo entran en la versión de prueba |
-| `recorrido.py` | los pasos que se recorren |
+| `recorrido.py` | los pasos que se recorren; con el nombre de una parte al final (`python3 pruebas/recorrido.py capturas notas`) solo hace esa |
+| `telefono.sh` | enciende el teléfono virtual en GitHub |

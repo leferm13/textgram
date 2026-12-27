@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila Ferraga en una computadora con Linux y deja el APK en esta carpeta.
+# Compila FERAGA en una computadora con Linux y deja el APK en esta carpeta.
 #
 #   bash compilar.sh
 #
@@ -72,10 +72,10 @@ else
   fi
 fi
 
-# ---------- 3. El código: Telegram con los cambios de Ferraga -----------
+# ---------- 3. El código: Telegram con los cambios de FERAGA -----------
 mkdir -p "$TRABAJO"
 : > "$REGISTRO"
-# si cambió algo de Ferraga desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
+# si cambió algo de FERAGA desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
 version_textgram="${TEXTGRAM_PRUEBAS:+prueba-}$(find preparar.sh version-base.txt parches nuevo textos herramientas ${TEXTGRAM_PRUEBAS:+pruebas/app pruebas/gancho.patch} -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
 if [ "$(cat "$TRABAJO/telegram/.textgram" 2> /dev/null)" != "$version_textgram" ]; then
   rm -f "$TRABAJO/telegram/.textgram"
@@ -159,7 +159,7 @@ echo "Armando el APK"
 gradle :TMessagesProj_App:assembleAfatRelease --stacktrace || alto "No compiló. El detalle quedó en trabajo/registro.txt"
 
 # ---------- 7. El APK ----------
-apk="Ferraga-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
+apk="FERAGA-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
 hecho="$(find "$TRABAJO/telegram/TMessagesProj_App/build/outputs/apk/afat/release" -name '*.apk' | head -n 1)"
 [ -n "$hecho" ] || alto "Terminó sin dejar el APK. El detalle quedó en trabajo/registro.txt"
 firma="$("$SDK/build-tools/$(version ANDROID_BUILD_TOOLS_VERSION)/apksigner" verify --print-certs "$hecho")" || alto "El APK salió sin una firma válida."

@@ -95,12 +95,12 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 
 **Avisos con la app cerrada.** Los avisos de Android pasan por Firebase, de Google, y cada app necesita el suyo (es gratis). Sin él, FERAGA avisa mientras siga abierta en segundo plano, y muchos teléfonos la cierran al rato.
 
-1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto y agrégale una app Android con el nombre de paquete `mx.feraga.app`.
-2. Descarga `google-services.json`. En tu computadora, déjalo en la carpeta del proyecto; en GitHub, guarda todo su contenido en el secreto `GOOGLE_SERVICES_JSON`.
-3. En Firebase, *Configuración del proyecto → Cuentas de servicio*, genera una clave privada. Súbela a tu app en my.telegram.org, en el apartado de credenciales de FCM.
+1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto, sin Google Analytics, y agrégale una app Android con el nombre de paquete `mx.feraga.app`.
+2. Descarga `google-services.json`. En tu computadora, déjalo en la carpeta del proyecto; en GitHub, guarda todo su contenido en el secreto `GOOGLESERVICES`. No es un archivo secreto, porque viaja dentro de la app, pero así no queda suelto en el repositorio.
+3. En Firebase, *Configuración del proyecto → Cuentas de servicio*, genera una clave privada. Ese archivo **sí es secreto**: súbelo a tu app en [my.telegram.org](https://my.telegram.org), en el apartado de credenciales para avisos (*Push credentials → FCM*), y no lo guardes en ningún otro lado. Con él, los servidores de Telegram mandan los avisos a nombre de tu app.
 4. Compila de nuevo.
 
-**Mapas.** Al enviar una ubicación, el mapa sale en blanco si no hay una clave de *Maps SDK for Android*. En tu computadora, agrega a `claves.txt` la línea `GOOGLE_MAPS_KEY=tu_clave`; en GitHub, guárdala en el secreto `GOOGLE_MAPS_KEY`.
+**Mapas.** Al enviar una ubicación, el mapa sale en blanco si no hay una clave de *Maps SDK for Android*. En tu computadora, agrega a `claves.txt` la línea `GOOGLE_MAPS_KEY=tu_clave`; en GitHub, guárdala en el secreto `GOOGLEMAPSKEY`.
 
 **Otros equipos.** El APK sirve en teléfonos de 64 bits, casi todos desde 2017. Para que funcione también en computadoras con Waydroid y en emuladores, compila con `TEXTGRAM_ABIS=arm64-v8a,x86_64 bash compilar.sh`.
 
@@ -125,7 +125,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `arte/` | el monograma de cada ícono, de donde salen todas las imágenes |
-| `herramientas/` | cambio de nombre, firma, dibujo de los íconos y lector de respaldos |
+| `herramientas/` | cambio de nombre, firma, dibujo de los íconos, lector de respaldos y revisión del archivo de Firebase |
 | `pruebas/` | versión de prueba con datos inventados y recorrido en un teléfono virtual |
 | `.github/workflows/` | para que GitHub compile y pruebe la app |
 

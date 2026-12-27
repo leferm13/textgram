@@ -72,6 +72,12 @@ else
   fi
 fi
 
+# lo de Firebase es opcional: sirve para que lleguen los avisos con la app cerrada (README.md)
+if [ -z "${CI:-}" ] && [ -f google-services.json ]; then GOOGLE_SERVICES_JSON="$(cat google-services.json)"; fi
+if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then
+  falla="$(PYTHONDONTWRITEBYTECODE=1 python3 herramientas/revisar_firebase.py 2>&1 <<< "$GOOGLE_SERVICES_JSON")" || alto "$falla"
+fi
+
 # ---------- 3. El código: Telegram con los cambios de FERAGA -----------
 mkdir -p "$TRABAJO"
 : > "$REGISTRO"
@@ -118,7 +124,6 @@ if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::add-mask::$clave"; fi
 "$TRABAJO/python/bin/pip" install -q --disable-pip-version-check cryptography==50.0.1
 TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave"
 
-if [ -z "${CI:-}" ] && [ -f google-services.json ]; then GOOGLE_SERVICES_JSON="$(cat google-services.json)"; fi
 export GRADLE_USER_HOME="$TRABAJO/gradle"
 mkdir -p "$GRADLE_USER_HOME"
 rm -f "$GRADLE_USER_HOME/gradle.properties"

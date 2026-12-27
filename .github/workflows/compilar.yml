@@ -65,8 +65,8 @@ jobs:
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID || secrets.APPAPIID }}
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH || secrets.TELEGRAMAPIHASH }}
           TEXTGRAM_FIRMA: ${{ secrets.TEXTGRAM_FIRMA || secrets.TELEGRAMFIRMA }}
-          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY || secrets.GOOGLEMAPSKEY }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON || secrets.GOOGLESERVICES }}
           TEXTGRAM_UPDATES_URL: ${{ github.server_url }}/${{ github.repository }}/releases
         run: bash compilar.sh
 

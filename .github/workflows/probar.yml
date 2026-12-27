@@ -94,7 +94,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [35, 30]
+        include:
+          - { android: 35, imagen: google_apis }
+          - { android: 34, imagen: google_apis_playstore } # trae las apps de Google
+          - { android: 30, imagen: google_apis }
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -108,7 +111,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          imagen="system-images;android-${{ matrix.android }};google_apis;x86_64"
+          imagen="system-images;android-${{ matrix.android }};${{ matrix.imagen }};x86_64"
           herramientas="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes 2> /dev/null | "$herramientas/sdkmanager" --licenses > /dev/null || true
           "$herramientas/sdkmanager" emulator platform-tools "$imagen" > /dev/null

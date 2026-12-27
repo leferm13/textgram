@@ -77,21 +77,27 @@ def nodos():
     return []
 
 
+# sin conexión, casi todos los textos de Telegram salen en inglés: las traducciones las baja de su servidor
+ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"), ("Más opciones", "More options"), ("Chats",)
+
+
 def busca(que, clase=None, exacto=False, abajo=False, espera=6):
+    """El primer elemento con ese texto (o con cualquiera, si son varios); con abajo=True, el último."""
     fin = time.time() + espera
+    opciones = [que] if que is None or isinstance(que, str) else que
     while True:
         r = []
         for n in nodos():
             t = (n["texto"], n["desc"])
             if clase and n["clase"] != clase:
                 continue
-            if que is None or (que in t if exacto else any(que.lower() in x.lower() for x in t)):
+            if que is None or any(q in t if exacto else any(q.lower() in x.lower() for x in t) for q in opciones):
                 if n["caja"][2] > n["caja"][0] and n["caja"][3] > n["caja"][1]:
                     r.append(n)
         if r:
             return r[-1] if abajo else r[0]
         if time.time() > fin:
-            raise LookupError(f"no encontré «{que or clase}»")
+            raise LookupError(f"no encontré «{que or clase}»; había: " + ", ".join(sorted({x for n in nodos() for x in (n["texto"], n["desc"]) if x})[:40])[:600])
         time.sleep(0.6)
 
 
@@ -101,7 +107,7 @@ def centro(n):
 
 
 def toca(x, y=None, largo=False, pausa=1.3, **k):
-    if y is None:
+    if not isinstance(x, (int, float)):
         x, y = centro(busca(x, **k))
     sh(f"input swipe {x} {y} {x} {y} 900" if largo else f"input tap {x} {y}")
     time.sleep(pausa)
@@ -172,7 +178,7 @@ def video(nombre, *acciones, segundos=4):
 
 def carpetas():
     """Las pestañas de carpetas que se ven, de izquierda a derecha."""
-    nombres = ("Todos", "Familia", "Trabajo", "Grupos", "Canales", "No leídos")
+    nombres = ("Todo", "All Chats", "Familia", "Trabajo", "Grupos", "Canales", "No leídos")
     return sorted((n for n in nodos() if any(n["texto"].startswith(x) or n["desc"].startswith(x) for x in nombres) and n["caja"][3] - n["caja"][1] < dp(60) and n["caja"][1] > ALTO * 0.6), key=lambda n: n["caja"][0])
 
 
@@ -276,24 +282,24 @@ def main():
     buscar("claro")
     paso("chats-marcados", lambda: toca(ANCHO * 6 // 10, ALTO * 3 // 10, largo=True, pausa=2))
     atras()
-    paso("aviso", lambda: toca("Chats", exacto=True, abajo=True))
+    paso("aviso", lambda: toca(CHATS, exacto=True, abajo=True))
 
     paso("chat", lambda: toca("Ana Torres", pausa=3))
-    paso("adjuntar", lambda: toca("Adjuntar", pausa=2.5))
-    paso("adjuntar-archivo", lambda: toca("Archivo", exacto=True, abajo=True, pausa=2.5))
-    anotar("Drive en el teléfono: " + (sh("pm list packages com.google.android.apps.docs").strip() or "no está"))
+    paso("adjuntar", lambda: toca(ADJUNTAR, pausa=2.5))
+    paso("adjuntar-archivo", lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5))
+    anotar("Drive y Keep en el teléfono: " + (sh("pm list packages | grep -E 'apps.docs|android.keep'").replace("\n", " ").strip() or "no están"))
     anotar("Quién abre GET_CONTENT: " + sh("cmd package query-activities --brief -a android.intent.action.GET_CONTENT -c android.intent.category.OPENABLE -t '*/*'").replace("\n", " | "))
     paso("adjuntar-drive", lambda: toca("Google Drive", pausa=3))
     atras()
     reiniciar(clase=clase, conservar=True)
 
     paso("notas", lambda: toca("Notas", exacto=True, abajo=True, pausa=2))
-    paso("notas-menu", lambda: toca("Más opciones"))
+    paso("notas-menu", lambda: toca(MAS, exacto=True))
     paso("notas-keep-pasos", lambda: toca("Importar de Google Keep"))
     paso("notas-keep-archivo", lambda: toca("Elegir el archivo", pausa=1), elegir_archivo)
     paso("notas-keep-listas", lambda: toca("Importar", exacto=True, abajo=True, pausa=3))
     paso("nota-abierta", lambda: toca("Recibo de la luz", pausa=2))
-    paso("nota-menu", lambda: toca("Más opciones"))
+    paso("nota-menu", lambda: toca(MAS, exacto=True))
     atras()
     atras()
     paso("nota-compartida", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Desde otra app' --es android.intent.extra.TEXT 'Texto\\ que\\ llega' -n {APP}/mx.textgram.SaveToNotes"), lambda: time.sleep(3), lambda: busca("Desde otra app"))

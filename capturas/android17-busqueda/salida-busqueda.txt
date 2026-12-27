@@ -1,0 +1,3 @@
+Android 37, 1080x2400, 420 ppp
+--- busqueda: 20 s
+terminó con 0 en 23 s

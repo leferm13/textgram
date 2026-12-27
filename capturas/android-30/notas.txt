@@ -1,0 +1,39 @@
+Android 30, 1080x2400, 420 ppp
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo\n1 unread chat' (409, 1989, 638, 2084), 'Grupos\n2 unread chats' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
+--- claro: 44 s
+--- carpetas: 41 s
+--- busqueda: 31 s
+--- marcar: 31 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 83 s
+--- notas: 70 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-27 06.43.33.feraga
+respaldo: el respaldo pesa 1866 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+FALTÓ respaldo pide-la-clave: LookupError: no se pudo elegir el archivo
+FALTÓ respaldo clave-equivocada: IndexError: list index out of range
+FALTÓ respaldo confirmar: IndexError: list index out of range
+FALTÓ respaldo restauradas: LookupError: no encontré «('Restaurar', 'Restore')»; había: 1.52 KB, 1.87 KB, 6:41, 6:43, ARCHIVOS EN DESCARGAS, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Notas 2026-12-27 06.43.33.feraga, Obtener vista previa del archivo Notas 2026-12-27 06.43.33.feraga, Obtener vista previa del archivo keep-de-prueba.zip, Obtener vista previa del archivo mi respaldo.feraga, Videos, Vista de lista, keep-de-prueba.zip, mi respaldo.feraga
+FALTÓ respaldo nota-con-su-pdf: LookupError: no encontré «Recibo de la luz»; había: 1.52 KB, 1.87 KB, 6:41, 6:43, ARCHIVOS EN DESCARGAS, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Notas 2026-12-27 06.43.33.feraga, Obtener vista previa del archivo Notas 2026-12-27 06.43.33.feraga, Obtener vista previa del archivo keep-de-prueba.zip, Obtener vista previa del archivo mi respaldo.feraga, Videos, Vista de lista, keep-de-prueba.zip, mi respaldo.feraga
+FALTÓ respaldo chat-pide-la-clave: LookupError: no encontré «Notas.feraga»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ respaldo clave-equivocada: LookupError: no encontré «('Abrir', 'Open')»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, More options, Waiting for network..., Web tabs , no-es-
+FALTÓ respaldo confirmar: LookupError: no encontré «('Abrir', 'Open')»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, Luna-l, More options, Waiting for network..., Web tabs 
+FALTÓ respaldo ya-estaban: LookupError: no encontré «('Restaurar', 'Restore')»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, Luna-l, More options, Waiting for network..., Web tabs 
+FALTÓ respaldo chat-anterior: LookupError: no encontré «Notas viejas.zip»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, Luna-l, More options, Waiting for network..., Web tabs 
+FALTÓ respaldo anterior-restaurada: LookupError: no encontré «('Restaurar', 'Restore')»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, Luna-l, More options, Waiting for network..., Web tabs 
+FALTÓ respaldo con-la-anterior: LookupError: no encontré «('Notas', 'Notes')»; había: Ana Torres, Ana Torres Waiting for network..., Emoji, stickers, and GIFs, Enviar, Go back, Luna-l, More options, Waiting for network..., Web tabs 
+respaldo: no quedó ninguna copia abierta del respaldo
+FALTÓ respaldo a-guardados: LookupError: no encontré «('Crear respaldo', 'Create backup')»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
+FALTÓ respaldo en-guardados: LookupError: no encontré «('Chats',)»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
+--- respaldo: 500 s
+cajon-claro: ícono en (237, 588, 439, 924)
+cajon-oscuro: ícono en (237, 588, 439, 924)
+cajon-morado: ícono en (237, 588, 439, 924)
+cajon-de-dia-otra-vez: ícono en (237, 588, 439, 924)
+--- iconos: 216 s
+oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n7 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo\n1 unread chat' (451, 1989, 680, 2084), 'Grupos\n2 unread chats' (680, 1989, 903, 2084), 'Canales\n1 unread chat' (903, 1989, 1069, 2084)
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- oscuro: 91 s

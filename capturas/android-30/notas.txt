@@ -1,13 +1,18 @@
 Android 30, 1080x2400, 420 ppp
-FALTÓ mensajes guardado: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 19:14 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
-FALTÓ mensajes nota-del-mensaje: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 19:14 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
-FALTÓ mensajes: IndexError: list index out of range
-avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_5564881795281028591 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
-avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_5146493424415169505 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_8810081524187935259 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
---- avisos: 131 s
+mensajes: la nota lleva el texto del mensaje
+FALTÓ mensajes marcados: IndexError: list index out of range
+FALTÓ mensajes nota-del-grupo: LookupError: no encontré «('Guardar en Notas', 'Save to Notes')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 19:37 , Diego Luna ¿Quién visita al cliente de León? Received at 18:53 , Go back, Luis Herrera Va. Le mando la cotización hoy Received at 19:11 , More options, The admins of this group have restricted you from writing here., Valeria Peña La dirección está aquí Received at 19:20 , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 19:02, Seen 
+FALTÓ mensajes: el título es el grupo. '(no hay una nota abierta)'
+FALTÓ mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace. '(no hay una nota abierta)'
+FALTÓ mensajes nota-con-archivos: LookupError: no encontré «('Fotos 20', 'Photos 20')»; había: Abrir el mensaje en el chat: Luis Herrera, Escanear documento, Go back, Luis Herrera, More options, Nota, Título, Web tabs , [Contrato firmado.pdf] Aquí va el contrato  [Foto], today at 19:34
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798401118|Sofía Ruiz
+    ||9000|9002|0|56|1798400098|Luis Herrera
+FALTÓ mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron. Nota de la versión anterior||
+||9000|9003|0|600|1798401118|Sofía Ruiz
+||9000|9002|0|56|1798400098|Luis Herrera
+mensajes: archivos de las notas:
+    
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 204 s

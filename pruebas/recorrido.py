@@ -398,11 +398,15 @@ CLAVE = "Luna-llena-27"
 
 
 def escribir(texto, campo=0):
-    """Cambia lo que haya en uno de los campos de la pantalla."""
-    toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
-    sh("input keyevent 123" + " 67" * 24)
-    sh(f"input text '{texto}'")
-    time.sleep(1)
+    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite."""
+    for _ in range(4):
+        toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
+        sh("input keyevent 123" + " 67" * 24)
+        for i in range(0, len(texto), 5):
+            sh(f"input text '{texto[i:i + 5]}'")
+        time.sleep(1)
+        if len([n for n in nodos() if n["clase"] == "EditText"][campo]["texto"]) == len(texto):
+            return
 
 
 def guardar_archivo():
@@ -439,6 +443,21 @@ def revisar_respaldo(ruta):
     with zipfile.ZipFile(io.BytesIO(modulo.abrir(datos, CLAVE))) as z:
         renglones = [json.loads(x) for x in z.read("notas.jsonl").decode().splitlines()]
         anotar(f"{parte}: el respaldo pesa {len(datos)} bytes, no se puede leer sin la contraseña y con ella trae {', '.join(z.namelist())}: " + ", ".join(repr(x["title"]) for x in renglones[1:]))
+
+
+def con_permisos_de_raiz():
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+
+
+def recibidos(**archivos):
+    """Los archivos que «llegaron» al chat de Luis. El contrato y la foto van siempre."""
+    carpeta = f"/data/data/{APP}/files/recibidos"
+    sh(f"mkdir -p {carpeta}")
+    for nombre, origen in {"Contrato firmado.pdf": pdf_de_prueba(), "fachada.jpg": os.path.join(AQUI, "foto.jpg"), **archivos}.items():
+        adb("push", origen, f"{carpeta}/{nombre}")
+    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
 
 
 def restaurar(clave=CLAVE):
@@ -488,14 +507,8 @@ def parte_respaldo():
     paso("nota-con-su-pdf", lambda: toca("Recibo de la luz", pausa=2))
 
     # los mismos archivos, recibidos en un chat
-    adb("root")
-    time.sleep(3)
-    adb("wait-for-device")
-    carpeta = f"/data/data/{APP}/files/recibidos"
-    sh(f"mkdir -p {carpeta}")
-    adb("push", propio, f"{carpeta}/Notas.feraga")
-    adb("push", viejo, f"{carpeta}/Notas viejas.zip")
-    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
+    con_permisos_de_raiz()
+    recibidos(**{"Notas.feraga": propio, "Notas viejas.zip": viejo})
     reiniciar()
     paso("en-un-chat", lambda: toca(*fila(2), pausa=3))
     paso("chat-pide-la-clave", lambda: toca_archivo("Notas.feraga", 1), lambda: busca(ABRIR, exacto=True))
@@ -510,12 +523,6 @@ def parte_respaldo():
 
     paso("a-guardados", lambda: toca(MAS, exacto=True), lambda: toca(CREAR_RESPALDO, exacto=True, pausa=2.5), lambda: toca(EN_GUARDADOS, exacto=True, pausa=2.5), lambda: escribir(CLAVE), lambda: escribir(CLAVE, 1), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=3))
     paso("en-guardados", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: toca(*fila(2), pausa=3), lambda: busca(".feraga"))
-
-
-def con_permisos_de_raiz():
-    adb("root")
-    time.sleep(3)
-    adb("wait-for-device")
 
 
 def base_de_notas(orden):
@@ -590,11 +597,7 @@ def parte_mensajes():
     con_permisos_de_raiz()
     reiniciar(conservar=False)
     notas_de_antes()
-    carpeta = f"/data/data/{APP}/files/recibidos"
-    sh(f"mkdir -p {carpeta}")
-    adb("push", pdf_de_prueba(), f"{carpeta}/Contrato firmado.pdf")
-    adb("push", os.path.join(AQUI, "foto.jpg"), f"{carpeta}/fachada.jpg")
-    sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
+    recibidos()
     reiniciar()
     paso("nota-de-antes", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2), lambda: busca("Nota de la versión anterior"))
     toca(CHATS, exacto=True, abajo=True, pausa=2)

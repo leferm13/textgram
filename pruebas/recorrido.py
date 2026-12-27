@@ -351,19 +351,20 @@ def elegir_archivo(nombre="keep-de-prueba"):
     captura("selector-del-sistema")
 
     def renglon():
-        return next((centro(n)[1] for n in nodos() if n["texto"].startswith(nombre)), None)
+        return next((centro(n) for n in nodos() if n["texto"].startswith(nombre)), None)
     for raiz in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads")):
         if raiz:
             toca(raiz, espera=3, pausa=2, abajo=True)
-        y = renglon()
-        if y is None:
+        lugar = renglon()
+        if lugar is None:
             continue
-        toca(ANCHO * 0.45, y, pausa=3)
+        x, y = lugar
+        toca(x, y, pausa=3)
         if not en_el_selector():
             return
         for _ in range(12):  # hasta Android 11 el selector no hace caso a los toques simulados, pero sí al teclado
             sh("input keyevent 20")
-            if any(n["foco"] and n["caja"][1] <= y <= n["caja"][3] and n["caja"][3] - n["caja"][1] < dp(120) for n in nodos()):
+            if any(n["foco"] and n["caja"][0] <= x <= n["caja"][2] and n["caja"][1] <= y <= n["caja"][3] and n["caja"][3] - n["caja"][1] < dp(260) for n in nodos()):
                 sh("input keyevent 66")
                 time.sleep(3)
                 break
@@ -445,6 +446,14 @@ def restaurar(clave=CLAVE):
     paso("confirmar", lambda: escribir(clave), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=5), lambda: busca(RESTAURAR, exacto=True))
 
 
+def toca_archivo(nombre, desde_abajo):
+    """Un archivo del chat. Si los mensajes no dicen su texto a los servicios de accesibilidad, por el lugar que ocupa."""
+    try:
+        toca(nombre, espera=3, pausa=3)
+    except LookupError:
+        toca(ANCHO * 0.7, busca(None, clase="EditText")["caja"][1] - dp(10 + 72 * desde_abajo), pausa=3)
+
+
 def respaldo_anterior(ruta):
     """Uno sin contraseña, como los que hacían las primeras versiones."""
     with zipfile.ZipFile(ruta, "w") as z:
@@ -487,15 +496,15 @@ def parte_respaldo():
     adb("push", viejo, f"{carpeta}/Notas viejas.zip")
     sh(f"chown -R $(stat -c %u:%g /data/data/{APP}/files) {carpeta}; restorecon -R {carpeta}")
     reiniciar()
-    paso("en-un-chat", lambda: toca(*fila(0), pausa=3))
-    paso("chat-pide-la-clave", lambda: toca("Notas.feraga", pausa=3))
+    paso("en-un-chat", lambda: toca(*fila(2), pausa=3))
+    paso("chat-pide-la-clave", lambda: toca_archivo("Notas.feraga", 1), lambda: busca(ABRIR, exacto=True))
     restaurar()
     paso("ya-estaban", lambda: toca(RESTAURAR, exacto=True, abajo=True, pausa=1.5))
-    paso("chat-anterior", lambda: toca("Notas viejas.zip", pausa=3), lambda: busca(RESTAURAR, exacto=True))
+    paso("chat-anterior", lambda: toca_archivo("Notas viejas.zip", 2), lambda: busca(RESTAURAR, exacto=True))
     paso("anterior-restaurada", lambda: toca(RESTAURAR, exacto=True, abajo=True, pausa=1.5))
     atras(2)
     paso("con-la-anterior", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2), lambda: busca("Nota de la app anterior"))
-    sobras = sh(f"ls /data/data/{APP}/cache | grep -i respaldo; ls /sdcard/Android/data/{APP}/cache | grep -i respaldo").strip()
+    sobras = sh(f"ls /data/data/{APP}/cache/respaldos_abiertos; ls /sdcard/Android/data/{APP}/cache | grep -i respaldo").strip()
     anotar(f"FALTÓ {parte}: quedaron copias abiertas: {sobras}" if sobras else f"{parte}: no quedó ninguna copia abierta del respaldo")
 
     paso("a-guardados", lambda: toca(MAS, exacto=True), lambda: toca(CREAR_RESPALDO, exacto=True, pausa=2.5), lambda: toca(EN_GUARDADOS, exacto=True, pausa=2.5), lambda: escribir(CLAVE), lambda: escribir(CLAVE, 1), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=3))

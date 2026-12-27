@@ -84,8 +84,10 @@ public final class DatosDePrueba {
         for (int i = 0; i < textos.length - 1; i++) {
             conversacion.add(crearMensaje(9001, false, textos[i], 90 - i * 12, i % 2 == 1, 50 + i));
         }
-        conversacion.add(crearArchivo("Notas viejas.zip", 12, 60));
-        conversacion.add(crearArchivo("Notas.feraga", 9, 61));
+        // y dos respaldos mandados a la segunda
+        conversacion.add(crearMensaje(9002, false, "¿Me pasas tus notas?", 40, false, 58));
+        conversacion.add(crearArchivo(9002, "Notas viejas.zip", 36, 60));
+        conversacion.add(crearArchivo(9002, "Notas.feraga", 33, 61));
 
         datos.users.add(yo);
         config.setCurrentUser(yo);
@@ -99,6 +101,7 @@ public final class DatosDePrueba {
         storage.putUsersAndChats(datos.users, datos.chats, true, true);
         storage.putDialogs(datos, 0);
         storage.putMessages(conversacion, true, true, true, 0, 0, 0);
+        storage.getStorageQueue().postRunnable(DatosDePrueba::darPorCompletos);
         carpeta(storage, 2, "Familia", 0, 9001L, -8001L, 9003L);
         carpeta(storage, 3, "Trabajo", 0, 9002L, 9004L, -8002L);
         carpeta(storage, 4, "Grupos", MessagesController.DIALOG_FILTER_FLAG_GROUPS);
@@ -197,9 +200,20 @@ public final class DatosDePrueba {
         return m;
     }
 
-    /** Un archivo mandado a la primera persona. El recorrido lo pone en esa carpeta antes de tocarlo. */
-    private static TLRPC.Message crearArchivo(String nombre, int minutos, int numero) {
-        final TLRPC.Message m = crearMensaje(9001, false, "", minutos, true, numero);
+    /** Que esos dos chats se abran con lo que hay en el teléfono, sin pedirle al servidor los mensajes que podrían faltar. */
+    private static void darPorCompletos() {
+        try {
+            for (String tabla : new String[]{"messages_holes", "media_holes_v2"}) {
+                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002)").stepThis().dispose();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    /** Un archivo mandado a alguien. El recorrido lo pone en esa carpeta antes de tocarlo. */
+    private static TLRPC.Message crearArchivo(long para, String nombre, int minutos, int numero) {
+        final TLRPC.Message m = crearMensaje(para, false, "", minutos, true, numero);
         final TLRPC.TL_documentAttributeFilename atributo = new TLRPC.TL_documentAttributeFilename();
         atributo.file_name = nombre;
         final TLRPC.TL_document documento = new TLRPC.TL_document();

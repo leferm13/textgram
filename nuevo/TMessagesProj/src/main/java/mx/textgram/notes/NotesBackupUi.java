@@ -317,11 +317,13 @@ public final class NotesBackupUi {
             delete(file, temporary);
             return;
         }
-        final File opened = getOpenedFile();
+        final File opened = new File(getOpenedFolder(), System.nanoTime() + ".zip");
         final AtomicBoolean cancelled = new AtomicBoolean();
         BackupPasswordDialog.ask(activity, (password, close, retry) -> Utilities.globalQueue.postRunnable(() -> {
             boolean wrong = false;
             boolean ok = false;
+            //noinspection ResultOfMethodCallIgnored
+            opened.getParentFile().mkdirs();
             try (InputStream in = new FileInputStream(file); OutputStream out = new FileOutputStream(opened)) {
                 BackupCrypto.decrypt(in, out, password, KEY_DERIVATION);
                 ok = true;
@@ -358,9 +360,9 @@ public final class NotesBackupUi {
         });
     }
 
-    /** El respaldo ya sin contraseña, mientras se restaura. En el espacio privado de la app, como las notas. */
-    private static File getOpenedFile() {
-        return new File(ApplicationLoader.applicationContext.getCacheDir(), "respaldo_abierto.zip");
+    /** Donde está un respaldo ya sin contraseña mientras se restaura: en el espacio privado de la app, igual que las notas. */
+    private static File getOpenedFolder() {
+        return new File(ApplicationLoader.applicationContext.getCacheDir(), "respaldos_abiertos");
     }
 
     private static void confirmRestore(Activity activity, File file, boolean temporary) {
@@ -487,7 +489,7 @@ public final class NotesBackupUi {
     static void deleteSent() {
         Utilities.globalQueue.postRunnable(() -> {
             final ArrayList<File> files = new ArrayList<>(Arrays.asList(listNewestFirst(getFolder())));
-            files.add(getOpenedFile()); // solo queda si la app se cerró a la mitad de restaurar
+            files.addAll(Arrays.asList(listNewestFirst(getOpenedFolder()))); // solo queda algo si la app se cerró a la mitad de restaurar
             for (File file : files) {
                 if (Math.abs(System.currentTimeMillis() - file.lastModified()) > 24 * 60 * 60 * 1000L) {
                     delete(file, true);

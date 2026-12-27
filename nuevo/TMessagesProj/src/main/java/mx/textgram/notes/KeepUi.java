@@ -23,7 +23,6 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
-import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.BulletinFactory;
 
 import java.io.BufferedOutputStream;
@@ -103,9 +102,9 @@ final class KeepUi {
         if (activity == null) {
             return;
         }
-        fragment.showDialog(new BottomSheet.Builder(activity, false, fragment.getResourceProvider())
-            .setTitle(getString(R.string.TextGramKeepSteps))
-            .setTitleMultipleLines(true)
+        fragment.showDialog(new AlertDialog.Builder(activity, fragment.getResourceProvider())
+            .setTitle(getString(R.string.TextGramKeepImport))
+            .setMessage(getString(R.string.TextGramKeepSteps))
             .setItems(new CharSequence[]{
                 getString(R.string.TextGramKeepOpenTakeout),
                 getString(R.string.TextGramKeepChooseFile)

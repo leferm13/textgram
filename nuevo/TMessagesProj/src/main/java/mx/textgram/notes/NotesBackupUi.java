@@ -98,7 +98,7 @@ public final class NotesBackupUi {
             String info = formatString(R.string.TextGramBackupInfo, describe(notes.size(), scans, size));
             final long last = getPreferences().getLong(KEY_LAST_BACKUP, 0);
             if (last > 0) {
-                info += "\n\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
+                info += "\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
             }
             fragment.showDialog(new BottomSheet.Builder(activity, false, fragment.getResourceProvider())
                 .setTitle(info)

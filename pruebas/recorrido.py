@@ -95,7 +95,8 @@ def nodos():
         lista = []
         for n in raiz.iter("node"):
             x0, y0, x1, y1 = map(int, re.findall(r"-?\d+", n.get("bounds")))
-            lista.append(dict(texto=n.get("text") or "", desc=n.get("content-desc") or "", clase=(n.get("class") or "").split(".")[-1], app=n.get("package"), caja=(x0, y0, x1, y1)))
+            if x1 > x0 and y1 > y0:  # lo que quedó fuera de la pantalla viene con la caja al revés
+                lista.append(dict(texto=n.get("text") or "", desc=n.get("content-desc") or "", clase=(n.get("class") or "").split(".")[-1], app=n.get("package"), caja=(x0, y0, x1, y1), foco=n.get("focused") == "true"))
         return lista
     return []
 
@@ -103,7 +104,7 @@ def nodos():
 # sin conexión, casi todos los textos de Telegram salen en inglés: las traducciones las baja de su servidor
 ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"), ("Más opciones", "More options"), ("Chats",)
 NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Google Keep", "Import from Google Keep"), ("Elegir el archivo", "Choose the file", "Choose file"), ("Importar", "Import")
-AUTOMATICO, MARINO, MORADO = ("Automático", "Automatic"), ("Marino", "Navy"), ("Morado", "Purple")
+AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
 
 
 def busca(que, clase=None, exacto=False, abajo=False, espera=6):
@@ -117,8 +118,7 @@ def busca(que, clase=None, exacto=False, abajo=False, espera=6):
             if clase and n["clase"] != clase:
                 continue
             if que is None or any(q in t if exacto else any(q.lower() in x.lower() for x in t) for q in opciones):
-                if n["caja"][2] > n["caja"][0] and n["caja"][3] > n["caja"][1]:
-                    r.append(n)
+                r.append(n)
         if r:
             return r[-1] if abajo else r[0]
         if time.time() > fin:
@@ -220,9 +220,12 @@ def carpetas():
 
 def cajon(nombre):
     """El ícono en la lista de apps del teléfono."""
-    sh("input keyevent 3")
-    time.sleep(1.5)
-    arrastra(ANCHO / 2, ALTO * 0.85, ANCHO / 2, ALTO * 0.25, 200, 2.5)
+    for _ in range(4):
+        sh("input keyevent 3")
+        time.sleep(2)
+        arrastra(ANCHO / 2, ALTO * 0.8, ANCHO / 2, ALTO * 0.2, 250, 3)
+        if any(n["texto"] in ("Calendario", "Calendar") for n in nodos()):
+            break
     captura(nombre)
     try:
         n = busca("Ferraga", exacto=True, espera=8)
@@ -244,7 +247,7 @@ def al_frente():
 
 # ---------- Las partes del recorrido. Cada una abre la app de nuevo, así puede repetirse sola ----------
 
-def lista(jalones=6):
+def lista(volver=True):
     paso("lista")
     n = nodos()
     with open(f"{SALIDA}/{parte}-lista.json", "w", encoding="utf-8") as f:
@@ -258,7 +261,8 @@ def lista(jalones=6):
     anotar(f"{parte}: carpetas " + ", ".join(f"{(c['texto'] or c['desc'])!r} {c['caja']}" for c in carpetas()))
     paso("lista-deslizada", lambda: arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.25, 300))
     paso("lista-final", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)])
-    paso("lista-arriba", lambda: [arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.68, 120, 0.7) for _ in range(jalones)])
+    if volver:
+        paso("lista-arriba", lambda: [arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.68, 120, 0.7) for _ in range(6)])
 
 
 def buscar():
@@ -313,7 +317,7 @@ def parte_adjuntar():
     sh("am force-stop com.google.android.apps.docs")
     sh("pm disable-user --user 0 com.google.android.apps.docs")
     reiniciar()
-    paso("sin-drive", lambda: toca(*fila(0), pausa=3), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca("Google Drive", pausa=2))
+    paso("sin-drive", lambda: toca(*fila(0), pausa=3), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca("Google Drive", pausa=4))
     sh("pm enable com.google.android.apps.docs")
 
 
@@ -339,20 +343,29 @@ def elegir_archivo():
     """En el selector de archivos de Android."""
     time.sleep(3)
     captura("selector-del-sistema")
-    for intento in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads"), None):
-        if intento:
-            try:
-                toca(intento, espera=3, pausa=2, abajo=True)
-            except LookupError:
-                continue
-        for donde in (0.45, 0.3, 0.6):
-            archivo = [n for n in nodos() if n["texto"].startswith("keep-de-prueba")]
-            if not archivo:
+
+    def renglon():
+        return next((centro(n)[1] for n in nodos() if n["texto"].startswith("keep-de-prueba")), None)
+
+    def sigue_abierto():
+        return any("documentsui" in (n["app"] or "") for n in nodos())
+    for raiz in (None, ("Mostrar raíces", "Show roots"), ("Descargas", "Downloads")):
+        if raiz:
+            toca(raiz, espera=3, pausa=2, abajo=True)
+        y = renglon()
+        if y is None:
+            continue
+        toca(ANCHO * 0.45, y, pausa=3)
+        if not sigue_abierto():
+            return
+        for _ in range(12):  # hasta Android 11 el selector no hace caso a los toques simulados, pero sí al teclado
+            sh("input keyevent 20")
+            if any(n["foco"] and n["caja"][1] <= y <= n["caja"][3] and n["caja"][3] - n["caja"][1] < dp(120) for n in nodos()):
+                sh("input keyevent 66")
+                time.sleep(3)
                 break
-            y = centro(archivo[0])[1]
-            arrastra(ANCHO * donde, y, ANCHO * donde, y, 90, 3)
-            if not any("documentsui" in (n["app"] or "") for n in nodos()):
-                return
+        if not sigue_abierto():
+            return
     raise LookupError("no se pudo elegir el archivo")
 
 
@@ -373,14 +386,22 @@ def parte_notas():
 
 
 def abrir_iconos():
+    """Ajustes → Chats, con el selector de íconos a la vista. Devuelve a qué altura están los íconos."""
     sh(f"am start -a android.intent.action.VIEW -d tg://settings/themes {APP}")
     time.sleep(4)
     for _ in range(12):
-        n = [x for x in nodos() if x["texto"] in MARINO and x["caja"][1] < ALTO * 0.85]
+        n = [x for x in nodos() if x["texto"] in AZUL and x["caja"][3] < ALTO * 0.88]
         if n:
-            return
+            return centro(n[0])[1] - dp(42)
         arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.45, 400, 0.8)
     raise LookupError("no apareció el selector de íconos")
+
+
+def elegir_icono(nombre, hacia):
+    y = abrir_iconos()
+    for _ in range(2):
+        arrastra(ANCHO * (0.8 if hacia > 0 else 0.25), y, ANCHO * (0.25 if hacia > 0 else 0.8), y, 350)
+    toca(nombre, exacto=True, pausa=1.5)
 
 
 def parte_iconos():
@@ -391,22 +412,9 @@ def parte_iconos():
     sh("cmd uimode night yes")
     time.sleep(8)
     cajon("cajon-oscuro")
-
-    def morado():
-        abrir_iconos()
-        x, y = centro(busca(MARINO, exacto=True))
-        arrastra(x, y, x - dp(220), y, 400)
-        toca(MORADO, exacto=True, pausa=3)
-    paso("morado", morado)
+    paso("morado", lambda: elegir_icono(MORADO, 1))
     cajon("cajon-morado")
-
-    def automatico():
-        abrir_iconos()
-        x, y = centro(busca(MARINO, exacto=True))
-        for _ in range(2):
-            arrastra(ANCHO * 0.3, y, ANCHO * 0.9, y, 400)
-        toca(AUTOMATICO, exacto=True, pausa=3)
-    paso("automatico", automatico)
+    paso("automatico", lambda: elegir_icono(AUTOMATICO, -1))
     sh("cmd uimode night no")
     time.sleep(8)
     cajon("cajon-de-dia-otra-vez")
@@ -415,7 +423,9 @@ def parte_iconos():
 def parte_oscuro():
     sh("cmd uimode night yes")
     reiniciar(historias=True)
-    lista(jalones=3)
+    lista(volver=False)  # con historias, jalar de más abre la primera
+    reiniciar(historias=True)
+    paso("historias", lambda: arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.42, 700, 2))
     buscar()
     reiniciar()
     paso("acostado", lambda: girar(1))
@@ -450,6 +460,8 @@ def main():
                 break
             except SeApago as e:
                 anotar(f"EL TELÉFONO SE APAGÓ en {parte}, después de la captura {numero}, con «{e}»")
+                if intento == 2:
+                    anotar(f"FALTÓ {parte}: el teléfono virtual se apagó dos veces")
                 revivir()
             except Exception as e:
                 anotar(f"FALTÓ {parte}: {type(e).__name__}: {e}")

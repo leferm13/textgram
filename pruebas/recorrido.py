@@ -399,7 +399,9 @@ def abrir_iconos():
 
 def elegir_icono(nombre, hacia):
     y = abrir_iconos()
-    for _ in range(2):
+    for _ in range(3):
+        if any(n["texto"] in nombre for n in nodos()):  # deslizar de más hacia la derecha regresa a la pantalla anterior
+            break
         arrastra(ANCHO * (0.8 if hacia > 0 else 0.25), y, ANCHO * (0.25 if hacia > 0 else 0.8), y, 350)
     toca(nombre, exacto=True, pausa=1.5)
 

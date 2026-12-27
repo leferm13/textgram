@@ -1,32 +1,60 @@
 Android 30, 1080x2400, 420 ppp
-FALTÓ mensajes: la nota lleva el texto del mensaje. '(no hay una nota abierta)'
-FALTÓ mensajes de-vuelta-al-mensaje: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: Copiar, Eliminar, Guardar en Notas, Reenviar, Responder
-FALTÓ mensajes otra-vez-la-nota: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 20:29 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
-FALTÓ mensajes: el título es el grupo. '(no hay una nota abierta)'
-FALTÓ mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace. '(no hay una nota abierta)'
-FALTÓ mensajes de-vuelta-al-grupo: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: Copiar, Copy Link, Guardar en Notas, Pin, Reenviar, Report, Responder
-FALTÓ mensajes archivos-marcados: LookupError: no encontré «('Foto Received', 'Photo Received', 'Foto Recibid')»; había: 1 Selected, 27 de diciembre, Copiar, Eliminar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 20:37, Seen , Foto Received at 20:18 , Go back, Guardar en Notas, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 20:12 , Reenviar, Responder, Save to downloads, Te mandé el contrato firmado en PDF Sent at 20:51, Seen , Web tabs , ZIP file, Notas viejas.zip Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 20:34, Seen , ¿Me pasas tus notas? Received at 20:30 
-FALTÓ mensajes nota-con-archivos: LookupError: no encontré «Contrato firmado.pdf»; había: Copiar, Editar, Eliminar, Guardar en Notas, Reenviar, Responder, loading text 
-FALTÓ mensajes: el texto es el que acompañaba al contrato. '(no hay una nota abierta)'
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
+--- claro: 48 s
+--- carpetas: 44 s
+--- busqueda: 37 s
+--- marcar: 33 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 91 s
+--- notas: 73 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-27 21.53.41.feraga
+respaldo: el respaldo pesa 1866 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+FALTÓ respaldo confirmar: LookupError: no encontré «('Restaurar', 'Restore')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+FALTÓ respaldo ya-estaban: LookupError: no encontré «('Restaurar', 'Restore')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+FALTÓ respaldo chat-anterior: LookupError: no encontré «('Restaurar', 'Restore')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+FALTÓ respaldo anterior-restaurada: LookupError: no encontré «('Restaurar', 'Restore')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+FALTÓ respaldo con-la-anterior: LookupError: no encontré «('Notas', 'Notes')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+respaldo: no quedó ninguna copia abierta del respaldo
+FALTÓ respaldo a-guardados: LookupError: no encontré «('Más opciones', 'More options')»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+FALTÓ respaldo en-guardados: LookupError: no encontré «('Chats',)»; había: Abrir, Cancelar, Contraseña, Escribe la que elegiste al crearlo., Mostrar contraseña, Respaldo con contraseña, ••••
+--- respaldo: 468 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
 mensajes: en la base de datos quedó:
     Nota de la versión anterior||
-    ||9000|9003|0|600|1798403397|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798399917|Ventas Bajío
-    |0 Contrato firmado.pdf|9000|9002|0|56|1798402377|Luis Herrera
+    ||9000|9003|0|600|1798406314|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798402834|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-27 22.02.58.pdf|9000|9002|0|56|1798405294|Luis Herrera
 mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
 mensajes: archivos de las notas:
-    total 24
-    drwxrws--- 2 u0_a167 ext_data_rw 4096 2026-12-27 21:14 .
-    drwxrws--- 6 u0_a167 ext_data_rw 4096 2026-12-27 21:14 ..
-    -rw-rw---- 1 u0_a167 ext_data_rw  512 2026-12-27 21:14 Contrato firmado.pdf
+    total 48
+    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-27 22:02 .
+    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-27 22:02 ..
+    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-27 22:02 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-27 22:02 Fotos 2026-12-27 22.02.58.pdf
 mensajes: un mensaje protegido no se puede guardar
---- mensajes: 293 s
-avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-9085880272502751510 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+--- mensajes: 282 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_7866393874829723957 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
 avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
 avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
 avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-2186603720035786569 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-2186603720035786569 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-1762464919474746722 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-2186603720035786569 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_9009681810890357244 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_9009681810890357244 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-3144976051238975621 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_9009681810890357244 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
 --- avisos: 138 s
+cajon-claro: ícono en (237, 588, 439, 924)
+cajon-oscuro: ícono en (237, 588, 439, 924)
+cajon-morado: ícono en (237, 588, 439, 924)
+cajon-de-dia-otra-vez: ícono en (237, 588, 439, 924)
+--- iconos: 272 s
+oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- oscuro: 97 s

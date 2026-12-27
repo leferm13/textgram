@@ -6,6 +6,7 @@ package mx.textgram.pruebas;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -48,6 +49,7 @@ public final class DatosDePrueba {
             if (config.getCurrentUser() == null) {
                 crear(config);
             }
+            AndroidUtilities.runOnUIThread(DatosDePrueba::ponerRecibidos, 2500);
             if ("si".equals(leer("debug.feraga.historias"))) {
                 AndroidUtilities.runOnUIThread(DatosDePrueba::ponerHistorias, 2500);
             }
@@ -167,6 +169,10 @@ public final class DatosDePrueba {
         chat.date = 1_700_000_000;
         chat.participants_count = 24;
         chat.flags = 8192 | 131072;
+        if (!canal) {
+            chat.default_banned_rights = new TLRPC.TL_chatBannedRights(); // en los grupos todos pueden escribir
+            chat.flags |= 262144;
+        }
         return chat;
     }
 
@@ -283,6 +289,22 @@ public final class DatosDePrueba {
         m.media = media;
         m.attachPath = new File(ApplicationLoader.applicationContext.getFilesDir(), "recibidos/" + nombre).getAbsolutePath();
         return m;
+    }
+
+    /** El contrato y la foto que mandó Luis, donde la app deja lo que ya se descargó. El recorrido los pone antes en «recibidos». */
+    private static void ponerRecibidos() {
+        try {
+            for (TLRPC.Message m : new TLRPC.Message[]{recibido(crearArchivo(9002, "Contrato firmado.pdf", 58, 56), ""), crearFoto(9002, "fachada.jpg", 52, 57)}) {
+                final File origen = new File(m.attachPath);
+                m.attachPath = "";
+                final File destino = FileLoader.getInstance(0).getPathToMessage(m);
+                if (origen.isFile() && !destino.isFile()) {
+                    AndroidUtilities.copyFile(origen, destino);
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
     }
 
     /** Un mensaje nuevo, como los que llegan por Firebase (ver MensajeNuevo). */

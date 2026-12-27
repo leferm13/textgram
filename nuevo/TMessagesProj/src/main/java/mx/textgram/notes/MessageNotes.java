@@ -399,7 +399,10 @@ public final class MessageNotes {
         }
         final Bundle args = new Bundle();
         args.putLong(person ? "user_id" : "chat_id", Math.abs(origin.chat));
-        args.putInt("message_id", origin.message);
+        final TLRPC.Dialog dialog = controller.dialogs_dict.get(origin.chat);
+        if (dialog == null || dialog.top_message != origin.message) {
+            args.putInt("message_id", origin.message);
+        } // el último ya se ve al abrir el chat, y sin conexión Telegram no encuentra el único mensaje de un chat si se le pide por número
         if (controller.checkCanOpenChat(args, fragment) && !fragment.presentFragment(new ChatActivity(args))) {
             showError(fragment, R.string.TextGramNoteOriginMissing);
         }

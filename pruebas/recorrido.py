@@ -106,7 +106,7 @@ ADJUNTAR, ARCHIVO, MAS, CHATS = ("Adjuntar", "Attach media"), ("Archivo", "File"
 NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Google Keep", "Import from Google Keep"), ("Elegir el archivo", "Choose the file", "Choose file"), ("Importar", "Import")
 AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
 CREAR_RESPALDO, RESTAURAR_RESPALDO, RESTAURAR = ("Crear respaldo", "Create backup"), ("Restaurar respaldo", "Restore backup"), ("Restaurar", "Restore")
-A_NOTAS = ("Guardar en Notas", "Save to Notes")
+A_NOTAS, AL_CHAT = ("Guardar en Notas", "Save to Notes"), ("Abrir el mensaje en el chat", "Open the message in the chat")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -553,10 +553,9 @@ def pdf_de_prueba():
     return "/tmp/contrato.pdf"
 
 
-def mensaje(desde_abajo, mio=False, **k):
-    """Toca un mensaje del chat por el lugar que ocupa, en dp sobre el cuadro para escribir: no dicen su texto a los servicios de accesibilidad."""
-    borde = [n for n in nodos() if n["clase"] == "EditText" or n["texto"] in ("Reply", "Responder", "Forward", "Reenviar")]
-    toca(ANCHO * (0.8 if mio else 0.2), borde[0]["caja"][1] - dp(desde_abajo), **k)
+def mensaje(texto, mio=False, **k):
+    """Toca un mensaje del chat del lado de quien lo escribió, donde no hay enlaces."""
+    toca(ANCHO * (0.8 if mio else 0.2), centro(busca(texto, abajo=True))[1], **k)
 
 
 def campo(i):
@@ -567,9 +566,9 @@ def campo(i):
 
 def a_notas(nombre):
     """Toca «Guardar en Notas» y, antes de que se esconda el aviso, lo captura y abre desde ahí la nota."""
-    toca(A_NOTAS, pausa=0.4)
+    toca(A_NOTAS, pausa=1)  # en lo que el aviso termina de subir
     try:
-        boton = centro(busca(ABRIR, exacto=True, espera=2))
+        boton = centro(busca(ABRIR, exacto=True, espera=1))
     finally:
         captura(f"{nombre}-guardado")
     toca(*boton, pausa=2.5)
@@ -595,27 +594,29 @@ def parte_mensajes():
 
     # uno solo, desde su menú
     paso("chat", lambda: toca(*fila(4), pausa=3))
-    paso("menu-del-mensaje", lambda: mensaje(26, pausa=2), lambda: busca(A_NOTAS))
+    paso("menu-del-mensaje", lambda: mensaje("Gracias, me sirvió", pausa=2), lambda: busca(A_NOTAS))
     paso("nota-del-mensaje", lambda: a_notas("mensaje"))
     comprobar("la nota lleva el texto del mensaje", campo(1) == "Gracias, me sirvió mucho 😊", repr(campo(1)))
-    paso("de-vuelta-al-mensaje", lambda: toca("Sofía Ruiz", abajo=True, pausa=3), lambda: busca(None, clase="EditText"))
+    paso("de-vuelta-al-mensaje", lambda: toca(AL_CHAT, pausa=3), lambda: busca("Gracias, me sirvió mucho 😊 "))
     atras(2)
-    paso("otra-vez-la-nota", lambda: busca("Gracias, me sirvió mucho"))
+    paso("otra-vez-la-nota", lambda: busca(AL_CHAT))
 
     # varios de un grupo, marcándolos
     reiniciar()
     paso("grupo", lambda: toca(*fila(5), pausa=3))
-    paso("marcados", lambda: mensaje(270, largo=True, pausa=1.5), lambda: mensaje(200, mio=True), lambda: mensaje(140), lambda: mensaje(85), lambda: busca(A_NOTAS))
+    paso("marcados", lambda: mensaje("¿Quién visita", largo=True, pausa=1.5), lambda: mensaje("Yo voy el martes", mio=True), lambda: mensaje("Va. Le mando"), lambda: mensaje("La dirección está"), lambda: busca(A_NOTAS))
     paso("nota-del-grupo", lambda: a_notas("grupo"))
     comprobar("el título es el grupo", campo(0) == "Ventas Bajío", repr(campo(0)))
     texto = campo(1)
     comprobar("dice quién escribió cada cosa, en orden, y la dirección del enlace", re.sub(r"\s+", " ", texto) == "Diego Luna: ¿Quién visita al cliente de León? Persona De Prueba: Yo voy el martes Luis Herrera: Va. Le mando la cotización hoy Valeria Peña: La dirección está aquí (https://maps.example/leon)", repr(texto))
+    paso("de-vuelta-al-grupo", lambda: toca(AL_CHAT, pausa=1.5), lambda: busca("¿Quién visita al cliente de León? "))
 
-    # un PDF y una foto
+    # un PDF y una foto que ya se descargaron
     reiniciar()
     paso("archivos", lambda: toca(*fila(2), pausa=4))
-    paso("archivos-marcados", lambda: mensaje(500, largo=True, pausa=1.5), lambda: mensaje(330), lambda: busca(A_NOTAS))
+    paso("archivos-marcados", lambda: mensaje("Contrato firmado.pdf", largo=True, pausa=1.5), lambda: mensaje(("Foto Received", "Photo Received", "Foto Recibid")), lambda: busca(A_NOTAS))
     paso("nota-con-archivos", lambda: a_notas("archivos"), lambda: busca("Contrato firmado.pdf"), lambda: busca(("Fotos 20", "Photos 20")))
+    comprobar("el texto es el que acompañaba al contrato", campo(1) == "Aquí va el contrato", repr(campo(1)))
 
     reiniciar()
     paso("lista-de-notas", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
@@ -627,12 +628,18 @@ def parte_mensajes():
     toca(CHATS, exacto=True, abajo=True, pausa=2)
 
     # uno protegido
-    paso("mensaje-protegido", lambda: toca(*fila(6), pausa=3), lambda: mensaje(26, mio=True, pausa=2))
+    paso("mensaje-protegido", lambda: toca(*fila(6), pausa=3), lambda: mensaje("Sale, lo reviso", mio=True, pausa=2), lambda: busca(("Eliminar", "Delete")))
     try:
         busca(A_NOTAS, espera=1)
         anotar(f"FALTÓ {parte}: un mensaje protegido se puede guardar")
     except LookupError:
         anotar(f"{parte}: un mensaje protegido no se puede guardar")
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("lista-oscura", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2))
+    paso("nota-oscura", lambda: toca("Ventas Bajío", abajo=True, pausa=2), lambda: busca(AL_CHAT))
+    sh("cmd uimode night no")
 
 
 def avisos_a_la_vista():

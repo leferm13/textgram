@@ -1,29 +1,27 @@
-name: "[temporal] La versión con avisos sobre la anterior"
+name: "[temporal] Ensayo del recorrido con una app ya compilada"
 on:
   push:
     branches: [pruebas-doble]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: doble
   cancel-in-progress: true
 jobs:
   telefono:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        android: [34, 35]
+        android: ["37.0", 36, 35, 34, 30]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - run: |
-          gh release download v13.4.6-8 -p '*.apk' -O anterior.apk
-          gh release download v13.4.6-9 -p '*.apk' -O nueva.apk
-          sha256sum *.apk
+      - run: gh run download 52168488467 -n apk-de-prueba && sha256sum *.apk && mkdir -p capturas/x && rm -rf capturas
       - name: Encender
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
@@ -31,21 +29,25 @@ jobs:
           imagen="system-images;android-${{ matrix.android }};google_apis;x86_64"
           h="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes 2> /dev/null | "$h/sdkmanager" --licenses > /dev/null || true
-          "$h/sdkmanager" emulator platform-tools "$imagen" > /dev/null
+          "$h/sdkmanager" emulator platform-tools "$imagen" 2>&1 | tail -n 5 | tee -a emulador.txt
           mkdir -p "$ANDROID_AVD_HOME"
-          echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
+          echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6 2>&1 | tail -n 5 | tee -a emulador.txt
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          bash pruebas/telefono.sh -change-locale es-MX
-          sleep 40
-      - name: Actualizar y pedir el permiso de avisos
-        run: python3 pruebas/avisos.py
-      - name: Dejar el resultado en esta rama
+          bash pruebas/telefono.sh -change-locale es-MX || echo "telefono.sh terminó con $?" | tee -a emulador.txt
+          export PATH="$PATH:$ANDROID_HOME/platform-tools"
+          for i in 1 2 3 4 5 6; do adb install -g prueba.apk 2>&1 | tee -a emulador.txt | grep Success && break; sleep 20; done
+          { adb devices; adb shell getprop ro.build.version.release; adb shell getprop ro.build.version.sdk; adb shell pm path mx.feraga.app; adb shell df -h /data; } 2>&1 | tee -a emulador.txt
+      - name: Recorrer
+        run: python3 pruebas/recorrido.py capturas mensajes
+      - name: Dejar las capturas en esta rama
         if: ${{ !cancelled() }}
         run: |
           pip install -q --break-system-packages pillow
+          mkdir -p capturas
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/avisos-${{ matrix.android }}"
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/ensayo-${{ matrix.android }}"
+          tail -n 80 emulador.txt > "/tmp/rama/capturas/ensayo-${{ matrix.android }}/emulador.txt"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "La versión con avisos en Android ${{ matrix.android }}"
+          git add -A capturas; git commit -q -m "Ensayo en Android ${{ matrix.android }}"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

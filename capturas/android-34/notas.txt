@@ -1,33 +1,53 @@
 Android 34, 1080x2400, 420 ppp
-FALTÓ mensajes: la nota lleva el texto del mensaje. '(no hay una nota abierta)'
-FALTÓ mensajes de-vuelta-al-mensaje: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: Copiar, Eliminar, Guardar en Notas, Reenviar, Responder
-FALTÓ mensajes otra-vez-la-nota: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 27 de diciembre, Attach media, Emoji, stickers, and GIFs, Go back, Gracias, me sirvió mucho 😊 Received at 20:29 , Message, More options, Record voice message, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
-FALTÓ mensajes nota-del-grupo: LookupError: no encontré «('Abrir', 'Open')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 20:15 , Attach media, Diego Luna ¿Quién visita al cliente de León? Received at 19:31 , Emoji, stickers, and GIFs, Go back, Luis Herrera Va. Le mando la cotización hoy Received at 19:49 , Message, More options, Record voice message, Valeria Peña La dirección está aquí Received at 19:58 , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 19:40, Seen 
-FALTÓ mensajes: el título es el grupo. 'Message'
-FALTÓ mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace. '(no hay una nota abierta)'
-FALTÓ mensajes de-vuelta-al-grupo: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 27 de diciembre, Ana Torres El cliente de León confirmó el pedido Received at 20:15 , Attach media, Diego Luna ¿Quién visita al cliente de León? Received at 19:31 , Emoji, stickers, and GIFs, Go back, Luis Herrera Va. Le mando la cotización hoy Received at 19:49 , Message, More options, Record voice message, Valeria Peña La dirección está aquí Received at 19:58 , Ventas Bajío, Ventas Bajío Waiting for network..., Waiting for network..., Web tabs , Yo voy el martes Sent at 19:40, Seen 
-FALTÓ mensajes archivos-marcados: LookupError: no encontré «('Foto Received', 'Photo Received', 'Foto Recibid')»; había: 1 Selected, 27 de diciembre, Copiar, Eliminar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 20:37, Seen , Foto Received at 20:18 , Go back, Guardar en Notas, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 20:12 , Reenviar, Responder, Save to downloads, Te mandé el contrato firmado en PDF Sent at 20:51, Seen , Web tabs , ZIP file, Notas viejas.zip Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 20:34, Seen , ¿Me pasas tus notas? Received at 20:30 
-FALTÓ mensajes nota-con-archivos: LookupError: no encontré «Contrato firmado.pdf»; había: Copiar, Editar, Eliminar, Guardar en Notas, Reenviar, Responder, loading text 
-FALTÓ mensajes: el texto es el que acompañaba al contrato. '(no hay una nota abierta)'
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 41 s
+--- carpetas: 45 s
+--- busqueda: 25 s
+--- marcar: 32 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 86 s
+--- notas: 67 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-27 21.52.35.feraga
+respaldo: el respaldo pesa 1862 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+respaldo: no quedó ninguna copia abierta del respaldo
+--- respaldo: 392 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
 mensajes: en la base de datos quedó:
     Nota de la versión anterior||
-    ||9000|9003|0|600|1798403371|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798399891|Ventas Bajío
-    |0 Contrato firmado.pdf|9000|9002|0|56|1798402351|Luis Herrera
+    ||9000|9003|0|600|1798406187|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798402707|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-27 22.00.41.pdf|9000|9002|0|56|1798405167|Luis Herrera
 mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
 mensajes: archivos de las notas:
-    total 24
-    drwxrws--- 2 u0_a192 ext_data_rw 4096 2026-12-27 21:14 .
-    drwxrws--- 6 u0_a192 ext_data_rw 4096 2026-12-27 21:14 ..
-    -rw-rw---- 1 u0_a192 ext_data_rw  512 2026-12-27 21:14 Contrato firmado.pdf
+    total 48
+    drwxrws--- 2 u0_a192 ext_data_rw  4096 2026-12-27 22:00 .
+    drwxrws--- 6 u0_a192 ext_data_rw  4096 2026-12-27 22:00 ..
+    -rw-rw---- 1 u0_a192 ext_data_rw   512 2026-12-27 22:00 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a192 ext_data_rw 17606 2026-12-27 22:00 Fotos 2026-12-27 22.00.41.pdf
 mensajes: un mensaje protegido no se puede guardar
---- mensajes: 304 s
-avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-3741154017829873603 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+--- mensajes: 273 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_2160740573929288989 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
 avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
 avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
 avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-6335357456584747782 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-6335357456584747782 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_9087608247549463764 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-6335357456584747782 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
---- avisos: 135 s
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-3375374114153692311 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-3375374114153692311 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_5314772886182848780 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-3375374114153692311 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 131 s
+cajon-claro: ícono en (781, 1040, 1023, 1355)
+cajon-oscuro: ícono en (781, 1040, 1023, 1355)
+cajon-morado: ícono en (781, 1040, 1023, 1355)
+cajon-de-dia-otra-vez: ícono en (781, 1040, 1023, 1355)
+--- iconos: 206 s
+oscuro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- oscuro: 80 s

@@ -1,0 +1,5 @@
+I/ActivityManager( 3795): Start proc 9179:mx.feraga.app/u0a167 for broadcast {mx.feraga.app/com.google.firebase.iid.(…)}
+I/FirebaseApp( 9179): Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+I/FirebaseInitProvider( 9179): FirebaseApp initialization successful
+W/ActivityManager( 3795): Background start not allowed: service Intent { act=com.google.firebase.MESSAGING_EVENT pkg=mx.feraga.app cmp=mx.feraga.app/org.telegram.messenger.GcmPushListenerService (has extras) } to mx.feraga.app/org.telegram.messenger.GcmPushListenerService from pid=9179 uid=10167 pkg=mx.feraga.app startFg?=false
+E/FirebaseMessaging( 9179): Failed to start service while in background: java.lang.IllegalStateException: Not allowed to start service Intent { act=com.google.firebase.MESSAGING_EVENT pkg=mx.feraga.app cmp=mx.feraga.app/org.telegram.messenger.GcmPushListenerService (has extras) }: app is in background uid UidRecord{69e4d51 u0a167 RCVR idle change:idle|uncached procs:1 seq(0,0,0)}

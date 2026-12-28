@@ -149,7 +149,8 @@ if not malas or malas[-1] != "sin conexión":
         comprobar("con unos Servicios de Google viejos no se apunta nada", not apuntado, str(apuntado))
     else:
         comprobar(f"con el proyecto de verdad, al abrirla de nueva se apunta: {apuntado}", {"first_open", "app_open", "onboarding_completed"} <= set(apuntado) and "screen_view" not in apuntado, re.sub(r"\d{9,}", "N", dicho)[-1500:])
-        comprobar("y con el proyecto de FERAGA", re.search(re.escape(APP) + r", 1:" + EMISOR + ":android:", dicho), "")
+        guardado = r.sh(f"cat /data/data/{APP}/shared_prefs/com.google.android.gms.measurement.prefs.xml")
+        comprobar("y con el proyecto de FERAGA", f'name="gmp_app_id">1:{EMISOR}:android:' in guardado and 'name="app_instance_id"' in guardado, re.sub(r"[0-9a-f]{16,}", "N", guardado)[-900:])
     r.paso("numero-escrito", escribir_numero)
     r.paso("confirmar", lambda: r.sh("input keyevent 66"), lambda: time.sleep(3))
     r.paso("por-que-lo-pide", lambda: r.toca(("Continuar", "Continue"), abajo=True, pausa=4))

@@ -3,6 +3,7 @@
 #
 #   bash compilar.sh
 #   TEXTGRAM_TIENDA=true bash compilar.sh      (además deja el .aab que se sube a Google Play; tarda bastante más)
+#   TEXTGRAM_POLITICA=borrador.md bash compilar.sh      (para ver en la app una política que todavía no se aprueba)
 #
 # La primera vez pide tus claves (README.md, paso 1) y las guarda en claves.txt, solo en tu computadora.
 # Todo lo que descarga queda en la carpeta trabajo/: no toca el resto del sistema, y para empezar de cero basta borrarla.
@@ -79,26 +80,25 @@ if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then
   falla="$(PYTHONDONTWRITEBYTECODE=1 python3 herramientas/revisar_firebase.py 2>&1 <<< "$GOOGLE_SERVICES_JSON")" || alto "$falla"
 fi
 
-# lo que la app dice de quien la publica: no es secreto, está en datos.txt
-CORREO="" POLITICA="" CODIGO=""
-while IFS= read -r linea || [ -n "$linea" ]; do
-  case "$linea" in CORREO=* | POLITICA=* | CODIGO=*) declare "${linea%%=*}=$(tr -d '[:space:]' <<< "${linea#*=}")" ;; esac
-done < datos.txt
-if [ -n "${TEXTGRAM_PRUEBAS:-}" ] && [ -z "$CORREO" ]; then CORREO=contacto.feraga.app@example.com; fi
-es_correo='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
-es_enlace='^https://[A-Za-z0-9._~:/?#@!&=%+-]+$'
-[[ -z "$CORREO" || "$CORREO" =~ $es_correo ]] || alto "En datos.txt, CORREO no parece un correo: $CORREO"
-[[ -z "$POLITICA" || "$POLITICA" =~ $es_enlace ]] || alto "En datos.txt, POLITICA debe ser una dirección que empiece con https://"
-[[ -z "$CODIGO" || "$CODIGO" =~ $es_enlace ]] || alto "En datos.txt, CODIGO debe ser una dirección que empiece con https://"
+CORREO="$(sed -n 's/^CORREO=//p' datos.txt | tail -n 1 | tr -d '[:space:]')"
+[[ "$CORREO" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || alto "En datos.txt falta CORREO o no parece un correo: $CORREO"
+
+# la política de privacidad aprobada es parte del proyecto. Un borrador se indica aparte y solo sale en el APK
+politica=TMessagesProj/src/main/assets/feraga/politica_es.md
+if [ -n "${TEXTGRAM_POLITICA:-}" ] && [ ! -s "$TEXTGRAM_POLITICA" ]; then alto "No encuentro el borrador de la política: $TEXTGRAM_POLITICA"; fi
+if [ "${TEXTGRAM_TIENDA:-}" = true ] && [ -z "${TEXTGRAM_PRUEBAS:-}" ] && { [ ! -f "nuevo/$politica" ] || [ -n "${TEXTGRAM_POLITICA:-}" ]; }; then
+  alto "Lo que va a Google Play necesita la política de privacidad ya aprobada, en nuevo/$politica"
+fi
 
 # ---------- 3. El código: Telegram con los cambios de FERAGA -----------
 mkdir -p "$TRABAJO"
 : > "$REGISTRO"
 # si cambió algo de FERAGA desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
-version_textgram="${TEXTGRAM_PRUEBAS:+prueba-}$(find preparar.sh version-base.txt parches nuevo textos herramientas ${TEXTGRAM_PRUEBAS:+pruebas/app pruebas/gancho.patch} -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
+version_textgram="${TEXTGRAM_PRUEBAS:+prueba-}$(find preparar.sh version-base.txt parches nuevo textos herramientas ${TEXTGRAM_PRUEBAS:+pruebas/app pruebas/gancho.patch} ${TEXTGRAM_POLITICA:+"$TEXTGRAM_POLITICA"} -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
 if [ "$(cat "$TRABAJO/telegram/.textgram" 2> /dev/null)" != "$version_textgram" ]; then
   rm -f "$TRABAJO/telegram/.textgram"
   TEXTGRAM_REHACER=1 bash preparar.sh "$TRABAJO/telegram"
+  if [ -n "${TEXTGRAM_POLITICA:-}" ]; then cp "$TEXTGRAM_POLITICA" "$TRABAJO/telegram/$politica"; fi
   echo "$version_textgram" > "$TRABAJO/telegram/.textgram"
 fi
 
@@ -149,13 +149,12 @@ rm -f "$GRADLE_USER_HOME/gradle.properties"
     echo "TEXTGRAM_API_ID=$TELEGRAM_API_ID"
     echo "TEXTGRAM_API_HASH=$TELEGRAM_API_HASH"
     echo "TEXTGRAM_MAPS_KEY=$(tr -d '[:space:]' <<< "${GOOGLE_MAPS_KEY:-}")"
-    echo "TEXTGRAM_UPDATES_URL=${TEXTGRAM_UPDATES_URL:-}"
+    # a dónde manda la app cuando hace falta una versión más nueva
+    echo "TEXTGRAM_UPDATES_URL=https://play.google.com/store/apps/details?id=$(grep -oP '^APP_PACKAGE=\K\S+' "$TRABAJO/telegram/gradle.properties")"
     echo "TEXTGRAM_ABIS=${TEXTGRAM_ABIS:-}"
     # el número de la compilación: GitHub las cuenta. Android no deja instalar una versión encima de otra con un número mayor
     echo "TEXTGRAM_BUILD=${TEXTGRAM_BUILD:-${GITHUB_RUN_NUMBER:-0}}"
     echo "TEXTGRAM_CONTACT=$CORREO"
-    echo "TEXTGRAM_POLICY_URL=$POLITICA"
-    echo "TEXTGRAM_SOURCE_URL=$CODIGO"
     if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then echo "TEXTGRAM_PUSH=true"; fi
   } > "$GRADLE_USER_HOME/gradle.properties"
 )
@@ -191,9 +190,9 @@ mv "$hecho" "$apk"
 # ---------- 8. El paquete para Google Play, si se pide ----------
 if [ "${TEXTGRAM_TIENDA:-}" = true ]; then
   paquete="${apk%.apk}.aab"
-  # lleva otra firma (ver herramientas/firma.py), sirve también en teléfonos de 32 bits y manda a la tienda por versiones nuevas
+  # lleva otra firma (ver herramientas/firma.py) y sirve también en teléfonos de 32 bits
   TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave" tienda
-  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a" "-PTEXTGRAM_UPDATES_URL=https://play.google.com/store/apps/details?id=$(grep -oP '^APP_PACKAGE=\K\S+' "$TRABAJO/telegram/gradle.properties")")
+  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a")
   echo "Compilando la parte nativa para teléfonos de 32 bits"
   gradle :TMessagesProj:externalNativeBuildRelease "${tienda[@]}" || true
   echo "Armando el paquete para Google Play"

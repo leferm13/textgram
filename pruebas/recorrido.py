@@ -109,6 +109,7 @@ AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Mor
 CREAR_RESPALDO, RESTAURAR_RESPALDO, RESTAURAR = ("Crear respaldo", "Create backup"), ("Restaurar respaldo", "Restore backup"), ("Restaurar", "Restore")
 A_NOTAS, AL_CHAT = ("Guardar en Notas", "Save to Notes"), ("Abrir el mensaje en el chat", "Open the message in the chat")
 AJUSTES, AYUDA, SIN_COMPRAS = ("Ajustes", "Settings"), ("Ayuda de FERAGA", "FERAGA Help"), ("No disponible en FERAGA", "Not available in FERAGA")
+ACERCA, POLITICA = ("Acerca de FERAGA", "About FERAGA"), ("Política de privacidad", "Privacy Policy")
 CERRAR, ACEPTAR, CANCELAR = ("Cerrar", "Close"), ("OK", "Aceptar"), ("Cancelar", "Cancel")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
@@ -678,6 +679,16 @@ def textos_de_la_pagina(vueltas=14):
     return vistos
 
 
+def hasta(que, limite=0.85, inicio=False):
+    """Baja hasta que ese texto quede a la vista. Devuelve dónde tocarlo: a la mitad o, con inicio=True, en sus primeras letras."""
+    for _ in range(12):
+        n = [x for x in nodos() if x["texto"] in que and x["caja"][3] < ALTO * limite]
+        if n:
+            return (n[0]["caja"][0] + dp(30), n[0]["caja"][1] + dp(10)) if inicio else centro(n[0])
+        arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.4, 350, 0.8)
+    raise LookupError(f"no apareció {que}")
+
+
 DE_PAGO = re.compile(r"premium|estrellas|\bstars\b|regal|\bgifts?\b|cartera|wallet|\bTON\b|\bgrams?\b|business|empresa", re.I)
 
 
@@ -721,14 +732,6 @@ def parte_ayuda():
     reiniciar(conservar=False)
     reiniciar()
     toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
-
-    def hasta(que, limite=0.85):
-        for _ in range(12):
-            n = [x for x in nodos() if x["texto"] in que and x["caja"][3] < ALTO * limite]
-            if n:
-                return centro(n[0])
-            arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.4, 350, 0.8)
-        raise LookupError(f"no apareció {que}")
     paso("en-los-ajustes", lambda: hasta(AYUDA))
     paso("ayuda", lambda: toca(*hasta(AYUDA), pausa=2.5), lambda: busca(("Tus notas", "Your notes")))
     version = [n["texto"] for n in nodos() if re.fullmatch(r"(Versión|Version) \d+\.\d+\.\d+ \(\d+\)", n["texto"])]
@@ -743,7 +746,7 @@ def parte_ayuda():
     reiniciar()
     enlace("tg://settings/ask-question")
     paso("desde-un-enlace", lambda: busca(("Tus notas", "Your notes")))
-    paso("final", lambda: arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.3, 300), lambda: hasta(("Código fuente", "Source code"), 0.95), lambda: hasta(("Política de privacidad de Telegram", "Telegram Privacy Policy"), 0.99))
+    paso("final", lambda: arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.3, 300), lambda: hasta(ACERCA, 0.95), lambda: hasta(POLITICA, 0.99))
     paso("correo", lambda: toca(*hasta(("Escribirnos", "Write to us")), pausa=2.5))
     anotar(f"{parte}: al tocar «Escribirnos»: " + (al_frente() or "?"))
 
@@ -766,6 +769,69 @@ def parte_ayuda():
     enlace("tg://settings/ask-question")
     paso("oscura", lambda: busca(("Tus notas", "Your notes")))
     sh("cmd uimode night no")
+
+
+def parte_documentos():
+    """«Acerca de», la licencia y la política de privacidad: se leen dentro de la app y sin internet."""
+    def bajar():
+        arrastra(ANCHO / 2, ALTO * 0.8, ANCHO / 2, ALTO * 0.2, 150, 1)
+
+    def al_final(que):
+        for _ in range(25):
+            bajar()
+            if any(que in n["texto"] for n in nodos()):
+                return
+        raise LookupError(f"no llegó a «{que}»")
+    reiniciar(conservar=False)
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("acerca", lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca(("Telegram no la hace ni la respalda", "Telegram doesn't make it")))
+    vistos = " ".join(textos_de_la_pagina())
+    captura("acerca-final")
+    correo = re.search(r"[\w.]+@[\w.]+", vistos)
+    anotar(f"{parte}: «Acerca de» dice: {vistos}"[:1800])
+    faltan = min(([x for x in lo_que_debe_decir if x not in vistos] for lo_que_debe_decir in (
+        ("(GPL)", "sin garantía", "código fuente completo", "tres años", "Nikolai Kudashov", "ML Kit"), ("(GPL)", "no warranty", "complete source code", "three years", "Nikolai Kudashov", "ML Kit"))), key=len)
+    comprobar("dice la licencia, cómo pedir el código, a qué correo y los créditos", correo and not faltan, repr(faltan))
+    comprobar("no lleva a GitHub ni quedó algo sin llenar", "github" not in vistos.lower() and "{" not in vistos, vistos)
+
+    paso("licencia", lambda: arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.6, 350), lambda: toca(*hasta(("Leer la licencia", "Read the license"), inicio=True), pausa=2.5), lambda: busca("Everyone is permitted to copy"))
+    paso("licencia-final", lambda: al_final("Lesser General Public License instead of this License"))
+    paso("regresa", atras, lambda: busca(ACERCA), atras, lambda: busca(AYUDA))
+
+    reiniciar()
+    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+    paso("politica", lambda: toca(*hasta(POLITICA), pausa=2.5), lambda: busca("Texto de prueba"))
+    for i in range(4):
+        bajar()
+        captura(f"politica-{i + 1}")
+    paso("fila-de-dos-columnas", lambda: busca("Mandar notas de voz y hacer llamadas", exacto=True))
+
+    reiniciar()
+    paso("politica-desde-un-enlace", lambda: enlace("tg://settings/privacy-policy"), lambda: busca("Texto de prueba"))
+    paso("enlace-de-la-cuenta", lambda: toca(*hasta(("Eliminar mi cuenta",), inicio=True), pausa=1.5), lambda: busca(("Ir a la página", "Go to the website"), exacto=True), lambda: toca(CANCELAR, exacto=True, abajo=True))
+    paso("enlace-del-correo", lambda: toca(*hasta(("Escribir un correo",), inicio=True), pausa=2.5))
+    anotar(f"{parte}: al tocar el correo: " + (al_frente() or "?"))
+
+    sh("setprop debug.feraga.sinpolitica si")
+    reiniciar()
+    paso("politica-en-revision", lambda: enlace("tg://settings/privacy-policy"), lambda: busca(("está en revisión", "is under review")))
+    sh("setprop debug.feraga.sinpolitica no")
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("politica-oscura", lambda: enlace("tg://settings/privacy-policy"), lambda: busca("Texto de prueba"))
+    bajar()
+    captura("politica-oscura-tabla")
+    paso("acerca-oscura", atras, lambda: enlace("tg://settings/ask-question"), lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca("GNU"))
+    paso("acerca-acostada", lambda: girar(1), lambda: busca("GNU"))
+    girar(0)
+    sh("cmd uimode night no")
+    if API >= 33:
+        sh(f"cmd locale set-app-locales {APP} --locales en-US")
+        reiniciar()
+        paso("en-ingles", lambda: enlace("tg://settings/ask-question"), lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca("It isn't an official app"))
+        en_espanol()
 
 
 def avisos_a_la_vista():
@@ -854,7 +920,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():

@@ -10,6 +10,17 @@ diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main
      </application>
  
  </manifest>
+diff --git a/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java b/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java
+--- a/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java
++++ b/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java
+@@ -125,6 +125,7 @@
+ 
+     /** null si la app no trae ese archivo. */
+     private static String read(String name) {
++        if (name.startsWith("politica") && "si".equals(AndroidUtilities.getSystemProperty("debug.feraga.sinpolitica"))) return null; // en las pruebas
+         try (InputStream in = ApplicationLoader.applicationContext.getAssets().open("feraga/" + name)) {
+             final ByteArrayOutputStream out = new ByteArrayOutputStream();
+             final byte[] buffer = new byte[8192];
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index a2ad8f3..3d40f4e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java

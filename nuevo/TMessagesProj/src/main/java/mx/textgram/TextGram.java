@@ -30,10 +30,8 @@ public final class TextGram {
     /** El morado del ícono. Se usa donde la app no sigue el color del tema: la bienvenida y los avisos. */
     public static final int COLOR = 0xFF6D15E4;
 
-    /** Lo que quien publica la app escribe en datos.txt. Lo que está vacío no se muestra (ver HelpActivity). */
+    /** El correo de quien publica la app, que se escribe en datos.txt. */
     public static final String CONTACT = BuildConfig.TEXTGRAM_CONTACT;
-    public static final String POLICY_URL = BuildConfig.TEXTGRAM_POLICY_URL;
-    public static final String SOURCE_URL = BuildConfig.TEXTGRAM_SOURCE_URL;
 
     private TextGram() {
     }

@@ -4,8 +4,8 @@ V/FA-SVC  : NetworkBroadcastReceiver received action: android.net.conn.CONNECTIV
 V/FA-SVC  : Nothing to upload or uploading impossible
 V/FA-SVC  : Unregistering connectivity change receiver
 V/FA-SVC  : Unscheduling upload
-V/FA      : Activity paused, time: 229686
-V/FA      : Activity resumed, time: 229687
+V/FA      : Activity paused, time: 1136969
+V/FA      : Activity resumed, time: 1136974
 V/FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
 I/FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
 I/FA      : App measurement initialized, version: 161000
@@ -28,19 +28,19 @@ D/FA      : Resetting session stitching token to not null
 V/FA      : Connection attempt already in progress
 V/FA      : Connection attempt already in progress
 V/FA      : onActivityCreated
-V/FA      : Activity resumed, time: 235205
+V/FA      : Activity resumed, time: 1142875
 D/FA      : Connected to remote service
 V/FA      : Processing queued up service tasks: 4
 V/FA-SVC  : Setting storage consent for package: mx.feraga.app, source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
 V/FA-SVC  : Setting DMA consent for package: mx.feraga.app, source=MANIFEST,ad_user_data=denied
 V/FA      : Inactivity, disconnecting from the service
-V/FA      : Activity paused, time: 243990
-V/FA      : Activity resumed, time: 243992
-V/FA      : Activity paused, time: 249017
+V/FA      : Activity paused, time: 1151472
+V/FA      : Activity resumed, time: 1151480
+V/FA      : Activity paused, time: 1156515
 D/FA      : Application going to the background
-V/FA      : Recording user engagement, ms: 13812
+V/FA      : Recording user engagement, ms: 13640
 D/FA      : Event not sent since app measurement is disabled
-I/FA      : Application backgrounded at: timestamp_millis: 1798495906587
+I/FA      : Application backgrounded at: timestamp_millis: 1798500202507
 V/FA      : Connecting to remote service
 D/FA      : Connected to remote service
 V/FA      : Processing queued up service tasks: 1

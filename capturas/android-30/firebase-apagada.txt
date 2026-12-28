@@ -1,0 +1,53 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+I/FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
+I/FA      : App measurement initialized, version: 26017
+I/FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+I/FA      : To enable faster debug mode event logging run:
+I/FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.youtube
+D/FA      : Debug-level message logging enabled
+V/FA      : Connecting to remote service
+D/FA      : Setting app measurement enabled (FE): false
+D/FA      : Updating Scion state (FE)
+V/FA      : Connection attempt already in progress
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 2
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 1318730
+V/FA      : Activity resumed, time: 1318733
+V/FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+I/FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
+I/FA      : App measurement initialized, version: 161000
+I/FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+I/FA      : Faster debug mode event logging enabled. To disable, run:
+I/FA      :   adb shell setprop debug.firebase.analytics.app .none.
+D/FA      : Debug-level message logging enabled
+D/FA      : Setting app measurement enabled (FE): false
+D/FA      : Updating Scion state (FE)
+D/FA      : Resetting session stitching token to not null
+V/FA      : Connecting to remote service
+V/FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA      : Default ad personalization consent from Manifest: denied
+V/FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+D/FA      : TCF client enabled.
+D/FA      : Register tcfPrefChangeListener.
+V/FA      : Default prefs file: mx.feraga.app_preferences
+D/FA      : Handle tcf update.
+V/FA      : Tcf preferences read
+V/FA      : Detected application was in foreground
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+V/FA      : onActivityCreated
+V/FA      : Activity resumed, time: 1325130
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 3
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 1333284
+V/FA      : Activity resumed, time: 1333288
+V/FA      : Activity paused, time: 1338391
+D/FA      : Application going to the background
+V/FA      : Recording user engagement, ms: 13261
+D/FA      : Event not sent since app measurement is disabled
+I/FA      : Application backgrounded at: timestamp_millis: 1798500393706

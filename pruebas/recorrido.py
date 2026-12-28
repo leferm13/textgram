@@ -809,7 +809,8 @@ def parte_documentos():
 
     reiniciar()
     paso("politica-desde-un-enlace", lambda: enlace("tg://settings/privacy-policy"), lambda: busca("Texto de prueba"))
-    paso("enlace-de-la-cuenta", lambda: toca(*hasta(("Eliminar mi cuenta",), inicio=True), pausa=1.5), lambda: busca(("Ir a la página", "Go to the website"), exacto=True), lambda: toca(CANCELAR, exacto=True, abajo=True))
+    paso("enlace-de-la-cuenta", lambda: toca(*hasta(("Eliminar mi cuenta",), inicio=True), pausa=1.5), lambda: busca(("Ir a la página", "Go to the website"), exacto=True))
+    toca(CANCELAR, exacto=True, abajo=True)
     paso("enlace-del-correo", lambda: toca(*hasta(("Escribir un correo",), inicio=True), pausa=2.5))
     anotar(f"{parte}: al tocar el correo: " + (al_frente() or "?"))
 
@@ -824,7 +825,7 @@ def parte_documentos():
     bajar()
     captura("politica-oscura-tabla")
     paso("acerca-oscura", atras, lambda: enlace("tg://settings/ask-question"), lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca("GNU"))
-    paso("acerca-acostada", lambda: girar(1), lambda: busca("GNU"))
+    paso("acerca-acostada", lambda: girar(1), lambda: busca(("Telegram no la hace ni la respalda", "Telegram doesn't make it")))
     girar(0)
     sh("cmd uimode night no")
     if API >= 33:

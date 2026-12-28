@@ -78,7 +78,8 @@ public final class Document {
                     final int end = middle > 0 && source.startsWith("](", middle) ? source.indexOf(')', middle) : -1;
                     if (end > 0) {
                         final int start = out.length();
-                        out.append(source, i + 1, middle);
+                        // Android parte los correos en el punto al cambiar de renglón. Con esta marca invisible los deja enteros
+                        out.append(source.substring(i + 1, middle).replace("@", "\u2060@"));
                         spans.add(new Span(start, out.length(), source.substring(middle + 2, end)));
                         i = end + 1;
                         continue;

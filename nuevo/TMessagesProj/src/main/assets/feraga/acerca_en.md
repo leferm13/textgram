@@ -10,7 +10,7 @@ For questions, problems or suggestions, write to [{CORREO}](mailto:{CORREO}).
 
 ## License
 
-FERAGA is built on Telegram for Android, which is free software, and is distributed under the same license: the GNU General Public License (GPL), version 2 or later. Under those terms you can use, copy, modify and share it. It comes with no warranty of any kind.
+FERAGA is built on Telegram for Android, which is free software, and is distributed under the same license: the GNU General Public License (GPL), version 2 or later. It sets the terms for using, copying, modifying and sharing it. The app comes with no warranty of any kind.
 
 [Read the license](feraga:licencia)
 

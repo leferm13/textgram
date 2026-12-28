@@ -10,7 +10,7 @@ Para dudas, problemas o sugerencias, escribe a [{CORREO}](mailto:{CORREO}).
 
 ## Licencia
 
-FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Con esas condiciones puedes usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo.
+FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo.
 
 [Leer la licencia](feraga:licencia)
 

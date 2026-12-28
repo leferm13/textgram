@@ -1,4 +1,26 @@
 Android 36, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
---- claro: 46 s
+navegador: WebView com.google.android.webview, 133.0.6943.137
+navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
+FALTÓ navegador sitio: LookupError: no encontré «Sitio de prueba»; había:  porque:, Chats, Contacts, More options, Navegador, No ha sido posible cargar la página web , No se pudo abrir la página, Notas, Profile, Página web no disponible, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_INTERNET_DISCONNECTED, Settings, Volver a cargar, Web tabs , google.com, https://www.google.com/search?q=ttp%3A%2F%2Flocalhost%3A8123%2F, net::ERR_INTERNET_DISCONNECTED, x+AAAAAElFTkSuQmCC
+FALTÓ navegador: LookupError: no encontré «Ver datos»; había:  porque:, Chats, Contacts, More options, Navegador, No ha sido posible cargar la página web , No se pudo abrir la página, Notas, Profile, Página web no disponible, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_INTERNET_DISCONNECTED, Settings, Volver a cargar, Web tabs , google.com, https://www.google.com/search?q=ttp%3A%2F%2Flocalhost%3A8123%2F, net::ERR_INTERNET_DISCONNECTED, x+AAAAAElFTkSuQmCC
+sitios: WebView com.google.android.webview, 133.0.6943.137
+FALTÓ sitios respuesta: LookupError: la página no dijo «contestó AnaLuisa»; decía: Sitio de prueba | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Sitio de prueba | Sitio de prueba | ancho 412 · teléfono · claro · cookie no · local no · base no · abierta hace 1 s · visible | contestó Ana | Ver datos | Iniciar sesión | Tres sin leer | Descargar armado | Descargar suelto | Descargar del servidor | Descargar del servidor | Descargar del worker | Descar
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+FALTÓ sitios se-cierra-sola: LookupError: la página no dijo «ubicación no»; decía: Segunda página | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Chats | Contacts | Notas | Navegador | Settings | Profile | Web tabs 
+FALTÓ sitios ventana-sin-permiso: LookupError: no encontré «Ventana sin permiso»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ sitios sin-esa-app: LookupError: no encontré «Abrir su app»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+sitios: un teléfono se abre en la app de llamadas
+sitios: en grande no se ve nada más
+FALTÓ sitios ya-no-en-grande: LookupError: la página no dijo «ya no está en grande»; decía: Visualización en pantalla completa | Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla | Entendido
+FALTÓ sitios dedo-en-un-enlace: LookupError: no encontré «Segunda página»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios en-otra-pagina: LookupError: no encontré «('Abrir en otra página', 'Open in a new page')»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios sitio-otra-vez: IndexError: list index out of range
+FALTÓ sitios sin-escoger: LookupError: no encontré «Escoger archivos»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios escoger: LookupError: no encontré «Escoger archivos»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios no-hay-nadie: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios reintentar: LookupError: no encontré «('Reintentar', 'Try again')»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios otra-direccion: LookupError: no encontré «http://localhost:9»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+FALTÓ sitios busqueda: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había: Entendido, Para salir, desliza el dedo hacia abajo desde la parte superior de la pantalla, Visualización en pantalla completa
+sitios: nada de esto se anota
+--- sitios: 332 s

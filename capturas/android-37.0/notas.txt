@@ -1,9 +1,4 @@
 Android 37, 1080x2400, 420 ppp
-marcar: al escoger un chat no sale el anuncio
---- marcar: 37 s
-Drive y Keep en el teléfono: no están
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
---- adjuntar: 67 s
 fijados: al empezar hay dos
 fijados: en la gratuita no se pasa de cinco
 fijados: los primeros cinco se fijan en Telegram, como siempre
@@ -30,10 +25,4 @@ fijados: y no falta ningún chat
 fijados: con Telegram Premium caben diez en Telegram
 fijados: y cuatro cuentas
 fijados: el once se queda en el teléfono
---- fijados: 408 s
-oscuro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
-oscuro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
-giro 1: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
-FALTÓ oscuro acostado-busqueda: LookupError: no encontré «('Search Chats', 'Buscar chats', 'Search', 'Buscar')»; había: 
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- oscuro: 87 s
+--- fijados: 406 s

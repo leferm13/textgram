@@ -1,0 +1,172 @@
+--------- beginning of crash
+12-28 21:59:23.369  4473  4473 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4473 (screencap), pid 4473 (screencap)
+12-28 21:59:23.446  4477  4477 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 21:59:23.446  4477  4477 F DEBUG   : Build fingerprint: 'google/sdk_gslim_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-28 21:59:23.446  4477  4477 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-28 21:59:23.446  4477  4477 F DEBUG   : Revision: '0'
+12-28 21:59:23.446  4477  4477 F DEBUG   : ABI: 'x86_64'
+12-28 21:59:23.446  4477  4477 F DEBUG   : Timestamp: 2026-12-28 21:59:23.404069919+0000
+12-28 21:59:23.446  4477  4477 F DEBUG   : Process uptime: 1s
+12-28 21:59:23.446  4477  4477 F DEBUG   : Executable: /system/bin/screencap
+12-28 21:59:23.446  4477  4477 F DEBUG   : Cmdline: screencap -p
+12-28 21:59:23.446  4477  4477 F DEBUG   : pid: 4473, ppid: 4471, tid: 4473, name: screencap  >>> screencap <<<
+12-28 21:59:23.446  4477  4477 F DEBUG   : uid: 0
+12-28 21:59:23.446  4477  4477 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-28 21:59:23.446  4477  4477 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-28 21:59:23.446  4477  4477 F DEBUG   :     rax 0000000000000000  rbx 0000000000001179  rcx 00007e6c9dd28add  rdx 0000000000000006
+12-28 21:59:23.446  4477  4477 F DEBUG   :     r8  00007ffd1d3b8670  r9  00007ffd1d3b8670  r10 00007ffd1d3b8610  r11 0000000000000217
+12-28 21:59:23.446  4477  4477 F DEBUG   :     r12 0000000000000000  r13 00007e6cb571e010  r14 0000000000001179  r15 00007ffd1d3b8610
+12-28 21:59:23.446  4477  4477 F DEBUG   :     rdi 0000000000001179  rsi 0000000000001179
+12-28 21:59:23.446  4477  4477 F DEBUG   :     rbp 00007ffd1d3b86c0  rsp 00007ffd1d3b8610  rip 00007e6c9dd28add  err 0000000000000000
+12-28 21:59:23.446  4477  4477 F DEBUG   : 11 total frames
+12-28 21:59:23.446  4477  4477 F DEBUG   : backtrace:
+12-28 21:59:23.446  4477  4477 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 21:59:23.446  4477  4477 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-28 21:59:23.447  4477  4477 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 21:59:23.447  4477  4477 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-28 21:59:23.447  4477  4477 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-28 21:59:46.712  4686  4686 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4686 (screencap), pid 4686 (screencap)
+12-28 21:59:46.789  4690  4690 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 21:59:46.789  4690  4690 F DEBUG   : Build fingerprint: 'google/sdk_gslim_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-28 21:59:46.789  4690  4690 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-28 21:59:46.789  4690  4690 F DEBUG   : Revision: '0'
+12-28 21:59:46.789  4690  4690 F DEBUG   : ABI: 'x86_64'
+12-28 21:59:46.789  4690  4690 F DEBUG   : Timestamp: 2026-12-28 21:59:46.745693506+0000
+12-28 21:59:46.789  4690  4690 F DEBUG   : Process uptime: 2s
+12-28 21:59:46.789  4690  4690 F DEBUG   : Executable: /system/bin/screencap
+12-28 21:59:46.789  4690  4690 F DEBUG   : Cmdline: screencap -p
+12-28 21:59:46.789  4690  4690 F DEBUG   : pid: 4686, ppid: 4684, tid: 4686, name: screencap  >>> screencap <<<
+12-28 21:59:46.789  4690  4690 F DEBUG   : uid: 0
+12-28 21:59:46.789  4690  4690 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-28 21:59:46.789  4690  4690 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-28 21:59:46.789  4690  4690 F DEBUG   :     rax 0000000000000000  rbx 000000000000124e  rcx 0000716ca68afadd  rdx 0000000000000006
+12-28 21:59:46.789  4690  4690 F DEBUG   :     r8  00007ffc76d41ae0  r9  00007ffc76d41ae0  r10 00007ffc76d41a80  r11 0000000000000217
+12-28 21:59:46.789  4690  4690 F DEBUG   :     r12 0000000000000000  r13 0000716cd5d35010  r14 000000000000124e  r15 00007ffc76d41a80
+12-28 21:59:46.789  4690  4690 F DEBUG   :     rdi 000000000000124e  rsi 000000000000124e
+12-28 21:59:46.789  4690  4690 F DEBUG   :     rbp 00007ffc76d41b30  rsp 00007ffc76d41a80  rip 0000716ca68afadd  err 0000000000000000
+12-28 21:59:46.789  4690  4690 F DEBUG   : 11 total frames
+12-28 21:59:46.789  4690  4690 F DEBUG   : backtrace:
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-28 21:59:46.789  4690  4690 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 21:59:46.789  4690  4690 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-28 21:59:46.789  4690  4690 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-28 22:00:08.399  4916  4916 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4916 (screencap), pid 4916 (screencap)
+12-28 22:00:08.481  4920  4920 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 22:00:08.481  4920  4920 F DEBUG   : Build fingerprint: 'google/sdk_gslim_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-28 22:00:08.481  4920  4920 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-28 22:00:08.481  4920  4920 F DEBUG   : Revision: '0'
+12-28 22:00:08.481  4920  4920 F DEBUG   : ABI: 'x86_64'
+12-28 22:00:08.481  4920  4920 F DEBUG   : Timestamp: 2026-12-28 22:00:08.436985399+0000
+12-28 22:00:08.481  4920  4920 F DEBUG   : Process uptime: 1s
+12-28 22:00:08.481  4920  4920 F DEBUG   : Executable: /system/bin/screencap
+12-28 22:00:08.481  4920  4920 F DEBUG   : Cmdline: screencap -p
+12-28 22:00:08.481  4920  4920 F DEBUG   : pid: 4916, ppid: 4914, tid: 4916, name: screencap  >>> screencap <<<
+12-28 22:00:08.481  4920  4920 F DEBUG   : uid: 0
+12-28 22:00:08.481  4920  4920 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-28 22:00:08.481  4920  4920 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-28 22:00:08.481  4920  4920 F DEBUG   :     rax 0000000000000000  rbx 0000000000001334  rcx 000073f5af6feadd  rdx 0000000000000006
+12-28 22:00:08.481  4920  4920 F DEBUG   :     r8  00007fff0cc8a9f0  r9  00007fff0cc8a9f0  r10 00007fff0cc8a990  r11 0000000000000217
+12-28 22:00:08.481  4920  4920 F DEBUG   :     r12 0000000000000000  r13 000073f5c58af010  r14 0000000000001334  r15 00007fff0cc8a990
+12-28 22:00:08.481  4920  4920 F DEBUG   :     rdi 0000000000001334  rsi 0000000000001334
+12-28 22:00:08.481  4920  4920 F DEBUG   :     rbp 00007fff0cc8aa40  rsp 00007fff0cc8a990  rip 000073f5af6feadd  err 0000000000000000
+12-28 22:00:08.481  4920  4920 F DEBUG   : 11 total frames
+12-28 22:00:08.481  4920  4920 F DEBUG   : backtrace:
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-28 22:00:08.481  4920  4920 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:00:08.481  4920  4920 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-28 22:00:08.481  4920  4920 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+--------- beginning of crash
+12-28 22:03:13.497  6840  6840 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6840 (screencap), pid 6840 (screencap)
+12-28 22:03:13.572  6844  6844 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 22:03:13.572  6844  6844 F DEBUG   : Build fingerprint: 'google/sdk_gslim_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-28 22:03:13.572  6844  6844 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-28 22:03:13.572  6844  6844 F DEBUG   : Revision: '0'
+12-28 22:03:13.572  6844  6844 F DEBUG   : ABI: 'x86_64'
+12-28 22:03:13.572  6844  6844 F DEBUG   : Timestamp: 2026-12-28 22:03:13.530341796+0000
+12-28 22:03:13.572  6844  6844 F DEBUG   : Process uptime: 1s
+12-28 22:03:13.572  6844  6844 F DEBUG   : Executable: /system/bin/screencap
+12-28 22:03:13.572  6844  6844 F DEBUG   : Cmdline: screencap -p
+12-28 22:03:13.572  6844  6844 F DEBUG   : pid: 6840, ppid: 6838, tid: 6840, name: screencap  >>> screencap <<<
+12-28 22:03:13.572  6844  6844 F DEBUG   : uid: 0
+12-28 22:03:13.572  6844  6844 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-28 22:03:13.572  6844  6844 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-28 22:03:13.572  6844  6844 F DEBUG   :     rax 0000000000000000  rbx 0000000000001ab8  rcx 0000703927275add  rdx 0000000000000006
+12-28 22:03:13.572  6844  6844 F DEBUG   :     r8  00007ffc072bbc10  r9  00007ffc072bbc10  r10 00007ffc072bbbb0  r11 0000000000000217
+12-28 22:03:13.572  6844  6844 F DEBUG   :     r12 0000000000000000  r13 0000703935913010  r14 0000000000001ab8  r15 00007ffc072bbbb0
+12-28 22:03:13.572  6844  6844 F DEBUG   :     rdi 0000000000001ab8  rsi 0000000000001ab8
+12-28 22:03:13.572  6844  6844 F DEBUG   :     rbp 00007ffc072bbc60  rsp 00007ffc072bbbb0  rip 0000703927275add  err 0000000000000000
+12-28 22:03:13.572  6844  6844 F DEBUG   : 11 total frames
+12-28 22:03:13.572  6844  6844 F DEBUG   : backtrace:
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-28 22:03:13.572  6844  6844 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:03:13.572  6844  6844 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-28 22:03:13.572  6844  6844 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-28 22:03:29.025  7027  7027 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 7027 (screencap), pid 7027 (screencap)
+12-28 22:03:29.113  7031  7031 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 22:03:29.113  7031  7031 F DEBUG   : Build fingerprint: 'google/sdk_gslim_x86_64/emu64x:17/CE2A.260420.051.A3/16571990:userdebug/dev-keys'
+12-28 22:03:29.113  7031  7031 F DEBUG   : Kernel Release: '6.12.81-android16-6-g4f69fc7b210c-ab16167562'
+12-28 22:03:29.113  7031  7031 F DEBUG   : Revision: '0'
+12-28 22:03:29.113  7031  7031 F DEBUG   : ABI: 'x86_64'
+12-28 22:03:29.113  7031  7031 F DEBUG   : Timestamp: 2026-12-28 22:03:29.064022851+0000
+12-28 22:03:29.113  7031  7031 F DEBUG   : Process uptime: 1s
+12-28 22:03:29.113  7031  7031 F DEBUG   : Executable: /system/bin/screencap
+12-28 22:03:29.113  7031  7031 F DEBUG   : Cmdline: screencap -p
+12-28 22:03:29.113  7031  7031 F DEBUG   : pid: 7027, ppid: 7025, tid: 7027, name: screencap  >>> screencap <<<
+12-28 22:03:29.113  7031  7031 F DEBUG   : uid: 0
+12-28 22:03:29.113  7031  7031 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-28 22:03:29.113  7031  7031 F DEBUG   : Abort message: 'Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma'
+12-28 22:03:29.113  7031  7031 F DEBUG   :     rax 0000000000000000  rbx 0000000000001b73  rcx 00007113fd11dadd  rdx 0000000000000006
+12-28 22:03:29.113  7031  7031 F DEBUG   :     r8  00007ffccc726920  r9  00007ffccc726920  r10 00007ffccc7268c0  r11 0000000000000217
+12-28 22:03:29.113  7031  7031 F DEBUG   :     r12 0000000000000000  r13 000071142b815010  r14 0000000000001b73  r15 00007ffccc7268c0
+12-28 22:03:29.113  7031  7031 F DEBUG   :     rdi 0000000000001b73  rsi 0000000000001b73
+12-28 22:03:29.113  7031  7031 F DEBUG   :     rbp 00007ffccc726970  rsp 00007ffccc7268c0  rip 00007113fd11dadd  err 0000000000000000
+12-28 22:03:29.113  7031  7031 F DEBUG   : 11 total frames
+12-28 22:03:29.113  7031  7031 F DEBUG   : backtrace:
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #00 pc 0000000000059add  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #01 pc 000000000000cb7d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #02 pc 000000000000ce8b  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: 90d6577c9d21ddf3d77ab53737981c66)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #09 pc 0000000000004f56  /system/bin/screencap (main+2662) (BuildId: 0e7410c5c3311270e0ba64ddce88d8f8)
+12-28 22:03:29.113  7031  7031 F DEBUG   :       #10 pc 00000000000cbca7  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+103) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+12-28 22:03:29.113  7031  7031 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-28 22:03:29.113  7031  7031 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb

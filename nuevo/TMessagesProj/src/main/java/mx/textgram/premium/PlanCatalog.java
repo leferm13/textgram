@@ -9,8 +9,8 @@ package mx.textgram.premium;
  *
  * Hoy todo lo que existe es gratis y no se vende nada. Para llegar a vender Premium:
  *
- * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate antes de abrirlo, y aquí se marca con true. Solo entonces se
- *    anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
+ * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate antes de abrirlo, y se agrega a la lista de abajo. Solo
+ *    entonces se anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
  * 2. Se conecta el cobro de Google Play en EntitlementManager. Quién pagó lo confirma un servidor, nunca un valor guardado en el
  *    teléfono, que cualquiera puede cambiar.
  * 3. Con la aprobación de la dirección, PREMIUM_ON_SALE pasa a true y se publica una versión nueva. Antes hay que poner al día la
@@ -31,16 +31,10 @@ public final class PlanCatalog {
         MORE_ACCOUNTS(Plan.FREE, true),
         MORE_PINNED_CHATS(Plan.FREE, true),
         BROWSER(Plan.FREE, true),
-        MESSAGE_TO_NOTE(Plan.FREE, true),
-
-        NOTE_LABELS(Plan.PREMIUM, false),
-        DOCUMENT_SEARCH(Plan.PREMIUM, false),
-        AUTOMATIC_BACKUP(Plan.PREMIUM, false),
-        MESSAGE_TO_TASK(Plan.PREMIUM, false),
-        NOTES_SYNC(Plan.PREMIUM, false);
+        MESSAGE_TO_NOTE(Plan.FREE, true);
 
         final Plan plan;
-        /** true cuando ya está programada y probada. */
+        /** false mientras se programa, o para apagarla. */
         final boolean ready;
 
         Feature(Plan plan, boolean ready) {

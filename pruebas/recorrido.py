@@ -718,7 +718,7 @@ def parte_compras():
     vistos = textos_de_la_pagina()
     captura("ajustes-final")
     anotar(f"{parte}: los Ajustes dicen: " + " · ".join(x.replace("\n", " / ") for x in vistos)[:1500])
-    de_pago = [x for x in vistos if DE_PAGO.search(x)]
+    de_pago = [x for x in vistos if DE_PAGO.search(x) and not x.startswith(PREMIUM)]  # esa pantalla solo informa (ver parte_premium)
     comprobar("en los Ajustes no hay nada para comprar", vistos and not de_pago, repr(de_pago))
 
     for nombre, direccion in (("premium", "tg://premium_offer"), ("estrellas", "tg://stars"), ("mas-estrellas", "tg://stars_topup?balance=500&purpose=subs"), ("regalar-estrellas", "tg://settings/stars/gift"), ("cartera", "tg://ton"),
@@ -1124,7 +1124,7 @@ def parte_navegador():
 
 def parte_sitios():
     """Lo que una página le puede pedir a la persona, y lo que no se le deja hacer."""
-    encender_sitio()
+    webview = encender_sitio()
     reiniciar(conservar=False)
     reiniciar()
     al_navegador()
@@ -1161,7 +1161,8 @@ def parte_sitios():
     sh("input keyevent 3")
     abrir(4)
     paso("en-grande", lambda: toca("Verlo en grande", exacto=True, pausa=3))
-    comprobar("en grande ocupa toda la pantalla", any(n["texto"] == "caja" and n["caja"][0] == n["caja"][1] == 0 and n["caja"][2] >= ANCHO and n["caja"][3] >= ALTO * 0.97 for n in nodos()), str([n["caja"] for n in nodos() if n["texto"] == "caja"]))
+    if webview >= 105:  # los anteriores no dicen bien dónde está: hay que ver la captura
+        comprobar("en grande ocupa toda la pantalla", any(n["texto"] == "caja" and n["caja"][0] == n["caja"][1] == 0 and n["caja"][2] >= ANCHO and n["caja"][3] >= ALTO * 0.97 for n in nodos()), str([n["caja"] for n in nodos() if n["texto"] == "caja"]))
     paso("ya-no-en-grande", lambda: atras(2.5), lambda: dicho("ya no está en grande"), lambda: busca(CHATS, exacto=True))
     paso("texto-escogido", lambda: toca("ancho ", largo=True, pausa=2))
     # el menú para copiar es otra ventana, y los servicios de accesibilidad solo dicen lo que hay en la principal

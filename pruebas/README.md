@@ -15,5 +15,6 @@ python3 pruebas/recorrido.py capturas
 | | |
 |---|---|
 | `app/` y `gancho.patch` | la cuenta y los chats inventados; solo entran en la versión de prueba |
-| `recorrido.py` | los pasos que se recorren; con el nombre de una parte al final (`python3 pruebas/recorrido.py capturas notas`) solo hace esa |
+| `recorrido.py` | los pasos que se recorren; con el nombre de una parte al final (`python3 pruebas/recorrido.py capturas notas`) solo hace esa. La parte `whatsapp` abre la página verdadera de WhatsApp Web, hasta la entrada, y solo se recorre si se pide |
+| `sitio.py` | un sitio inventado para probar el navegador sin salir a internet |
 | `telefono.sh` | enciende el teléfono virtual en GitHub |

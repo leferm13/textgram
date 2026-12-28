@@ -2,7 +2,7 @@
  * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
-package mx.textgram;
+package mx.textgram.premium;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatString;
@@ -29,13 +29,22 @@ import org.telegram.ui.Components.UniversalFragment;
 
 import java.util.ArrayList;
 
-/** Qué incluye la versión de paga (ver Plan). Mientras no haya cobro, aquí se enciende y se apaga para probarla. */
-public class PlanActivity extends UniversalFragment {
+import mx.textgram.Accounts;
+import mx.textgram.Analytics;
+import mx.textgram.PinnedChats;
+import mx.textgram.TextGram;
 
-    private static final int ID_TRY = 1;
+/** Qué es gratis en FERAGA. Solo informa: aquí no se compra nada ni se anuncia lo que no está terminado (ver PlanCatalog). */
+public class PremiumActivity extends UniversalFragment {
 
     private View headerView;
-    private View[] features;
+    private View[] free;
+
+    @Override
+    public boolean onFragmentCreate() {
+        Analytics.log(Analytics.Event.PREMIUM_OFFER_VIEWED);
+        return super.onFragmentCreate();
+    }
 
     @Override
     protected boolean useSimpleActionBar() {
@@ -54,17 +63,19 @@ public class PlanActivity extends UniversalFragment {
 
     @Override
     protected CharSequence getTitle() {
-        return getString(R.string.TextGramPlan);
+        return getString(R.string.TextGramPremium);
     }
 
     @Override
     public View createView(Context context) {
         setHasOwnBackground(true);
         headerView = createHeader(context);
-        features = new View[]{
-            createFeature(context, R.drawable.menu_feature_noads, getString(R.string.TextGramPlanAds), getString(R.string.TextGramPlanAdsInfo)),
-            createFeature(context, R.drawable.settings_group, formatString(R.string.TextGramPlanAccounts, Plan.PAID_ACCOUNTS), formatString(R.string.TextGramPlanAccountsInfo, Plan.FREE_ACCOUNTS)),
-            createFeature(context, R.drawable.msg_pin, formatString(R.string.TextGramPlanPinned, Plan.PAID_PINNED), formatString(R.string.TextGramPlanPinnedInfo, getMessagesController().config.maxPinnedDialogsCountDefault.get())),
+        final int official = getMessagesController().config.maxPinnedDialogsCountDefault.get();
+        free = new View[]{
+            createRow(context, R.drawable.settings_chat, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo)),
+            createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo)),
+            createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
+            createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official)),
         };
         fragmentView = super.createView(context);
         listView.setSections();
@@ -81,7 +92,7 @@ public class PlanActivity extends UniversalFragment {
         layout.addView(createIcon(context, R.drawable.filled_rating_crown, 18, 20), LayoutHelper.createLinear(76, 76));
 
         final TextView title = new TextView(context);
-        title.setText(getString(R.string.TextGramAdTitle));
+        title.setText(getString(R.string.TextGramPremiumTitle));
         title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
         title.setTypeface(AndroidUtilities.bold());
         title.setGravity(Gravity.CENTER);
@@ -89,24 +100,28 @@ public class PlanActivity extends UniversalFragment {
         layout.addView(title, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 12, 0, 0));
 
         final TextView text = new TextView(context);
-        text.setText(getString(R.string.TextGramPlanOnce));
+        text.setText(getString(R.string.TextGramPremiumText));
         text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         text.setGravity(Gravity.CENTER);
+        text.setLineSpacing(dp(2), 1f);
         ThemeBind.textColor(text, Theme.key_windowBackgroundWhiteGrayText4, getResourceProvider());
-        layout.addView(text, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 3, 0, 0));
+        layout.addView(text, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 0));
         return layout;
     }
 
     private static ImageView createIcon(Context context, int icon, int padding, int radius) {
+        final GradientDrawable background = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF9B51F5, TextGram.COLOR});
+        background.setCornerRadius(dp(radius));
         final ImageView view = new ImageView(context);
-        view.setBackground(AdCell.createIconBackground(GradientDrawable.RECTANGLE, dp(radius)));
+        view.setBackground(background);
         view.setImageResource(icon);
+        view.setColorFilter(0xFFFFFFFF);
         view.setPadding(dp(padding), dp(padding), dp(padding), dp(padding));
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return view;
     }
 
-    private View createFeature(Context context, int icon, CharSequence title, CharSequence text) {
+    private View createRow(Context context, int icon, int title, CharSequence text) {
         final LinearLayout layout = new LinearLayout(context);
         layout.setGravity(Gravity.CENTER_VERTICAL);
         layout.setPadding(dp(18), dp(11), dp(18), dp(12));
@@ -119,7 +134,7 @@ public class PlanActivity extends UniversalFragment {
         layout.addView(texts, textsParams);
 
         final TextView titleView = new TextView(context);
-        titleView.setText(title);
+        titleView.setText(getString(title));
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
         texts.addView(titleView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
@@ -137,22 +152,15 @@ public class PlanActivity extends UniversalFragment {
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asCustomShadow(headerView));
 
-        items.add(UItem.asHeader(getString(R.string.TextGramPlanIncludes)));
-        for (View feature : features) {
-            items.add(UItem.asCustom(feature));
+        items.add(UItem.asHeader(getString(R.string.TextGramFree)));
+        for (View row : free) {
+            items.add(UItem.asCustom(row));
         }
-        items.add(UItem.asShadow(getString(R.string.TextGramPlanTelegramAds)));
-
-        items.add(UItem.asCheck(ID_TRY, getString(R.string.TextGramPlanTry)).setChecked(Plan.isPaid()));
-        items.add(UItem.asShadow(getString(R.string.TextGramPlanTryInfo)));
+        items.add(UItem.asShadow(null));
     }
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
-        if (item.id == ID_TRY) {
-            Plan.setPaid(!Plan.isPaid());
-            listView.adapter.update(true);
-        }
     }
 
     @Override

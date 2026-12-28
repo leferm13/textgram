@@ -134,6 +134,7 @@ public final class DatosDePrueba {
         conversacion.add(crearArchivo(9002, "Notas viejas.zip", 36, 60));
         conversacion.add(crearArchivo(9002, "Notas.feraga", 33, 61));
 
+        MessagesController.getMainSettings(0).edit().putInt("maxPinnedDialogsCountPremium", 10).apply(); // lo que contesta el servidor; antes de eso la app dice 5
         final MessagesStorage storage = guardar(0, yo);
         storage.putMessages(conversacion, true, true, true, 0, 0, 0);
         storage.getStorageQueue().postRunnable(DatosDePrueba::darPorCompletos);

@@ -1,0 +1,59 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
+index 15e1040..167f84d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
+@@ -91,6 +91,7 @@ public class ForegroundDetector implements Application.ActivityLifecycleCallback
+             if (BuildVars.LOGS_ENABLED) {
+                 FileLog.d("switch to foreground");
+             }
++            mx.textgram.Analytics.log(mx.textgram.Analytics.Event.APP_OPEN); // [TEXTGRAM]
+             for (Listener listener : listeners) {
+                 try {
+                     listener.onBecameForeground();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+index d542cb5..8c90f15 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+@@ -384,6 +384,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+                 return;
+             }
+             startPressed = true;
++            mx.textgram.Analytics.log(mx.textgram.Analytics.Event.ONBOARDING_COMPLETED); // [TEXTGRAM]
+ 
+             presentFragment(new LoginActivity().setIntroView(frameContainerView, startMessagingButton), true);
+             destroyed = true;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 9817193..d0a3110 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -1685,6 +1685,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+     private boolean pendingSwitchingAccount;
+ 
+     private void onAuthSuccess(TLRPC.TL_auth_authorization res, boolean afterSignup) {
++        mx.textgram.Analytics.log(mx.textgram.Analytics.Event.TELEGRAM_LOGIN_COMPLETED); // [TEXTGRAM]
+         MessagesController.getInstance(currentAccount).cleanup();
+         ConnectionsManager.getInstance(currentAccount).setUserId(res.user.id);
+         UserConfig.getInstance(currentAccount).clearConfig();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index e17ea23..ca93a53 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -794,6 +794,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             items.add(UItem.asShadow(null));
+         }
+ 
++        items.add(SettingCell.Factory.of(26, 0xFF9B51F5, 0xFF6D15E4, R.drawable.filled_rating_crown, getString(R.string.TextGramPremium), getString(R.string.TextGramPremiumSummary))); // [TEXTGRAM]
++        items.add(UItem.asShadow(null));
+         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
+         items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));
+         items.add(SettingCell.Factory.of(3, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_privacy, getString(R.string.SettingsPrivacySecurity), getString(R.string.SettingsPrivacySecurityInfo)));
+@@ -963,6 +965,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             case 19:
+                 mx.textgram.DocumentActivity.openPolicy(this); // [TEXTGRAM]
+                 break;
++            case 26:
++                presentFragment(new mx.textgram.premium.PremiumActivity()); // [TEXTGRAM]
++                break;
+ 
+             case 20:
+                 ProfileActivity.sendLogs(getParentActivity(), false);

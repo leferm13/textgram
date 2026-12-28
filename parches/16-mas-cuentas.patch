@@ -168,7 +168,7 @@ index 1901d86..f813bbe 100644
          }
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
-index 3abf799..0c64b7f 100644
+index 3abf799..8f3f6d4 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 @@ -26,7 +26,7 @@ public class UserConfig extends BaseController {
@@ -176,7 +176,7 @@ index 3abf799..0c64b7f 100644
      public static int selectedAccount;
      public final static int MAX_ACCOUNT_DEFAULT_COUNT = 3;
 -    public final static int MAX_ACCOUNT_COUNT = 4;
-+    public final static int MAX_ACCOUNT_COUNT = 10; // [TEXTGRAM] los lugares que hay, igual que en jni/tgnet/Defines.h; cuántos se pueden usar lo dice mx.textgram.Plan
++    public final static int MAX_ACCOUNT_COUNT = 10; // [TEXTGRAM] los lugares que hay, igual que en jni/tgnet/Defines.h; cuántos se pueden usar lo dice mx.textgram.Accounts
  
      private final Object sync = new Object();
      private volatile boolean configLoaded;
@@ -185,7 +185,7 @@ index 3abf799..0c64b7f 100644
  
      public static int getMaxAccountCount() {
 -        return hasPremiumOnAccounts() ? 5 : 3;
-+        return mx.textgram.Plan.maxAccounts(); // [TEXTGRAM]
++        return mx.textgram.Accounts.getLimit(); // [TEXTGRAM]
      }
  
      public int getNewMessageId() {
@@ -243,7 +243,7 @@ index e8deeca..b16d542 100644
                  }
                  if (infos.size() == 1) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
-index d327b08..6885409 100644
+index d327b08..3e575a5 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
 @@ -323,7 +323,7 @@ public class DoubledLimitsBottomSheet extends BottomSheetWithRecyclerListView im
@@ -251,7 +251,7 @@ index d327b08..6885409 100644
                      LocaleController.getString(R.string.ConnectedAccountsLimitTitle),
                      LocaleController.formatString(R.string.ConnectedAccountsLimitSubtitle, 4),
 -                    UserConfig.MAX_ACCOUNT_DEFAULT_COUNT, UserConfig.MAX_ACCOUNT_COUNT
-+                    UserConfig.MAX_ACCOUNT_DEFAULT_COUNT, mx.textgram.Plan.TELEGRAM_PREMIUM_ACCOUNTS /* [TEXTGRAM] */
++                    UserConfig.MAX_ACCOUNT_DEFAULT_COUNT, mx.textgram.Accounts.TELEGRAM_PREMIUM_LIMIT /* [TEXTGRAM] */
              ));
              limits.add(new Limit(
                      LocaleController.getString(R.string.SimilarChannelsLimitTitle),
@@ -360,7 +360,7 @@ index 75dfb6c..b942b8f 100644
                      try {
                          MessagesController.getInstance(account).getTranslateController().checkRestrictedLanguagesUpdate();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
-index 3985d89..d502310 100644
+index 3985d89..b8a1f97 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
 @@ -431,19 +431,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
@@ -380,7 +380,7 @@ index 3985d89..d502310 100644
 -            } else {
 -                items.add(UItem.asShadow(null));
 -            }
-+            items.add(UItem.asShadow(mx.textgram.Accounts.getLimitText(this))); // [TEXTGRAM]
++            items.add(UItem.asShadow(mx.textgram.Accounts.getLimitText())); // [TEXTGRAM]
          }
          logoutRow = items.size();
          items.add(InfoCell.Factory.of(BUTTON_LOGOUT, R.drawable.msg_leave, getString(R.string.LogOut), null, 0).red());

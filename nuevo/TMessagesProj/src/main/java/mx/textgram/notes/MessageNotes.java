@@ -40,6 +40,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.ScanFiles;
 
 /**
@@ -64,6 +66,9 @@ public final class MessageNotes {
      * chat secreto, que no debe dejar rastro.
      */
     public static boolean canSave(int chatMode, MessageObject message) {
+        if (!FeatureGate.isOpen(PlanCatalog.Feature.MESSAGE_TO_NOTE)) {
+            return false;
+        }
         if (message == null || message.messageOwner == null || message.contentType != 0 || message.getId() <= 0) {
             return false; // un aviso del chat, o algo que todavía no termina de mandarse
         }

@@ -22,6 +22,7 @@ import org.telegram.ui.ActionBar.AlertDialog;
 
 import java.io.File;
 
+import mx.textgram.Analytics;
 import mx.textgram.notes.NotesStore;
 
 /**
@@ -94,7 +95,10 @@ public final class DocScanner {
             AndroidUtilities.runOnUIThread(() -> {
                 if (file == null) {
                     fail(activity, null);
-                } else if (callback != null) {
+                    return;
+                }
+                Analytics.log(Analytics.Event.SCAN_EXPORTED);
+                if (callback != null) {
                     callback.onScanned(file, pages);
                 } else {
                     // Android cerró la app mientras la cámara estaba abierta y ya no se sabe quién pidió el escaneo:

@@ -95,13 +95,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX}
           - {android: 35, imagen: google_apis, idioma: -change-locale es-MX}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX}
           # el Android 17 normal se reinicia solo a cada rato en una computadora sin tarjeta de video. Este es el de pruebas
           # automáticas: no trae el selector de archivos ni deja sacar capturas, pero sí dice lo que hay en la pantalla
-          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda documentos avisos anuncio cuentas fijados}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

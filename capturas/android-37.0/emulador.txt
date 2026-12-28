@@ -1,60 +1,60 @@
-ERROR        | Failed to find ColorBuffer: 124
+INFO         | Sending adb public key [QAAAAG9+BH1xX/fnkWZyUeHJt1tfxb2sOahrtYp3nvMXVUrKzxZpq4UmBk//eA/uwsa3IGMz7g8+UsY/DB0COhJ3R2x9nVFbuivF+bW950so5DS6IbRcQ3ZQeqpd16vWOvKdFrEVkQNRBwNHXlmrARM0neA05y6/IMinLWERSwTmDwfRnfni9ibBBSuGwSHMDiNm4HYydnaxzzUM+mfs3wCKB9F6J7km0SKYHSpqMUYqBX6BHSyS3TdB67Qp+0w3tOsGsA5yTDyShTylmd7RTDLz80ani8//kBR1/dLE0/k/nyOMjoEPJENus1qdS+QmlybO3icVI6IgSVsi00KsogHiBcbqan/QCwhRJVUbea1Qly6Gykw70Ndr3Zn81EBHlpuG7RS88o7axgNIBEWQ6LSJzRaN/Vi1wQzLzyz9vc9AgQ5UeWJLfeYYsOFDp2mUHc+BPuNuIK/m6weS2iVLEUX0dQzxi8Dm+Hww52aCfOcHv5NpLsTMMlLSwEKYQGPtF1NuFAd75QjWURl67GRZ9FwkHlKt3nOAQM4iJPzJV52DmOCJAhPOvcNNaA9Pa3a3mO7ZUJydGXiAKUd06JwaQGRhACwWLpJnsTPhORSJqcZI6zeavx1O72Xiog9EjUjwYxyhpsm6V6mh489Qi6yCW1oTN22AT1hWmo6Gsp7UzybhPl/uNNaWkAEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAG9+BH1xX/fnkWZyUeHJt1tfxb2sOahrtYp3nvMXVUrKzxZpq4UmBk//eA/uwsa3IGMz7g8+UsY/DB0COhJ3R2x9nVFbuivF+bW950so5DS6IbRcQ3ZQeqpd16vWOvKdFrEVkQNRBwNHXlmrARM0neA05y6/IMinLWERSwTmDwfRnfni9ibBBSuGwSHMDiNm4HYydnaxzzUM+mfs3wCKB9F6J7km0SKYHSpqMUYqBX6BHSyS3TdB67Qp+0w3tOsGsA5yTDyShTylmd7RTDLz80ani8//kBR1/dLE0/k/nyOMjoEPJENus1qdS+QmlybO3icVI6IgSVsi00KsogHiBcbqan/QCwhRJVUbea1Qly6Gykw70Ndr3Zn81EBHlpuG7RS88o7axgNIBEWQ6LSJzRaN/Vi1wQzLzyz9vc9AgQ5UeWJLfeYYsOFDp2mUHc+BPuNuIK/m6weS2iVLEUX0dQzxi8Dm+Hww52aCfOcHv5NpLsTMMlLSwEKYQGPtF1NuFAd75QjWURl67GRZ9FwkHlKt3nOAQM4iJPzJV52DmOCJAhPOvcNNaA9Pa3a3mO7ZUJydGXiAKUd06JwaQGRhACwWLpJnsTPhORSJqcZI6zeavx1O72Xiog9EjUjwYxyhpsm6V6mh489Qi6yCW1oTN22AT1hWmo6Gsp7UzybhPl/uNNaWkAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=315eba20f7c133fa52c3c3ac7fae21524ff718adbf729eb22a507ae49403609e
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+WARNING: cannnot unmap ptr 0x7fe562201000 as it is in the protected range from 0x7fe462200000 to 0x7fe562400000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2829/jwks/b1d13ac0-9b24-4d14-b3b7-f98695b8014b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2829/jwks/b1d13ac0-9b24-4d14-b3b7-f98695b8014b for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2829.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 19508 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+Performing Streamed Install
+Success
+ERROR        | Failed to find ColorBuffer: 27
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 128
+ERROR        | Failed to find ColorBuffer: 63
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 172
+ERROR        | Failed to find ColorBuffer: 64
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 176
+ERROR        | Failed to find ColorBuffer: 72
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 179
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 194
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 195
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 222
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 225
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 239
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 242
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 253
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 261
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 318
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 326
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 341
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 350
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 361
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 373
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 392
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 401
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 417
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 425
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 445
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 446
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 458
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 466
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 474
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 482
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 491
+ERROR        | Failed to find ColorBuffer: 73
 ERROR        | Failed to bind to texture: invalid color buffer.

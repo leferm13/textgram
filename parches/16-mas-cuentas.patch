@@ -1,0 +1,394 @@
+diff --git a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+index 31f4f94..0174526 100644
+--- a/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
++++ b/TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+@@ -152,9 +152,25 @@ ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
+             static ConnectionsManager instance3(3);
+             return instance3;
+         case 4:
+-        default:
+             static ConnectionsManager instance4(4);
+             return instance4;
++        // [TEXTGRAM] del 5 en adelante, hasta MAX_ACCOUNT_COUNT
++        case 5:
++            static ConnectionsManager instance5(5);
++            return instance5;
++        case 6:
++            static ConnectionsManager instance6(6);
++            return instance6;
++        case 7:
++            static ConnectionsManager instance7(7);
++            return instance7;
++        case 8:
++            static ConnectionsManager instance8(8);
++            return instance8;
++        case 9:
++        default:
++            static ConnectionsManager instance9(9);
++            return instance9;
+     }
+ }
+ 
+diff --git a/TMessagesProj/jni/tgnet/Defines.h b/TMessagesProj/jni/tgnet/Defines.h
+index f33109f..8b795e1 100644
+--- a/TMessagesProj/jni/tgnet/Defines.h
++++ b/TMessagesProj/jni/tgnet/Defines.h
+@@ -28,7 +28,7 @@
+ #define DOWNLOAD_CONNECTIONS_COUNT 8
+ #define UPLOAD_CONNECTIONS_COUNT 8
+ #define CONNECTION_BACKGROUND_KEEP_TIME 10000
+-#define MAX_ACCOUNT_COUNT 5
++#define MAX_ACCOUNT_COUNT 10 // [TEXTGRAM] igual que en UserConfig.java
+ #define USE_DELEGATE_HOST_RESOLVE
+ 
+ #define USE_IPV4_ONLY 0
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+index a2ad8f3..e4ddb7b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+@@ -215,6 +215,7 @@ public class ApplicationLoader extends Application {
+ 
+                     boolean isSlow = isConnectionSlow();
+                     for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                        if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                         ConnectionsManager.getInstance(a).checkConnection();
+                         FileLoader.getInstance(a).onNetworkChanged(isSlow);
+                     }
+@@ -251,6 +252,7 @@ public class ApplicationLoader extends Application {
+         SharedPrefsHelper.init(applicationContext);
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
+             UserConfig.getInstance(a).loadConfig();
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             MessagesController.getInstance(a);
+             if (a == 0) {
+                 SharedConfig.pushStringStatus = "__FIREBASE_GENERATING_SINCE_" + ConnectionsManager.getInstance(a).getCurrentTime() + "__";
+@@ -273,6 +275,7 @@ public class ApplicationLoader extends Application {
+ 
+         MediaController.getInstance();
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             ContactsController.getInstance(a).checkAppAccount();
+             DownloadController.getInstance(a);
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java
+index 343618a..18f1150 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImportingService.java
+@@ -59,6 +59,7 @@ public class ImportingService extends Service implements NotificationCenter.Noti
+ 
+     private boolean hasImportingHistory() {
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             if (SendMessagesHelper.getInstance(a).isImportingHistory()) {
+                 return true;
+             }
+@@ -68,6 +69,7 @@ public class ImportingService extends Service implements NotificationCenter.Noti
+ 
+     private boolean hasImportingStickers() {
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             if (SendMessagesHelper.getInstance(a).isImportingStickers()) {
+                 return true;
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java
+index 6f24de9..e0d914b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocationController.java
+@@ -971,6 +971,7 @@ public class LocationController extends BaseController implements NotificationCe
+     public static int getLocationsCount() {
+         int count = 0;
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             count += LocationController.getInstance(a).sharingLocationsUI.size();
+         }
+         return count;
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java
+index 67142a4..231da58 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocationSharingService.java
+@@ -45,6 +45,7 @@ public class LocationSharingService extends Service implements NotificationCente
+             handler.postDelayed(runnable, 1000);
+             Utilities.stageQueue.postRunnable(() -> {
+                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                    if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                     LocationController.getInstance(a).update();
+                 }
+             });
+@@ -85,6 +86,7 @@ public class LocationSharingService extends Service implements NotificationCente
+     private ArrayList<LocationController.SharingLocationInfo> getInfos() {
+         ArrayList<LocationController.SharingLocationInfo> infos = new ArrayList<>();
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             ArrayList<LocationController.SharingLocationInfo> arrayList = LocationController.getInstance(a).sharingLocationsUI;
+             if (!arrayList.isEmpty()) {
+                 infos.addAll(arrayList);
+@@ -188,6 +190,7 @@ public class LocationSharingService extends Service implements NotificationCente
+         boolean forever = false;
+         long timeLeft = 0;
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             final ArrayList<LocationController.SharingLocationInfo> infos = LocationController.getInstance(a).sharingLocationsUI;
+             for (int i = 0; i < infos.size(); i++) {
+                 final LocationController.SharingLocationInfo info = infos.get(i);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index e7805d3..95ea743 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -1710,6 +1710,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+         audioInfo = null;
+         playMusicAgain = false;
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             DownloadController.getInstance(a).cleanup();
+         }
+         videoConvertQueue.clear();
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index 5901951..b9a28ea 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -210,7 +210,7 @@ public class NotificationsController extends BaseController implements Notificat
+ 
+     public NotificationsController(int instance) {
+         super(instance);
+-        notificationId = currentAccount + 1;
++        notificationId = mx.textgram.Accounts.getNotificationId(currentAccount); // [TEXTGRAM]
+         notificationGroup = "messages" + (currentAccount == 0 ? "" : currentAccount);
+         SharedPreferences preferences = getAccountInstance().getNotificationsSettings();
+         inChatSoundEnabled = preferences.getBoolean("EnableInChatSound", true);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/StopLiveLocationReceiver.java b/TMessagesProj/src/main/java/org/telegram/messenger/StopLiveLocationReceiver.java
+index 1901d86..f813bbe 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/StopLiveLocationReceiver.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/StopLiveLocationReceiver.java
+@@ -17,6 +17,7 @@ public class StopLiveLocationReceiver extends BroadcastReceiver {
+     @Override
+     public void onReceive(Context context, Intent intent) {
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             LocationController.getInstance(a).removeAllLocationSharings();
+         }
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+index 3abf799..0c64b7f 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
+@@ -26,7 +26,7 @@ public class UserConfig extends BaseController {
+ 
+     public static int selectedAccount;
+     public final static int MAX_ACCOUNT_DEFAULT_COUNT = 3;
+-    public final static int MAX_ACCOUNT_COUNT = 4;
++    public final static int MAX_ACCOUNT_COUNT = 10; // [TEXTGRAM] los lugares que hay, igual que en jni/tgnet/Defines.h; cuántos se pueden usar lo dice mx.textgram.Plan
+ 
+     private final Object sync = new Object();
+     private volatile boolean configLoaded;
+@@ -123,7 +123,7 @@ public class UserConfig extends BaseController {
+     }
+ 
+     public static int getMaxAccountCount() {
+-        return hasPremiumOnAccounts() ? 5 : 3;
++        return mx.textgram.Plan.maxAccounts(); // [TEXTGRAM]
+     }
+ 
+     public int getNewMessageId() {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
+index a09c4d4..832e90c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPPreNotificationService.java
+@@ -591,6 +591,7 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
+         stopRinging();
+         if (!answered) {
+             for (int i = 0; i < UserConfig.MAX_ACCOUNT_COUNT; ++i) {
++                if (!mx.textgram.Accounts.isUsed(i)) continue; // [TEXTGRAM]
+                 MessagesController.getInstance(i).ignoreSetOnline = false;
+             }
+             AndroidUtilities.runOnUIThread(() -> {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AiAlways.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AiAlways.java
+index 4b07e4e..7b78131 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AiAlways.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AiAlways.java
+@@ -65,7 +65,7 @@ public class AiAlways {
+     private static final android.util.LongSparseArray<Boolean> cacheLoaded = new android.util.LongSparseArray<>();
+ 
+     private static long ck(int account, long dialogId) {
+-        return dialogId * 8 + account;
++        return dialogId * 16 + account; // [TEXTGRAM] con 8 no caben todas las cuentas
+     }
+ 
+     private static boolean localOnly(long dialogId) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
+index e8deeca..b16d542 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentContextView.java
+@@ -721,6 +721,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
+                 builder.setPositiveButton(getString(R.string.Stop), (dialogInterface, i) -> {
+                     if (fragment instanceof DialogsActivity) {
+                         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                             LocationController.getInstance(a).removeAllLocationSharings();
+                         }
+                     } else {
+@@ -805,6 +806,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
+                     account = fragment.getCurrentAccount();
+                 } else if (LocationController.getLocationsCount() == 1) {
+                     for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                        if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                         ArrayList<LocationController.SharingLocationInfo> arrayList = LocationController.getInstance(a).sharingLocationsUI;
+                         if (!arrayList.isEmpty()) {
+                             LocationController.SharingLocationInfo info = LocationController.getInstance(a).sharingLocationsUI.get(0);
+@@ -1718,6 +1720,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
+                 String str;
+                 ArrayList<LocationController.SharingLocationInfo> infos = new ArrayList<>();
+                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                    if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                     infos.addAll(LocationController.getInstance(a).sharingLocationsUI);
+                 }
+                 if (infos.size() == 1) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
+index d327b08..6885409 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/Premium/DoubledLimitsBottomSheet.java
+@@ -323,7 +323,7 @@ public class DoubledLimitsBottomSheet extends BottomSheetWithRecyclerListView im
+             limits.add(new Limit(
+                     LocaleController.getString(R.string.ConnectedAccountsLimitTitle),
+                     LocaleController.formatString(R.string.ConnectedAccountsLimitSubtitle, 4),
+-                    UserConfig.MAX_ACCOUNT_DEFAULT_COUNT, UserConfig.MAX_ACCOUNT_COUNT
++                    UserConfig.MAX_ACCOUNT_DEFAULT_COUNT, mx.textgram.Plan.TELEGRAM_PREMIUM_ACCOUNTS /* [TEXTGRAM] */
+             ));
+             limits.add(new Limit(
+                     LocaleController.getString(R.string.SimilarChannelsLimitTitle),
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java
+index 79f1468..c26ae87 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharingLocationsAlert.java
+@@ -184,6 +184,7 @@ public class SharingLocationsAlert extends BottomSheet implements NotificationCe
+         pickerBottomLayout.cancelButton.setText(LocaleController.getString(R.string.StopAllLocationSharings));
+         pickerBottomLayout.cancelButton.setOnClickListener(view -> {
+             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                 LocationController.getInstance(a).removeAllLocationSharings();
+             }
+             dismiss();
+@@ -232,6 +233,7 @@ public class SharingLocationsAlert extends BottomSheet implements NotificationCe
+ 
+     private LocationController.SharingLocationInfo getLocation(int position) {
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             ArrayList<LocationController.SharingLocationInfo> infos = LocationController.getInstance(a).sharingLocationsUI;
+             if (position >= infos.size()) {
+                 position -= infos.size();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 9210c78..9817193 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -493,6 +493,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+     public LoginActivity(int account) {
+         super();
++        mx.textgram.Accounts.prepare(account); // [TEXTGRAM]
+         currentAccount = account;
+         newAccount = true;
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+index 89793ff..f9bfede 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LogoutActivity.java
+@@ -132,6 +132,7 @@ public class LogoutActivity extends BaseFragment {
+         listView.setAdapter(listAdapter);
+         listView.setOnItemClickListener((view, position, x, y) -> {
+             if (position == addAccountRow) {
++                if (mx.textgram.Accounts.add(this)) return; // [TEXTGRAM]
+                 int freeAccounts = 0;
+                 Integer availableAccount = null;
+                 for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index d03a8dc..bb48706 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -705,6 +705,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         ItemOptions o = ItemOptions.makeOptions(this, button);
+         if (UserConfig.getActivatedAccountsCount() < UserConfig.MAX_ACCOUNT_COUNT) {
+             o.add(R.drawable.msg_addbot, getString(R.string.AddAccount), () -> {
++                if (mx.textgram.Accounts.add(this)) return; // [TEXTGRAM]
+                 int freeAccounts = 0;
+                 Integer availableAccount = null;
+                 for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java b/TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
+index 5edc716..e3d05bb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/NotificationPermissionDialog.java
+@@ -132,6 +132,7 @@ public class NotificationPermissionDialog extends BottomSheet implements Notific
+     public void updateCounter() {
+         int counter = 0;
+         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; ++a) {
++            if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+             MessagesStorage messagesStorage = MessagesStorage.getInstance(a);
+             if (messagesStorage != null) {
+                 counter += messagesStorage.getMainUnreadCount();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
+index f1e253a..3a024fe 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java
+@@ -750,6 +750,7 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
+                 editor.commit();
+                 SharedConfig.showNotificationsForAllAccounts = !enabled;
+                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
++                    if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
+                     if (SharedConfig.showNotificationsForAllAccounts) {
+                         NotificationsController.getInstance(a).showNotifications();
+                     } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+index 5ddf7be..af56e87 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+@@ -15442,6 +15442,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                     new SearchResult(500, getString(R.string.EditName), 0, () -> f.presentFragment(new ChangeNameActivity(resourcesProvider))),
+                     new SearchResult(501, getString(R.string.ChangePhoneNumber), 0, () -> f.presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER))).withLink("tg://settings/edit/change-number"),
+                     new SearchResult(502, getString(R.string.AddAnotherAccount), 0, () -> {
++                        if (mx.textgram.Accounts.add(f)) return; // [TEXTGRAM]
+                         int freeAccount = -1;
+                         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                             if (!UserConfig.getInstance(a).isClientActivated()) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
+index 75dfb6c..b942b8f 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/RestrictedLanguagesSelectActivity.java
+@@ -563,6 +563,7 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
+                 invalidateRestrictedLanguages();
+ 
+                 for (int i = 0; i < UserConfig.MAX_ACCOUNT_COUNT; ++i) {
++                    if (!mx.textgram.Accounts.isUsed(i)) continue; // [TEXTGRAM]
+                     final int account = i;
+                     try {
+                         MessagesController.getInstance(account).getTranslateController().checkRestrictedLanguagesUpdate();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
+index 3985d89..d502310 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/UserInfoActivity.java
+@@ -431,19 +431,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
+             for (int i = 0; i < accountNumbers.size(); ++i) {
+                 items.add(SettingsActivity.AccountCell.Factory.of(i, accountNumbers.get(i)));
+             }
+-            if (!UserConfig.hasPremiumOnAccounts()) {
+-                final int moreAccounts = Math.max(0, UserConfig.getMaxAccountCount() - UserConfig.getActivatedAccountsCount());
+-                items.add(UItem.asShadow(
+-                    TextUtils.concat(
+-                        moreAccounts > 0 ? LocaleController.formatPluralStringComma("AddAccountInfo1", moreAccounts) + " " : "",
+-                        replaceSingleTag(LocaleController.formatPluralStringComma("AddAccountInfo2", UserConfig.getMaxAccountCount()), () -> {
+-                            presentFragment(new PremiumPreviewFragment("add_account"));
+-                        })
+-                    )
+-                ));
+-            } else {
+-                items.add(UItem.asShadow(null));
+-            }
++            items.add(UItem.asShadow(mx.textgram.Accounts.getLimitText(this))); // [TEXTGRAM]
+         }
+         logoutRow = items.size();
+         items.add(InfoCell.Factory.of(BUTTON_LOGOUT, R.drawable.msg_leave, getString(R.string.LogOut), null, 0).red());
+@@ -471,6 +459,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
+     @Override
+     protected void onClick(UItem item, View view, int position, float x, float y) {
+         if (item.id == BUTTON_ADD_ACCOUNT) {
++            if (mx.textgram.Accounts.add(this)) return; // [TEXTGRAM]
+             int freeAccounts = 0;
+             Integer availableAccount = null;
+             for (int a = UserConfig.MAX_ACCOUNT_COUNT - 1; a >= 0; a--) {

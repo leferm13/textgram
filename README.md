@@ -11,6 +11,7 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
 - **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
 - **Sin las compras de Telegram.** Las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
+- **Más cuentas y más chats fijados.** Hasta 10 cuentas y 20 chats fijados en la versión de paga, que además quita la fila de anuncio. Todavía no se cobra (ver [más abajo](#la-versión-gratuita-y-la-de-paga)).
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
 FERAGA no pertenece a Telegram ni a Google, ni está avalada por ellos.
@@ -76,9 +77,25 @@ La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions �
 
 **No sale sin la política de privacidad.** Google la pide, y la app la muestra en su propia pantalla. Cuando esté aprobada, guárdala como `politica_es.md` en la carpeta de [los demás textos](nuevo/TMessagesProj/src/main/assets/feraga); mientras no exista, la app dice que está en revisión.
 
+**Todavía no habla de la versión de paga.** No tiene la fila de anuncio ni la opción en los Ajustes, y sus límites son los de la gratuita: mientras no se pueda comprar ahí, no hay qué ofrecer.
+
+## La versión gratuita y la de paga
+
+| | Gratuita | De paga |
+|---|---|---|
+| Fila de anuncio en la lista de chats | sí | no |
+| Cuentas | 3, o 4 si alguna tiene Telegram Premium | 10 |
+| Chats fijados en la lista principal | 5, o 10 con Telegram Premium | 20 |
+
+Falta programar el cobro. Por ahora cualquiera puede encender y apagar la versión de paga en *Ajustes → Versión de paga*, para ver cómo queda.
+
+- **El anuncio** va debajo de los chats fijados y dice que lo es. Hoy anuncia la propia versión de paga: no pide nada a internet ni manda datos.
+- **Los chats fijados.** Telegram guarda los primeros en su servidor, así que se ven en todos tus aparatos. Los demás se quedan en el teléfono: no pasan a otro, y se pierden al cerrar la sesión o al desinstalar la app.
+- **Los mensajes patrocinados** que Telegram pone en algunos canales no dependen de FERAGA y salen en las dos.
+
 ## Los textos que se leen en la app
 
-Acerca de FERAGA, la licencia y la política de privacidad son archivos de esa misma carpeta, escritos con unas pocas marcas que explica [`Document.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Document.java). El correo se escribe una sola vez, en [`datos.txt`](datos.txt).
+Acerca de FERAGA, la licencia y la política de privacidad son archivos de [la carpeta `feraga`](nuevo/TMessagesProj/src/main/assets/feraga), escritos con unas pocas marcas que explica [`Document.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Document.java). El correo se escribe una sola vez, en [`datos.txt`](datos.txt).
 
 Para ver en tu teléfono cómo queda un borrador de la política sin publicarlo aquí, compila con `TEXTGRAM_POLITICA=borrador.md bash compilar.sh`. En GitHub, *Run workflow* tiene un espacio para pegarlo, convertido con `base64 -w0 borrador.md`.
 
@@ -153,7 +170,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
 | `preparar.sh` | descarga Telegram y lo convierte en FERAGA |
-| `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, ayuda, íconos y los textos que se leen en la app |
+| `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, cuentas, chats fijados, versión de paga, ayuda, íconos y los textos que se leen en la app |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `datos.txt` | tu correo, para la ayuda y para Acerca de FERAGA |
@@ -177,7 +194,7 @@ De dónde sale cada parte:
 | Parte | Origen | Condiciones |
 |---|---|---|
 | Chats, llamadas y el resto de la app | [Telegram para Android](https://github.com/DrKLO/Telegram) | GNU GPL v2 o posterior |
-| Notas, respaldo, Drive, Keep y manejo de los PDF | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
+| Notas, respaldo, Drive, Keep, manejo de los PDF y versión de paga | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
 | Avisos en ColorOS 16 y posteriores (`parches/11-avisos-coloros.patch`) | adaptado del arreglo de Artur Terkazarian para Telegram, [DrKLO/Telegram#2251](https://github.com/DrKLO/Telegram/pull/2251) | GNU GPL v2 o posterior |
 | Cámara del escáner, recorte y creación del PDF | [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
 | Nombre, monograma e íconos | del autor de la app, en `arte/` | |

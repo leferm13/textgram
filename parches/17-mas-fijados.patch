@@ -1,0 +1,124 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index e610035..8455ae3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -8038,6 +8038,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         if (dialog == null) {
+             return;
+         }
++        mx.textgram.PinnedChats.getInstance(currentAccount).release(dialog); // [TEXTGRAM] si vuelve a aparecer, que no salga fijado
+         long did = dialog.id;
+         if (dialogsServerOnly.remove(dialog) && DialogObject.isChannel(dialog)) {
+             Utilities.stageQueue.postRunnable(() -> {
+@@ -15400,6 +15401,7 @@ public class MessagesController extends BaseController implements NotificationCe
+             if (dialogs.isEmpty()) {
+                 return;
+             }
++            if (folderId == 0) mx.textgram.PinnedChats.getInstance(currentAccount).arrange(dialogs); // [TEXTGRAM]
+ 
+             int size = 0;
+             ArrayList<Long> dids = new ArrayList<>();
+@@ -15416,8 +15418,8 @@ public class MessagesController extends BaseController implements NotificationCe
+                     continue;
+                 }
+                 dids.add(dialog.id);
+-                pinned.add(dialog.pinnedNum);
+-                if (!DialogObject.isEncryptedDialog(dialog.id)) {
++                pinned.add(Math.max(0, dialog.pinnedNum)); // [TEXTGRAM] con número negativo solo está fijado en este teléfono
++                if (dialog.pinnedNum >= 0 /* [TEXTGRAM] */ && !DialogObject.isEncryptedDialog(dialog.id)) {
+                     TLRPC.InputPeer inputPeer = getInputPeer(dialog.id);
+                     TLRPC.Chat chat = getMessagesController().getChat(-dialog.id);
+                     if (ChatObject.isCommunity(chat)) {
+@@ -15462,6 +15464,7 @@ public class MessagesController extends BaseController implements NotificationCe
+ 
+     public boolean pinDialog(long dialogId, boolean pin, TLRPC.InputPeer peer, long taskId) {
+         TLRPC.Dialog dialog = dialogs_dict.get(dialogId);
++        if (pin) mx.textgram.PinnedChats.getInstance(currentAccount).release(dialog); // [TEXTGRAM]
+         if (dialog == null || dialog.pinned == pin) {
+             return dialog != null;
+         }
+@@ -20633,6 +20636,7 @@ public class MessagesController extends BaseController implements NotificationCe
+         if (chatsDict == null && ApplicationLoader.mainInterfacePaused) {
+             return;
+         }
++        mx.textgram.PinnedChats.getInstance(currentAccount).apply(allDialogs); // [TEXTGRAM]
+         dialogsServerOnly.clear();
+         dialogsCanAddUsers.clear();
+         dialogsMyGroups.clear();
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+index f6c12ca..25a73b1 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesStorage.java
+@@ -11621,7 +11621,7 @@ public class MessagesStorage extends BaseController {
+                     state.bindInteger(8, dialog.unread_mentions_count);
+                     state.bindInteger(9, dialog.pts);
+                     state.bindInteger(10, 0);
+-                    state.bindInteger(11, dialog.pinnedNum);
++                    state.bindInteger(11, Math.max(0, dialog.pinnedNum)); // [TEXTGRAM] ver mx.textgram.PinnedChats
+                     state.bindInteger(12, dialog.flags);
+                     state.bindInteger(13, dialog.folder_id);
+                     state.bindNull(14);
+@@ -17930,7 +17930,7 @@ public class MessagesStorage extends BaseController {
+                     }
+ 
+                     ArrayList<Pair<Long, Long>> dialogsToLoadGroupMessages = new ArrayList<>();
+-                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, s.flags, m.date, d.pts, d.inbox_max, d.outbox_max, m.replydata, d.pinned, d.unread_count_i, d.flags, d.folder_id, d.data, d.unread_reactions, d.last_mid_group, d.ttl_period, d.unread_poll_votes FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid AND d.last_mid_group IS NULL LEFT JOIN dialog_settings as s ON d.did = s.did WHERE d.folder_id = %d ORDER BY d.pinned DESC, d.date DESC LIMIT %d,%d", fid, off, cnt));
++                    cursor = database.queryFinalized(String.format(Locale.US, "SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, s.flags, m.date, d.pts, d.inbox_max, d.outbox_max, m.replydata, d.pinned, d.unread_count_i, d.flags, d.folder_id, d.data, d.unread_reactions, d.last_mid_group, d.ttl_period, d.unread_poll_votes FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid AND d.last_mid_group IS NULL LEFT JOIN dialog_settings as s ON d.did = s.did WHERE d.folder_id = %d ORDER BY d.pinned DESC, " + mx.textgram.PinnedChats.getInstance(currentAccount).getSqlOrder("d.did") /* [TEXTGRAM] */ + "d.date DESC LIMIT %d,%d", fid, off, cnt));
+                     while (cursor.next()) {
+                         long dialogId = cursor.longValue(0);
+                         TLRPC.Dialog dialog;
+@@ -18697,7 +18697,7 @@ public class MessagesStorage extends BaseController {
+                     state_dialogs.bindInteger(8, dialog.unread_mentions_count);
+                     state_dialogs.bindInteger(9, dialog.pts);
+                     state_dialogs.bindInteger(10, 0);
+-                    state_dialogs.bindInteger(11, dialog.pinnedNum);
++                    state_dialogs.bindInteger(11, Math.max(0, dialog.pinnedNum)); // [TEXTGRAM] ver mx.textgram.PinnedChats
+                     int flags = 0;
+                     if (dialog.unread_mark) {
+                         flags |= 1;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+index 42c618c..800220c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+@@ -1277,6 +1277,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+             toDialog.pinnedNum = oldNum;
+         }
+         Collections.swap(dialogs, fromIndex, toIndex);
++        if (dialogsType == 0 && folderId == 0) mx.textgram.PinnedChats.getInstance(currentAccount).readOrder(dialogs); // [TEXTGRAM]
+         updateList(null);
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index ad6fed3..260c50e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -8748,6 +8748,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     maxPinnedCount = getMessagesController().config.maxPinnedDialogsCountDefault.get();
+                 }
+             }
++            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.Plan.maxPinned(maxPinnedCount); // [TEXTGRAM]
+             hasPinAction[0] = !(newPinnedSecretCount + pinnedSecretCount > maxPinnedCount || newPinnedCount + pinnedCount - alreadyAdded > maxPinnedCount);
+         }
+ 
+@@ -9425,10 +9426,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             } else {
+                 maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().config.dialogFiltersPinnedLimitPremium.get() : getMessagesController().config.dialogFiltersPinnedLimitDefault.get();
+             }
++            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.Plan.maxPinned(maxPinnedCount); // [TEXTGRAM]
+             if (newPinnedSecretCount + pinnedSecretCount > maxPinnedCount || newPinnedCount + pinnedCount - alreadyAdded > maxPinnedCount) {
+                 if (folderId != 0 || filter != null) {
+                     AlertsCreator.showSimpleAlert(DialogsActivity.this, LocaleController.formatString("PinFolderLimitReached", R.string.PinFolderLimitReached, LocaleController.formatPluralString("Chats", maxPinnedCount)));
+-                } else {
++                } else if (!mx.textgram.Plan.showPinnedLimit(this, maxPinnedCount)) { // [TEXTGRAM]
+                     LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, getParentActivity(), LimitReachedBottomSheet.TYPE_PIN_DIALOGS, currentAccount, null);
+                     showDialog(limitReachedBottomSheet);
+                 }
+@@ -9870,7 +9872,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             }
+             updated = true;
+         } else {
+-            updated = getMessagesController().pinDialog(selectedDialog, pin, null, -1);
++            updated = mx.textgram.PinnedChats.getInstance(currentAccount).toggle(selectedDialog, pin); // [TEXTGRAM]
+         }
+ 
+ 

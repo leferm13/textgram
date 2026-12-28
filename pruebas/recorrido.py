@@ -150,13 +150,13 @@ def toca(x, y=None, largo=False, pausa=1.3, **k):
 
 
 def hasta_el_fondo():
-    """Baja por la lista de chats hasta el renglón que hay después del último."""
-    for _ in range(40):
+    """Baja por la lista de chats hasta el renglón que hay después del último. En algunos teléfonos avanza de cinco en cinco."""
+    for _ in range(80):
         arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 250, 0.7)
         vistos = [n["texto"] for n in nodos()]
         if any("start a new chat" in x or "nuevo chat" in x for x in vistos):
             return
-        if not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
+        if vistos and not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
             atras(2)
     raise LookupError("no se llegó al final de la lista")
 

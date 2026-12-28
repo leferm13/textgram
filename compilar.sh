@@ -192,7 +192,7 @@ if [ "${TEXTGRAM_TIENDA:-}" = true ]; then
   paquete="${apk%.apk}.aab"
   # lleva otra firma (ver herramientas/firma.py) y sirve también en teléfonos de 32 bits
   TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave" tienda
-  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a")
+  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a" "-PTEXTGRAM_TIENDA=true")
   echo "Compilando la parte nativa para teléfonos de 32 bits"
   gradle :TMessagesProj:externalNativeBuildRelease "${tienda[@]}" || true
   echo "Armando el paquete para Google Play"

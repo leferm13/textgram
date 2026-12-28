@@ -19,6 +19,6 @@ public final class MensajeNuevo extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         ApplicationLoader.postInitApplication();
-        DatosDePrueba.llegar(intent.getLongExtra("chat", 9001), intent.getStringExtra("texto"));
+        DatosDePrueba.llegar(intent.getIntExtra("cuenta", 0), intent.getLongExtra("chat", 9001), intent.getStringExtra("texto"));
     }
 }

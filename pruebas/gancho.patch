@@ -1,11 +1,12 @@
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
-@@ -767,6 +767,8 @@
+@@ -767,6 +767,9 @@
              android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
              android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
  
 +        <receiver android:name="mx.textgram.pruebas.MensajeNuevo" android:exported="true" />
++        <receiver android:name="mx.textgram.pruebas.Fijados" android:exported="true" />
 +
      </application>
  
@@ -21,6 +22,17 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java b/TMe
          try (InputStream in = ApplicationLoader.applicationContext.getAssets().open("feraga/" + name)) {
              final ByteArrayOutputStream out = new ByteArrayOutputStream();
              final byte[] buffer = new byte[8192];
+diff --git a/TMessagesProj/src/main/java/mx/textgram/Plan.java b/TMessagesProj/src/main/java/mx/textgram/Plan.java
+--- a/TMessagesProj/src/main/java/mx/textgram/Plan.java
++++ b/TMessagesProj/src/main/java/mx/textgram/Plan.java
+@@ -48,6 +48,7 @@
+ 
+     /** true si la app habla de la versión de paga. */
+     public static boolean isOffered() {
++        if ("si".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.tienda"))) return false; // en las pruebas
+         return !BuildConfig.TEXTGRAM_TIENDA;
+     }
+ 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index a2ad8f3..3d40f4e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
@@ -32,7 +44,7 @@ index a2ad8f3..3d40f4e 100644
 +        mx.textgram.pruebas.DatosDePrueba.preparar();
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) { //TODO improve account
              UserConfig.getInstance(a).loadConfig();
-             MessagesController.getInstance(a);
+             if (!mx.textgram.Accounts.isUsed(a)) continue; // [TEXTGRAM]
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
 index 5901951..65743d0 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
@@ -50,7 +62,15 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 56b762c..0dd2f33 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -877,6 +877,7 @@ public class ConnectionsManager extends BaseController {
+@@ -424,6 +424,7 @@ public class ConnectionsManager extends BaseController {
+         if (BuildVars.LOGS_ENABLED) {
+             FileLog.d("send request " + object + " with token = " + requestToken);
+         }
++        mx.textgram.pruebas.DatosDePrueba.peticion(object);
+         if (mx.textgram.NoPurchases.stopsRequest(object)) { // [TEXTGRAM]
+             mx.textgram.NoPurchases.show();
+             final TLRPC.TL_error error = new TLRPC.TL_error();
+@@ -877,6 +878,7 @@ public class ConnectionsManager extends BaseController {
      }
  
      public static void onLogout(final int currentAccount) {

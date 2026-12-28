@@ -127,8 +127,9 @@
     <string name="TextGramHelpAccount">Your account</string>
     <string name="TextGramStats">Usage statistics</string>
     <string name="TextGramStatsSend">Send usage statistics</string>
-    <string name="TextGramStatsErase">Ask to erase what was sent</string>
+    <string name="TextGramStatsErase">Ask to erase them</string>
     <string name="TextGramStatsInfo">They count how much each feature is used, to improve the app. They don’t include your messages, contacts, notes or files. The privacy policy says what’s sent.</string>
+    <string name="TextGramStatsEraseFirst">If you want them erased, ask before turning them off.</string>
     <string name="TextGramStatsEraseSubject">Erase my usage statistics</string>
     <string name="TextGramStatsEraseText">Please erase the usage statistics of this FERAGA installation:\n\n%1$s</string>
     <string name="TextGramStatsEraseCopied">There’s no email app. The text was copied</string>

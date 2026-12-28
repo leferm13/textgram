@@ -159,12 +159,14 @@ public class HelpActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.TextGramDeleteAccountInfo)));
 
         if (Analytics.isAvailable()) {
+            String info = getString(R.string.TextGramStatsInfo);
             items.add(UItem.asHeader(getString(R.string.TextGramStats)));
             items.add(UItem.asCheck(ID_STATS, getString(R.string.TextGramStatsSend)).setChecked(Analytics.isEnabled()));
             if (Analytics.isEnabled()) { // al apagarlas se borra el número con el que se pide
                 items.add(UItem.asButton(ID_STATS_ERASE, getString(R.string.TextGramStatsErase)));
+                info += " " + getString(R.string.TextGramStatsEraseFirst);
             }
-            items.add(UItem.asShadow(getString(R.string.TextGramStatsInfo)));
+            items.add(UItem.asShadow(info));
         }
 
         items.add(UItem.asHeader(getString(R.string.TextGramHelpMore)));

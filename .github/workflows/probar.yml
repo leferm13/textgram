@@ -95,9 +95,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX}
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX}
           # el Android 17 normal se reinicia solo a cada rato en una computadora sin tarjeta de video. Este es el de pruebas
           # automáticas: no trae el selector de archivos ni deja sacar capturas, pero sí dice lo que hay en la pantalla
+          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda medir documentos avisos premium navegador sitios cuentas fijados}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -127,8 +131,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          mkdir -p capturas; python3 -m venv /tmp/v; /tmp/v/bin/pip install -q androguard
-          /tmp/v/bin/python3 pruebas/mirar.py prueba.apk capturas/medicion.txt 2> /tmp/errores.txt || { tail -5 /tmp/errores.txt | cut -c 1-500; exit 1; }
+          python3 pruebas/recorrido.py capturas ${{ matrix.partes && 'medir ayuda documentos claro premium avisos envio' || 'medir ayuda documentos claro notas adjuntar premium avisos envio' }}
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

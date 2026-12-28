@@ -112,7 +112,7 @@ AJUSTES, AYUDA, SIN_COMPRAS = ("Ajustes", "Settings"), ("Ayuda de FERAGA", "FERA
 ACERCA, POLITICA = ("Acerca de FERAGA", "About FERAGA"), ("Política de privacidad", "Privacy Policy")
 CERRAR, ACEPTAR, CANCELAR = ("Cerrar", "Close"), ("OK", "Aceptar"), ("Cancelar", "Cancel")
 PERFIL, OTRA_CUENTA, CERRAR_SESION = ("Perfil", "Profile"), ("Añadir cuenta", "Add Account"), ("Cerrar sesión", "Log Out", "Log out")
-FIJAR, NO_LEIDOS = ("Fijar", "Pin to top"), ("Show Unread", "Mostrar no leídos")
+FIJAR, NO_LEIDOS, TODOS_OTRA_VEZ = ("Fijar", "Pin"), ("Show Unread", "Mostrar no leídos"), ("Show All Chats", "Mostrar todos los chats")
 DE_PAGA, VER_DE_PAGA, PROBAR = ("Versión de paga", "Paid version"), ("Ver la versión de paga", "See the paid version"), ("Probar la versión de paga", "Try the paid version")
 LIMITE_DE_CUENTAS, LIMITE_DE_FIJADOS = ("Llegaste al límite de cuentas", "You reached the account limit"), ("Llegaste al límite de chats fijados", "You reached the pinned chat limit")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
@@ -319,7 +319,8 @@ def parte_marcar():
     reiniciar()
     paso("chat-marcado", lambda: toca(*fila(2), largo=True, pausa=2))
     paso("sin-marcar", atras)
-    paso("grupo-con-temas", lambda: toca(*fila(8), pausa=3))
+    estado("fijar", -8003)
+    paso("grupo-con-temas", lambda: toca(*fila(0), pausa=3))
     paso("de-vuelta-de-los-temas", lambda: atras(2.5))
     paso("escoger-un-chat", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Hola -n {APP}/org.telegram.ui.LaunchActivity"), lambda: time.sleep(4))
     comprobar("al escoger un chat no sale el anuncio", not anuncio())
@@ -858,12 +859,20 @@ def estado(que="nada", *chats):
     sh(f"am broadcast -n {APP}/mx.textgram.pruebas.Fijados --ei vuelta {vuelta} --es que {que}" + (f" --es chats {','.join(map(str, chats))}" if chats else ""))
     for _ in range(12):
         time.sleep(0.8)
-        dicho = re.findall(rf" vuelta {vuelta} (.*)", adb("logcat", "-d", "-s", "FERAGA:I"))
+        dicho = lo_anotado(f"vuelta {vuelta}")
         if dicho:
-            r = json.loads(dicho[-1])
-            r["fijados"], r["guardados"] = [x[0] for x in r["lista"]], [x[0] for x in r["base"]]
-            return r
+            return dicho
     raise LookupError(f"la versión de prueba no contestó a «{que}»")
+
+
+def lo_anotado(cual):
+    """Lo último que la versión de prueba dejó en el registro con ese nombre."""
+    dicho = re.findall(rf" {cual} (.*)", adb("logcat", "-d", "-s", "FERAGA:I"))
+    if not dicho:
+        return None
+    r = json.loads(dicho[-1])
+    r["fijados"], r["guardados"] = [x[0] for x in r["lista"]], [x[0] for x in r["base"]]
+    return r
 
 
 def cambiar_de_version(de_paga):
@@ -912,6 +921,7 @@ def parte_anuncio():
     reiniciar()
     paso("sin-chats-fijados", lambda: en_la_fila(0))
     paso("solo-no-leidos", lambda: toca(*centro(carpetas()[0]), largo=True), lambda: toca(NO_LEIDOS, pausa=2.5), lambda: sale("no sale al ver solo los no leídos", False))
+    paso("todos-otra-vez", lambda: toca(TODOS_OTRA_VEZ, pausa=2.5), lambda: sale("vuelve a salir al ver todos"))
 
     sh("cmd uimode night yes; setprop debug.feraga.tresrenglones si")
     reiniciar()
@@ -978,7 +988,7 @@ def parte_cuentas():
     reiniciar()
     paso("quinta", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
     comprobar("al agregar la quinta se abre su lugar, y ningún otro", lugares() == [0, 1, 2, 3, 4], str(lugares()))
-    paso("quinta-cancelada", atras, atras, lambda: busca(CHATS, exacto=True))
+    paso("quinta-cancelada", lambda: atras(2), lambda: busca(CHATS, exacto=True))
 
     sh("setprop debug.feraga.cuentas 10")
     reiniciar()
@@ -1000,19 +1010,25 @@ def parte_cuentas():
     sh("input keyevent 3")
     time.sleep(2)
     for cuenta in (0, 3, 4, 5, 9):  # los avisos de unas no deben quitar los de otras
-        sh(f"am broadcast -n {APP}/mx.textgram.pruebas.MensajeNuevo --ei cuenta {cuenta} --el chat {10001 + cuenta * 100 if cuenta else 9001} --es texto 'Para la cuenta {cuenta + 1}'")
-        time.sleep(3)
-    hay = set(re.findall(rf"NotificationRecord\(\S+ pkg={APP} \S+ id=(\d+)", sh("dumpsys notification --noredact", limite=60)))
-    comprobar("los avisos de cinco cuentas están a la vez", {"1", "103", "104", "105", "109"} <= hay, str(sorted(hay)))
+        for chat in (10004 + cuenta * 100, 10008 + cuenta * 100) if cuenta else (9001, -8001):
+            sh(f"am broadcast -n {APP}/mx.textgram.pruebas.MensajeNuevo --ei cuenta {cuenta} --el chat {chat} --es texto 'Para la cuenta {cuenta + 1}'")
+            time.sleep(2)
+    hay = set(re.findall(rf"NotificationRecord\(\S+ pkg={APP} \S+ id=(-?\d+)", sh("dumpsys notification --noredact", limite=60)))
+    esperados = {"1", "103", "104", "105", "109"} | {str(10000 + c * 100 + i) for c in (3, 4, 5, 9) for i in (4, 8)}
+    comprobar("los avisos de cinco cuentas están a la vez", esperados <= hay, f"faltan {sorted(esperados - hay)}, hay {sorted(hay)}")
     sh("cmd statusbar expand-notifications")
     time.sleep(2)
     captura("avisos")
     sh("cmd statusbar collapse")
 
     reiniciar()
+
+    def cerrar_sesion(pausa):
+        """En el renglón o el botón que esté más abajo: la pantalla y el aviso llevan el mismo título."""
+        toca(*centro(max((n for n in nodos() if n["texto"] in CERRAR_SESION), key=lambda n: n["caja"][1])), pausa=pausa)
     paso("cerrar-sesion", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: toca(MAS, exacto=True, pausa=1.5), lambda: toca(CERRAR_SESION, pausa=2.5))
-    paso("cerrar-sesion-segunda-vez", lambda: toca(CERRAR_SESION, exacto=True, abajo=True, pausa=2))
-    paso("sesion-cerrada", lambda: toca(CERRAR_SESION, exacto=True, abajo=True, pausa=6), lambda: busca(CHATS, exacto=True))
+    paso("cerrar-sesion-segunda-vez", lambda: cerrar_sesion(2))
+    paso("sesion-cerrada", lambda: cerrar_sesion(6), lambda: busca(CHATS, exacto=True))
     e = estado()
     comprobar("al cerrar la sesión de la última quedan nueve y se abre otra", e["cuentas"] == list(range(9)) and e["cuenta"] == 0, str(e))
     paso("lugar-libre", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
@@ -1051,23 +1067,28 @@ def parte_fijados():
     def marcar(*filas):
         for n, i in enumerate(filas):
             toca(*fila(i), largo=n == 0, pausa=1.5 if n == 0 else 0.8)
+
+    def fijar():
+        """Con las carpetas a la vista, la opción está en el menú."""
+        toca(MAS, exacto=True, pausa=1.5)
+        toca(FIJAR, exacto=True, pausa=2.5)
     reiniciar(conservar=False)
     reiniciar()
     quedan("al empezar hay dos", [9001, -8001], 2)
-    paso("limite-gratis", lambda: marcar(2, 3, 4, 5), lambda: toca(FIJAR, pausa=2), lambda: busca(LIMITE_DE_FIJADOS, exacto=True))
+    paso("limite-gratis", lambda: marcar(2, 3, 4, 5), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True))
     quedan("en la gratuita no se pasa de cinco", [9001, -8001], 2)
-    paso("cinco", lambda: toca(CERRAR, exacto=True, abajo=True), lambda: toca(*fila(5), pausa=1), lambda: toca(FIJAR, pausa=2.5))
+    paso("cinco", lambda: toca(CERRAR, exacto=True, abajo=True), lambda: toca(*fila(5), pausa=1), fijar)
     cinco = [9003, -7001, 9002, 9001, -8001]
     quedan("los primeros cinco se fijan en Telegram, como siempre", cinco, 5, mandado=True)
 
     cambiar_de_version(True)
-    paso("sexto", lambda: marcar(5), lambda: toca(FIJAR, pausa=2.5))
+    paso("sexto", lambda: marcar(5), fijar)
     quedan("el sexto se queda en el teléfono", cinco + [-8002], 5, mandado=True)
     mas = [9004, 9005, -8003, -7002, 9006, -8004, 9007] + list(range(9101, 9108))
     veinte = cinco + mas[::-1] + [-8002]
     quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
     paso("veinte", lambda: time.sleep(1))
-    paso("limite-de-paga", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)], lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), lambda: toca(FIJAR, pausa=2), lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    paso("limite-de-paga", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)], lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
     reiniciar()
     paso("al-volver-a-abrir", lambda: time.sleep(0.5))
     quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
@@ -1114,8 +1135,9 @@ def parte_fijados():
     estado("fijar", 9002, 9003, 9004, 9005, 9006)
     antes = quedan("se fija uno muy viejo", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5, estado("fijar", 9450))
     reiniciar()
-    e = quedan("al volver a abrir la app, el viejo está en su lugar aunque no se hayan cargado todos", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
-    comprobar("no se habían cargado todos", e["chats"] < antes["chats"], f"{e['chats']} de {antes['chats']}")
+    quedan("al volver a abrir la app sigue en su lugar", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
+    e = lo_anotado("primera")
+    comprobar(f"desde el principio, cuando solo se han leído {e['chats']} de {antes['chats']} chats", e["chats"] < antes["chats"] and e["fijados"] == antes["fijados"], str(e))
     for _ in range(14):
         arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
     e = quedan("al bajar hasta el final siguen igual", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)

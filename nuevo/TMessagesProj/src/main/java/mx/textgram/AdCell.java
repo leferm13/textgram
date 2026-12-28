@@ -74,7 +74,9 @@ public class AdCell extends FrameLayout {
         background.setColor(Color.WHITE);
         ThemeBind.drawableColorFilter(label, background, ThemeBind.multAlpha(Theme.key_chats_date, .14f), PorterDuff.Mode.SRC_IN);
         label.setBackground(background);
-        top.addView(label, LayoutHelper.createLinearRelatively(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 8, 0, 0, 0));
+        final LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        labelParams.setMarginStart(dp(8));
+        top.addView(label, labelParams);
 
         final TextView text = createText(context, 15, 2);
         text.setText(formatString(R.string.TextGramAdText, Plan.PAID_ACCOUNTS, Plan.PAID_PINNED));

@@ -11,6 +11,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
@@ -60,6 +61,7 @@ public final class DatosDePrueba {
                     crearOtra(a);
                 }
             }
+            anotarPrimeraCarga();
             AndroidUtilities.runOnUIThread(DatosDePrueba::ponerRecibidos, 2500);
             if ("si".equals(leer("debug.feraga.historias"))) {
                 AndroidUtilities.runOnUIThread(DatosDePrueba::ponerHistorias, 2500);
@@ -156,6 +158,20 @@ public final class DatosDePrueba {
         storage.putUsersAndChats(datos.users, datos.chats, true, true);
         storage.putDialogs(datos, 0);
         return storage;
+    }
+
+    /** Cómo sale la lista la primera vez, cuando la app solo ha leído una parte de los chats. */
+    private static void anotarPrimeraCarga() {
+        final NotificationCenter center = NotificationCenter.getInstance(UserConfig.selectedAccount);
+        center.addObserver(new NotificationCenter.NotificationCenterDelegate() {
+            @Override
+            public void didReceivedNotification(int id, int account, Object... args) {
+                if (!MessagesController.getInstance(account).getDialogs(0).isEmpty()) {
+                    Fijados.anotar("primera", account, null);
+                    AndroidUtilities.runOnUIThread(() -> center.removeObserver(this, NotificationCenter.dialogsNeedReload));
+                }
+            }
+        }, NotificationCenter.dialogsNeedReload);
     }
 
     /** Las demás cuentas, con unos cuantos chats cada una: 9502 es la segunda, 9510 la décima. */

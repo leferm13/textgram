@@ -108,11 +108,12 @@ public final class Fijados extends BroadcastReceiver {
             } catch (Exception e) {
                 base.put(e.toString());
             }
-            AndroidUtilities.runOnUIThread(() -> anotar(intent.getIntExtra("vuelta", 0), cuenta, base));
+            AndroidUtilities.runOnUIThread(() -> anotar("vuelta " + intent.getIntExtra("vuelta", 0), cuenta, base));
         }), 700);
     }
 
-    private static void anotar(int vuelta, int cuenta, JSONArray base) {
+    /** base: los que en la base de datos tienen número, si se consultó. */
+    static void anotar(String cual, int cuenta, JSONArray base) {
         try {
             final MessagesController controller = MessagesController.getInstance(cuenta);
             final JSONArray lista = new JSONArray();
@@ -127,14 +128,14 @@ public final class Fijados extends BroadcastReceiver {
                     abiertas.put(a);
                 }
             }
-            Log.i("FERAGA", "vuelta " + vuelta + " " + new JSONObject()
+            Log.i("FERAGA", cual + " " + new JSONObject()
                 .put("cuenta", cuenta).put("cuentas", abiertas).put("cuentas_max", Plan.maxAccounts())
-                .put("lista", lista).put("base", base).put("aqui", UserConfig.getInstance(cuenta).getPreferences().getString("textgramPinnedChats", ""))
+                .put("lista", lista).put("base", base == null ? new JSONArray() : base).put("aqui", UserConfig.getInstance(cuenta).getPreferences().getString("textgramPinnedChats", ""))
                 .put("servidor", DatosDePrueba.ordenMandado == null ? JSONObject.NULL : new JSONArray(DatosDePrueba.ordenMandado))
                 .put("chats", controller.getDialogs(0).size()));
             DatosDePrueba.ordenMandado = null; // la próxima vez, solo lo que se mande desde ahora
         } catch (Exception e) {
-            Log.i("FERAGA", "vuelta " + vuelta + " " + e);
+            Log.i("FERAGA", cual + " " + e);
         }
     }
 }

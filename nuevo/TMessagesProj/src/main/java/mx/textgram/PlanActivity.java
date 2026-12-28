@@ -114,7 +114,9 @@ public class PlanActivity extends UniversalFragment {
 
         final LinearLayout texts = new LinearLayout(context);
         texts.setOrientation(LinearLayout.VERTICAL);
-        layout.addView(texts, LayoutHelper.createLinearRelatively(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 16, 0, 0, 0));
+        final LinearLayout.LayoutParams textsParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        textsParams.setMarginStart(dp(16));
+        layout.addView(texts, textsParams);
 
         final TextView titleView = new TextView(context);
         titleView.setText(title);

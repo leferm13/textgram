@@ -88,7 +88,7 @@ Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`]
 
 Cuentan cuánta gente usa la app y qué funciones: abrirla, terminar la bienvenida, entrar a la cuenta, crear una nota, guardar un escaneo, adjuntar desde Google Drive y ver la pantalla de Premium. De cada cosa se manda solo su nombre, nunca su contenido. La lista está en [`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java); lo que se agregue ahí hay que decirlo también en la política de privacidad.
 
-Las guarda Firebase Analytics, de Google, con un número al azar de la instalación. Lo de publicidad está apagado. Cada persona puede apagarlas, o pedir que se borre lo que ya se mandó, en *Ajustes → Ayuda de FERAGA*. Sin `google-services.json` ([más abajo](#opcional)) no se mide nada y el interruptor no sale.
+Las guarda Firebase Analytics, de Google, con un número al azar de la instalación y el identificador de los avisos. Lo de publicidad está apagado. Cada persona puede apagarlas, o pedir que se borre lo que ya se mandó, en *Ajustes → Ayuda de FERAGA*. Sin `google-services.json` ([más abajo](#opcional)) no se mide nada y el interruptor no sale.
 
 Para verlas, en Firebase, *Configuración del proyecto → Integraciones → Google Analytics*, elige *Habilitar*. No actives las casillas para compartir los datos con Google ni enlaces una cuenta de anuncios. Después, en Google Analytics, *Administrar → Retención de datos*, elige 14 meses, que es lo que dice la política.
 

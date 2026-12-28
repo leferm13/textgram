@@ -1,0 +1,727 @@
+--------- beginning of main
+V/FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+I/FA      : App measurement disabled via the manifest
+I/FA      : App measurement initialized, version: 161000
+I/FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+I/FA      : Faster debug mode event logging enabled. To disable, run:
+I/FA      :   adb shell setprop debug.firebase.analytics.app .none.
+D/FA      : Debug-level message logging enabled
+V/FA      : Checking service availability
+V/FA      : Service available
+V/FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA      : Connecting to remote service
+V/FA      : Default ad personalization consent from Manifest: denied
+V/FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+V/FA      : Connection attempt already in progress
+D/FA      : TCF client enabled.
+D/FA      : Register tcfPrefChangeListener.
+V/FA      : Default prefs file: mx.feraga.app_preferences
+D/FA      : Handle tcf update.
+V/FA      : Tcf preferences read
+V/FA      : Persisting first open: 1798495729885
+V/FA      : App measurement setting deferred collection: true
+V/FA      : Detected application was in foreground
+D/FA      : Resetting session stitching token to not null
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+V/FA      : onActivityCreated
+D/FA      : Setting app measurement enabled (FE): true
+D/FA      : Recording app launch after enabling measurement for the first time (FE)
+V/FA      : Connection attempt already in progress
+V/FA      : Detected application was in foreground
+V/FA      : Session started, time: 72853
+V/FA      : Connection attempt already in progress
+I/FA      : Tag Manager is not found and thus will not be used
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+V/FA      : Activity resumed, time: 72677
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 8
+V/FA-SVC  : No data found
+V/FA-SVC  : Setting storage consent for package: mx.feraga.app, source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA-SVC  : Setting DMA consent for package: mx.feraga.app, source=MANIFEST,ad_user_data=denied
+V/FA-SVC  : Setting user property: non_personalized_ads(_npa), 1
+V/FA-SVC  : Setting user property: first_open_time(_fot), 1798498800000
+I/FA-SVC  : Install Referrer Reporter is not available
+V/FA-SVC  : Setting user property: first_open_after_install(_fi), 1
+V/FA-SVC  : Default event parameters not found
+V/FA-SVC  : Logging event: origin=auto,name=first_open(_f),params=Bundle[{ga_conversion(_c)=1, _r=1, engagement_time_msec(_et)=1, deferred_analytics_collection(_dac)=1, _elt=1798495730619, previous_first_open_count(_pfo)=0, system_app(_sys)=0, update_with_analytics(_uwa)=0, system_app_update(_sysu)=0}]
+V/FA-SVC  : Upload scheduled in approximately ms: 500
+V/FA-SVC  : Scheduling upload, millis: 500
+V/FA-SVC  : Background event processing time, ms: 6
+V/FA      : Logging telemetry for logEvent from database
+V/FA      : Logging telemetry for logEvent from database
+V/FA-SVC  : Setting user property: ga_session_number(_sno), 1
+V/FA-SVC  : Setting user property: ga_session_id(_sid), 1798495730
+V/FA-SVC  : EES not loaded for: mx.feraga.app
+V/FA-SVC  : Logging event: origin=auto,name=session_start(_s),params=Bundle[{ga_event_origin(_o)=auto, ga_session_id(_sid)=1798495730}]
+V/FA-SVC  : Upload scheduled in approximately ms: 981
+V/FA-SVC  : Scheduling upload, millis: 981
+V/FA-SVC  : Background event processing time, ms: 1
+V/FA-SVC  : EES not loaded for: mx.feraga.app
+V/FA-SVC  : Logging event: origin=app,name=app_open,params=Bundle[{ga_event_origin(_o)=app}]
+V/FA-SVC  : Upload scheduled in approximately ms: 975
+V/FA-SVC  : Scheduling upload, millis: 975
+V/FA-SVC  : Background event processing time, ms: 2
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Starting upload from DelayedRunnable
+D/FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 503
+V/FA-SVC  : Fetching remote configuration: mx.feraga.app
+V/FA-SVC  : Fetching config with GmsCore network library. app: mx.feraga.app
+V/FA-SVC  : Not stopping services. fetch, network, upload: true, false, false
+V/FA-SVC  : Gms url request successful. app: mx.feraga.app, CONFIG
+V/FA-SVC  : onConfigFetched. Response size: 1679
+W/FA-SVC  : Config not found. Using empty config. appId: mx.feraga.app
+V/FA-SVC  : Updated engagement user property. scope, value: lifetime, 1
+W/FA-SVC  : Did not find measurement config or missing version info. appId: mx.feraga.app
+V/FA-SVC  : Saving bundle, size: 459
+W/FA-SVC  : Did not find measurement config or missing version info. appId: mx.feraga.app
+V/FA-SVC  : Saving bundle, size: 475
+D/FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 685
+V/FA-SVC  : Uploading data. app, uncompressed size, data: mx.feraga.app, 1087, 
+V/FA-SVC  : batch {
+V/FA-SVC  :   bundle {
+V/FA-SVC  :     protocol_version: 1
+V/FA-SVC  :     platform: android
+V/FA-SVC  :     gmp_version: 161000
+V/FA-SVC  :     uploading_gmp_version: 261136
+V/FA-SVC  :     dynamite_version: 185
+V/FA-SVC  :     gmp_app_id: 1:000000000000:android:0000000000000000000000
+V/FA-SVC  :     app_id: mx.feraga.app
+V/FA-SVC  :     app_version: 13.4.6
+V/FA-SVC  :     app_version_major: 74210037
+V/FA-SVC  :     firebase_instance_id: dbD5xlYPReaGDhfaa8NASw
+V/FA-SVC  :     dev_cert_hash: -1980123709782371197
+V/FA-SVC  :     app_store: manual_install
+V/FA-SVC  :     upload_timestamp_millis: 1798495731310
+V/FA-SVC  :     start_timestamp_millis: 1798495729885
+V/FA-SVC  :     end_timestamp_millis: 1798495729885
+V/FA-SVC  :     app_instance_id: 9336f1454bd69acef382925504060ee6
+V/FA-SVC  :     resettable_device_id: 
+V/FA-SVC  :     ds_id: 
+V/FA-SVC  :     os_version: 17
+V/FA-SVC  :     device_model: Google ATD built for x86_64
+V/FA-SVC  :     user_default_language: en-us
+V/FA-SVC  :     time_zone_offset_minutes: 0
+V/FA-SVC  :     bundle_sequential_index: 1
+V/FA-SVC  :     delivery_index: 1
+V/FA-SVC  :     service_upload: true
+V/FA-SVC  :     health_monitor: 
+V/FA-SVC  :     consent_signals: G10-
+V/FA-SVC  :     is_dma_region: true
+V/FA-SVC  :     core_platform_services: -
+V/FA-SVC  :     consent_diagnostics: 13933
+V/FA-SVC  :     target_os_version: 36
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: non_personalized_ads(_npa)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_time(_fot)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798498800000
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_after_install(_fi)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495731311
+V/FA-SVC  :       name: lifetime_user_engagement(_lte)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: first_open(_f)
+V/FA-SVC  :       timestamp_millis: 1798495729885
+V/FA-SVC  :       previous_timestamp_millis: 0
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_conversion(_c)
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: auto
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: engagement_time_msec(_et)
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: deferred_analytics_collection(_dac)
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: previous_first_open_count(_pfo)
+V/FA-SVC  :         int_value: 0
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_session_id(_sid)
+V/FA-SVC  :         int_value: 1798495730
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_session_number(_sno)
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: system_app(_sys)
+V/FA-SVC  :         int_value: 0
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: update_with_analytics(_uwa)
+V/FA-SVC  :         int_value: 0
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: system_app_update(_sysu)
+V/FA-SVC  :         int_value: 0
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :   }
+V/FA-SVC  :   bundle {
+V/FA-SVC  :     protocol_version: 1
+V/FA-SVC  :     platform: android
+V/FA-SVC  :     gmp_version: 161000
+V/FA-SVC  :     uploading_gmp_version: 261136
+V/FA-SVC  :     dynamite_version: 185
+V/FA-SVC  :     gmp_app_id: 1:000000000000:android:0000000000000000000000
+V/FA-SVC  :     app_id: mx.feraga.app
+V/FA-SVC  :     app_version: 13.4.6
+V/FA-SVC  :     app_version_major: 74210037
+V/FA-SVC  :     firebase_instance_id: dbD5xlYPReaGDhfaa8NASw
+V/FA-SVC  :     dev_cert_hash: -1980123709782371197
+V/FA-SVC  :     app_store: manual_install
+V/FA-SVC  :     upload_timestamp_millis: 1798495731310
+V/FA-SVC  :     start_timestamp_millis: 1798495730243
+V/FA-SVC  :     end_timestamp_millis: 1798495730422
+V/FA-SVC  :     previous_bundle_start_timestamp_millis: 1798495729885
+V/FA-SVC  :     previous_bundle_end_timestamp_millis: 1798495729885
+V/FA-SVC  :     app_instance_id: 9336f1454bd69acef382925504060ee6
+V/FA-SVC  :     resettable_device_id: 
+V/FA-SVC  :     ds_id: 
+V/FA-SVC  :     os_version: 17
+V/FA-SVC  :     device_model: Google ATD built for x86_64
+V/FA-SVC  :     user_default_language: en-us
+V/FA-SVC  :     time_zone_offset_minutes: 0
+V/FA-SVC  :     bundle_sequential_index: 3
+V/FA-SVC  :     delivery_index: 2
+V/FA-SVC  :     service_upload: true
+V/FA-SVC  :     health_monitor: 
+V/FA-SVC  :     consent_signals: G10-
+V/FA-SVC  :     is_dma_region: true
+V/FA-SVC  :     core_platform_services: -
+V/FA-SVC  :     consent_diagnostics: 13933
+V/FA-SVC  :     target_os_version: 36
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: non_personalized_ads(_npa)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_time(_fot)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798498800000
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_after_install(_fi)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_number(_sno)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_id(_sid)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798495730
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495731314
+V/FA-SVC  :       name: lifetime_user_engagement(_lte)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495731314
+V/FA-SVC  :       name: session_user_engagement(_se)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 0
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: session_start(_s)
+V/FA-SVC  :       timestamp_millis: 1798495730422
+V/FA-SVC  :       previous_timestamp_millis: 0
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: auto
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_session_id(_sid)
+V/FA-SVC  :         int_value: 1798495730
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_session_number(_sno)
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: app_open
+V/FA-SVC  :       timestamp_millis: 1798495730243
+V/FA-SVC  :       previous_timestamp_millis: 0
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: app
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :   }
+V/FA-SVC  : } // End-of-batch
+V/FA-SVC  : Uploading bundle with GmsCore network library. app: mx.feraga.app
+V/FA-SVC  : Not stopping services. fetch, network, upload: true, true, false
+V/FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+V/FA-SVC  : Gms url request successful. app: mx.feraga.app, GOOGLE_ANALYTICS
+V/FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+V/FA-SVC  : Upload scheduled in approximately ms: 3599999
+V/FA-SVC  : Scheduling upload, millis: 3599999
+V/FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+V/FA-SVC  : Nothing to upload or uploading impossible
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Stopping uploading service(s)
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 81321
+V/FA      : Connecting to remote service
+V/FA      : Activity resumed, time: 81324
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 1
+V/FA      : Logging telemetry for logEvent from database
+V/FA-SVC  : Populate EES config from database on cache miss. appId: mx.feraga.app
+V/FA-SVC  : Parsed config. version, gmp_app_id
+V/FA-SVC  : EES not loaded for: mx.feraga.app
+V/FA-SVC  : Logging event: origin=app,name=note_created,params=Bundle[{ga_event_origin(_o)=app}]
+V/FA-SVC  : Upload scheduled in approximately ms: 500
+V/FA-SVC  : Scheduling upload, millis: 500
+V/FA-SVC  : Background event processing time, ms: 2
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Starting upload from DelayedRunnable
+W/FA-SVC  : Did not find measurement config or missing version info. appId: mx.feraga.app
+V/FA-SVC  : Saving bundle, size: 448
+D/FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 503
+V/FA-SVC  : Uploading data. app, uncompressed size, data: mx.feraga.app, 499, 
+V/FA-SVC  : batch {
+V/FA-SVC  :   bundle {
+V/FA-SVC  :     protocol_version: 1
+V/FA-SVC  :     platform: android
+V/FA-SVC  :     gmp_version: 161000
+V/FA-SVC  :     uploading_gmp_version: 261136
+V/FA-SVC  :     dynamite_version: 185
+V/FA-SVC  :     gmp_app_id: 1:000000000000:android:0000000000000000000000
+V/FA-SVC  :     app_id: mx.feraga.app
+V/FA-SVC  :     app_version: 13.4.6
+V/FA-SVC  :     app_version_major: 74210037
+V/FA-SVC  :     firebase_instance_id: dbD5xlYPReaGDhfaa8NASw
+V/FA-SVC  :     dev_cert_hash: -1980123709782371197
+V/FA-SVC  :     app_store: manual_install
+V/FA-SVC  :     upload_timestamp_millis: 1798495739432
+V/FA-SVC  :     start_timestamp_millis: 1798495738893
+V/FA-SVC  :     end_timestamp_millis: 1798495738893
+V/FA-SVC  :     previous_bundle_start_timestamp_millis: 1798495730243
+V/FA-SVC  :     previous_bundle_end_timestamp_millis: 1798495730422
+V/FA-SVC  :     app_instance_id: 9336f1454bd69acef382925504060ee6
+V/FA-SVC  :     resettable_device_id: 
+V/FA-SVC  :     ds_id: 
+V/FA-SVC  :     os_version: 17
+V/FA-SVC  :     device_model: Google ATD built for x86_64
+V/FA-SVC  :     user_default_language: en-us
+V/FA-SVC  :     time_zone_offset_minutes: 0
+V/FA-SVC  :     bundle_sequential_index: 4
+V/FA-SVC  :     delivery_index: 3
+V/FA-SVC  :     service_upload: true
+V/FA-SVC  :     health_monitor: 
+V/FA-SVC  :     consent_signals: G10-
+V/FA-SVC  :     is_dma_region: true
+V/FA-SVC  :     core_platform_services: -
+V/FA-SVC  :     consent_diagnostics: 13933
+V/FA-SVC  :     target_os_version: 36
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: non_personalized_ads(_npa)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_time(_fot)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798498800000
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_after_install(_fi)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_number(_sno)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_id(_sid)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798495730
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495739433
+V/FA-SVC  :       name: lifetime_user_engagement(_lte)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495739433
+V/FA-SVC  :       name: session_user_engagement(_se)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 0
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: note_created
+V/FA-SVC  :       timestamp_millis: 1798495738893
+V/FA-SVC  :       previous_timestamp_millis: 0
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: app
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :   }
+V/FA-SVC  : } // End-of-batch
+V/FA-SVC  : Uploading bundle with GmsCore network library. app: mx.feraga.app
+V/FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+V/FA-SVC  : Gms url request successful. app: mx.feraga.app, GOOGLE_ANALYTICS
+V/FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+V/FA-SVC  : Upload scheduled in approximately ms: 3599999
+V/FA-SVC  : Scheduling upload, millis: 3599999
+V/FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+V/FA-SVC  : Nothing to upload or uploading impossible
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Stopping uploading service(s)
+V/FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+V/FA      : App measurement collection enabled
+V/FA      : App measurement enabled for app package, google app id: mx.feraga.app, 1:000000000000:android:0000000000000000000000
+I/FA      : App measurement initialized, version: 161000
+I/FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+I/FA      : Faster debug mode event logging enabled. To disable, run:
+I/FA      :   adb shell setprop debug.firebase.analytics.app .none.
+D/FA      : Debug-level message logging enabled
+V/FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA      : Connecting to remote service
+V/FA      : Default ad personalization consent from Manifest: denied
+V/FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+V/FA      : Connection attempt already in progress
+D/FA      : TCF client enabled.
+D/FA      : Register tcfPrefChangeListener.
+V/FA      : Default prefs file: mx.feraga.app_preferences
+D/FA      : Handle tcf update.
+V/FA      : Tcf preferences read
+D/FA      : Resetting session stitching token to not null
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 5
+V/FA-SVC  : Setting storage consent for package: mx.feraga.app, source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA-SVC  : Setting DMA consent for package: mx.feraga.app, source=MANIFEST,ad_user_data=denied
+V/FA      : onActivityCreated
+D/FA      : Setting app measurement enabled (FE): true
+D/FA      : Updating Scion state (FE)
+I/FA      : Tag Manager is not found and thus will not be used
+V/FA-SVC  : Populate EES config from database on cache miss. appId: mx.feraga.app
+V/FA-SVC  : Parsed config. version, gmp_app_id
+V/FA-SVC  : EES not loaded for: mx.feraga.app
+V/FA-SVC  : Logging event: origin=app,name=app_open,params=Bundle[{ga_event_origin(_o)=app}]
+V/FA      : Logging telemetry for logEvent from database
+V/FA      : Activity resumed, time: 86777
+V/FA-SVC  : Upload scheduled in approximately ms: 500
+V/FA-SVC  : Scheduling upload, millis: 500
+V/FA-SVC  : Background event processing time, ms: 11
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Starting upload from DelayedRunnable
+W/FA-SVC  : Did not find measurement config or missing version info. appId: mx.feraga.app
+V/FA-SVC  : Saving bundle, size: 410
+D/FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 503
+V/FA-SVC  : Uploading data. app, uncompressed size, data: mx.feraga.app, 500, 
+V/FA-SVC  : batch {
+V/FA-SVC  :   bundle {
+V/FA-SVC  :     protocol_version: 1
+V/FA-SVC  :     platform: android
+V/FA-SVC  :     gmp_version: 161000
+V/FA-SVC  :     uploading_gmp_version: 261136
+V/FA-SVC  :     dynamite_version: 185
+V/FA-SVC  :     gmp_app_id: 1:000000000000:android:0000000000000000000000
+V/FA-SVC  :     app_id: mx.feraga.app
+V/FA-SVC  :     app_version: 13.4.6
+V/FA-SVC  :     app_version_major: 74210037
+V/FA-SVC  :     firebase_instance_id: dbD5xlYPReaGDhfaa8NASw
+V/FA-SVC  :     dev_cert_hash: -1980123709782371197
+V/FA-SVC  :     app_store: manual_install
+V/FA-SVC  :     upload_timestamp_millis: 1798495744876
+V/FA-SVC  :     start_timestamp_millis: 1798495744345
+V/FA-SVC  :     end_timestamp_millis: 1798495744345
+V/FA-SVC  :     previous_bundle_start_timestamp_millis: 1798495738893
+V/FA-SVC  :     previous_bundle_end_timestamp_millis: 1798495738893
+V/FA-SVC  :     app_instance_id: 9336f1454bd69acef382925504060ee6
+V/FA-SVC  :     resettable_device_id: 
+V/FA-SVC  :     ds_id: 
+V/FA-SVC  :     os_version: 17
+V/FA-SVC  :     device_model: Google ATD built for x86_64
+V/FA-SVC  :     user_default_language: en-us
+V/FA-SVC  :     time_zone_offset_minutes: 0
+V/FA-SVC  :     bundle_sequential_index: 5
+V/FA-SVC  :     delivery_index: 4
+V/FA-SVC  :     service_upload: true
+V/FA-SVC  :     health_monitor: 
+V/FA-SVC  :     consent_signals: G10-
+V/FA-SVC  :     is_dma_region: true
+V/FA-SVC  :     core_platform_services: -
+V/FA-SVC  :     consent_diagnostics: 13933
+V/FA-SVC  :     target_os_version: 36
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: non_personalized_ads(_npa)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_time(_fot)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798498800000
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_after_install(_fi)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_number(_sno)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_id(_sid)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798495730
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495744877
+V/FA-SVC  :       name: lifetime_user_engagement(_lte)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495744877
+V/FA-SVC  :       name: session_user_engagement(_se)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 0
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: app_open
+V/FA-SVC  :       timestamp_millis: 1798495744345
+V/FA-SVC  :       previous_timestamp_millis: 1798495730243
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: app
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :   }
+V/FA-SVC  : } // End-of-batch
+V/FA-SVC  : Uploading bundle with GmsCore network library. app: mx.feraga.app
+V/FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+V/FA-SVC  : Gms url request successful. app: mx.feraga.app, GOOGLE_ANALYTICS
+V/FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+V/FA-SVC  : Upload scheduled in approximately ms: 3600000
+V/FA-SVC  : Scheduling upload, millis: 3600000
+V/FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+V/FA-SVC  : Nothing to upload or uploading impossible
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Stopping uploading service(s)
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 95698
+V/FA      : Connecting to remote service
+V/FA      : Activity resumed, time: 95700
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 1
+V/FA      : Logging telemetry for logEvent from database
+V/FA-SVC  : Populate EES config from database on cache miss. appId: mx.feraga.app
+V/FA-SVC  : Parsed config. version, gmp_app_id
+V/FA-SVC  : EES not loaded for: mx.feraga.app
+V/FA-SVC  : Logging event: origin=app,name=note_created,params=Bundle[{ga_event_origin(_o)=app}]
+V/FA-SVC  : Upload scheduled in approximately ms: 500
+V/FA-SVC  : Scheduling upload, millis: 500
+V/FA-SVC  : Background event processing time, ms: 2
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Starting upload from DelayedRunnable
+W/FA-SVC  : Did not find measurement config or missing version info. appId: mx.feraga.app
+V/FA-SVC  : Saving bundle, size: 417
+D/FA-SVC  : Uploading events. Elapsed time since last upload attempt (ms): 503
+V/FA-SVC  : Uploading data. app, uncompressed size, data: mx.feraga.app, 504, 
+V/FA-SVC  : batch {
+V/FA-SVC  :   bundle {
+V/FA-SVC  :     protocol_version: 1
+V/FA-SVC  :     platform: android
+V/FA-SVC  :     gmp_version: 161000
+V/FA-SVC  :     uploading_gmp_version: 261136
+V/FA-SVC  :     dynamite_version: 185
+V/FA-SVC  :     gmp_app_id: 1:000000000000:android:0000000000000000000000
+V/FA-SVC  :     app_id: mx.feraga.app
+V/FA-SVC  :     app_version: 13.4.6
+V/FA-SVC  :     app_version_major: 74210037
+V/FA-SVC  :     firebase_instance_id: dbD5xlYPReaGDhfaa8NASw
+V/FA-SVC  :     dev_cert_hash: -1980123709782371197
+V/FA-SVC  :     app_store: manual_install
+V/FA-SVC  :     upload_timestamp_millis: 1798495753796
+V/FA-SVC  :     start_timestamp_millis: 1798495753270
+V/FA-SVC  :     end_timestamp_millis: 1798495753270
+V/FA-SVC  :     previous_bundle_start_timestamp_millis: 1798495744345
+V/FA-SVC  :     previous_bundle_end_timestamp_millis: 1798495744345
+V/FA-SVC  :     app_instance_id: 9336f1454bd69acef382925504060ee6
+V/FA-SVC  :     resettable_device_id: 
+V/FA-SVC  :     ds_id: 
+V/FA-SVC  :     os_version: 17
+V/FA-SVC  :     device_model: Google ATD built for x86_64
+V/FA-SVC  :     user_default_language: en-us
+V/FA-SVC  :     time_zone_offset_minutes: 0
+V/FA-SVC  :     bundle_sequential_index: 6
+V/FA-SVC  :     delivery_index: 5
+V/FA-SVC  :     service_upload: true
+V/FA-SVC  :     health_monitor: 
+V/FA-SVC  :     consent_signals: G10-
+V/FA-SVC  :     is_dma_region: true
+V/FA-SVC  :     core_platform_services: -
+V/FA-SVC  :     consent_diagnostics: 13933
+V/FA-SVC  :     target_os_version: 36
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: non_personalized_ads(_npa)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_time(_fot)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798498800000
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495729885
+V/FA-SVC  :       name: first_open_after_install(_fi)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_number(_sno)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495730422
+V/FA-SVC  :       name: ga_session_id(_sid)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1798495730
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495753796
+V/FA-SVC  :       name: lifetime_user_engagement(_lte)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 1
+V/FA-SVC  :     }
+V/FA-SVC  :     user_property {
+V/FA-SVC  :       set_timestamp_millis: 1798495753796
+V/FA-SVC  :       name: session_user_engagement(_se)
+V/FA-SVC  :       string_value: 
+V/FA-SVC  :       int_value: 0
+V/FA-SVC  :     }
+V/FA-SVC  :     event {
+V/FA-SVC  :       name: note_created
+V/FA-SVC  :       timestamp_millis: 1798495753270
+V/FA-SVC  :       previous_timestamp_millis: 1798495738893
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: ga_event_origin(_o)
+V/FA-SVC  :         string_value: app
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _r
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :       param {
+V/FA-SVC  :         name: _dbg
+V/FA-SVC  :         int_value: 1
+V/FA-SVC  :       }
+V/FA-SVC  :     }
+V/FA-SVC  :   }
+V/FA-SVC  : } // End-of-batch
+V/FA-SVC  : Uploading bundle with GmsCore network library. app: mx.feraga.app
+V/FA-SVC  : Not stopping services. fetch, network, upload: false, true, false
+V/FA-SVC  : Gms url request successful. app: mx.feraga.app, GOOGLE_ANALYTICS
+V/FA-SVC  : Network upload successful with code, uploadAttempted: 204, true
+V/FA-SVC  : Upload scheduled in approximately ms: 3600000
+V/FA-SVC  : Scheduling upload, millis: 3600000
+V/FA-SVC  : Successful upload. Got network response. code, size: 204, 0
+V/FA-SVC  : Nothing to upload or uploading impossible
+V/FA-SVC  : Unscheduling upload
+V/FA-SVC  : Stopping uploading service(s)
+V/FA      : Inactivity, disconnecting from the service

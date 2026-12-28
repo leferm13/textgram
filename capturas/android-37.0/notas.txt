@@ -1,20 +1,7 @@
 Android 37, 1080x2400, 420 ppp
-medir: sin un proyecto de Firebase no hay interruptor ni se apunta nada
-medir: apagada, abre en 282 ms, ocupa 82 MB, 69 hilos
-medir: apuntó origin=app,name=app_open,params=Bundle[{ga_event_origin(_o)=app}]
-medir: apuntó origin=app,name=note_created,params=Bundle[{ga_event_origin(_o)=app}]
-medir: apunta que se abrió la app y que se creó una nota
-medir: no apunta en qué pantalla está ni nada de lo escrito
-medir: encendida, abre en 313 ms, ocupa 83 MB, 73 hilos
-medir: hay un número de instalación: a12df079bf724a67b208349c83b21920
-medir: al pedirlo queda al frente mx.feraga.app/org.telegram.ui.LaunchActivity mx.feraga.app/org.telegram.ui.LaunchActivity
-medir: al apagarlas ya no ofrece pedir que se borre
-medir: al apagarlas se borra el número de la instalación
-medir: apagadas no se apunta nada, ni al volver a abrir
-medir: al encenderlas otra vez se apunta con un número nuevo
---- medir: 203 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (37)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
-ayuda: se abre fuera de la app: android/com.android.internal.app.ResolverActivity android/com.android.internal.app.ResolverActivity ['https://telegram.org/...']
---- ayuda: 200 s
+envio: manda los campos ['app_id', 'app_instance_id', 'app_store', 'app_version', 'app_version_major', 'bundle_sequential_index', 'consent_diagnostics', 'consent_signals', 'core_platform_services', 'delivery_index', 'dev_cert_hash', 'device_model', 'ds_id', 'dynamite_version', 'end_timestamp_millis', 'firebase_instance_id', 'gmp_app_id', 'gmp_version', 'health_monitor', 'int_value', 'is_dma_region', 'name', 'os_version', 'platform', 'previous_bundle_end_timestamp_millis', 'previous_bundle_start_timestamp_millis', 'previous_timestamp_millis', 'protocol_version', 'resettable_device_id', 'service_upload', 'set_timestamp_millis', 'start_timestamp_millis', 'string_value', 'target_os_version', 'time_zone_offset_minutes', 'timestamp_millis', 'upload_timestamp_millis', 'uploading_gmp_version', 'user_default_language']
+envio: se ve lo que manda
+envio: no va nada de lo escrito
+envio: apagadas ya no se manda nada, ni lo que estaba pendiente
+envio: ni al quitar la app
+--- envio: 357 s

@@ -1,20 +1,78 @@
 Android 35, 1080x2400, 420 ppp
-fijados: al empezar hay dos
-fijados: en la gratuita no se pasa de cinco
-fijados: los primeros cinco se fijan en Telegram, como siempre
-fijados: el sexto se queda en el teléfono
-fijados: caben veinte
-fijados: al volver a abrir la app siguen los veinte, en el mismo orden
-fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
-fijados: el orden nuevo se conserva
-fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
-fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
-fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
-fijados: cuando llega la lista de Telegram, los del teléfono siguen
-fijados: uno que se borra deja de estar fijado
-fijados: uno archivado no sale entre los fijados
-fijados: y al sacarlo del archivo vuelve a su lugar
-fijados: al volver a la gratuita quedan los de Telegram, y los otros se recuerdan
-fijados: el anuncio está después de los fijados
-fijados: al encenderla otra vez regresan
-FALTÓ fijados: LookupError: no se llegó al final de la lista
+  vuelta 0: arrastrar 1.1 s, leer 2.5 s, 76 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 1: arrastrar 1.1 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 2: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 3: arrastrar 1.0 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 4: arrastrar 1.1 s, leer 2.0 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 5: arrastrar 1.0 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 6: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 7: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 8: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 9: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 10: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 11: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 12: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 13: arrastrar 1.0 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 14: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 15: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 16: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 17: arrastrar 1.0 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 18: arrastrar 1.2 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 19: arrastrar 1.1 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 20: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 21: arrastrar 1.0 s, leer 2.4 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 22: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 23: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 24: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 25: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 26: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 27: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 28: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 29: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 30: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 31: arrastrar 1.1 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 32: arrastrar 1.1 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 33: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 34: arrastrar 1.1 s, leer 5.3 s, 74 cosas, lista=True, ['Tap on the button to start a new chat', 'FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+fijados: se fija uno muy viejo
+fijados: al volver a abrir la app sigue en su lugar
+fijados: desde el principio, cuando solo se han leído 100 de 178 chats
+  vuelta 0: arrastrar 1.2 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 1: arrastrar 1.1 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 2: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 3: arrastrar 1.1 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 4: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 5: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 6: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 7: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 8: arrastrar 1.1 s, leer 2.4 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 9: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 10: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 11: arrastrar 1.1 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 12: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 13: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 14: arrastrar 1.1 s, leer 2.0 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 15: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 16: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 17: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 18: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 19: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 20: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 21: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 22: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 23: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 24: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 25: arrastrar 1.2 s, leer 2.2 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 26: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 27: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 28: arrastrar 1.0 s, leer 2.3 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 29: arrastrar 1.2 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 30: arrastrar 1.1 s, leer 2.3 s, 71 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 31: arrastrar 1.1 s, leer 2.1 s, 72 cosas, lista=True, ['FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+  vuelta 32: arrastrar 1.1 s, leer 6.5 s, 75 cosas, lista=True, ['Tap on the button to start a new chat', 'FERAGA', 'Search Chats', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile']
+fijados: al bajar hasta el final siguen igual
+fijados: y no falta ningún chat
+fijados: con Telegram Premium caben diez en Telegram
+fijados: y cuatro cuentas
+fijados: el once se queda en el teléfono
+--- fijados: 333 s

@@ -1,0 +1,58 @@
+diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
+index 2b156ab..9fb30f7 100644
+--- a/TMessagesProj/build.gradle
++++ b/TMessagesProj/build.gradle
+@@ -99,6 +99,7 @@ dependencies {
+     // 34.19.0 is the last BoM for minSdk 23: BoM 35.x requires minSdk 24 (33.16.0 was the last for Android 5).
+     api platform('com.google.firebase:firebase-bom:34.19.0')
+     implementation 'com.google.firebase:firebase-messaging'
++    implementation 'com.google.firebase:firebase-analytics' // [TEXTGRAM] ver mx.textgram.Analytics
+     implementation "com.google.firebase:firebase-pnv"
+     implementation 'com.google.firebase:firebase-appindexing:20.0.0'
+ 
+diff --git a/TMessagesProj/config/release/AndroidManifest_SDK23.xml b/TMessagesProj/config/release/AndroidManifest_SDK23.xml
+index 4d3f49a..893aaa1 100644
+--- a/TMessagesProj/config/release/AndroidManifest_SDK23.xml
++++ b/TMessagesProj/config/release/AndroidManifest_SDK23.xml
+@@ -22,6 +22,9 @@
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
++    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" /> <!-- [TEXTGRAM] los pide Firebase Analytics para la publicidad -->
++    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" /> <!-- [TEXTGRAM] -->
++    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" /> <!-- [TEXTGRAM] -->
+ 
+     <permission android:name="${applicationId}.permission.MAPS_RECEIVE" android:protectionLevel="signature"/>
+ 
+@@ -48,24 +51,14 @@
+ 
+         <uses-library android:name="com.google.android.maps" android:required="false"/>
+ 
+-        <meta-data android:name="firebase_analytics_collection_deactivated" android:value="true" />
++        <!-- [TEXTGRAM] Las estadísticas de uso las enciende mx.textgram.Analytics, si la persona no las apagó. Todo lo de publicidad va apagado -->
++        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+-
+-        <receiver
+-            tools:replace="android:enabled"
+-            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+-            android:enabled="false"
+-            android:exported="false">
+-            <intent-filter>
+-                <action android:name="com.google.android.gms.measurement.UPLOAD" />
+-            </intent-filter>
+-        </receiver>
+-
+-        <service
+-            tools:replace="android:enabled"
+-            android:name="com.google.android.gms.measurement.AppMeasurementService"
+-            android:enabled="false"
+-            android:exported="false" />
++        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
++        <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
++        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
++        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
++        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+ 
+     </application>
+ 

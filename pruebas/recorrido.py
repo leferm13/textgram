@@ -115,6 +115,7 @@ PERFIL, OTRA_CUENTA, CERRAR_SESION = ("Perfil", "Profile"), ("Añadir cuenta", "
 FIJAR, NO_LEIDOS, TODOS_OTRA_VEZ = ("Fijar", "Pin"), ("Show Unread", "Mostrar no leídos"), ("Show All Chats", "Mostrar todos los chats")
 NAVEGADOR, DIRECCION, WHATSAPP, PAGINAS, PREMIUM = ("Navegador", "Browser"), ("Busca o escribe una dirección", "Search or type an address"), "WhatsApp Web", ("Páginas abiertas", "Open pages"), "FERAGA Premium"
 LIMITE_DE_CUENTAS, LIMITE_DE_FIJADOS = ("Llegaste al límite de cuentas", "You reached the account limit"), ("Llegaste al límite de chats fijados", "You reached the pinned chat limit")
+ENVIAR_ESTADISTICAS, PEDIR_QUE_SE_BORRE = ("Enviar estadísticas de uso", "Send usage statistics"), ("Pedir que se borren", "Ask to erase them")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -789,6 +790,102 @@ def parte_ayuda():
     sh("cmd uimode night no")
 
 
+def nota_nueva(titulo):
+    """Como si se compartiera desde otra app."""
+    sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT '{titulo}' --es android.intent.extra.TEXT 'texto secreto' -n {APP}/mx.textgram.SaveToNotes")
+    time.sleep(5)
+
+
+def con_conexion():
+    sh("cmd connectivity airplane-mode disable; svc wifi enable; svc data enable")  # en algunos solo se conecta uno de los dos
+
+
+def sin_conexion():
+    sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")
+
+
+def servicios_viejos():
+    """Los Servicios de Google Play de antes de septiembre de 2020 no saben guardar estadísticas sin publicidad, y con ellos no se apunta nada."""
+    m = re.search(r"versionName=(\d+)\.(\d+)", sh("dumpsys package com.google.android.gms"))
+    return bool(m) and (int(m[1]), int(m[2])) < (20, 36)
+
+
+def dice_firebase():
+    """Lo que la pieza de Firebase deja en el registro del teléfono."""
+    return adb("logcat", "-d", "-v", "tag", "-s", "FA:V", "FA-SVC:V")
+
+
+def apuntados():
+    """Los eventos que apuntó Firebase, con todo lo que llevan."""
+    return sorted(set(re.sub(r"\d{6,}", "N", x) for x in re.findall(r"Logging event[^:]*: (.*)", dice_firebase())))
+
+
+def numero_de_instalacion():
+    """El que Firebase guarda en el teléfono."""
+    m = re.search(r'name="app_instance_id">([^<]+)<', sh(f"cat /data/data/{APP}/shared_prefs/com.google.android.gms.measurement.prefs.xml"))
+    return m[1] if m else None
+
+
+def parte_medir():
+    """Las estadísticas de uso: qué apunta Firebase y qué no, y que al apagarlas se apagan de verdad. Sin conexión no se manda nada."""
+    con_permisos_de_raiz()
+    sh("setprop log.tag.FA VERBOSE; setprop log.tag.FA-SVC VERBOSE")
+    reiniciar(conservar=False)
+    reiniciar()
+    nota_nueva("Sin Firebase")
+    enlace("tg://settings/ask-question")
+    vistos = textos_de_la_pagina()
+    comprobar("sin un proyecto de Firebase no hay interruptor ni se apunta nada", vistos and not [x for x in vistos if x in ENVIAR_ESTADISTICAS] and not apuntados(), f"{vistos} {apuntados()}")
+    anotar(f"{parte}: apagada, " + al_abrir())
+
+    sh("setprop debug.feraga.medir si")
+    reiniciar(conservar=False)
+    adb("logcat", "-c")
+    reiniciar()
+    nota_nueva("Con Firebase")
+    eventos = apuntados()
+    for e in eventos:
+        anotar(f"{parte}: apuntó {e}")
+    nombres = {(re.search(r"name=(\w+)", e) or re.match(r"(\w+)", e))[1] for e in eventos}
+    if servicios_viejos():
+        comprobar("con unos Servicios de Google viejos no se apunta nada", not nombres, str(nombres))
+    else:
+        comprobar("apunta que se abrió la app y que se creó una nota", {"app_open", "note_created"} <= nombres, str(nombres))
+    comprobar("no apunta en qué pantalla está ni nada de lo escrito", "screen_view" not in nombres and "secreto" not in dice_firebase() and "Con Firebase" not in dice_firebase(), str(nombres))
+    anotar(f"{parte}: encendida, " + al_abrir())
+    enlace("tg://settings/ask-question")
+    paso("encendidas", lambda: hasta(PEDIR_QUE_SE_BORRE, 0.7))
+    primero = numero_de_instalacion()
+    comprobar(f"hay un número de instalación: {primero}", primero)
+    paso("pedir-que-se-borre", lambda: toca(*hasta(PEDIR_QUE_SE_BORRE), pausa=4))
+    anotar(f"{parte}: al pedirlo queda al frente {al_frente() or '?'}")
+
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("apagadas", lambda: toca(*hasta(ENVIAR_ESTADISTICAS), pausa=3), lambda: comprobar("al apagarlas ya no ofrece pedir que se borre", not [n for n in nodos() if n["texto"] in PEDIR_QUE_SE_BORRE]))
+    comprobar("al apagarlas se borra el número de la instalación", numero_de_instalacion() != primero, str(numero_de_instalacion()))
+    adb("logcat", "-c")
+    nota_nueva("Apagadas")
+    reiniciar()
+    nota_nueva("Apagadas y la app abierta otra vez")
+    comprobar("apagadas no se apunta nada, ni al volver a abrir", not apuntados() and "NOTE_CREATED" in medido(), str(apuntados()))
+    enlace("tg://settings/ask-question")
+    paso("encendidas-otra-vez", lambda: toca(*hasta(ENVIAR_ESTADISTICAS), pausa=3), lambda: hasta(PEDIR_QUE_SE_BORRE, 0.7))
+    nota_nueva("Encendidas otra vez")
+    segundo = numero_de_instalacion()
+    comprobar("al encenderlas otra vez se apunta con un número nuevo", ("note_created" in " ".join(apuntados()) or servicios_viejos()) and segundo and segundo != primero, f"{segundo} {apuntados()}")
+    sh("cmd uimode night yes")
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("oscura", lambda: hasta(PEDIR_QUE_SE_BORRE, 0.7))
+    sh("cmd uimode night no")
+    sh(f"wm density {ANCHO * 160 // 320}")
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("angosta", lambda: hasta(PEDIR_QUE_SE_BORRE, 0.7))
+    sh("wm density reset")
+
+
 def parte_documentos():
     """«Acerca de», la licencia y la política de privacidad: se leen dentro de la app y sin internet."""
     def bajar():
@@ -1039,11 +1136,11 @@ def parte_navegador():
     # con internet, porque el administrador de descargas de Android no trabaja sin él. La app sigue sin salir: solo llega a este sitio
     for tabla in ("iptables", "ip6tables"):
         sh(f"{tabla} -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
-    sh("cmd connectivity airplane-mode disable; svc wifi enable")
+    con_conexion()
     time.sleep(15)
     paso("descarga-del-servidor", lambda: toca("Descargar del servidor", exacto=True, pausa=9))
     comprobar("lo que manda el servidor se baja con la sesión iniciada", "recibo de prueba" in sh("cat '/sdcard/Download/Recibo 7.pdf'"), sh("ls /sdcard/Download") + str(visitas("/recibo.pdf")))
-    sh("svc wifi disable; cmd connectivity airplane-mode enable")
+    sin_conexion()
     for tabla in ("iptables", "ip6tables"):
         sh(f"{tabla} -D OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
     sh("rm -rf /sdcard/Download/*")
@@ -1200,7 +1297,7 @@ def parte_whatsapp():
         sh(f"{tabla} -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
     for red in REDES_DE_WHATSAPP:
         sh(f"iptables -I OUTPUT -m owner --uid-owner {propietario} -d {red} -j ACCEPT")
-    sh("cmd connectivity airplane-mode disable; svc wifi enable")
+    con_conexion()
     time.sleep(20)
     version_de_webview()
     reiniciar()
@@ -1213,7 +1310,61 @@ def parte_whatsapp():
     paso("acostada", lambda: girar(1))
     girar(0)
     atras(2)
-    sh("svc wifi disable; cmd connectivity airplane-mode enable")
+    sin_conexion()
+
+
+REDES_DE_GOOGLE = "64.233.160.0/19 66.102.0.0/20 66.249.64.0/19 72.14.192.0/18 74.125.0.0/16 108.177.0.0/17 142.250.0.0/15 172.217.0.0/16 172.253.0.0/16 173.194.0.0/16 192.178.0.0/15 209.85.128.0/17 216.58.192.0/19 216.239.32.0/19".split()
+
+
+def parte_envio():
+    """Todo lo que Firebase manda de verdad, para compararlo con la política de privacidad. El proyecto es inventado: Google lo descarta. Al final quita la app."""
+    con_permisos_de_raiz()
+    propietario = sh(f"stat -c %u /data/data/{APP}").strip()
+    for tabla in ("iptables", "ip6tables"):  # la app solo llega a Google: su cuenta de Telegram es inventada
+        sh(f"{tabla} -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    for red in REDES_DE_GOOGLE:
+        sh(f"iptables -I OUTPUT -m owner --uid-owner {propietario} -d {red} -j ACCEPT")
+    sh(f"setprop debug.feraga.medir si; setprop log.tag.FA VERBOSE; setprop log.tag.FA-SVC VERBOSE; setprop debug.firebase.analytics.app {APP}")
+    con_conexion()
+    time.sleep(25)
+    adb("logcat", "-G", "8M")
+    adb("logcat", "-c")
+    reiniciar(conservar=False)
+    nota_nueva("Para mandar")
+    reiniciar()
+    nota_nueva("Otra para mandar")
+    time.sleep(90)
+    dicho_por_firebase = dice_firebase()
+    with open(f"{SALIDA}/firebase.txt", "w", encoding="utf-8") as f:
+        f.write(dicho_por_firebase)
+    campos = sorted(set(re.findall(r"^\S+\s*:\s+(\w+): ", dicho_por_firebase, re.M)))
+    anotar(f"{parte}: manda los campos {campos}")
+    comprobar("se ve lo que manda", "batch {" in dicho_por_firebase or servicios_viejos(), dicho_por_firebase[-1500:])
+    comprobar("no va nada de lo escrito", "secreto" not in dicho_por_firebase and "para mandar" not in dicho_por_firebase.lower())
+
+    # se apagan cuando todavía hay algo por mandar, que se apuntó sin conexión
+    sin_conexion()
+    nota_nueva("Sin conexión")
+    enlace("tg://settings/ask-question")
+    paso("apagadas", lambda: toca(*hasta(ENVIAR_ESTADISTICAS), pausa=3))
+    adb("logcat", "-c")
+    con_conexion()
+    time.sleep(25)
+    nota_nueva("Apagadas")
+    reiniciar()
+    nota_nueva("Apagadas y la app abierta otra vez")
+    sh("input keyevent 3")
+    time.sleep(90)
+    dicho_por_firebase = dice_firebase()
+    with open(f"{SALIDA}/firebase-apagada.txt", "w", encoding="utf-8") as f:
+        f.write(dicho_por_firebase)
+    comprobar("apagadas ya no se manda nada, ni lo que estaba pendiente", "batch {" not in dicho_por_firebase and "note_created" not in dicho_por_firebase, dicho_por_firebase[-1500:])
+    adb("logcat", "-c")
+    adb("uninstall", APP)
+    time.sleep(60)
+    comprobar("ni al quitar la app", "batch {" not in dice_firebase(), dice_firebase()[-1500:])
+    sh("setprop debug.firebase.analytics.app .none.")
+    sin_conexion()
 
 
 def abrir_cuentas():
@@ -1489,12 +1640,12 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"whatsapp": parte_whatsapp}  # solo si se pide por su nombre
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+CON_INTERNET = {"whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
 
 
 def preparar_telefono():
-    sh("svc wifi disable; svc data disable; cmd connectivity airplane-mode enable")
+    sin_conexion()
     sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()
     time.sleep(2)
@@ -1510,7 +1661,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos premium tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos premium medir tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

@@ -125,6 +125,15 @@
     <string name="TextGramHelpWhere">Where they are stored</string>
     <string name="TextGramHelpWhereText">Only on this phone. They don\'t leave it unless you share them or make a backup.\n\nLogging out doesn\'t delete them. Uninstalling FERAGA or clearing its data in Android settings does: create a backup first.</string>
     <string name="TextGramHelpAccount">Your account</string>
+    <string name="TextGramStats">Usage statistics</string>
+    <string name="TextGramStatsSend">Send usage statistics</string>
+    <string name="TextGramStatsErase">Ask to erase them</string>
+    <string name="TextGramStatsInfo">They count how much each feature is used, to improve the app. They don’t include your messages, contacts, notes or files. The privacy policy says what’s sent.</string>
+    <string name="TextGramStatsEraseFirst">If you want them erased, ask before turning them off.</string>
+    <string name="TextGramStatsEraseSubject">Erase my usage statistics</string>
+    <string name="TextGramStatsEraseText">Please erase the usage statistics of this FERAGA installation:\n\n%1$s</string>
+    <string name="TextGramStatsEraseCopied">There’s no email app. The text was copied</string>
+    <string name="TextGramStatsNothing">Nothing has been sent yet</string>
     <string name="TextGramHelpMore">More information</string>
     <string name="TextGramHelpContact">Write to us</string>
     <string name="TextGramHelpContactInfo">Questions or problems? Write to:\n%1$s</string>

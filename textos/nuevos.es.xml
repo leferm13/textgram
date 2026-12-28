@@ -125,6 +125,15 @@
     <string name="TextGramHelpWhere">Dónde se guardan</string>
     <string name="TextGramHelpWhereText">Solo en este teléfono. No salen de aquí, a menos que tú las compartas o hagas un respaldo.\n\nCerrar sesión no las borra. Desinstalar FERAGA o borrar sus datos en los ajustes de Android sí: antes, crea un respaldo.</string>
     <string name="TextGramHelpAccount">Tu cuenta</string>
+    <string name="TextGramStats">Estadísticas de uso</string>
+    <string name="TextGramStatsSend">Enviar estadísticas de uso</string>
+    <string name="TextGramStatsErase">Pedir que se borren</string>
+    <string name="TextGramStatsInfo">Cuentan cuánto se usa cada función, para mejorar la app. No incluyen tus mensajes, contactos, notas ni archivos. La política de privacidad dice qué se manda.</string>
+    <string name="TextGramStatsEraseFirst">Si quieres que se borren, pídelo antes de apagarlas.</string>
+    <string name="TextGramStatsEraseSubject">Borrar mis estadísticas de uso</string>
+    <string name="TextGramStatsEraseText">Pido que se borren las estadísticas de uso de esta instalación de FERAGA:\n\n%1$s</string>
+    <string name="TextGramStatsEraseCopied">No hay una app de correo. El texto quedó copiado</string>
+    <string name="TextGramStatsNothing">Todavía no se ha enviado nada</string>
     <string name="TextGramHelpMore">Más información</string>
     <string name="TextGramHelpContact">Escribirnos</string>
     <string name="TextGramHelpContactInfo">¿Dudas o problemas? Escribe a:\n%1$s</string>

@@ -15,15 +15,15 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f6bca801000 as it is in the protected range from 0x7f6aca800000 to 0x7f6bcaa00000
+WARNING: cannnot unmap ptr 0x7f725fe01000 as it is in the protected range from 0x7f715fe00000 to 0x7f7260000000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2291/jwks/afdba498-57c0-4608-a724-7c0216780542/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2291/jwks/afdba498-57c0-4608-a724-7c0216780542 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2409/jwks/579fd8c5-0eb5-42a8-8012-0186b0da4077/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2409/jwks/579fd8c5-0eb5-42a8-8012-0186b0da4077 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2291.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2409.ini
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -32,14 +32,14 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 35742 ms
+INFO         | Boot completed in 30083 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-INFO         | Created VkInstance:0x564ac2271800 for application:'Chromium' engine:''.
+INFO         | Created VkInstance:0x5597faac5800 for application:'Chromium' engine:''.
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
@@ -56,5 +56,5 @@ INFO         | Created VkInstance:0x564ac2271800 for application:'Chromium' engi
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Created VkDevice:0x564adae2c010 for application:'Chromium' instance:0x564ac2271800. ASTC emulation:on CPU decoding:off. Protected memory:off
-ERROR        | bad color buffer handle 675
+INFO         | Created VkDevice:0x5598175a4010 for application:'Chromium' instance:0x5597faac5800. ASTC emulation:on CPU decoding:off. Protected memory:off
+ERROR        | bad color buffer handle 2471

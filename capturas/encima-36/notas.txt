@@ -1,0 +1,24 @@
+Android 36
+la anterior: bien
+notas en la anterior: 1798461030155|Una nota|hecha en la versión anterior / 1798461036203|Otra más|con acentos: ñandú y camión
+bien: la anterior guardó dos notas
+la nueva encima: bien
+bien: se instaló sin quitar la anterior y con la misma firma
+permisos que ya no pide: ninguno; que pide de más: ninguno
+bien: el número de versión sube: 74210013 → 74210014
+notas en la nueva: 1798461030155|Una nota|hecha en la versión anterior / 1798461036203|Otra más|con acentos: ñandú y camión / 1798461073117|Con la nueva|hecha después de actualizar
+bien: las notas de antes siguen iguales y se agregó la otra
+bien: la base ya guarda de qué mensaje salió cada nota
+bien: Firebase dio el permiso para avisar (142 letras)
+bien: un aviso despierta a la app cerrada
+bien: Android no deja regresar a la anterior
+la misma otra vez: bien
+bien: las notas siguen
+bien: sin conexión
+campos: ['', '']
+FALTÓ entrar por-que-lo-pide: LookupError: no encontré «('Continuar', 'Continue')»; había: +, 1, 202 555 0143, Código de país, Listo, Número de teléfono, País, Por favor, confirma el código de tu país y pon tu número de teléfono., Tu número de teléfono, Web tabs , 🇺🇸 Estados Unidos
+dice: Tu número de teléfono | Por favor, confirma el código de tu
+país y pon tu número de teléfono. | País | 🇺🇸 Estados Unidos | + | 1 | Código de país | 202 555 0143 | Número de teléfono | Listo | Web tabs 
+bien: no menciona el registro de llamadas
+bien: la app sigue abierta
+bien: la app no se cerró sola ni una vez

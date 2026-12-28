@@ -11,12 +11,15 @@ import static org.telegram.messenger.LocaleController.getString;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
@@ -38,7 +41,8 @@ import java.util.ArrayList;
 import mx.textgram.notes.NotesBackupUi;
 
 /**
- * La ayuda propia: cómo respaldar y recuperar las notas, cómo borrar la cuenta, a quién escribirle y qué es la app.
+ * La ayuda propia: cómo respaldar y recuperar las notas, cómo borrar la cuenta, las estadísticas de uso, a quién escribirle y qué es
+ * la app.
  *
  * Toma el lugar de «Hacer una pregunta», que manda con los voluntarios de Telegram: ellos solo atienden sus apps oficiales.
  */
@@ -56,6 +60,8 @@ public class HelpActivity extends UniversalFragment {
     private static final int ID_CONTACT = 7;
     private static final int ID_ABOUT = 8;
     private static final int ID_POLICY = 9;
+    private static final int ID_STATS = 10;
+    private static final int ID_STATS_ERASE = 11;
 
     private View headerView;
 
@@ -152,6 +158,15 @@ public class HelpActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_DELETE_ACCOUNT, R.drawable.msg_delete, getString(R.string.TextGramDeleteAccount)).red());
         items.add(UItem.asShadow(getString(R.string.TextGramDeleteAccountInfo)));
 
+        if (Analytics.isAvailable()) {
+            items.add(UItem.asHeader(getString(R.string.TextGramStats)));
+            items.add(UItem.asCheck(ID_STATS, getString(R.string.TextGramStatsSend)).setChecked(Analytics.isEnabled()));
+            if (Analytics.isEnabled()) { // al apagarlas se borra el número con el que se pide
+                items.add(UItem.asButton(ID_STATS_ERASE, getString(R.string.TextGramStatsErase)));
+            }
+            items.add(UItem.asShadow(getString(R.string.TextGramStatsInfo)));
+        }
+
         items.add(UItem.asHeader(getString(R.string.TextGramHelpMore)));
         items.add(UItem.asButton(ID_CONTACT, R.drawable.msg2_email, getString(R.string.TextGramHelpContact)));
         items.add(UItem.asButton(ID_ABOUT, R.drawable.msg_info, getString(R.string.TextGramAbout)));
@@ -180,6 +195,13 @@ public class HelpActivity extends UniversalFragment {
                 break;
             case ID_DELETE_ACCOUNT:
                 askDeleteAccount(this);
+                break;
+            case ID_STATS:
+                Analytics.setEnabled(!Analytics.isEnabled());
+                listView.adapter.update(true);
+                break;
+            case ID_STATS_ERASE:
+                askEraseStats();
                 break;
             case ID_CONTACT:
                 writeToUs(this);
@@ -214,15 +236,43 @@ public class HelpActivity extends UniversalFragment {
             .create());
     }
 
+    /** Quién las usó no se sabe: para encontrar las de este teléfono hace falta el número de la instalación. */
+    private void askEraseStats() {
+        Analytics.getInstallation(number -> {
+            if (getParentActivity() == null) {
+                return;
+            }
+            if (TextUtils.isEmpty(number)) {
+                BulletinFactory.of(this).createErrorBulletin(getString(R.string.TextGramStatsNothing)).show();
+                return;
+            }
+            final String text = formatString(R.string.TextGramStatsEraseText, number);
+            if (!write(this, getString(R.string.TextGramStatsEraseSubject), text) && AndroidUtilities.addToClipboard(TextGram.CONTACT + "\n\n" + text)) {
+                BulletinFactory.of(this).createCopyBulletin(getString(R.string.TextGramStatsEraseCopied)).show();
+            }
+        });
+    }
+
     static void writeToUs(BaseFragment fragment) {
+        if (!write(fragment, TextGram.NAME + " " + TextGram.getVersion(), null)) {
+            copyContact(fragment);
+        }
+    }
+
+    /** Abre un correo para la persona responsable. Devuelve false si no hay ninguna app de correo. */
+    private static boolean write(BaseFragment fragment, String subject, @Nullable String text) {
         final Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", TextGram.CONTACT, null));
         intent.putExtra(Intent.EXTRA_EMAIL, new String[]{TextGram.CONTACT});
-        intent.putExtra(Intent.EXTRA_SUBJECT, TextGram.NAME + " " + TextGram.getVersion());
+        intent.putExtra(Intent.EXTRA_SUBJECT, subject);
+        if (text != null) {
+            intent.putExtra(Intent.EXTRA_TEXT, text);
+        }
         try {
             fragment.getParentActivity().startActivity(intent);
+            return true;
         } catch (Exception e) {
             FileLog.e(e);
-            copyContact(fragment); // no hay ninguna app de correo
+            return false;
         }
     }
 

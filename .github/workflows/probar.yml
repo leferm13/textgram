@@ -101,7 +101,7 @@ jobs:
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX}
           # el Android 17 normal se reinicia solo a cada rato en una computadora sin tarjeta de video. Este es el de pruebas
           # automáticas: no trae el selector de archivos ni deja sacar capturas, pero sí dice lo que hay en la pantalla
-          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda documentos avisos anuncio cuentas fijados}
+          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda documentos avisos premium navegador sitios cuentas fijados}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -131,7 +131,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas claro
+          python3 pruebas/recorrido.py capturas navegador sitios
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

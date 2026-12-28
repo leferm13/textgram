@@ -113,7 +113,7 @@ ACERCA, POLITICA = ("Acerca de FERAGA", "About FERAGA"), ("Política de privacid
 CERRAR, ACEPTAR, CANCELAR = ("Cerrar", "Close"), ("OK", "Aceptar"), ("Cancelar", "Cancel")
 PERFIL, OTRA_CUENTA, CERRAR_SESION = ("Perfil", "Profile"), ("Añadir cuenta", "Add Account"), ("Cerrar sesión", "Log Out", "Log out")
 FIJAR, NO_LEIDOS, TODOS_OTRA_VEZ = ("Fijar", "Pin"), ("Show Unread", "Mostrar no leídos"), ("Show All Chats", "Mostrar todos los chats")
-DE_PAGA, VER_DE_PAGA, PROBAR = ("Versión de paga", "Paid version"), ("Ver la versión de paga", "See the paid version"), ("Probar la versión de paga", "Try the paid version")
+NAVEGADOR, DIRECCION, WHATSAPP, PAGINAS, PREMIUM = ("Navegador", "Browser"), ("Busca o escribe una dirección", "Search or type an address"), "WhatsApp Web", ("Páginas abiertas", "Open pages"), "FERAGA Premium"
 LIMITE_DE_CUENTAS, LIMITE_DE_FIJADOS = ("Llegaste al límite de cuentas", "You reached the account limit"), ("Llegaste al límite de chats fijados", "You reached the pinned chat limit")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
@@ -161,16 +161,9 @@ def hasta_el_fondo():
     raise LookupError("no se llegó al final de la lista")
 
 
-def anuncio():
-    """La fila de anuncio de la lista de chats, si está a la vista."""
-    return next((n for n in nodos() if n["desc"].startswith(("Anuncio. ", "Ad. "))), None)
-
-
 def fila(i):
     """Dónde está el chat número i de la lista (desde 0): las filas no dicen su texto a los servicios de accesibilidad."""
-    y = centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
-    a = anuncio()
-    return ANCHO // 2, y + dp(70.5) if a and y > a["caja"][1] else y
+    return ANCHO // 2, centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
 
 
 def arrastra(x0, y0, x1, y1, ms=250, pausa=1.2):
@@ -336,7 +329,6 @@ def parte_marcar():
     paso("de-vuelta-de-los-temas", lambda: atras(2.5))
     estado("quitar", -8003)  # las partes que siguen esperan los chats en su orden
     paso("escoger-un-chat", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Hola -n {APP}/org.telegram.ui.LaunchActivity"), lambda: time.sleep(4))
-    comprobar("al escoger un chat no sale el anuncio", not anuncio())
 
 
 def parte_adjuntar():
@@ -888,82 +880,308 @@ def lo_anotado(cual):
     return r
 
 
-def cambiar_de_version(de_paga):
-    """Enciende o apaga la versión de paga en su pantalla, a la que se llega desde Ajustes."""
-    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
-    toca(*hasta(DE_PAGA), pausa=2.5)
-    toca(PROBAR, exacto=True, pausa=1.5)
-    captura("de-paga" if de_paga else "gratuita")
-    atras(2)
-    busca(("Activada en este teléfono", "Turned on for this phone") if de_paga else ("Sin anuncios y con límites", "No ads and higher"))
-    toca(CHATS, exacto=True, abajo=True, pausa=2)
+def medido():
+    """Los eventos que la app habría contado hasta ahora, en orden. En la versión de verdad no se guardan ni se mandan."""
+    return re.findall(r"FERAGA-medir\S*: (\w+)", adb("logcat", "-d", "-s", "FERAGA-medir:I"))
 
 
-def parte_anuncio():
-    """La fila de anuncio de la versión gratuita: dónde sale, dónde no, y que la versión de paga la quita."""
-    def sale(que, si=True):
-        a = anuncio()
-        comprobar(que, bool(a) == si, str(a))
-
-    def en_la_fila(i):
-        a, y = anuncio(), centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
-        comprobar(f"está después de {i} filas y mide lo mismo que un chat", a and abs(centro(a)[1] - y) < dp(8) and abs(a["caja"][3] - a["caja"][1] - dp(70)) <= dp(2), f"{a}, se esperaba en {y}")
+def parte_premium():
+    """La pantalla que explica qué es gratis y qué se prepara. No vende nada, y en el paquete de Google Play ni siquiera está."""
+    def abrir_premium():
+        toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+        toca(*hasta((PREMIUM,)), pausa=2.5)
+        busca(("Hoy todo es gratis", "Everything is free today"), exacto=True)
     reiniciar(conservar=False)
     reiniciar()
-    paso("lista", lambda: en_la_fila(2))
-    anotar(f"{parte}: la fila dice {(anuncio() or {}).get('desc')!r}")
-    paso("otra-carpeta", lambda: toca(*centro(carpetas()[1]), pausa=2), lambda: sale("no sale en las carpetas", False))
-    paso("carpeta-inicial", lambda: toca(*centro(carpetas()[0]), pausa=2), lambda: sale("vuelve a salir en la lista principal"))
-    paso("con-un-chat-marcado", lambda: toca(*fila(2), largo=True, pausa=2), lambda: toca(*centro(anuncio()), pausa=1.5), lambda: sale("si hay un chat marcado, tocar el anuncio no hace nada"))
-    atras()
-    paso("pantalla", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(PROBAR, exacto=True), lambda: busca(("Hasta 10 cuentas", "Up to 10 accounts")), lambda: busca(("Hasta 20 chats", "Up to 20 pinned")))
-    anotar(f"{parte}: la pantalla dice: " + " · ".join(textos_de_la_pagina(3)))
-    paso("encendida", lambda: toca(PROBAR, exacto=True, pausa=1.5))
-    paso("sin-anuncio", lambda: atras(2), lambda: sale("con la versión de paga ya no sale", False))
+    paso("en-ajustes", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: busca(("En preparación. Hoy todo es gratis", "In the works")))
+    paso("pantalla", lambda: toca(*hasta((PREMIUM,)), pausa=2.5), lambda: busca(("Usar Telegram nunca se va a cobrar", "will never be charged")))
+    dice = textos_de_la_pagina()
+    captura("pantalla-abajo")
+    anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
+    comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
+    paso("se-cierra", lambda: atras(2), lambda: busca((PREMIUM,), exacto=True))
+    comprobar("se anotan la apertura y la visita a Premium, y nada más", [x for x in medido() if x != "APP_OPEN"] == ["PREMIUM_OFFER_VIEWED"] and "APP_OPEN" in medido(), str(medido()))
+    sh("cmd uimode night yes")
     reiniciar()
-    sale("sigue sin salir al volver a abrir la app", False)
-    cambiar_de_version(False)
-    paso("otra-vez-gratis", lambda: en_la_fila(2))
-
-    estado("archivar", 9007)
-    paso("con-archivo", lambda: arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.6, 300), lambda: en_la_fila(3))
-    paso("en-el-archivo", lambda: toca(ANCHO // 2, centro(busca(MAS, exacto=True))[1] + dp(63), pausa=2.5), lambda: sale("no sale en los chats archivados", False))
-    atras(2)
-    estado("desarchivar", 9007)
-    estado("quitar", 9001, -8001)
+    paso("oscura", abrir_premium)
+    sh("cmd uimode night no")
+    sh(f"wm density {ANCHO * 160 // 320}")
     reiniciar()
-    paso("sin-chats-fijados", lambda: en_la_fila(0))
-    paso("solo-no-leidos", lambda: toca(*centro(carpetas()[0]), largo=True), lambda: toca(NO_LEIDOS, pausa=2.5), lambda: sale("no sale al ver solo los no leídos", False))
-    paso("todos-otra-vez", lambda: toca(TODOS_OTRA_VEZ, pausa=2.5), lambda: sale("vuelve a salir al ver todos"))
-
-    sh("cmd uimode night yes; setprop debug.feraga.tresrenglones si")
-    reiniciar()
-    paso("oscura-de-tres-renglones", lambda: sale("sale con la lista de tres renglones"))
-    paso("pantalla-oscura", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(PROBAR, exacto=True))
-    sh("cmd uimode night no; setprop debug.feraga.tresrenglones no")
-    sh(f"wm density {ANCHO * 160 // 320}")  # como en un teléfono angosto, donde el texto no cabe en un renglón
-    reiniciar()
-    paso("angosto", lambda: sale("sale en un teléfono angosto"))
-    paso("pantalla-angosta", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(("Hasta 20 chats", "Up to 20 pinned")))
+    paso("angosta", abrir_premium)
     sh("wm density reset")
+    if API >= 33:
+        sh(f"cmd locale set-app-locales {APP} --locales en-US")
+        reiniciar()
+        paso("en-ingles", abrir_premium, lambda: busca("Using Telegram will never be charged for"))
+        en_espanol()
+    sh("setprop debug.feraga.tienda si")
     reiniciar()
+    paso("en-google-play", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5))
+    vistos = textos_de_la_pagina()
+    comprobar("en el paquete de Google Play no se menciona", vistos and PREMIUM not in vistos, repr(vistos))
+
+
+sitio = None
+
+
+def encender_sitio():
+    """El sitio inventado de sitio.py, en http://localhost:8123 también para el teléfono."""
+    global sitio
+    if sitio is None or sitio.poll() is not None:
+        sitio = subprocess.Popen([sys.executable, os.path.join(AQUI, "sitio.py")], stdout=open(f"{SALIDA}/sitio.txt", "a", encoding="utf-8"), stderr=subprocess.DEVNULL)
+    adb("reverse", "tcp:8123", "tcp:8123")
+    sh("settings put secure show_ime_with_hard_keyboard 1")
+    m = re.search(r"Current WebView package[^:]*: \(([^)]*)\)", sh("dumpsys webviewupdate"))
+    anotar(f"{parte}: WebView {m[1] if m else '?'}")
+
+
+def visitas(ruta="/"):
+    """Lo que la app le contó al sitio cada vez que pidió esa dirección."""
+    with open(f"{SALIDA}/sitio.txt", encoding="utf-8") as f:
+        return [x for x in map(json.loads, f) if x["ruta"] == ruta]
+
+
+def al_navegador(pausa=2.5):
+    toca(NAVEGADOR, exacto=True, abajo=True, pausa=pausa)
+
+
+def ir_a(direccion, pausa=5):
+    toca(DIRECCION, exacto=True, pausa=1.5)
+    sh(f"input text '{direccion.replace(' ', '%s')}'")
+    time.sleep(0.5)
+    sh("input keyevent 66")
+    time.sleep(pausa)
+
+
+def datos():
+    """Lo que la página sabe del teléfono y lo que guardó en él."""
+    toca("Ver datos", exacto=True, pausa=1.2)
+    return busca("ancho ")["texto"]
+
+
+def dicho(que, espera=8):
+    """Espera a que la página conteste eso."""
+    fin = time.time() + espera
+    while True:
+        textos = [n["texto"] or n["desc"] for n in nodos()]
+        if any(que in x for x in textos):
+            return True
+        if time.time() > fin:
+            raise LookupError(f"la página no dijo «{que}»; decía: " + " | ".join(x for x in textos if x)[:400])
+
+
+def menu_de_la_pagina(opcion, pausa=2):
+    toca(MAS, exacto=True, pausa=1.2)
+    toca(opcion, exacto=True, pausa=pausa)
+
+
+def edad(d):
+    return int(re.search(r"hace (\d+) s", d)[1])
+
+
+def parte_navegador():
+    """La pestaña del navegador: abre páginas, las conserva mientras la persona anda en otro lado y guarda lo que descargan."""
+    encender_sitio()
+    con_permisos_de_raiz()
+    adb("reverse", "tcp:8123", "tcp:8123")
+    sh("rm -rf /sdcard/Download/*")
+    sh("setprop debug.feraga.cuentas 2")
+    reiniciar(conservar=False)
+    reiniciar()
+    paso("barra", lambda: busca(NAVEGADOR, exacto=True))
+    orden = [n["texto"] or n["desc"] for n in sorted((n for n in nodos() if n["caja"][1] > ALTO * 0.85 and (n["texto"] or n["desc"])), key=lambda n: n["caja"][0])]
+    anotar(f"{parte}: la barra dice {orden}")
+    paso("inicio", al_navegador, lambda: busca(DIRECCION, exacto=True), lambda: busca(WHATSAPP, exacto=True))
+    paso("sitio", lambda: ir_a("http://localhost:8123/"), lambda: busca("Sitio de prueba"))
+    d = datos()
+    v = (visitas() or [{}])[-1]
+    comprobar("se presenta como un Chrome de teléfono", " teléfono " in d and "wv" not in (v.get("agente") or "wv") and "Mobile Safari" in v["agente"] and v["movil"] in ("?1", None), f"{d} {v}")
+    anotar(f"{parte}: el sitio ve {v}")
+    comprobar("no le dice al sitio qué app es", v.get("app") is None, str(v.get("app")))
+    comprobar("empieza sin nada guardado y de color claro", "claro" in d and "cookie no" in d and "local no" in d and "base no" in d, d)
+    paso("sesion", lambda: toca("Iniciar sesión", exacto=True, pausa=2), lambda: dicho("sesión iniciada"), lambda: dicho("cookie sí · local sí · base sí"))
+
+    def pie():
+        return next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
+    paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
+    comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
+    sh("input text 'hola'")
+    time.sleep(1)
+    captura("escrito")
+    sh("input keyevent 111")  # esconde el teclado
+    time.sleep(1.5)
+    paso("tres-sin-leer", lambda: toca("Tres sin leer", exacto=True, pausa=1.5), lambda: dicho("tres"))
+    antes = edad(datos())
+    paso("en-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=6))
+    paso("de-regreso", al_navegador, lambda: busca("Sitio de prueba"))
+    d = datos()
+    comprobar("al volver de los chats la página sigue como estaba", edad(d) >= antes + 5 and any(n["texto"] == "hola" for n in nodos()), d)
+
+    for boton, nombre, revisar in (("Descargar armado", "Contrato armado.pdf", lambda x: x == bytes(i * 7 % 251 for i in range(2000001))), ("Descargar suelto", "suelto.txt", lambda x: x == b"hola"), ("Descargar del worker", "del worker.txt", lambda x: x == "esto lo dio el worker".encode())):
+        paso("descarga-" + nombre.split(".")[0].replace(" ", "-"), lambda: toca(boton, exacto=True, pausa=5))
+        copia = "/tmp/descargado"
+        if os.path.exists(copia):
+            os.remove(copia)
+        adb("pull", f"/sdcard/Download/{nombre}", copia)
+        contenido = open(copia, "rb").read() if os.path.exists(copia) else b""
+        comprobar(f"«{nombre}» llega entero a Descargas", revisar(contenido), f"{len(contenido)} bytes; hay " + sh("ls -la /sdcard/Download").replace("\n", " | "))
+    paso("descarga-repetida", lambda: toca("Descargar suelto", exacto=True, pausa=4))
+    comprobar("si ya había uno con ese nombre, no lo encima", "suelto (1).txt" in sh("ls /sdcard/Download"), sh("ls /sdcard/Download"))
+    propietario = sh(f"stat -c %u /data/data/{APP}").strip()
+    # con internet, porque el administrador de descargas de Android no trabaja sin él. La app sigue sin salir: solo llega a este sitio
+    for tabla in ("iptables", "ip6tables"):
+        sh(f"{tabla} -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    sh("cmd connectivity airplane-mode disable; svc wifi enable")
+    time.sleep(15)
+    paso("descarga-del-servidor", lambda: toca("Descargar del servidor", exacto=True, pausa=9))
+    comprobar("lo que manda el servidor se baja con la sesión iniciada", "recibo de prueba" in sh("cat '/sdcard/Download/Recibo 7.pdf'"), sh("ls /sdcard/Download") + str(visitas("/recibo.pdf")))
+    sh("svc wifi disable; cmd connectivity airplane-mode enable")
+    for tabla in ("iptables", "ip6tables"):
+        sh(f"{tabla} -D OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+
+    paso("menu", lambda: toca(MAS, exacto=True))
+    atras()
+    paso("de-computadora", lambda: menu_de_la_pagina(("Vista de computadora", "Desktop site"), 5), lambda: busca("Sitio de prueba"))
+    d, v = datos(), visitas()[-1]
+    comprobar("la vista de computadora es ancha y así se presenta", " computadora " in d and int(re.search(r"ancho (\d+)", d)[1]) >= 980 and "X11; Linux" in v["agente"] and "Mobile" not in v["agente"] and v["movil"] in ("?0", None), f"{d} {v}")
+    paso("de-telefono", lambda: menu_de_la_pagina(("Vista de teléfono", "Mobile site"), 5), lambda: busca("Sitio de prueba"))
+    comprobar("y se regresa a la de teléfono", " teléfono " in datos(), datos())
+    paso("completa", lambda: menu_de_la_pagina(("Pantalla completa", "Full screen"), 4))
+    comprobar("en pantalla completa no hay barra ni encabezado", not [n for n in nodos() if n["texto"] in NAVEGADOR + CHATS or n["desc"] in MAS], str([n["texto"] or n["desc"] for n in nodos()]))
+    paso("ya-no-completa", lambda: atras(2), lambda: busca(MAS, exacto=True), lambda: busca(CHATS, exacto=True))
+    paso("agregar-acceso", lambda: menu_de_la_pagina(("Agregar a accesos", "Add to shortcuts")))
+    paso("a-notas", lambda: time.sleep(3), lambda: menu_de_la_pagina(A_NOTAS))
+    paso("segunda-pagina", lambda: toca("Segunda página", exacto=True, pausa=3), lambda: busca("Es la segunda"))
+    paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Ver datos", exacto=True))
+    paso("inicio-con-paginas", lambda: atras(2), lambda: busca(PAGINAS, exacto=True), lambda: busca("localhost:8123"))
+    paso("la-nota", lambda: toca(NOTAS, exacto=True, abajo=True, pausa=2.5), lambda: busca("localhost:8123"))
+
+    paso("otra-cuenta", lambda: toca(PERFIL, exacto=True, abajo=True, largo=True, pausa=2), lambda: toca("Cuenta 2", pausa=6), al_navegador, lambda: toca(*centro([n for n in nodos() if "localhost:8123" in n["texto"]][0]), pausa=3), lambda: busca("Ver datos", exacto=True))
+    d = datos()
+    comprobar("con otra cuenta de Telegram la página sigue abierta", edad(d) > 5 and "cookie sí" in d, d)
+    sh("cmd uimode night yes")
+    time.sleep(4)
+    paso("oscura", lambda: datos())
+    comprobar("de noche el sitio se ve oscuro", " oscuro " in datos(), datos())
+    paso("menu-oscuro", lambda: toca(MAS, exacto=True))
+    atras()
+    paso("inicio-oscuro", lambda: al_navegador(2), lambda: busca(PAGINAS, exacto=True))
+    sh("cmd uimode night no")
+
+    reiniciar()
+    paso("al-volver-a-abrir", al_navegador, lambda: busca(PAGINAS, exacto=True), lambda: toca(*centro([n for n in nodos() if "localhost:8123" in n["texto"]][0]), pausa=6), lambda: busca("Ver datos", exacto=True))
+    d = datos()
+    comprobar("al abrir la app otra vez la sesión sigue iniciada", "cookie sí · local sí · base sí" in d, d)
+    reiniciar()
+    paso("la-ultima-que-se-vio", lambda: al_navegador(7), lambda: busca("Ver datos", exacto=True))
+    atras(2)
+    paso("por-borrar", lambda: toca(MAS, exacto=True), lambda: toca(("Borrar datos del navegador", "Clear browser data"), exacto=True, pausa=2))
+    paso("borrado", lambda: toca(("Eliminar", "Borrar", "Delete"), exacto=True, abajo=True, pausa=5), lambda: busca(DIRECCION, exacto=True))
+    comprobar("al borrar se cierran las páginas y quedan los accesos", not [n for n in nodos() if n["texto"] in PAGINAS] and [n for n in nodos() if n["texto"] == WHATSAPP], str([n["texto"] for n in nodos()]))
+    ir_a("http://localhost:8123/")
+    d = datos()
+    comprobar("y ya no queda nada de la sesión", "cookie no · local no · base no" in d, d)
+    for _ in range(4):
+        atras(1.5)
+        ir_a("http://localhost:8123/", 3)
+    n = re.search(r"WebViews: +(\d+)", sh(f"dumpsys meminfo {APP}", limite=90))
+    comprobar("no se quedan cargadas más de tres páginas a la vez", n and int(n[1]) <= 3, str(n and n[1]))
+    sh(f"wm density {ANCHO * 160 // 320}")
+    reiniciar()
+    paso("angosto", lambda: al_navegador(6))
+    paso("inicio-angosto", lambda: atras(2), lambda: busca(DIRECCION, exacto=True))
+    sh("wm density reset")
     if API < 37:  # el de pruebas automáticas no gira
-        paso("acostado", lambda: girar(1), lambda: sale("sale con el teléfono acostado"))
-        paso("pantalla-acostada", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(("Sin anuncios", "No ads")))
+        reiniciar()
+        paso("acostado", lambda: al_navegador(6), lambda: girar(1))
         girar(0)
     if API >= 33:
         sh(f"cmd locale set-app-locales {APP} --locales en-US")
         reiniciar()
-        paso("en-ingles", lambda: comprobar("en inglés dice que es un anuncio", anuncio()["desc"].startswith("Ad. "), str(anuncio())))
-        paso("pantalla-en-ingles", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca("Try the paid version"))
+        paso("en-ingles", lambda: al_navegador(5), lambda: atras(2), lambda: busca("Search or type an address", exacto=True))
         en_espanol()
 
-    sh("setprop debug.feraga.tienda si")  # así va el paquete de Google Play mientras no se pueda comprar ahí
+
+def parte_sitios():
+    """Lo que una página le puede pedir a la persona, y lo que no se le deja hacer."""
+    encender_sitio()
+    reiniciar(conservar=False)
     reiniciar()
-    paso("en-google-play", lambda: sale("en el paquete de Google Play no sale", False))
-    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
-    vistos = textos_de_la_pagina()
-    comprobar("ni la menciona en los Ajustes", vistos and not [x for x in vistos if x in DE_PAGA], repr(vistos))
+    al_navegador()
+    ir_a("http://localhost:8123/")
+    paso("aviso", lambda: toca("Avisar", exacto=True, pausa=1.5), lambda: busca("Aviso de prueba"))
+    paso("avisado", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: dicho("avisó"))
+    paso("confirmar", lambda: toca("Confirmar", exacto=True, pausa=1.5), lambda: busca("¿Seguro?"))
+    paso("dijo-que-no", lambda: toca(CANCELAR, exacto=True, pausa=1.5), lambda: dicho("confirmó false"))
+    paso("dijo-que-si", lambda: toca("Confirmar", exacto=True, pausa=1.5), lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: dicho("confirmó true"))
+    paso("pregunta", lambda: toca("Preguntar", exacto=True, pausa=2), lambda: busca("¿Cómo te llamas?"), lambda: sh("input text Luisa"))
+    paso("respuesta", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: dicho("contestó AnaLuisa"))
+    paso("sin-respuesta", lambda: toca("Preguntar", exacto=True, pausa=2), lambda: atras(1), lambda: [atras(1.5) for n in nodos() if n["texto"] == "¿Cómo te llamas?"][:1], lambda: dicho("contestó null"))
+
+    paso("microfono", lambda: toca("Usar micrófono", exacto=True, pausa=2.5), lambda: busca("localhost"))
+    paso("microfono-no", lambda: toca(("No permitir", "Don't Allow", "Don’t Allow"), exacto=True, pausa=2.5), lambda: dicho("micrófono no: NotAllowedError"))
+    paso("microfono-si", lambda: toca("Usar micrófono", exacto=True, pausa=2.5), lambda: toca(("Permitir", "Allow"), exacto=True, pausa=3))
+    anotar(f"{parte}: " + next((n["texto"] for n in nodos() if n["texto"].startswith("micrófono")), "?"))
+    paso("microfono-recordado", lambda: toca("Usar micrófono", exacto=True, pausa=3), lambda: comprobar("ya con permiso no vuelve a preguntar", not [n for n in nodos() if n["texto"] in ("Permitir", "Allow")]))
+    paso("ubicacion", lambda: toca("Dónde estoy", exacto=True, pausa=2), lambda: dicho("ubicación no: 1"))
+
+    paso("otra-ventana", lambda: toca("Otra ventana", exacto=True, pausa=4), lambda: busca("Es la segunda"))
+    paso("ventana-cerrada", lambda: atras(2.5), lambda: dicho("ubicación no"))
+    paso("se-cierra-sola", lambda: toca("Otra ventana", exacto=True, pausa=4), lambda: toca("Cerrarme", exacto=True, pausa=2.5), lambda: dicho("ubicación no"))
+    paso("ventana-sin-permiso", lambda: toca("Ventana sin permiso", exacto=True, pausa=9), lambda: dicho("no se abrió sola"))
+    paso("sin-esa-app", lambda: toca("Abrir su app", exacto=True, pausa=4), lambda: busca("de=intent"))
+    atras(3)
+    toca("Llamar", exacto=True, pausa=4)
+    comprobar("un teléfono se abre en la app de llamadas", APP not in al_frente() and al_frente(), al_frente())
+    captura("llamar")
+    sh("input keyevent 3")
+    abrir(4)
+    paso("en-grande", lambda: toca("Verlo en grande", exacto=True, pausa=3))
+    comprobar("en grande no se ve nada más", not [n for n in nodos() if n["texto"] in CHATS], str([n["texto"] for n in nodos()]))
+    paso("ya-no-en-grande", lambda: atras(2.5), lambda: dicho("ya no está en grande"), lambda: busca(CHATS, exacto=True))
+    paso("dedo-en-un-enlace", lambda: toca("Segunda página", exacto=True, largo=True, pausa=2), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
+    paso("en-otra-pagina", lambda: toca(("Abrir en otra página", "Open in a new page"), exacto=True, pausa=4), lambda: busca("Es la segunda"))
+    atras(2)
+
+    sh("rm -rf /sdcard/Download/*")
+    en_descargas(pdf_de_prueba(), "adjunto.pdf")
+    if API < 37:  # el de pruebas automáticas no trae el selector de archivos
+        paso("sitio-otra-vez", lambda: toca(*centro([n for n in nodos() if n["texto"] == "Sitio de prueba"][0]), pausa=3), lambda: busca("Ver datos", exacto=True))
+        paso("sin-escoger", lambda: toca("Escoger archivos", pausa=3), lambda: comprobar("abre el selector de archivos", en_el_selector()), lambda: atras(2.5), lambda: busca("Ver datos", exacto=True))
+        paso("escoger", lambda: toca("Escoger archivos", pausa=1), lambda: elegir_archivo("adjunto"), lambda: dicho("llegaron 1: adjunto.pdf"))
+        atras(2)
+
+    paso("no-hay-nadie", lambda: ir_a("http://localhost:9/", 4), lambda: busca(("No se pudo abrir la página", "The page couldn’t be opened"), exacto=True))
+    paso("reintentar", lambda: toca(("Reintentar", "Try again"), exacto=True, pausa=3), lambda: busca(("No se pudo abrir la página", "The page couldn’t be opened"), exacto=True))
+    paso("otra-direccion", lambda: toca("http://localhost:9", pausa=1.5), lambda: sh("input keyevent 67"), lambda: sh("input text http://localhost:8123/segunda"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Es la segunda"))
+    atras(2)
+    paso("busqueda", lambda: ir_a("clima en morelia", 5), lambda: busca("google.com"))
+    comprobar("nada de esto se anota", [x for x in medido() if x != "APP_OPEN"] == [], str(medido()))
+
+
+def parte_whatsapp():
+    """La página verdadera de WhatsApp Web, con internet y hasta la entrada: no se escribe ningún número ni se escanea nada."""
+    con_permisos_de_raiz()
+    propietario = sh(f"stat -c %u /data/data/{APP}").strip()
+    reiniciar(conservar=False)
+    for red in ("149.154.160.0/20", "91.108.0.0/16", "91.105.192.0/23", "95.161.64.0/20", "185.76.151.0/24"):  # la cuenta es inventada: que no llegue a Telegram
+        sh(f"iptables -I OUTPUT -m owner --uid-owner {propietario} -d {red} -j REJECT")
+    sh(f"ip6tables -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    sh("cmd connectivity airplane-mode disable; svc wifi enable")
+    time.sleep(20)
+    m = re.search(r"Current WebView package[^:]*: \(([^)]*)\)", sh("dumpsys webviewupdate"))
+    anotar(f"{parte}: WebView {m[1] if m else '?'}")
+    reiniciar()
+    al_navegador()
+    paso("ayuda", lambda: toca(WHATSAPP, exacto=True, pausa=3), lambda: busca(("Cómo entrar a WhatsApp Web", "How to sign in to WhatsApp Web"), exacto=True))
+    paso("pagina", lambda: toca(ACEPTAR, exacto=True, pausa=30))
+    anotar(f"{parte}: la página dice: " + " · ".join(textos_de_la_pagina(2))[:1500])
+    captura("pagina-despues")
+    paso("completa", lambda: menu_de_la_pagina(("Pantalla completa", "Full screen"), 6))
+    paso("acostada", lambda: girar(1))
+    girar(0)
+    atras(2)
+    sh("svc wifi disable; cmd connectivity airplane-mode enable")
 
 
 def abrir_cuentas():
@@ -993,14 +1211,9 @@ def parte_cuentas():
     anotar(f"{parte}: con una cuenta, " + al_abrir())
     sh("setprop debug.feraga.cuentas 3")
     reiniciar()
-    paso("tres", abrir_cuentas, lambda: busca(OTRA_CUENTA, exacto=True))
-    paso("limite-gratis", lambda: toca(OTRA_CUENTA, exacto=True, pausa=2), lambda: busca(LIMITE_DE_CUENTAS, exacto=True))
-    paso("lleva-a-la-de-paga", lambda: toca(VER_DE_PAGA, exacto=True, pausa=2.5), lambda: busca(PROBAR, exacto=True))
-    atras(2)
-    paso("en-los-ajustes-de-la-cuenta", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: toca(*hasta(("Cuenta", "Account")), pausa=2.5), lambda: hasta_que_diga(("Puedes tener hasta 3 cuentas", "You can have up to 3 accounts")))
+    paso("en-los-ajustes-de-la-cuenta", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: toca(*hasta(("Cuenta", "Account")), pausa=2.5), lambda: hasta_que_diga(("Puedes tener hasta 10 cuentas", "You can have up to 10 accounts")))
     reiniciar()
-    cambiar_de_version(True)
-    paso("inicio-de-sesion", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
+    paso("cuarta", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
 
     sh("setprop debug.feraga.cuentas 4")
     reiniciar()
@@ -1093,20 +1306,17 @@ def parte_fijados():
     reiniciar(conservar=False)
     reiniciar()
     quedan("al empezar hay dos", [9001, -8001], 2)
-    paso("limite-gratis", lambda: marcar(2, 3, 4, 5), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True))
-    quedan("en la gratuita no se pasa de cinco", [9001, -8001], 2)
-    paso("cinco", lambda: toca(CERRAR, exacto=True, abajo=True), lambda: toca(*fila(5), pausa=1), fijar)
+    paso("cinco", lambda: marcar(2, 3, 4), fijar)
     cinco = [9003, -7001, 9002, 9001, -8001]
     quedan("los primeros cinco se fijan en Telegram, como siempre", cinco, 5, mandado=True)
 
-    cambiar_de_version(True)
     paso("sexto", lambda: marcar(5), fijar)
     quedan("el sexto se queda en el teléfono", cinco + [-8002], 5, mandado=True)
     mas = [9004, 9005, -8003, -7002, 9006, -8004, 9007] + list(range(9101, 9108))
     veinte = cinco + mas[::-1] + [-8002]
     quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
     paso("veinte", lambda: time.sleep(1))
-    paso("limite-de-paga", lambda: hasta_el_fondo(), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    paso("limite", lambda: hasta_el_fondo(), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
     reiniciar()
     paso("al-volver-a-abrir", lambda: time.sleep(0.5))
     quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
@@ -1137,17 +1347,9 @@ def parte_fijados():
     estado("desarchivar", archivado)
     quedan("y al sacarlo del archivo vuelve a su lugar", veinte, 3)
 
-    cambiar_de_version(False)
-    e = estado()
-    comprobar("al volver a la gratuita quedan los de Telegram, y los otros se recuerdan", e["fijados"] == veinte[:3] and e["aqui"] == ",".join(map(str, veinte[3:])), str(e))
-    paso("otra-vez-gratis", lambda: comprobar("el anuncio está después de los fijados", anuncio() and abs(centro(anuncio())[1] - centro(busca(MAS, exacto=True))[1] - dp(63 + 70.5 * 3)) < dp(8), str(anuncio())))
-    cambiar_de_version(True)
-    quedan("al encenderla otra vez regresan", veinte, 3)
-
     sh("setprop debug.feraga.muchos si")  # más chats de los que se leen de una vez al abrir
     reiniciar(conservar=False)
     reiniciar()
-    cambiar_de_version(True)
     hasta_el_fondo()
     estado("fijar", 9002, 9003, 9004, 9005, 9006)
     antes = quedan("se fija uno muy viejo", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5, estado("fijar", 9450))
@@ -1165,8 +1367,6 @@ def parte_fijados():
     reiniciar()
     e = estado("fijar", 9002, 9003, 9004, 9005, 9006, 9007, 9101, 9102)
     quedan("con Telegram Premium caben diez en Telegram", [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001], 10, e, mandado=True)
-    comprobar("y cuatro cuentas", e["cuentas_max"] == 4, str(e["cuentas_max"]))
-    cambiar_de_version(True)
     quedan("el once se queda en el teléfono", [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001, 9103], 10, estado("fijar", 9103), mandado=True)
 
 
@@ -1257,7 +1457,8 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "anuncio": parte_anuncio, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+CON_INTERNET = {"whatsapp": parte_whatsapp}  # solo si se pide por su nombre
 
 
 def preparar_telefono():
@@ -1278,7 +1479,7 @@ def main():
             try:
                 inicio = time.time()
                 sh("for p in cuentas muchos premium tienda tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
-                PARTES[parte]()
+                (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break
             except SeApago as e:

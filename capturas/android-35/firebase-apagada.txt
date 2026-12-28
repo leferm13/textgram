@@ -1,0 +1,44 @@
+--------- beginning of main
+V/FA-SVC  : NetworkBroadcastReceiver received action: android.net.conn.CONNECTIVITY_CHANGE
+V/FA-SVC  : Nothing to upload or uploading impossible
+V/FA-SVC  : Unregistering connectivity change receiver
+V/FA-SVC  : Unscheduling upload
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 1451408
+V/FA      : Activity resumed, time: 1451412
+V/FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+I/FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
+I/FA      : App measurement initialized, version: 161000
+I/FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+I/FA      : Faster debug mode event logging enabled. To disable, run:
+I/FA      :   adb shell setprop debug.firebase.analytics.app .none.
+D/FA      : Debug-level message logging enabled
+V/FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA      : Connecting to remote service
+V/FA      : Default ad personalization consent from Manifest: denied
+V/FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+V/FA      : Connection attempt already in progress
+D/FA      : TCF client enabled.
+D/FA      : Register tcfPrefChangeListener.
+V/FA      : Default prefs file: mx.feraga.app_preferences
+D/FA      : Handle tcf update.
+V/FA      : Tcf preferences read
+V/FA      : Detected application was in foreground
+D/FA      : Resetting session stitching token to not null
+V/FA      : Connection attempt already in progress
+V/FA      : Connection attempt already in progress
+V/FA      : onActivityCreated
+V/FA      : Activity resumed, time: 1458447
+D/FA      : Connected to remote service
+V/FA      : Processing queued up service tasks: 4
+V/FA-SVC  : Setting storage consent, package, consent: mx.feraga.app, source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+V/FA-SVC  : Setting DMA consent. package, consent: mx.feraga.app, source=MANIFEST,ad_user_data=denied
+V/FA-SVC  : Saving default event parameters, appId, data size: mx.feraga.app, 2
+V/FA      : Activity paused, time: 1466490
+V/FA      : Activity resumed, time: 1466496
+V/FA      : Inactivity, disconnecting from the service
+V/FA      : Activity paused, time: 1471524
+D/FA      : Application going to the background
+V/FA      : Recording user engagement, ms: 13077
+D/FA      : Event not sent since app measurement is disabled
+I/FA      : Application backgrounded at: timestamp_millis: 1798500529793

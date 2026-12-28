@@ -1,0 +1,529 @@
+
+=== teléfono
+[bt.rootcanal_test_console]: [off]
+[init.svc.boringssl_self_test32]: [stopped]
+[init.svc.boringssl_self_test32_vendor]: [stopped]
+[init.svc.boringssl_self_test64]: [stopped]
+[init.svc.boringssl_self_test64_vendor]: [stopped]
+[init.svc.boringssl_self_test_apex32]: [stopped]
+[init.svc.boringssl_self_test_apex64]: [stopped]
+[init.svc_debug_pid.boringssl_self_test32]: []
+[init.svc_debug_pid.boringssl_self_test32_vendor]: []
+[init.svc_debug_pid.boringssl_self_test64]: []
+[init.svc_debug_pid.boringssl_self_test64_vendor]: []
+[init.svc_debug_pid.boringssl_self_test_apex32]: []
+[init.svc_debug_pid.boringssl_self_test_apex64]: []
+[ro.boottime.boringssl_self_test32]: [10394312620]
+[ro.boottime.boringssl_self_test32_vendor]: [10491773017]
+[ro.boottime.boringssl_self_test64]: [10443573118]
+[ro.boottime.boringssl_self_test64_vendor]: [10525096508]
+[ro.boottime.boringssl_self_test_apex32]: [15087563418]
+[ro.boottime.boringssl_self_test_apex64]: [15159278888]
+[ro.build.tags]: [dev-keys]
+[ro.build.type]: [userdebug]
+[ro.build.version.release]: [11]
+[ro.build.version.release_or_codename]: [11]
+[ro.build.version.sdk]: [30]
+[ro.debuggable]: [1]
+[ro.monkey]: [1]
+[ro.odm.build.tags]: [dev-keys]
+[ro.odm.build.type]: [userdebug]
+[ro.odm.build.version.release]: [11]
+[ro.odm.build.version.release_or_codename]: [11]
+[ro.odm.build.version.sdk]: [30]
+[ro.product.build.tags]: [dev-keys]
+[ro.product.build.type]: [userdebug]
+[ro.product.build.version.release]: [11]
+[ro.product.build.version.release_or_codename]: [11]
+[ro.product.build.version.sdk]: [30]
+[ro.system.build.tags]: [dev-keys]
+[ro.system.build.type]: [userdebug]
+[ro.system.build.version.release]: [11]
+[ro.system.build.version.release_or_codename]: [11]
+[ro.system.build.version.sdk]: [30]
+[ro.system_ext.build.tags]: [dev-keys]
+[ro.system_ext.build.type]: [userdebug]
+[ro.system_ext.build.version.release]: [11]
+[ro.system_ext.build.version.release_or_codename]: [11]
+[ro.system_ext.build.version.sdk]: [30]
+[ro.test_harness]: [1]
+[ro.vendor.build.tags]: [dev-keys]
+[ro.vendor.build.type]: [userdebug]
+[ro.vendor.build.version.release]: [11]
+[ro.vendor.build.version.release_or_codename]: [11]
+[ro.vendor.build.version.sdk]: [30]
+
+
+=== servicios de Google
+    versionCode=201817023 minSdk=23 targetSdk=30
+    versionName=20.18.17 (040800-311416286)
+    User 0: ceDataInode=115042 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+
+
+=== primera vez: pid 8267
+12-28 22:21:18.649  8267  8267 W mx.feraga.app: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 22:21:18.682  8267  8267 I mx.feraga.app: The ClassLoaderContext is a special shared library.
+12-28 22:21:18.691  8267  8267 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:18.691  8267  8267 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:18.737  8267  8267 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-28 22:21:18.747  8267  8267 I FirebaseInitProvider: FirebaseApp initialization successful
+12-28 22:21:18.817  8267  8334 W GooglePlayServicesUtil: Google Play services out of date for mx.feraga.app.  Requires 261200000 but found 201817023
+12-28 22:21:18.818  8267  8334 W GoogleApiManager: The service for u0e is not available: zq2{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-28 22:21:18.826  8267  8332 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:13
+12-28 22:21:18.826  8267  8332 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-28 22:21:18.871  8267  8357 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 22:21:18.874  8267  8357 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 22:21:18.875  8267  8357 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 22:21:18.884  8267  8358 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-28 22:21:18.885  8267  8358 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#mx.feraga.app, using defaults.
+12-28 22:21:18.885  8267  8355 V FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+12-28 22:21:18.888  8267  8355 I FA      : App measurement disabled via the manifest
+12-28 22:21:18.889  8267  8355 I FA      : App measurement initialized, version: 161000
+12-28 22:21:18.889  8267  8355 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-28 22:21:18.889  8267  8355 I FA      : To enable faster debug mode event logging run:
+12-28 22:21:18.889  8267  8355 I FA      :   adb shell setprop debug.firebase.analytics.app mx.feraga.app
+12-28 22:21:18.889  8267  8355 D FA      : Debug-level message logging enabled
+12-28 22:21:18.890  8267  8355 V FA      : Checking service availability
+12-28 22:21:18.891  8267  8355 V FA      : Service available
+12-28 22:21:18.891  8267  8355 D FA      : Setting app measurement enabled (FE): false
+12-28 22:21:18.891  8267  8355 D FA      : Updating Scion state (FE)
+12-28 22:21:18.893  8267  8355 D FA      : Resetting session stitching token to not null
+12-28 22:21:18.894  8267  8355 V FA      : Connecting to remote service
+12-28 22:21:18.897  8267  8355 V FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+12-28 22:21:18.897  8267  8355 V FA      : Default ad personalization consent from Manifest: denied
+12-28 22:21:18.897  8267  8355 V FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+12-28 22:21:18.897  8267  8355 D FA      : TCF client enabled.
+12-28 22:21:18.897  8267  8355 D FA      : Register tcfPrefChangeListener.
+12-28 22:21:18.897  8267  8355 V FA      : Default prefs file: mx.feraga.app_preferences
+12-28 22:21:18.897  8267  8355 D FA      : Handle tcf update.
+12-28 22:21:18.898  8267  8355 V FA      : Tcf preferences read
+12-28 22:21:18.898  8267  8355 V FA      : Persisting first open: 1798496478743
+12-28 22:21:18.899  8267  8355 V FA      : App measurement setting deferred collection: true
+12-28 22:21:18.899  8267  8355 V FA      : Detected application was in foreground
+12-28 22:21:18.901  8267  8355 V FA      : Connection attempt already in progress
+12-28 22:21:18.907  8267  8355 V FA      : Connection attempt already in progress
+12-28 22:21:18.994  8267  8267 I TetheringManager: registerTetheringEventCallback:mx.feraga.app
+12-28 22:21:19.022  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:19.062  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:19.040  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:57): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41025 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.073  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-28 22:21:19.091  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-28 22:21:19.060  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:58): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41026 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.100  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-28 22:21:19.112  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-28 22:21:19.068  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:59): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41027 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.120  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:19.088  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:60): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41029 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.100  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:61): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41031 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.108  8267  8267 W pool-9-thread-1: type=1400 audit(0.0:62): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41033 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.191  8267  8370 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:19.437  8267  8374 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10167; state: ENABLED
+12-28 22:21:19.479  8267  8332 V FA      : onActivityCreated
+12-28 22:21:19.620  8267  8267 D CompatibilityChangeReporter: Compat change id reported: 148180766; UID 10167; state: ENABLED
+12-28 22:21:19.703  8267  8267 W mx.feraga.app: Accessing hidden field Landroid/view/View;->mScrollY:I (greylist-max-p, reflection, denied)
+12-28 22:21:19.704  8267  8267 W mx.feraga.app: Accessing hidden field Landroid/widget/Editor;->mShowCursor:J (greylist-max-p, reflection, denied)
+12-28 22:21:19.704  8452  8491 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-28 22:21:19.710  8267  8267 W mx.feraga.app: Accessing hidden field Lcom/android/internal/R$styleable;->View:[I (greylist-max-q, reflection, denied)
+12-28 22:21:19.749  8267  8267 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10167; state: ENABLED
+12-28 22:21:19.749  8267  8267 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10167; state: DISABLED
+12-28 22:21:19.787  8452  8503 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:21400
+12-28 22:21:19.787  8452  8503 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 21400
+12-28 22:21:19.816  8452  8503 I DynamiteLoaderV2: [71] AdsFdrDynamite.integ
+12-28 22:21:19.821  8267  8267 I FERAGA-medir: APP_OPEN
+12-28 22:21:19.821  8267  8355 D FA      : Setting app measurement enabled (FE): true
+12-28 22:21:19.822  8267  8355 D FA      : Event not sent since app measurement is disabled
+12-28 22:21:19.833  8267  8355 V FA      : Activity resumed, time: 79547
+12-28 22:21:19.840  8267  8267 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:19.884  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:19.887  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:19.894  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-28 22:21:19.880  8267  8267 W cacheClearQueue: type=1400 audit(0.0:63): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.901  8267  8353 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab3188d0, tid 8353
+12-28 22:21:19.884  8267  8267 W cacheClearQueue: type=1400 audit(0.0:64): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.948  8267  8353 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:19.892  8267  8267 W cacheClearQueue: type=1400 audit(0.0:65): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:19.950  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-28 22:21:19.950  8267  8353 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 22:21:19.950  8267  8353 D EGL_emulation: eglCreateContext: 0x73999b345760: maj 3 min 1 rcv 4
+12-28 22:21:19.962  8267  8353 D EGL_emulation: eglMakeCurrent: 0x73999b345760: ver 3 1 (tinfo 0x73993b360260) (first time)
+12-28 22:21:19.982  8267  8353 I Gralloc4: mapper 4.x is not supported
+12-28 22:21:19.983  8267  8353 D HostConnection: createUnique: call
+12-28 22:21:19.983  8267  8353 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab3176d0, tid 8353
+12-28 22:21:19.983  8452  8503 D DynamitePackage: Instantiated singleton DynamitePackage.
+12-28 22:21:19.983  8452  8503 D DynamitePackage: Instantiating com.google.android.gms.ads.adshield.ChimeraAdShieldCreatorImpl
+12-28 22:21:19.990  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-28 22:21:19.996  8267  8353 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:19.996  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-28 22:21:20.007  8267  8267 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:20.007  8267  8267 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:20.015  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:20.060  8267  8375 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:20.188  8267  8353 I OpenGLRenderer: Davey! duration=1412ms; Flags=1, IntendedVsync=78485902809, Vsync=79552569433, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=79554869075, AnimationStart=79554869885, PerformTraversalsStart=79555074339, DrawStart=79718394919, SyncQueued=79726108560, SyncStart=79730252016, IssueDrawCommandsStart=79733723713, SwapBuffers=79889716946, FrameCompleted=79902359387, DequeueBufferDuration=73256, QueueBufferDuration=311680, GpuCompleted=0, 
+12-28 22:21:20.387  8267  8267 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:20.617  8267  8353 I OpenGLRenderer: Davey! duration=757ms; Flags=0, IntendedVsync=79569335451, Vsync=80086002097, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80101416014, AnimationStart=80101416921, PerformTraversalsStart=80101573163, DrawStart=80106096799, SyncQueued=80110558212, SyncStart=80115482753, IssueDrawCommandsStart=80166598192, SwapBuffers=80309974412, FrameCompleted=80331830646, DequeueBufferDuration=1220556, QueueBufferDuration=719329, GpuCompleted=0, 
+12-28 22:21:20.733  8452  8497 I FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
+12-28 22:21:20.737  8267  8353 I OpenGLRenderer: Davey! duration=823ms; Flags=1, IntendedVsync=79569335451, Vsync=80086002097, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80101416014, AnimationStart=80101416921, PerformTraversalsStart=80101573163, DrawStart=80386489738, SyncQueued=80387409690, SyncStart=80445753778, IssueDrawCommandsStart=80446720717, SwapBuffers=80447159656, FrameCompleted=80451672797, DequeueBufferDuration=26716, QueueBufferDuration=143403, GpuCompleted=2462398304749777954, 
+12-28 22:21:20.738  8452  8497 I FA      : App measurement initialized, version: 28015
+12-28 22:21:20.738  8452  8497 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-28 22:21:20.738  8452  8497 I FA      : To enable faster debug mode event logging run:
+12-28 22:21:20.738  8452  8497 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+12-28 22:21:20.738  8452  8497 D FA      : Debug-level message logging enabled
+12-28 22:21:20.741  8452  8497 V FA      : Connecting to remote service
+12-28 22:21:20.770  8452  8497 D FA      : Setting app measurement enabled (FE): false
+12-28 22:21:20.772  8452  8497 D FA      : Updating Scion state (FE)
+12-28 22:21:20.773  8267  8291 I mx.feraga.app: Background young concurrent copying GC freed 134536(13MB) AllocSpace objects, 76(4300KB) LOS objects, 63% free, 13MB/37MB, paused 35us total 123.667ms
+12-28 22:21:20.782  8452  8497 V FA      : Connection attempt already in progress
+12-28 22:21:20.784  8267  8267 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:20.784  8452  8497 D FA      : Connected to remote service
+12-28 22:21:20.785  8452  8497 V FA      : Processing queued up service tasks: 2
+12-28 22:21:20.800  8267  8267 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:21.196  8267  8353 I OpenGLRenderer: Davey! duration=764ms; Flags=0, IntendedVsync=80102676009, Vsync=80552675991, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80568301344, AnimationStart=80568301901, PerformTraversalsStart=80568472620, DrawStart=80604994770, SyncQueued=80613623686, SyncStart=80657206369, IssueDrawCommandsStart=80657415204, SwapBuffers=80795333542, FrameCompleted=80910545961, DequeueBufferDuration=73361, QueueBufferDuration=10656113, GpuCompleted=0, 
+12-28 22:21:21.206  8267  8267 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:21.294  8267  8355 D FA      : Connected to remote service
+12-28 22:21:21.294  8267  8355 V FA      : Processing queued up service tasks: 3
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: Failed to load saved values from file /data/user/0/mx.feraga.app/files/ShortcutInfoCompatSaver_share_targets/targets.xml. Old state removed, new added
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: java.io.FileNotFoundException: /data/user/0/mx.feraga.app/files/ShortcutInfoCompatSaver_share_targets/targets.xml: open failed: ENOENT (No such file or directory)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at dif.b(r8-map-id-50d976a86370318dddd259c98ca5c84c991b5d83af0f53134c32727448f7922c:9)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at bzd.run(r8-map-id-50d976a86370318dddd259c98ca5c84c991b5d83af0f53134c32727448f7922c:1225)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at java.lang.Thread.run(Thread.java:923)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.Linux.open(Native Method)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-28 22:21:21.349  8267  8641 E ShortcutInfoCompatSaver: 	... 8 more
+12-28 22:21:21.488  8267  8353 I OpenGLRenderer: Davey! duration=839ms; Flags=0, IntendedVsync=80102676009, Vsync=80552675991, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=80568301344, AnimationStart=80568301901, PerformTraversalsStart=80568472620, DrawStart=80659045455, SyncQueued=80659366244, SyncStart=80919735101, IssueDrawCommandsStart=80920222321, SwapBuffers=81199485240, FrameCompleted=81202806766, DequeueBufferDuration=113516, QueueBufferDuration=1552183, GpuCompleted=8008012003626590841, 
+12-28 22:21:21.816  8267  8353 I OpenGLRenderer: Davey! duration=923ms; Flags=1, IntendedVsync=80569202348, Vsync=81002535664, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=81009267165, AnimationStart=81009268482, PerformTraversalsStart=81009724697, DrawStart=81391495842, SyncQueued=81394283217, SyncStart=81432121468, IssueDrawCommandsStart=81436236780, SwapBuffers=81438415815, FrameCompleted=81530607456, DequeueBufferDuration=82632822, QueueBufferDuration=2488378, GpuCompleted=3196764276850895965, 
+12-28 22:21:21.835  8267  8267 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:25.161  8267  8715 D ProfileInstaller: Installing profile for mx.feraga.app
+12-28 22:21:25.819  8452  8497 V FA      : Inactivity, disconnecting from the service
+12-28 22:21:26.630  8267  8355 V FA      : Inactivity, disconnecting from the service
+12-28 22:21:27.098  8721  8721 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-28 22:21:27.104  8721  8721 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-28 22:21:28.883  8267  8334 W GoogleApiManager: cnf could not execute call because it requires feature (get_storage_info_api, 1).
+
+=== primera vez: lo que guarda la pieza
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="measurement_enabled_from_api" value="true" />
+    <long name="first_open_time" value="1798496478743" />
+    <string name="gmp_app_id">1:000000000000:android:0000000000000000000000</string>
+    <string name="app_instance_id">64d3be4895dbe562692fea7376b2dfb7</string>
+    <boolean name="app_backgrounded" value="false" />
+    <long name="health_monitor:start" value="1798496478891" />
+    <boolean name="use_service" value="true" />
+    <boolean name="deferred_analytics_collection" value="true" />
+    <int name="consent_source" value="-10" />
+    <boolean name="measurement_enabled" value="true" />
+    <string name="consent_settings">G10-</string>
+    <boolean name="has_been_opened" value="true" />
+    <boolean name="allow_remote_dynamite" value="true" />
+    <string name="dma_consent_settings">-10:0</string>
+    <boolean name="start_new_session" value="true" />
+</map>
+/data/data/mx.feraga.app/databases:
+com.google.android.datatransport.events
+com.google.android.datatransport.events-journal
+
+/data/data/mx.feraga.app/shared_prefs:
+Notifications.xml
+com.google.android.gms.measurement.prefs.xml
+com.google.firebase.messaging.xml
+mainconfig.xml
+mainconfig1.xml
+mainconfig2.xml
+mainconfig3.xml
+textgram.xml
+themeconfig.xml
+userconfing.xml
+
+
+=== segunda vez: pid 8802
+12-28 22:21:34.579  8802  8802 W mx.feraga.app: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 22:21:34.658  8802  8802 I mx.feraga.app: The ClassLoaderContext is a special shared library.
+12-28 22:21:34.684  8802  8802 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:34.684  8802  8802 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:34.702  8802  8802 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-28 22:21:34.729  8802  8802 I FirebaseInitProvider: FirebaseApp initialization successful
+12-28 22:21:34.737  8802  8825 W GooglePlayServicesUtil: Google Play services out of date for mx.feraga.app.  Requires 261200000 but found 201817023
+12-28 22:21:34.737  8802  8825 W GoogleApiManager: The service for u0e is not available: zq2{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-28 22:21:34.873  8802  8824 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:13
+12-28 22:21:34.873  8802  8824 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-28 22:21:34.930  8802  8842 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-28 22:21:34.933  8802  8836 V FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+12-28 22:21:34.934  8802  8836 V FA      : App measurement collection enabled
+12-28 22:21:34.934  8802  8836 V FA      : App measurement enabled for app package, google app id: mx.feraga.app, 1:000000000000:android:0000000000000000000000
+12-28 22:21:34.934  8802  8836 I FA      : App measurement initialized, version: 161000
+12-28 22:21:34.934  8802  8836 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-28 22:21:34.934  8802  8836 I FA      : To enable faster debug mode event logging run:
+12-28 22:21:34.934  8802  8836 I FA      :   adb shell setprop debug.firebase.analytics.app mx.feraga.app
+12-28 22:21:34.934  8802  8836 D FA      : Debug-level message logging enabled
+12-28 22:21:34.935  8802  8836 D FA      : Setting app measurement enabled (FE): false
+12-28 22:21:34.942  8802  8836 D FA      : Updating Scion state (FE)
+12-28 22:21:34.954  8802  8836 D FA      : Resetting session stitching token to not null
+12-28 22:21:34.994  8802  8836 V FA      : Connecting to remote service
+12-28 22:21:35.010  8802  8836 V FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+12-28 22:21:35.010  8802  8836 V FA      : Default ad personalization consent from Manifest: denied
+12-28 22:21:35.011  8802  8836 V FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+12-28 22:21:35.011  8802  8836 D FA      : TCF client enabled.
+12-28 22:21:35.011  8802  8836 D FA      : Register tcfPrefChangeListener.
+12-28 22:21:35.011  8802  8836 V FA      : Default prefs file: mx.feraga.app_preferences
+12-28 22:21:35.011  8802  8836 D FA      : Handle tcf update.
+12-28 22:21:35.012  8802  8836 V FA      : Tcf preferences read
+12-28 22:21:35.023  8802  8836 V FA      : Detected application was in foreground
+12-28 22:21:35.024  8802  8836 V FA      : Connection attempt already in progress
+12-28 22:21:35.030  8802  8836 V FA      : Connection attempt already in progress
+12-28 22:21:35.116  8802  8848 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 22:21:35.119  8802  8848 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 22:21:35.124  8802  8848 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 22:21:35.270  8802  8802 I TetheringManager: registerTetheringEventCallback:mx.feraga.app
+12-28 22:21:35.334  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:35.344  8802  8802 W pool-9-thread-1: type=1400 audit(0.0:69): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:35.389  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:35.388  8802  8802 W pool-9-thread-1: type=1400 audit(0.0:70): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:35.424  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-28 22:21:35.420  8802  8802 W pool-9-thread-1: type=1400 audit(0.0:71): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:35.442  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-28 22:21:35.448  8802  8802 W pool-9-thread-1: type=1400 audit(0.0:72): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:35.520  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-28 22:21:35.554  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-28 22:21:35.520  8802  8802 W pool-9-thread-1: type=1400 audit(0.0:73): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41037 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:35.618  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:35.722  8802  8862 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10167; state: ENABLED
+12-28 22:21:35.723  8802  8858 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:35.725  8802  8824 V FA      : onActivityCreated
+12-28 22:21:35.746  8802  8802 D CompatibilityChangeReporter: Compat change id reported: 148180766; UID 10167; state: ENABLED
+12-28 22:21:35.798  8802  8802 W mx.feraga.app: Accessing hidden field Landroid/view/View;->mScrollY:I (greylist-max-p, reflection, denied)
+12-28 22:21:35.798  8802  8802 W mx.feraga.app: Accessing hidden field Landroid/widget/Editor;->mShowCursor:J (greylist-max-p, reflection, denied)
+12-28 22:21:35.801  8802  8802 W mx.feraga.app: Accessing hidden field Lcom/android/internal/R$styleable;->View:[I (greylist-max-q, reflection, denied)
+12-28 22:21:35.820  8802  8802 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10167; state: ENABLED
+12-28 22:21:35.820  8802  8802 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10167; state: DISABLED
+12-28 22:21:35.866  8802  8802 I FERAGA-medir: APP_OPEN
+12-28 22:21:35.866  8802  8836 D FA      : Setting app measurement enabled (FE): true
+12-28 22:21:35.867  8802  8836 D FA      : Event not sent since app measurement is disabled
+12-28 22:21:35.875  8802  8836 V FA      : Activity resumed, time: 95589
+12-28 22:21:35.878  8802  8802 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:35.886  8802  8845 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab320e50, tid 8845
+12-28 22:21:35.927  8802  8845 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:35.938  8802  8845 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 22:21:35.966  8802  8845 D EGL_emulation: eglCreateContext: 0x73999b3454a0: maj 3 min 1 rcv 4
+12-28 22:21:35.968  8802  8845 D EGL_emulation: eglMakeCurrent: 0x73999b3454a0: ver 3 1 (tinfo 0x73993b363d40) (first time)
+12-28 22:21:35.976  8802  8845 I Gralloc4: mapper 4.x is not supported
+12-28 22:21:35.976  8802  8845 D HostConnection: createUnique: call
+12-28 22:21:35.976  8802  8845 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab31fe90, tid 8845
+12-28 22:21:35.994  8802  8845 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:36.003  8802  8802 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:36.003  8802  8802 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:36.077  8802  8845 I OpenGLRenderer: Davey! duration=1302ms; Flags=1, IntendedVsync=94485790320, Vsync=95585790276, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=95593157420, AnimationStart=95593158217, PerformTraversalsStart=95593252797, DrawStart=95710037163, SyncQueued=95721656017, SyncStart=95724872432, IssueDrawCommandsStart=95727232278, SwapBuffers=95784114008, FrameCompleted=95791719692, DequeueBufferDuration=139010, QueueBufferDuration=504873, GpuCompleted=2563467345148232566, 
+12-28 22:21:36.162  8802  8802 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:36.207  8802  8802 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:36.754  8802  8816 I mx.feraga.app: Background young concurrent copying GC freed 122452(12MB) AllocSpace objects, 57(3920KB) LOS objects, 66% free, 12MB/36MB, paused 4.203ms total 174.754ms
+12-28 22:21:37.011  8802  8836 D FA      : Connected to remote service
+12-28 22:21:37.012  8802  8836 V FA      : Processing queued up service tasks: 3
+12-28 22:21:41.743  8802  8958 D ProfileInstaller: Skipping profile installation for mx.feraga.app
+12-28 22:21:42.192  8802  8836 V FA      : Inactivity, disconnecting from the service
+12-28 22:21:44.944  8802  8825 W GoogleApiManager: cnf could not execute call because it requires feature (get_storage_info_api, 1).
+
+=== segunda vez: lo que guarda la pieza
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="measurement_enabled_from_api" value="true" />
+    <long name="first_open_time" value="1798496478743" />
+    <string name="gmp_app_id">1:000000000000:android:0000000000000000000000</string>
+    <string name="app_instance_id">64d3be4895dbe562692fea7376b2dfb7</string>
+    <boolean name="app_backgrounded" value="false" />
+    <long name="health_monitor:start" value="1798496478891" />
+    <boolean name="use_service" value="true" />
+    <boolean name="deferred_analytics_collection" value="true" />
+    <int name="consent_source" value="-10" />
+    <boolean name="measurement_enabled" value="true" />
+    <string name="consent_settings">G10-</string>
+    <boolean name="has_been_opened" value="true" />
+    <boolean name="allow_remote_dynamite" value="true" />
+    <string name="dma_consent_settings">-10:0</string>
+    <boolean name="start_new_session" value="true" />
+</map>
+/data/data/mx.feraga.app/databases:
+com.google.android.datatransport.events
+com.google.android.datatransport.events-journal
+
+/data/data/mx.feraga.app/shared_prefs:
+Notifications.xml
+com.google.android.gms.measurement.prefs.xml
+com.google.firebase.messaging.xml
+mainconfig.xml
+mainconfig1.xml
+mainconfig2.xml
+mainconfig3.xml
+textgram.xml
+themeconfig.xml
+userconfing.xml
+
+
+=== apagada desde el principio: pid 9026
+12-28 22:21:50.640  9026  9026 W mx.feraga.app: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 22:21:50.726  9026  9026 I mx.feraga.app: The ClassLoaderContext is a special shared library.
+12-28 22:21:50.735  9026  9026 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:50.735  9026  9026 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 22:21:50.752  9026  9026 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-28 22:21:50.797  9026  9026 I FirebaseInitProvider: FirebaseApp initialization successful
+12-28 22:21:50.809  9026  9060 W GooglePlayServicesUtil: Google Play services out of date for mx.feraga.app.  Requires 261200000 but found 201817023
+12-28 22:21:50.809  9026  9060 W GoogleApiManager: The service for u0e is not available: zq2{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-28 22:21:50.831  9026  9059 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:13
+12-28 22:21:50.831  9026  9059 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-28 22:21:50.868  9026  9078 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 22:21:50.878  9026  9078 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 22:21:50.881  9026  9078 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 22:21:50.887  9026  9079 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-28 22:21:50.893  9026  9079 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#mx.feraga.app, using defaults.
+12-28 22:21:50.899  9026  9074 V FA      : sdkVersion bundled with app, dynamiteVersion: 161000, 185
+12-28 22:21:50.900  9026  9074 I FA      : App measurement disabled via the manifest
+12-28 22:21:50.900  9026  9074 I FA      : App measurement initialized, version: 161000
+12-28 22:21:50.900  9026  9074 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-28 22:21:50.900  9026  9074 I FA      : To enable faster debug mode event logging run:
+12-28 22:21:50.900  9026  9074 I FA      :   adb shell setprop debug.firebase.analytics.app mx.feraga.app
+12-28 22:21:50.900  9026  9074 D FA      : Debug-level message logging enabled
+12-28 22:21:50.901  9026  9074 V FA      : Checking service availability
+12-28 22:21:50.902  9026  9074 V FA      : Service available
+12-28 22:21:50.902  9026  9074 D FA      : Setting app measurement enabled (FE): false
+12-28 22:21:50.902  9026  9074 D FA      : Updating Scion state (FE)
+12-28 22:21:50.905  9026  9074 D FA      : Resetting session stitching token to not null
+12-28 22:21:50.910  9026  9074 V FA      : Connecting to remote service
+12-28 22:21:50.913  9026  9074 V FA      : Setting storage consent(FE): source=MANIFEST,ad_storage=denied,analytics_storage=uninitialized
+12-28 22:21:50.919  9026  9074 V FA      : Default ad personalization consent from Manifest: denied
+12-28 22:21:50.920  9026  9074 V FA      : Setting DMA consent(FE): source=MANIFEST,ad_user_data=denied
+12-28 22:21:50.920  9026  9074 D FA      : TCF client enabled.
+12-28 22:21:50.920  9026  9074 D FA      : Register tcfPrefChangeListener.
+12-28 22:21:50.920  9026  9074 V FA      : Default prefs file: mx.feraga.app_preferences
+12-28 22:21:50.920  9026  9074 D FA      : Handle tcf update.
+12-28 22:21:50.960  9026  9074 V FA      : Tcf preferences read
+12-28 22:21:50.960  9026  9074 V FA      : Persisting first open: 1798496510756
+12-28 22:21:50.970  9026  9074 V FA      : App measurement setting deferred collection: true
+12-28 22:21:50.970  9026  9074 V FA      : Detected application was in foreground
+12-28 22:21:50.974  9026  9074 V FA      : Connection attempt already in progress
+12-28 22:21:50.975  9026  9074 V FA      : Connection attempt already in progress
+12-28 22:21:51.103  9026  9026 I TetheringManager: registerTetheringEventCallback:mx.feraga.app
+12-28 22:21:51.158  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:51.182  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:51.184  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-28 22:21:51.186  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-28 22:21:51.188  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-28 22:21:51.197  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-28 22:21:51.176  9026  9026 W pool-9-thread-1: type=1400 audit(0.0:75): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41025 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:51.180  9026  9026 W pool-9-thread-1: type=1400 audit(0.0:76): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41026 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:51.180  9026  9026 W pool-9-thread-1: type=1400 audit(0.0:77): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41027 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:51.184  9026  9026 W pool-9-thread-1: type=1400 audit(0.0:78): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41029 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:51.184  9026  9026 W pool-9-thread-1: type=1400 audit(0.0:79): avc: denied { relabelfrom } for name="000000000_999999.f" dev="dm-5" ino=41031 scontext=u:r:untrusted_app:s0:c167,c256,c512,c768 tcontext=u:object_r:media_rw_data_file:s0:c167,c256,c512,c768 tclass=file permissive=0 app=mx.feraga.app
+12-28 22:21:51.350  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:51.416  9026  9090 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:51.420  9026  9094 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10167; state: ENABLED
+12-28 22:21:51.437  9026  9059 V FA      : onActivityCreated
+12-28 22:21:51.519  9026  9026 D CompatibilityChangeReporter: Compat change id reported: 148180766; UID 10167; state: ENABLED
+12-28 22:21:51.602  9026  9026 W mx.feraga.app: Accessing hidden field Landroid/view/View;->mScrollY:I (greylist-max-p, reflection, denied)
+12-28 22:21:51.603  9026  9026 W mx.feraga.app: Accessing hidden field Landroid/widget/Editor;->mShowCursor:J (greylist-max-p, reflection, denied)
+12-28 22:21:51.608  9026  9026 W mx.feraga.app: Accessing hidden field Lcom/android/internal/R$styleable;->View:[I (greylist-max-q, reflection, denied)
+12-28 22:21:51.641  9026  9026 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10167; state: ENABLED
+12-28 22:21:51.641  9026  9026 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10167; state: DISABLED
+12-28 22:21:51.705  9026  9026 I FERAGA-medir: APP_OPEN
+12-28 22:21:51.716  9026  9074 V FA      : Activity resumed, time: 111430
+12-28 22:21:51.721  9026  9026 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:51.736  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:51.748  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:51.772  9026  9076 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab322f50, tid 9076
+12-28 22:21:51.812  9026  9076 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:51.814  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-28 22:21:51.816  9026  9076 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-28 22:21:51.817  9026  9076 D EGL_emulation: eglCreateContext: 0x73999b33d4c0: maj 3 min 1 rcv 4
+12-28 22:21:51.820  9026  9076 D EGL_emulation: eglMakeCurrent: 0x73999b33d4c0: ver 3 1 (tinfo 0x73993b366da0) (first time)
+12-28 22:21:51.822  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-28 22:21:51.824  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-28 22:21:51.826  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-28 22:21:51.829  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-28 22:21:51.831  9026  9076 I Gralloc4: mapper 4.x is not supported
+12-28 22:21:51.831  9026  9076 D HostConnection: createUnique: call
+12-28 22:21:51.832  9026  9076 D HostConnection: HostConnection::get() New Host Connection established 0x7399ab31fd10, tid 9076
+12-28 22:21:51.849  9026  9076 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-28 22:21:51.856  9026  9026 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:51.856  9026  9026 W mx.feraga.app: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-28 22:21:51.868  9026  9095 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-28 22:21:51.937  9026  9076 I OpenGLRenderer: Davey! duration=1126ms; Flags=1, IntendedVsync=110519472741, Vsync=111436139371, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=111436315355, AnimationStart=111436316092, PerformTraversalsStart=111436428889, DrawStart=111566186906, SyncQueued=111575086584, SyncStart=111581571576, IssueDrawCommandsStart=111583809641, SwapBuffers=111647635703, FrameCompleted=111652284810, DequeueBufferDuration=113126, QueueBufferDuration=768732, GpuCompleted=2563467345148232566, 
+12-28 22:21:52.034  9026  9026 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:52.037  9026  9026 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:52.469  9026  9076 I OpenGLRenderer: Davey! duration=734ms; Flags=0, IntendedVsync=111436250426, Vsync=111736250414, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=111751843984, AnimationStart=111751844530, PerformTraversalsStart=111752068709, DrawStart=111802628995, SyncQueued=111819586003, SyncStart=111833047634, IssueDrawCommandsStart=111877937667, SwapBuffers=112182078212, FrameCompleted=112184216876, DequeueBufferDuration=535650, QueueBufferDuration=171137, GpuCompleted=-502761581221019727, 
+12-28 22:21:52.583  9026  9076 I OpenGLRenderer: Davey! duration=859ms; Flags=1, IntendedVsync=111436250426, Vsync=111736250414, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=111751843984, AnimationStart=111751844530, PerformTraversalsStart=111752068709, DrawStart=112288703049, SyncQueued=112289462939, SyncStart=112291022697, IssueDrawCommandsStart=112291304300, SwapBuffers=112291491643, FrameCompleted=112297545225, DequeueBufferDuration=30822, QueueBufferDuration=300329, GpuCompleted=2462398304749777954, 
+12-28 22:21:52.586  9026  9026 I FERAGA  : primera {"cuenta":0,"cuentas":[0],"cuentas_max":10,"lista":[[9001,1000],[-8001,999]],"base":[],"aqui":"","servidor":null,"chats":28}
+12-28 22:21:52.618  9026  9026 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-28 22:21:52.773  9026  9042 I mx.feraga.app: Background young concurrent copying GC freed 145493(13MB) AllocSpace objects, 83(5848KB) LOS objects, 66% free, 12MB/36MB, paused 184us total 133.052ms
+12-28 22:21:52.910  9026  9076 I OpenGLRenderer: Davey! duration=815ms; Flags=0, IntendedVsync=111752623344, Vsync=112319289988, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=112333056523, AnimationStart=112333057285, PerformTraversalsStart=112333379643, DrawStart=112337221455, SyncQueued=112352965715, SyncStart=112410255581, IssueDrawCommandsStart=112413727395, SwapBuffers=112615114747, FrameCompleted=112625196759, DequeueBufferDuration=87504, QueueBufferDuration=3248743, GpuCompleted=-5607362699611062614, 
+12-28 22:21:53.013  9026  9074 D FA      : Connected to remote service
+12-28 22:21:53.013  9026  9074 V FA      : Processing queued up service tasks: 3
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: Failed to load saved values from file /data/user/0/mx.feraga.app/files/ShortcutInfoCompatSaver_share_targets/targets.xml. Old state removed, new added
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: java.io.FileNotFoundException: /data/user/0/mx.feraga.app/files/ShortcutInfoCompatSaver_share_targets/targets.xml: open failed: ENOENT (No such file or directory)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.IoBridge.open(IoBridge.java:492)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at dif.b(r8-map-id-50d976a86370318dddd259c98ca5c84c991b5d83af0f53134c32727448f7922c:9)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at bzd.run(r8-map-id-50d976a86370318dddd259c98ca5c84c991b5d83af0f53134c32727448f7922c:1225)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at java.lang.Thread.run(Thread.java:923)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.Linux.open(Native Method)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	at libcore.io.IoBridge.open(IoBridge.java:478)
+12-28 22:21:53.042  9026  9159 E ShortcutInfoCompatSaver: 	... 8 more
+12-28 22:21:53.083  9026  9076 I OpenGLRenderer: Davey! duration=766ms; Flags=0, IntendedVsync=111752623344, Vsync=112319289988, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=112333056523, AnimationStart=112333057285, PerformTraversalsStart=112333379643, DrawStart=112435226035, SyncQueued=112435509101, SyncStart=112714399543, IssueDrawCommandsStart=112714593647, SwapBuffers=112787640888, FrameCompleted=112798224831, DequeueBufferDuration=2609811, QueueBufferDuration=460451, GpuCompleted=8008012003626590841, 
+12-28 22:21:57.488  9026  9189 D ProfileInstaller: Installing profile for mx.feraga.app
+12-28 22:21:58.164  9026  9074 V FA      : Inactivity, disconnecting from the service
+12-28 22:22:00.899  9026  9060 W GoogleApiManager: cnf could not execute call because it requires feature (get_storage_info_api, 1).
+12-28 22:22:05.407  4755  9224 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:1311
+12-28 22:22:05.407  4755  9224 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 1311
+12-28 22:22:05.407  4755  9224 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-28 22:22:05.416  4755  9224 I DynamiteLoaderV2: [70] Cronetdynamite
+
+=== apagada desde el principio: lo que guarda la pieza
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="first_open_time" value="1798496510756" />
+    <string name="gmp_app_id">1:000000000000:android:0000000000000000000000</string>
+    <string name="app_instance_id">64d3be4895dbe562692fea7376b2dfb7</string>
+    <boolean name="app_backgrounded" value="false" />
+    <long name="health_monitor:start" value="1798496510902" />
+    <boolean name="use_service" value="true" />
+    <boolean name="deferred_analytics_collection" value="true" />
+    <int name="consent_source" value="-10" />
+    <boolean name="measurement_enabled" value="false" />
+    <string name="consent_settings">G10-</string>
+    <boolean name="has_been_opened" value="true" />
+    <boolean name="allow_remote_dynamite" value="true" />
+    <string name="dma_consent_settings">-10:0</string>
+    <boolean name="start_new_session" value="true" />
+</map>
+/data/data/mx.feraga.app/databases:
+com.google.android.datatransport.events
+com.google.android.datatransport.events-journal
+
+/data/data/mx.feraga.app/shared_prefs:
+Notifications.xml
+com.google.android.gms.measurement.prefs.xml
+com.google.firebase.messaging.xml
+mainconfig.xml
+mainconfig1.xml
+mainconfig2.xml
+mainconfig3.xml
+textgram.xml
+themeconfig.xml
+userconfing.xml
+

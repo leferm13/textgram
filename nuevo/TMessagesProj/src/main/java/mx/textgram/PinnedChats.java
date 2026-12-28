@@ -4,6 +4,9 @@
  */
 package mx.textgram;
 
+import static org.telegram.messenger.LocaleController.formatString;
+import static org.telegram.messenger.LocaleController.getString;
+
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 
@@ -11,10 +14,16 @@ import org.telegram.messenger.BaseController;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
 
 import java.util.ArrayList;
+
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 
 /**
  * Los chats que se fijan de más.
@@ -28,6 +37,8 @@ import java.util.ArrayList;
  */
 public final class PinnedChats extends BaseController {
 
+    private static final int LIMIT = 20;
+
     private static final String KEY = "textgramPinnedChats";
 
     private static final PinnedChats[] instances = new PinnedChats[UserConfig.MAX_ACCOUNT_COUNT];
@@ -37,6 +48,27 @@ public final class PinnedChats extends BaseController {
             instances[account] = new PinnedChats(account);
         }
         return instances[account];
+    }
+
+    private static boolean isOpen() {
+        return FeatureGate.isOpen(PlanCatalog.Feature.MORE_PINNED_CHATS);
+    }
+
+    /** Cuántos se pueden fijar en la lista principal. official: los que deja Telegram. */
+    public static int getLimit(int official) {
+        return isOpen() ? Math.max(official, LIMIT) : official;
+    }
+
+    /** Siempre devuelve true, para escribir «if (!showLimit(...))» antes del aviso de la app oficial. */
+    public static boolean showLimit(BaseFragment fragment, int limit) {
+        if (fragment.getParentActivity() != null) {
+            fragment.showDialog(new AlertDialog.Builder(fragment.getParentActivity(), fragment.getResourceProvider())
+                .setTitle(getString(R.string.TextGramPinnedLimit))
+                .setMessage(formatString(R.string.TextGramPinnedLimitText, limit))
+                .setPositiveButton(getString(R.string.OK), null)
+                .create());
+        }
+        return true;
     }
 
     /** De quién es la lista: ese lugar puede cambiar de cuenta. */
@@ -88,7 +120,7 @@ public final class PinnedChats extends BaseController {
 
     /** Se llama cada vez que se van a ordenar los chats. */
     public void apply(ArrayList<TLRPC.Dialog> dialogs) {
-        final ArrayList<Long> pinned = Plan.isPaid() ? get() : new ArrayList<>();
+        final ArrayList<Long> pinned = isOpen() ? get() : new ArrayList<>();
         for (int a = 0, N = dialogs.size(); a < N; a++) { // los que se quitaron de la lista
             final TLRPC.Dialog dialog = dialogs.get(a);
             if (dialog.pinnedNum < 0 && (dialog.folder_id != 0 || !pinned.contains(dialog.id))) {
@@ -122,7 +154,7 @@ public final class PinnedChats extends BaseController {
     public boolean toggle(long dialogId, boolean pin) {
         final MessagesController controller = getMessagesController();
         final TLRPC.Dialog dialog = controller.dialogs_dict.get(dialogId);
-        if (dialog == null || dialog.pinned == pin || dialog.folder_id != 0 || !Plan.isPaid() || (pin ? DialogObject.isEncryptedDialog(dialogId) || countInServer(controller.getDialogs(0)) < getServerLimit() : !isHere(dialog))) {
+        if (dialog == null || dialog.pinned == pin || dialog.folder_id != 0 || !isOpen() || (pin ? DialogObject.isEncryptedDialog(dialogId) || countInServer(controller.getDialogs(0)) < getServerLimit() : !isHere(dialog))) {
             return controller.pinDialog(dialogId, pin, null, -1); // la app manda después todo el orden al servidor, con reorderPinnedDialogs
         }
         final ArrayList<Long> list = new ArrayList<>(get());
@@ -164,7 +196,7 @@ public final class PinnedChats extends BaseController {
 
     /** Mientras se arrastra un chat fijado, la app intercambia su número con el del vecino: aquí se guarda el orden que va quedando. */
     public void readOrder(ArrayList<TLRPC.Dialog> dialogs) {
-        if (!Plan.isPaid()) {
+        if (!isOpen()) {
             return;
         }
         final ArrayList<Long> list = new ArrayList<>();
@@ -188,7 +220,7 @@ public final class PinnedChats extends BaseController {
      * demás se quedan aquí. Los chats secretos no cuentan, porque Telegram tampoco los fija en su servidor.
      */
     public void arrange(ArrayList<TLRPC.Dialog> dialogs) {
-        if (!Plan.isPaid()) {
+        if (!isOpen()) {
             return;
         }
         final ArrayList<TLRPC.Dialog> first = new ArrayList<>();
@@ -232,7 +264,7 @@ public final class PinnedChats extends BaseController {
      * viejo podría no venir en la primera parte. La base de datos no sabe que están fijados.
      */
     public String getSqlOrder(String column) {
-        final ArrayList<Long> list = Plan.isPaid() ? get() : new ArrayList<>();
+        final ArrayList<Long> list = isOpen() ? get() : new ArrayList<>();
         return list.isEmpty() ? "" : column + " IN (" + TextUtils.join(",", list) + ") DESC, ";
     }
 }

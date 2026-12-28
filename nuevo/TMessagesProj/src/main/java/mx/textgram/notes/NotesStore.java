@@ -20,6 +20,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import mx.textgram.Analytics;
 import mx.textgram.scan.ScanFiles;
 
 /**
@@ -109,6 +110,7 @@ public class NotesStore {
             // el id sale del reloj: no hay que esperar a la base de datos para conocerlo
             note.id = lastId = Math.max(now, lastId + 1);
             note.created = now;
+            Analytics.log(Analytics.Event.NOTE_CREATED);
         }
         if (touch || note.updated == 0) {
             note.updated = now;

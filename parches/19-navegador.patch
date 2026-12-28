@@ -1,0 +1,151 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 0c0b3c4..f077390 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -765,6 +765,10 @@
+         <meta-data android:name="com.google.android.gms.vision.DEPENDENCIES" android:value="face,barcode" />
+ 
+         <meta-data android:name="android.max_aspect" android:value="2.5" />
++        <!-- [TEXTGRAM] que las páginas web no manden estadísticas de uso a Google -->
++        <meta-data
++            android:name="android.webkit.WebView.MetricsOptOut"
++            android:value="true" />
+         <meta-data
+             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+             android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+index 0127f58..d99f5b6 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+@@ -622,6 +622,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+         CHATS(R.raw.tab_chats),
+         SETTINGS(R.raw.tab_settings),
+         NOTES(TabAnimationType.STATIC, R.drawable.textgram_tab_notes), // [TEXTGRAM]
++        BROWSER(TabAnimationType.STATIC, R.drawable.textgram_tab_browser), // [TEXTGRAM]
+ 
+         CHECKLIST(R.raw.tab_checklist, R.raw.tab_checklist_reverse),
+         COLORS(R.raw.tab_colors, R.raw.tab_colors_reverse),
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index bb48706..e05ddaf 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -95,7 +95,9 @@ import me.vkryl.android.animator.FactorAnimator;
+ 
+ public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+ 
+-    public static final int TABS_COUNT = 5;
++    /** [TEXTGRAM] La pestaña del navegador se puede quitar desde el catálogo de funciones. */
++    private static final boolean BROWSER = mx.textgram.premium.FeatureGate.isOpen(mx.textgram.premium.PlanCatalog.Feature.BROWSER);
++    public static final int TABS_COUNT = BROWSER ? 6 : 5; // [TEXTGRAM]
+     /**
+      * The first two pages follow the news_feed app config: News, Chats when it lets this user have News; Chats, Contacts
+      * when it doesn't. The app starts at Chats either way ({@link #getStartPosition}).
+@@ -107,10 +109,11 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return newsTabShown ? 0 : 1;
+     }
+     /** Settings, or Calls when the user asked for that tab; with News there is no Calls tab. */
+-    private static final int POSITION_CALLS_OR_SETTINGS = 3;
+-    private static final int POSITION_PROFILE = 4;
++    private static final int POSITION_CALLS_OR_SETTINGS = BROWSER ? 4 : 3; // [TEXTGRAM]
++    private static final int POSITION_PROFILE = BROWSER ? 5 : 4; // [TEXTGRAM]
+     /** [TEXTGRAM] La zona de notas, entre Contactos y Ajustes. */
+     private static final int POSITION_NOTES = 2;
++    private static final int POSITION_BROWSER = 3; // [TEXTGRAM]
+ 
+     private static final int INDEX_CHATS = 0;
+     private static final int INDEX_NEWS = 1;
+@@ -119,9 +122,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+     private static final int INDEX_CALLS = 4;
+     private static final int INDEX_PROFILE = 5;
+     private static final int INDEX_NOTES = 6; // [TEXTGRAM]
++    private static final int INDEX_BROWSER = 7; // [TEXTGRAM]
+ 
+     /** The tabs left to right: News before Chats, Contacts after it (only one of the two is shown). */
+-    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_NOTES, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
++    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_NOTES, INDEX_BROWSER, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
+ 
+     private int indexToPosition(int index) {
+         switch (index) {
+@@ -129,6 +133,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             case INDEX_NEWS:
+             case INDEX_CONTACTS: return positionNewsOrContacts();
+             case INDEX_NOTES: return POSITION_NOTES; // [TEXTGRAM]
++            case INDEX_BROWSER: return BROWSER ? POSITION_BROWSER : -1; // [TEXTGRAM]
+             case INDEX_SETTINGS:
+             case INDEX_CALLS: return POSITION_CALLS_OR_SETTINGS;
+             default: return POSITION_PROFILE;
+@@ -376,9 +381,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView = new MainTabsLayout(context, resourceProvider);
+         tabsView.setClipChildren(false);
+         tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
+-        tabsView.setMaxWidth(dp(328 + DialogsActivity.MAIN_TABS_MARGIN * 2));
++        tabsView.setMaxWidth(dp((BROWSER ? 392 : 328) + DialogsActivity.MAIN_TABS_MARGIN * 2)); // [TEXTGRAM]
+ 
+-        tabs = new GlassTabView[INDEX_NOTES + 1];
++        tabs = new GlassTabView[INDEX_BROWSER + 1];
+         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
+         tabs[INDEX_NEWS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NEWS, R.string.NewsTitle);
+         tabs[INDEX_CONTACTS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CONTACTS, R.string.MainTabsContacts);
+@@ -386,6 +391,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabs[INDEX_CALLS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CALLS, R.string.MainTabsCalls);
+         tabs[INDEX_PROFILE] = GlassTabView.createAvatar(context, resourceProvider, currentAccount, R.string.MainTabsProfile);
+         tabs[INDEX_NOTES] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NOTES, R.string.TextGramNotes); // [TEXTGRAM]
++        tabs[INDEX_BROWSER] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.BROWSER, R.string.TextGramBrowser); // [TEXTGRAM]
+         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
+         tabs[INDEX_NEWS].setOnLongClickListener(this::openNewsSettings);
+         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
+@@ -469,9 +475,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+         updateLayout();
+         checkUnreadCount(false);
++        checkBrowserCounter(); // [TEXTGRAM]
+         return contentView;
+     }
+ 
++    /** [TEXTGRAM] Lo que haya sin leer en las páginas abiertas del navegador, si el sitio lo dice en su título. */
++    private void checkBrowserCounter() {
++        if (tabsView != null) {
++            final int count = mx.textgram.web.WebPages.getCounter();
++            tabs[INDEX_BROWSER].setCounter(count > 0 ? LocaleController.formatNumber(count, ',') : null, false, tabsView.isLaidOut());
++        }
++    }
++
++    private final Runnable browserCounterListener = this::checkBrowserCounter; // [TEXTGRAM]
++
+     private void checkUnreadCount(boolean animated) {
+         if (tabsView == null) {
+             return;
+@@ -902,6 +919,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             return new ContactsActivity(args);
+         } else if (position == POSITION_NOTES) { // [TEXTGRAM]
+             return new mx.textgram.notes.NotesActivity();
++        } else if (BROWSER && position == POSITION_BROWSER) { // [TEXTGRAM]
++            return new mx.textgram.web.BrowserActivity();
+         } else if (position == POSITION_CALLS_OR_SETTINGS) {
+             if (callsTabShown) {
+                 Bundle args = new Bundle();
+@@ -1184,6 +1203,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown, animated);
+             tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callsTabShown, animated);
+             tabsView.setViewVisible(tabs[INDEX_CALLS], callsTabShown, animated);
++            tabsView.setViewVisible(tabs[INDEX_BROWSER], BROWSER, animated); // [TEXTGRAM]
+         }
+     }
+ 
+@@ -1207,6 +1227,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             .addGlobal(NotificationCenter.appUpdateLoading)
+             .addGlobal(NotificationCenter.needSetDayNightTheme);
+ 
++        mx.textgram.web.WebPages.addCounterListener(browserCounterListener); // [TEXTGRAM]
++
+         // newsTabShown and callsTabShown are set in the constructor (Chats may already be placed); a change since then
+         // goes through checkOptionalTabs(), which moves the pages with them
+         checkOptionalTabs();
+@@ -1219,6 +1241,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+     @Override
+     public void onFragmentDestroy() {
+         destroyed = true;
++        mx.textgram.web.WebPages.removeCounterListener(browserCounterListener); // [TEXTGRAM]
+         Bulletin.removeDelegate(this);
+         Bulletin.removeDelegate(contentView);
+ 

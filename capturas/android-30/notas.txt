@@ -1,0 +1,17 @@
+Android 30, 1080x2400, 420 ppp
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, cuenta y contacto · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad de Telegram · FERAGA 13.4.6 (18) / App no oficial basada en Telegram
+compras: en los Ajustes no hay nada para comprar
+FALTÓ compras regalo-a-alguien: LookupError: no encontré «('No disponible en FERAGA', 'Not available in FERAGA')»; había: Chats, Contacts, FERAGA, More options, New Message, Notas, Post Story, Profile, Search Chats, Settings, Web tabs 
+FALTÓ compras regalo-a-alguien-despues: LookupError: no encontré «('OK', 'Aceptar')»; había: Chats, Contacts, FERAGA, More options, New Message, Notas, Post Story, Profile, Search Chats, Settings, Web tabs 
+FALTÓ compras no-se-paga: LookupError: no encontré «('No disponible en FERAGA', 'Not available in FERAGA')»; había: Chats, Contacts, FERAGA, More options, New Message, Notas, Post Story, Profile, Search Chats, Settings, Web tabs 
+FALTÓ compras sigue-escrito: LookupError: no encontré «('OK', 'Aceptar')»; había: Chats, Contacts, FERAGA, More options, New Message, Notas, Post Story, Profile, Search Chats, Settings, Web tabs 
+FALTÓ compras perfil: LookupError: no encontré «Ana Torres»; había: Chats, Contacts, FERAGA, More options, New Message, Notas, Post Story, Profile, Search Chats, Settings, Web tabs 
+FALTÓ compras: en el perfil de un contacto no se ofrece regalar. ['FERAGA', 'More options', 'Search Chats', 'Search Chats', 'New Message', 'Post Story', 'Chats', 'Contacts', 'Notas', 'Settings', 'Profile', 'Web tabs ']
+--- compras: 280 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (18)']
+FALTÓ ayuda respaldo-sin-notas: LookupError: no encontré «('Aún no hay notas', 'no notes')»; había: Acerca de FERAGA, App no oficial, hecha con el código abierto de Telegram., Ayuda de FERAGA, Cambiar de teléfono, Código fuente, Código fuente: GNU GPL v2, Dónde se guardan, Eliminar mi cuenta de Telegram, Es la misma cuenta que usas en la app oficial. Se elimina en la página de Telegram., Escribirnos, Escribirnos: ayuda@example.com, FERAGA, GNU GPL v2, Go back, Guardar un respaldo, Olvidé la contraseña, Recuperar mis notas, Tu cuenta, Tus notas, Versión 13.4.6 (18), Web tabs , ayuda@example.com
+ayuda: «Restaurar respaldo» abre el selector de archivos
+FALTÓ ayuda final: LookupError: no apareció ('Código fuente', 'Source code')
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 263 s

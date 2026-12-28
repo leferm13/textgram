@@ -1,0 +1,14 @@
+Signer #1:
+
+Certificate #1:
+Owner: CN=FERAGA
+Issuer: CN=FERAGA
+Serial number: 2874c5e6f8be9869
+Valid from: Thu Jan 01 00:00:00 UTC 2026 until: Wed Jan 01 00:00:00 UTC 2076
+Certificate fingerprints:
+	 SHA1: BE:F3:FF:E4:C6:E9:60:7E:55:B8:94:FF:E0:73:AA:3C:F6:9D:85:EC
+	 SHA256: 21:F0:84:B8:04:2A:0C:17:9A:28:71:87:DC:2D:C8:76:F1:78:F0:02:A5:8D:4E:B9:5A:16:D4:BE:E2:EF:93:B2
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 4096-bit RSA key
+Version: 3
+

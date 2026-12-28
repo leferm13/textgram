@@ -6,3 +6,4 @@
 *.jks
 *.apk
 __pycache__/
+*.aab

@@ -1,6 +1,0 @@
-Android 34, 1080x2400, 420 ppp
-ayuda: dice qué versión es: ['Versión 13.4.6 (20)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 272 s

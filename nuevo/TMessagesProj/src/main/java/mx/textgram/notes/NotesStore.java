@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -133,6 +133,7 @@ public class NotesStore {
         values.put("title", note.title);
         values.put("body", note.body);
         values.put("scans", note.encodeScans());
+        values.put("origin", note.encodeOrigin());
         values.put("pinned", note.pinned ? 1 : 0);
         values.put("created", note.created);
         values.put("updated", note.updated);
@@ -155,6 +156,9 @@ public class NotesStore {
                 target.setContent(note.title, note.body);
                 target.pinned = note.pinned;
                 target.updated = note.updated;
+                if (note.getOrigin() != null) {
+                    target.setOrigin(note.getOrigin());
+                }
                 for (Note.Scan scan : note.scans) {
                     if (!target.hasScan(scan.fileName)) {
                         target.scans.add(scan);
@@ -230,7 +234,7 @@ public class NotesStore {
         queue.postRunnable(() -> {
             final ArrayList<Note> stored = new ArrayList<>();
             boolean ok = false;
-            try (Cursor cursor = getDatabase().rawQuery("SELECT id, title, body, scans, pinned, created, updated FROM notes", null)) {
+            try (Cursor cursor = getDatabase().rawQuery("SELECT id, title, body, scans, pinned, created, updated, origin FROM notes", null)) {
                 while (cursor.moveToNext()) {
                     final Note note = new Note();
                     note.id = cursor.getLong(0);
@@ -239,6 +243,7 @@ public class NotesStore {
                     note.pinned = cursor.getInt(4) != 0;
                     note.created = cursor.getLong(5);
                     note.updated = cursor.getLong(6);
+                    note.decodeOrigin(cursor.getString(7));
                     stored.add(note);
                 }
                 ok = true;
@@ -310,6 +315,19 @@ public class NotesStore {
                 "pinned INTEGER NOT NULL DEFAULT 0, " +
                 "created INTEGER NOT NULL, " +
                 "updated INTEGER NOT NULL)");
+        }
+
+        @Override
+        public void onOpen(SQLiteDatabase db) {
+            // La primera versión de la app no guardaba de qué mensaje salió la nota. La columna se agrega sin cambiar el número de
+            // versión: así, si alguien vuelve a instalar una app anterior, todavía puede abrir sus notas.
+            final boolean ready;
+            try (Cursor cursor = db.rawQuery("SELECT * FROM notes LIMIT 0", null)) {
+                ready = cursor.getColumnIndex("origin") >= 0;
+            }
+            if (!ready) {
+                db.execSQL("ALTER TABLE notes ADD COLUMN origin TEXT NOT NULL DEFAULT ''");
+            }
         }
 
         @Override

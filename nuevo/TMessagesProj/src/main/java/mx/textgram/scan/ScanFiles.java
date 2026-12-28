@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.scan;
@@ -10,10 +10,12 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -23,6 +25,9 @@ import java.util.Locale;
  * interno, porque Telegram se niega a enviar archivos de su carpeta interna (ver AndroidUtilities.isInternalUri).
  */
 public final class ScanFiles {
+
+    /** Un nombre de archivo admite 255 bytes; se deja lugar para la terminación y para el número de los repetidos. */
+    private static final int MAX_NAME = 180;
 
     private ScanFiles() {
     }
@@ -79,6 +84,64 @@ public final class ScanFiles {
             new File(uri.getPath()).delete();
         }
         return file;
+    }
+
+    /** Un archivo que todavía no existe, para un PDF nuevo; null si no hay almacenamiento. */
+    public static File create(String namePrefix) {
+        final File folder = getFolder();
+        return folder == null ? null : newFile(folder, namePrefix, new Date());
+    }
+
+    /** Copia a la carpeta un PDF que llegó por un chat, con su mismo nombre. Devuelve null si no es un PDF o no se pudo. */
+    public static File copyPdf(File source, String name) {
+        final File folder = getFolder();
+        if (folder == null || !isPdf(source)) {
+            return null;
+        }
+        final String base = safeName(name);
+        File file = new File(folder, base + ".pdf");
+        for (int n = 2; file.exists(); n++) {
+            file = new File(folder, base + " (" + n + ").pdf");
+        }
+        try (InputStream in = new FileInputStream(source); OutputStream out = new FileOutputStream(file)) {
+            final byte[] buffer = new byte[64 * 1024];
+            int read;
+            while ((read = in.read(buffer)) > 0) {
+                out.write(buffer, 0, read);
+            }
+            return file;
+        } catch (Exception e) {
+            FileLog.e(e);
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+            return null;
+        }
+    }
+
+    /** Por lo que trae adentro: el nombre y el tipo los pone quien lo manda. La marca puede venir después de un poco de relleno. */
+    private static boolean isPdf(File file) {
+        final byte[] start = new byte[1024];
+        try (InputStream in = new FileInputStream(file)) {
+            int length = 0;
+            for (int read; length < start.length && (read = in.read(start, length, start.length - length)) > 0; ) {
+                length += read;
+            }
+            return new String(start, 0, length, StandardCharsets.ISO_8859_1).contains("%PDF-");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** El nombre sin la terminación ni nada que pueda sacarlo de la carpeta. */
+    static String safeName(String name) {
+        String result = (name == null ? "" : name.length() > 1000 ? name.substring(0, 1000) : name)
+            .replaceAll("[\\p{Cntrl}\u202A-\u202E\u2066-\u2069/\\\\:*?\"<>|\\s]+", " ")
+            .replaceAll("(?i)\\.pdf\\s*$", "")
+            .replaceAll("^[.\\s]+|\\s+$", "");
+        while (result.getBytes(StandardCharsets.UTF_8).length > MAX_NAME) {
+            result = result.substring(0, result.offsetByCodePoints(result.length(), -1)).trim(); // letra por letra, sin partir un emoji
+        }
+        return result.isEmpty() ? "PDF" : result;
     }
 
     static File newFile(File folder, String namePrefix, Date date) {

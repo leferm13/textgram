@@ -1,0 +1,93 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 05109ea..4bf31f3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1302,6 +1302,7 @@ public class ChatActivity extends BaseFragment implements
+     public final static int OPTION_SEND_MONEY = 117;
+     public final static int OPTION_STOP_LIVE_LOCATION = 118;
+     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
++    public final static int OPTION_SAVE_TO_NOTES = 7411; // [TEXTGRAM]
+ 
+     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
+             NotificationCenter.messagesRead,
+@@ -1726,6 +1727,7 @@ public class ChatActivity extends BaseFragment implements
+     private final static int delete_business_link = 68;
+ 
+     private final static int share = 69;
++    private final static int save_to_notes = 7411; // [TEXTGRAM]
+     private final static int open_direct = 70;
+     private final static int remove_fee = 71;
+     private final static int charge_fee = 72;
+@@ -3869,6 +3871,9 @@ public class ChatActivity extends BaseFragment implements
+                         undoView.showWithAction(0, UndoView.ACTION_TEXT_COPIED, null);
+                     }
+                     clearSelectionMode();
++                } else if (id == save_to_notes) { // [TEXTGRAM]
++                    mx.textgram.notes.MessageNotes.save(ChatActivity.this, mx.textgram.notes.MessageNotes.inOrder(selectedMessagesIds));
++                    clearSelectionMode();
+                 } else if (id == delete) {
+                     if (getParentActivity() == null) {
+                         return;
+@@ -11005,6 +11010,7 @@ public class ChatActivity extends BaseFragment implements
+             }
+             actionModeViews.add(actionMode.addItemWithWidth(star, R.drawable.msg_fave, dp(48), LocaleController.getString(R.string.AddToFavorites)));
+             actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(48), LocaleController.getString(R.string.Copy)));
++            actionModeViews.add(actionMode.addItemWithWidth(save_to_notes, R.drawable.textgram_tab_notes_outline, dp(48), LocaleController.getString(R.string.TextGramNoteSave))); // [TEXTGRAM]
+             if (!isSavedMessages && getDialogId() != UserObject.VERIFY) {
+                 actionModeViews.add(actionMode.addItemWithWidth(forward, R.drawable.msg_forward, dp(48), LocaleController.getString(R.string.Forward)));
+             }
+@@ -11022,6 +11028,23 @@ public class ChatActivity extends BaseFragment implements
+         actionMode.setItemVisibility(delete, cantDeleteMessagesCount == 0 ? View.VISIBLE : View.GONE);
+         actionMode.setItemVisibility(tag_message, getUserConfig().isPremium() ? View.VISIBLE : View.GONE);
+         actionMode.setItemVisibility(share, View.GONE);
++        actionMode.setItemVisibility(save_to_notes, View.GONE); // [TEXTGRAM] ver updateSaveToNotesItem
++    }
++
++    /** [TEXTGRAM] El botón aparece si todo lo marcado se puede guardar y si cabe: en un teléfono angosto los demás van primero. */
++    private void updateSaveToNotesItem() {
++        final ActionBarMenu actionMode = actionBar.createActionMode();
++        final ActionBarMenuItem notesItem = actionMode.getItem(save_to_notes);
++        if (notesItem == null) {
++            return;
++        }
++        int others = 0;
++        for (int id : new int[]{save_to, copy, star, edit, forward, delete, tag_message, share}) {
++            final ActionBarMenuItem item = actionMode.getItem(id);
++            others += item != null && item.getVisibility() == View.VISIBLE ? 1 : 0;
++        }
++        final int places = (AndroidUtilities.displaySize.x - dp(112)) / dp(48); // lo que dejan «atrás» y el número de mensajes
++        notesItem.setVisibility(others < places && mx.textgram.notes.MessageNotes.canSave(chatMode, selectedMessagesIds) ? View.VISIBLE : View.GONE);
+     }
+ 
+     private void hideTagSelector() {
+@@ -20601,6 +20624,7 @@ public class ChatActivity extends BaseFragment implements
+                         (shareItem != null && shareItem.getVisibility() == View.VISIBLE ? 1 : 0)
+                     ) < 4 ? View.VISIBLE : View.GONE);
+                 }
++                updateSaveToNotesItem(); // [TEXTGRAM]
+             }
+         }
+         updateSelectedMessageReactions();
+@@ -35101,6 +35125,10 @@ public class ChatActivity extends BaseFragment implements
+                 undoView.showWithAction(0, UndoView.ACTION_MESSAGE_COPIED, null);
+                 break;
+             }
++            case OPTION_SAVE_TO_NOTES: { // [TEXTGRAM]
++                mx.textgram.notes.MessageNotes.save(this, selectedObjectGroup != null ? selectedObjectGroup.messages : Collections.singletonList(selectedObject));
++                break;
++            }
+             case OPTION_SAVE_TO_GALLERY: {
+                 if (Build.VERSION.SDK_INT >= 23 && (Build.VERSION.SDK_INT <= 28 || BuildVars.NO_SCOPED_STORAGE) && getParentActivity().checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                     getParentActivity().requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 4);
+@@ -47451,6 +47479,11 @@ public class ChatActivity extends BaseFragment implements
+                     options.add(OPTION_COPY);
+                     icons.add(R.drawable.msg_copy);
+                 }
++                if (mx.textgram.notes.MessageNotes.canSave(chatMode, selectedObject)) { // [TEXTGRAM]
++                    items.add(LocaleController.getString(R.string.TextGramNoteSave));
++                    options.add(OPTION_SAVE_TO_NOTES);
++                    icons.add(R.drawable.textgram_tab_notes_outline);
++                }
+                 if (!isThreadChat() && chatMode != MODE_SCHEDULED && currentChat != null && primaryMessage != null && (currentChat.has_link || primaryMessage.hasReplies()) && currentChat.megagroup && primaryMessage.canViewThread()) {
+                     if (primaryMessage.hasReplies()) {
+                         items.add(LocaleController.formatPluralString("ViewReplies", primaryMessage.getRepliesCount()));

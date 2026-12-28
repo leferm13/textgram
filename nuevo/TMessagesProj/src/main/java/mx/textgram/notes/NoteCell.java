@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.LayoutHelper;
 
-/** Una nota en la lista: título, fecha, dos líneas de texto y, si lleva escaneos, cuántas páginas son. */
+/** Una nota en la lista: título, fecha, dos líneas de texto y, si los tiene, cuántas páginas de documentos y de qué chat salió. */
 @SuppressLint("ViewConstructor")
 public class NoteCell extends LinearLayout {
 
@@ -33,8 +33,11 @@ public class NoteCell extends LinearLayout {
     private final TextView dateView;
     private final ImageView pinView;
     private final TextView previewView;
-    private final LinearLayout scanLayout;
+    private final LinearLayout infoLayout;
+    private final ImageView scanIconView;
     private final TextView scanView;
+    private final ImageView originIconView;
+    private final TextView originView;
     private boolean needDivider;
 
     public NoteCell(Context context, Theme.ResourcesProvider resourcesProvider) {
@@ -81,21 +84,33 @@ public class NoteCell extends LinearLayout {
         ThemeBind.textColor(previewView, Theme.key_windowBackgroundWhiteGrayText2, resourcesProvider);
         addView(previewView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));
 
-        scanLayout = new LinearLayout(context);
-        scanLayout.setOrientation(HORIZONTAL);
-        scanLayout.setGravity(Gravity.CENTER_VERTICAL);
-        addView(scanLayout, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, side, 0, 5, 0, 0));
+        infoLayout = new LinearLayout(context);
+        infoLayout.setOrientation(HORIZONTAL);
+        infoLayout.setGravity(side | Gravity.CENTER_VERTICAL);
+        addView(infoLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 5, 0, 0));
 
-        final ImageView scanIconView = new ImageView(context);
-        scanIconView.setImageResource(R.drawable.textgram_document);
-        ThemeBind.colorFilter(scanIconView, Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider, PorterDuff.Mode.SRC_IN);
-        scanLayout.addView(scanIconView, LayoutHelper.createLinear(18, 18, Gravity.CENTER_VERTICAL));
+        scanIconView = addInfoIcon(R.drawable.textgram_document, resourcesProvider);
+        scanView = addInfoText(resourcesProvider);
+        originIconView = addInfoIcon(R.drawable.msg_msgbubble3, resourcesProvider);
+        originView = addInfoText(resourcesProvider);
+        originView.setEllipsize(TextUtils.TruncateAt.END);
+    }
 
-        scanView = new TextView(context);
-        scanView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-        scanView.setSingleLine(true);
-        ThemeBind.textColor(scanView, Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider);
-        scanLayout.addView(scanView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 5, 0, 0, 0));
+    private ImageView addInfoIcon(int icon, Theme.ResourcesProvider resourcesProvider) {
+        final ImageView view = new ImageView(getContext());
+        view.setImageResource(icon);
+        ThemeBind.colorFilter(view, Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider, PorterDuff.Mode.SRC_IN);
+        infoLayout.addView(view, LayoutHelper.createLinear(18, 18, Gravity.CENTER_VERTICAL));
+        return view;
+    }
+
+    private TextView addInfoText(Theme.ResourcesProvider resourcesProvider) {
+        final TextView view = new TextView(getContext());
+        view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        view.setSingleLine(true);
+        ThemeBind.textColor(view, Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider);
+        infoLayout.addView(view, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 5, 0, 14, 0));
+        return view;
     }
 
     public void setNote(Note note, boolean divider) {
@@ -112,9 +127,18 @@ public class NoteCell extends LinearLayout {
         previewView.setText(preview);
         previewView.setVisibility(preview.isEmpty() ? GONE : VISIBLE);
 
-        scanLayout.setVisibility(hasScans ? VISIBLE : GONE);
+        final Note.Origin origin = note.getOrigin();
+        infoLayout.setVisibility(hasScans || origin != null ? VISIBLE : GONE);
+        scanIconView.setVisibility(hasScans ? VISIBLE : GONE);
+        scanView.setVisibility(hasScans ? VISIBLE : GONE);
         if (hasScans) {
-            scanView.setText(LocaleController.formatPluralString("TextGramPages", note.getScannedPages()));
+            final int pages = note.getScannedPages();
+            scanView.setText(pages > 0 ? LocaleController.formatPluralString("TextGramPages", pages) : LocaleController.formatPluralString("TextGramScansCount", note.scans.size()));
+        }
+        originIconView.setVisibility(origin != null ? VISIBLE : GONE);
+        originView.setVisibility(origin != null ? VISIBLE : GONE);
+        if (origin != null) {
+            originView.setText(origin.name);
         }
         if (needDivider != divider) {
             needDivider = divider;

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Hace los íconos de Ferraga, el logotipo y las demás imágenes a partir de lo que hay en arte/.
+"""Hace los íconos de FERAGA, el logotipo y las demás imágenes a partir de lo que hay en arte/.
 
 Las imágenes ya vienen hechas en nuevo/; solo hace falta correrlo si cambias algo de arte/ o de este archivo:
 
     pip install cairocffi pillow fonttools brotli
     python3 herramientas/iconos.py --letra figtree-latin-800-normal.woff2
 
-Sin --letra se conserva el logotipo «Ferraga» que ya está en nuevo/.
+Sin --letra se conserva el logotipo «FERAGA» que ya está en nuevo/.
 
 En arte/ está el monograma de cada ícono con fondo transparente (claro, oscuro, azul, marino y morado), el fondo del oscuro
 y trazos.json, el mismo monograma en líneas, para lo que se dibuja chico o animado.
@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ARTE = os.path.join(AQUI, "..", "arte")
 RES = os.path.join(AQUI, "..", "nuevo", "TMessagesProj", "src", "main", "res")
-AVISO = "<!-- Ferraga: generado por herramientas/iconos.py -->\n"
+AVISO = "<!-- FERAGA: generado por herramientas/iconos.py -->\n"
 DENSIDADES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 
 # Los cinco íconos. El oscuro no tiene un color de fondo sino una imagen.
@@ -312,7 +312,7 @@ def arranque():
 
 
 def logotipo(ruta_letra):
-    """«Ferraga» como trazo, en los mismos marcos que ocupaba el logotipo original (bienvenida y lista de chats)."""
+    """«FERAGA» como trazo, en los mismos marcos que ocupaba el logotipo original (bienvenida y lista de chats)."""
     from fontTools.pens.basePen import BasePen
     from fontTools.ttLib import TTFont
 
@@ -328,15 +328,15 @@ def logotipo(ruta_letra):
 
     f = TTFont(ruta_letra)
     gs, cm, em, x, total = f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm, 0, Trazo()
-    ajuste = {"Fe": -0.045, "er": -0.012, "rr": -0.012, "ra": -0.02, "ag": -0.012, "ga": -0.012}
-    texto = "Ferraga"
+    ajuste = {"FE": -0.012, "ER": -0.012, "RA": 0.014, "AG": -0.016, "GA": 0.012}
+    texto = "FERAGA"
     for i, ch in enumerate(texto):
         p = Pluma(gs, x)
         gs[cm[ord(ch)]].draw(p)
         total += p.t
         x += gs[cm[ord(ch)]].width + ajuste.get(texto[i:i + 2], 0) * em
     xs = [q[0] for _, pts in total.ops for q in pts]
-    baja = max(q[1] for _, pts in total.ops for q in pts)  # lo que la g baja del renglón
+    baja = max(0, max(q[1] for _, pts in total.ops for q in pts))  # lo que alguna letra baja del renglón
     mayuscula = f["OS/2"].sCapHeight
     # (archivo, ancho, alto, altura de la T en el original, tamaño en dp, dónde va en su marco)
     for nombre, an, al, alto_t, dp, lugar in (("telegram_logo", 249, 57, 43, (83, 19), 0.5), ("telegram_logo_2", 269, 61, 46, (90, 20.4), 0)):

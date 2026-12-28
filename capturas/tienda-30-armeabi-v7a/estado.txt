@@ -1,4 +1,0 @@
-    primaryCpuAbi=armeabi-v7a
-    versionCode=74210001 minSdk=29 targetSdk=36
-    versionName=13.4.6
-proceso: 7639

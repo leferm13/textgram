@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -43,11 +43,13 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import mx.textgram.scan.ScanFiles;
 
 /**
- * Lo que la persona ve del respaldo: a dónde mandarlo y de dónde restaurarlo. El archivo lo arma y lo lee {@link NotesBackup}.
+ * Lo que la persona ve del respaldo: su contraseña, a dónde mandarlo y de dónde restaurarlo. El archivo lo arma y lo lee
+ * {@link NotesBackup}.
  *
  * Se restaura desde el menú de Notas o tocando el archivo en cualquier chat.
  */
@@ -57,8 +59,12 @@ public final class NotesBackupUi {
     private static final int REQUEST_SAVE = 7411;
     private static final int REQUEST_OPEN = 7412;
 
-    private static final String MIME_TYPE = "application/zip";
+    /** El archivo va cifrado: para las demás apps son datos sin un tipo conocido. */
+    private static final String MIME_TYPE = "application/octet-stream";
+    private static final String EXTENSION = ".feraga";
     private static final String KEY_LAST_BACKUP = "lastNotesBackup";
+
+    private static final BackupCrypto.KeyDerivation KEY_DERIVATION = (password, salt, key, iterations) -> Utilities.pbkdf2(password, salt, key, iterations) == 1;
 
     /** El respaldo que espera a que se elija dónde guardarlo. */
     private static File pendingFile;
@@ -68,7 +74,7 @@ public final class NotesBackupUi {
 
     /* Crear */
 
-    static void create(BaseFragment fragment) {
+    public static void create(BaseFragment fragment) {
         final NotesStore store = NotesStore.getInstance();
         store.whenLoaded(() -> {
             final Activity activity = fragment.getParentActivity();
@@ -109,12 +115,12 @@ public final class NotesBackupUi {
                 }, new int[]{
                     R.drawable.msg_saved,
                     R.drawable.msg_download
-                }, (dialog, which) -> write(fragment, notes, which == 0))
+                }, (dialog, which) -> BackupPasswordDialog.askNew(activity, fragment.getResourceProvider(), password -> write(fragment, notes, password, which == 0)))
                 .create());
         });
     }
 
-    private static void write(BaseFragment fragment, ArrayList<Note> notes, boolean toSavedMessages) {
+    private static void write(BaseFragment fragment, ArrayList<Note> notes, String password, boolean toSavedMessages) {
         final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;
@@ -122,6 +128,7 @@ public final class NotesBackupUi {
         final String prefix = getString(R.string.TextGramBackupFileName);
         final String untitled = getString(R.string.TextGramNoteUntitled);
         final String documents = getString(R.string.TextGramBackupDocuments);
+        final String origin = getString(R.string.TextGramBackupOrigin);
         final AlertDialog progress = showProgress(activity);
         Utilities.globalQueue.postRunnable(() -> {
             File file = null;
@@ -132,9 +139,9 @@ public final class NotesBackupUi {
                 }
                 deleteOld(folder);
                 final Date now = new Date();
-                file = new File(folder, prefix + " " + new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.US).format(now) + ".zip");
+                file = new File(folder, prefix + " " + new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.US).format(now) + EXTENSION);
                 final DateFormat dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
-                NotesBackup.write(file, notes, ScanFiles::get, now.getTime(), dates, untitled, documents);
+                NotesBackup.write(file, password, KEY_DERIVATION, notes, ScanFiles::get, now.getTime(), dates, untitled, documents, origin);
             } catch (Exception e) {
                 FileLog.e(e);
                 file = null;
@@ -220,14 +227,14 @@ public final class NotesBackupUi {
 
     /* Restaurar */
 
-    static void chooseFile(BaseFragment fragment) {
+    public static void chooseFile(BaseFragment fragment) {
         final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;
         }
         final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("*/*"); // no todos los teléfonos reconocen un .zip por su tipo; si no es un respaldo se avisa después
+        intent.setType("*/*"); // ninguna otra app sabe de qué tipo es; si no es un respaldo se avisa después
         try {
             activity.startActivityForResult(intent, REQUEST_OPEN);
         } catch (Exception e) {
@@ -258,22 +265,26 @@ public final class NotesBackupUi {
 
     /** La llama Telegram al abrir un archivo de un chat. Devuelve true si era un respaldo de notas: ya se encargó de él. */
     public static boolean openFromChat(File file, String fileName, Activity activity) {
-        if (file == null || activity == null || !isZip(fileName) && !isZip(file.getName()) || !NotesBackup.isBackup(file)) {
+        if (file == null || !file.isFile() || activity == null) {
             return false;
         }
-        confirmRestore(activity, file, false);
-        return true;
+        // las primeras versiones hacían un .zip sin contraseña
+        final boolean ours = isNamed(file, fileName, EXTENSION) || isNamed(file, fileName, ".zip") && NotesBackup.isBackup(file);
+        if (ours) {
+            open(activity, file, false);
+        }
+        return ours;
     }
 
-    private static boolean isZip(String fileName) {
-        return fileName != null && fileName.toLowerCase(Locale.ROOT).endsWith(".zip");
+    private static boolean isNamed(File file, String fileName, String extension) {
+        return fileName != null && fileName.toLowerCase(Locale.ROOT).endsWith(extension) || file.getName().toLowerCase(Locale.ROOT).endsWith(extension);
     }
 
     private static void restoreFrom(Activity activity, Uri uri) {
         final AlertDialog progress = showProgress(activity);
         Utilities.globalQueue.postRunnable(() -> {
             // el archivo puede estar en Drive o en otra app: se trae una copia para poder leerlo por partes
-            final File copy = new File(AndroidUtilities.getCacheDir(), "respaldo.zip");
+            final File copy = new File(AndroidUtilities.getCacheDir(), "respaldo" + EXTENSION);
             boolean ok = false;
             try (InputStream in = ApplicationLoader.applicationContext.getContentResolver().openInputStream(uri); OutputStream out = new FileOutputStream(copy)) {
                 if (in == null) {
@@ -288,13 +299,71 @@ public final class NotesBackupUi {
             AndroidUtilities.runOnUIThread(() -> {
                 progress.dismiss();
                 if (success) {
-                    confirmRestore(activity, copy, true);
+                    open(activity, copy, true);
                 } else {
                     delete(copy, true);
                     showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
                 }
             });
         });
+    }
+
+    /** Si tiene contraseña la pide, y sigue con una copia ya abierta. */
+    private static void open(Activity activity, File file, boolean temporary) {
+        if (!BackupCrypto.isEncrypted(file)) {
+            confirmRestore(activity, file, temporary);
+            return;
+        }
+        if (activity.isFinishing()) {
+            delete(file, temporary);
+            return;
+        }
+        final File opened = new File(getOpenedFolder(), System.nanoTime() + ".zip");
+        final AtomicBoolean cancelled = new AtomicBoolean();
+        BackupPasswordDialog.ask(activity, (password, close, retry) -> Utilities.globalQueue.postRunnable(() -> {
+            boolean wrong = false;
+            boolean ok = false;
+            //noinspection ResultOfMethodCallIgnored
+            opened.getParentFile().mkdirs();
+            try (InputStream in = new FileInputStream(file); OutputStream out = new FileOutputStream(opened)) {
+                BackupCrypto.decrypt(in, out, password, KEY_DERIVATION);
+                ok = true;
+            } catch (BackupCrypto.WrongPasswordException e) {
+                wrong = true;
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            final boolean tryAgain = wrong;
+            final boolean success = ok;
+            final boolean full = !ok && opened.getParentFile().getUsableSpace() < file.length();
+            AndroidUtilities.runOnUIThread(() -> {
+                if (cancelled.get() || !success) {
+                    delete(opened, true);
+                }
+                if (cancelled.get()) {
+                    return;
+                }
+                if (tryAgain) {
+                    retry.run();
+                    return;
+                }
+                close.run();
+                delete(file, temporary);
+                if (success) {
+                    confirmRestore(activity, opened, true);
+                } else {
+                    showError(activity, R.string.TextGramBackupInvalidTitle, full ? R.string.TextGramBackupRestoreErrorText : R.string.TextGramBackupInvalidText);
+                }
+            });
+        }), () -> {
+            cancelled.set(true);
+            delete(file, temporary);
+        });
+    }
+
+    /** Donde está un respaldo ya sin contraseña mientras se restaura: en el espacio privado de la app, igual que las notas. */
+    private static File getOpenedFolder() {
+        return new File(ApplicationLoader.applicationContext.getCacheDir(), "respaldos_abiertos");
     }
 
     private static void confirmRestore(Activity activity, File file, boolean temporary) {
@@ -402,7 +471,7 @@ public final class NotesBackupUi {
 
     private static File getLatest() {
         for (File file : listNewestFirst(getFolder())) {
-            if (isZip(file.getName())) {
+            if (file.getName().endsWith(EXTENSION)) {
                 return file;
             }
         }
@@ -420,7 +489,9 @@ public final class NotesBackupUi {
     /** Quita del teléfono las copias de respaldos ya enviados. Se les da un día, por si todavía se están subiendo. */
     static void deleteSent() {
         Utilities.globalQueue.postRunnable(() -> {
-            for (File file : listNewestFirst(getFolder())) {
+            final ArrayList<File> files = new ArrayList<>(Arrays.asList(listNewestFirst(getFolder())));
+            files.addAll(Arrays.asList(listNewestFirst(getOpenedFolder()))); // solo queda algo si la app se cerró a la mitad de restaurar
+            for (File file : files) {
                 if (Math.abs(System.currentTimeMillis() - file.lastModified()) > 24 * 60 * 60 * 1000L) {
                     delete(file, true);
                 }

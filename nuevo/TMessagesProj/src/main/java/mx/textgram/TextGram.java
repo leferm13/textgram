@@ -1,15 +1,22 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram;
 
+import android.content.Context;
+import android.content.pm.PackageInfo;
+
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.BuildConfig;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
 
 import java.util.HashSet;
 
 /**
- * Lo que el resto de la app necesita saber de Ferraga. El código conserva el nombre con el que empezó el proyecto, TextGram.
+ * Lo que el resto de la app necesita saber de FERAGA. El código conserva el nombre con el que empezó el proyecto, TextGram.
  *
  * Telegram descarga de su servidor las traducciones y con ellas reemplaza los textos locales. Sin este ajuste, la app
  * volvería a llamarse «Telegram» en cuanto se conecta. Solo se cambian los textos que hablan de la app instalada en el
@@ -17,13 +24,33 @@ import java.util.HashSet;
  */
 public final class TextGram {
 
-    public static final String NAME = "Ferraga";
+    public static final String NAME = "FERAGA";
     private static final String BASE_NAME = "Telegram";
 
     /** El morado del ícono. Se usa donde la app no sigue el color del tema: la bienvenida y los avisos. */
     public static final int COLOR = 0xFF6D15E4;
 
+    /** Lo que quien publica la app escribe en datos.txt. Lo que está vacío no se muestra (ver HelpActivity). */
+    public static final String CONTACT = BuildConfig.TEXTGRAM_CONTACT;
+    public static final String POLICY_URL = BuildConfig.TEXTGRAM_POLICY_URL;
+    public static final String SOURCE_URL = BuildConfig.TEXTGRAM_SOURCE_URL;
+
     private TextGram() {
+    }
+
+    /**
+     * «13.4.6 (12)»: la versión de Telegram en la que se basa y el número de esta compilación. Android recibe los dos en un
+     * solo número que siempre sube (ver compilar.sh).
+     */
+    public static String getVersion() {
+        try {
+            final Context context = ApplicationLoader.applicationContext;
+            final PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            return info.versionName + " (" + info.versionCode % 10_000 + ")";
+        } catch (Exception e) {
+            FileLog.e(e);
+            return BuildVars.BUILD_VERSION_STRING;
+        }
     }
 
     /**
@@ -151,7 +178,7 @@ public final class TextGram {
         return set;
     }
 
-    /** true si el texto es propio de Ferraga y no debe tomarse de la traducción del servidor. */
+    /** true si el texto es propio de FERAGA y no debe tomarse de la traducción del servidor. */
     public static boolean isOwnText(int resId) {
         return resId != 0 && OWN.contains(resId);
     }
@@ -162,7 +189,7 @@ public final class TextGram {
             return text;
         }
         if (resId == R.string.ContactsPermissionAlert) {
-            // pide el permiso Ferraga, pero los contactos se guardan en los servidores de Telegram: eso no debe cambiar
+            // pide el permiso FERAGA, pero los contactos se guardan en los servidores de Telegram: eso no debe cambiar
             return text.replaceFirst(BASE_NAME, NAME);
         }
         return text.replace(BASE_NAME, NAME);

@@ -1,5 +1,5 @@
 /*
- * Ferraga: app no oficial basada en el código de Telegram para Android.
+ * FERAGA: app no oficial basada en el código de Telegram para Android.
  * Licencia GNU GPL v2 o posterior, igual que el proyecto original (ver LICENSE).
  */
 package mx.textgram.notes;
@@ -8,7 +8,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -35,7 +34,8 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 /**
- * El respaldo de las notas: un .zip con las notas, los PDF escaneados y una copia en texto para leerlas sin la app.
+ * El respaldo de las notas: un .zip con las notas, los PDF escaneados y una copia en texto para leerlas sin la app, todo
+ * cerrado con una contraseña por {@link BackupCrypto}. Las primeras versiones dejaban el .zip abierto y se siguen leyendo.
  * Sin dependencias de Android, para poder probarlo solo.
  *
  * Un respaldo puede llegar por un chat, así que nada de lo que trae se da por bueno: ver {@link #read}.
@@ -70,46 +70,51 @@ final class NotesBackup {
     }
 
     /**
-     * Escribe el respaldo. Si algo falla no deja un archivo a medias.
+     * Escribe el respaldo, cifrado desde el primer byte. Si algo falla no deja un archivo a medias.
      *
-     * @param dates, untitled, documents para la copia en texto: ver {@link #writeText}
+     * @param dates, untitled, documents, origin para la copia en texto: ver {@link #writeText}
      */
-    static void write(File target, List<Note> notes, Scans scans, long now, DateFormat dates, String untitled, String documents) throws IOException {
+    static void write(File target, String password, BackupCrypto.KeyDerivation derivation, List<Note> notes, Scans scans, long now, DateFormat dates, String untitled, String documents, String origin) throws IOException {
         final File temp = new File(target.getPath() + ".tmp");
         boolean ok = false;
         try {
-            try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(temp)))) {
+            try (OutputStream file = new FileOutputStream(temp); ZipOutputStream zip = new ZipOutputStream(BackupCrypto.encrypt(file, password, derivation))) {
                 zip.setLevel(Deflater.BEST_SPEED); // los PDF ya vienen comprimidos
                 final HashSet<String> written = new HashSet<>();
                 final ArrayList<JSONObject> lines = new ArrayList<>(notes.size());
                 for (Note note : notes) {
                     final JSONArray noteScans = new JSONArray();
                     for (Note.Scan scan : note.scans) {
-                        final File file = scans.get(scan.fileName);
-                        if (!isSafeName(scan.fileName) || file == null || !file.isFile()) {
+                        final File pdf = scans.get(scan.fileName);
+                        if (!isSafeName(scan.fileName) || pdf == null || !pdf.isFile()) {
                             continue; // ya no está en el teléfono: no hay qué respaldar
                         }
                         if (written.add(scan.fileName)) {
                             zip.putNextEntry(new ZipEntry(SCANS_FOLDER + scan.fileName));
-                            try (InputStream in = new FileInputStream(file)) {
+                            try (InputStream in = new FileInputStream(pdf)) {
                                 copy(in, zip);
                             }
                             zip.closeEntry();
                         }
                         noteScans.put(new JSONObject().put("file", scan.fileName).put("pages", scan.pages));
                     }
-                    lines.add(new JSONObject()
+                    final JSONObject line = new JSONObject()
                         .put("id", note.id)
                         .put("title", note.title)
                         .put("body", note.body)
                         .put("pinned", note.pinned)
                         .put("created", note.created)
                         .put("updated", note.updated)
-                        .put("scans", noteScans));
+                        .put("scans", noteScans);
+                    final Note.Origin from = note.getOrigin();
+                    if (from != null) {
+                        line.put("origin", new JSONObject().put("account", from.account).put("chat", from.chat).put("topic", from.topic).put("message", from.message).put("date", from.date).put("name", from.name));
+                    }
+                    lines.add(line);
                 }
                 final Writer out = new OutputStreamWriter(zip, StandardCharsets.UTF_8);
                 zip.putNextEntry(new ZipEntry(TEXT));
-                writeText(out, notes, dates, untitled, documents);
+                writeText(out, notes, dates, untitled, documents, origin);
                 out.flush();
                 zip.closeEntry();
                 zip.putNextEntry(new ZipEntry(INDEX));
@@ -140,7 +145,7 @@ final class NotesBackup {
         }
     }
 
-    /** true si el archivo es un respaldo de notas. Solo revisa la lista de lo que trae adentro: no tarda aunque sea grande. */
+    /** true si el archivo es un respaldo de notas sin contraseña. Solo revisa la lista de lo que trae adentro: no tarda aunque sea grande. */
     static boolean isBackup(File file) {
         try (ZipFile zip = new ZipFile(file)) {
             return zip.getEntry(INDEX) != null;
@@ -150,7 +155,7 @@ final class NotesBackup {
     }
 
     /**
-     * Lee un respaldo sin guardar nada todavía. Falla si no lo es, si está incompleto o si lo hizo una versión más nueva.
+     * Lee un respaldo ya sin contraseña, sin guardar nada todavía. Falla si no lo es, si está incompleto o si lo hizo una versión más nueva.
      * Las notas o documentos con datos que la app no pudo haber escrito se omiten.
      */
     static Content read(File file) throws IOException {
@@ -179,6 +184,10 @@ final class NotesBackup {
                     note.pinned = item.optBoolean("pinned");
                     note.created = item.optLong("created");
                     note.updated = item.optLong("updated");
+                    final JSONObject from = item.optJSONObject("origin");
+                    if (from != null) {
+                        note.setOrigin(Note.Origin.of(from.optLong("account"), from.optLong("chat"), from.optLong("topic"), from.optInt("message"), from.optInt("date"), from.optString("name")));
+                    }
                     final JSONArray noteScans = item.optJSONArray("scans");
                     for (int i = 0; noteScans != null && i < noteScans.length(); i++) {
                         final JSONObject scan = noteScans.getJSONObject(i);
@@ -275,7 +284,7 @@ final class NotesBackup {
     }
 
     /** Las notas en texto simple y en el orden de la lista, para leerlas en cualquier aparato sin la app. */
-    private static void writeText(Writer out, List<Note> notes, DateFormat dates, String untitled, String documents) throws IOException {
+    private static void writeText(Writer out, List<Note> notes, DateFormat dates, String untitled, String documents, String origin) throws IOException {
         final ArrayList<Note> sorted = new ArrayList<>(notes);
         Note.sort(sorted);
         boolean first = true;
@@ -288,6 +297,10 @@ final class NotesBackup {
             final String body = note.body.trim();
             out.append(title.isEmpty() ? untitled : title).append('\n');
             out.append(dates.format(new Date(note.updated))).append('\n');
+            final Note.Origin from = note.getOrigin();
+            if (from != null) {
+                out.append(origin).append(": ").append(from.name).append(" (").append(dates.format(new Date(from.date * 1000L))).append(")\n");
+            }
             if (!body.isEmpty()) {
                 out.append('\n').append(body).append('\n');
             }

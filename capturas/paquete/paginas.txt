@@ -1,4 +1,0 @@
-libdatastore_shared_counter.so 0x4000 
-liblanguage_id_l2c_jni.so 0x4000 
-libtmessages.49.so 0x4000 
-libtwidget.so 0x4000 

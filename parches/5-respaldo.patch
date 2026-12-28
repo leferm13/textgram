@@ -18,6 +18,19 @@ index 918eeb7..c2cd72c 100644
          if (f != null && f.exists()) {
              String realMimeType = null;
              Intent intent = new Intent(Intent.ACTION_VIEW);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java b/TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
+index 0caaafd..2b20a1e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/Utilities.java
+@@ -77,7 +77,7 @@ public class Utilities {
+     public native static long getDirSize(String path, int docType, boolean subdirs);
+     public native static long getLastUsageFileTime(String path);
+     public native static void clearDir(String path, int docType, long time, boolean subdirs);
+-    private native static int pbkdf2(byte[] password, byte[] salt, byte[] dst, int iterations);
++    public native static int pbkdf2(byte[] password, byte[] salt, byte[] dst, int iterations); // [TEXTGRAM] la usa el respaldo de notas
+     public static native void stackBlurBitmap(Bitmap bitmap, int radius);
+     public static native boolean drawDitheredGradient(Bitmap bitmap, int[] colors, int startX, int startY, int endX, int endY);
+ //    public static native int saveProgressiveJpeg(Bitmap bitmap, int width, int height, int stride, int quality, String path);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 index c3e2ddb..11dfc7d 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java

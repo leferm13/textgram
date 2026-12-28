@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Compila Ferraga en una computadora con Linux y deja el APK en esta carpeta.
+# Compila FERAGA en una computadora con Linux y deja el APK en esta carpeta.
 #
 #   bash compilar.sh
+#   TEXTGRAM_TIENDA=true bash compilar.sh      (además deja el .aab que se sube a Google Play; tarda bastante más)
 #
 # La primera vez pide tus claves (README.md, paso 1) y las guarda en claves.txt, solo en tu computadora.
 # Todo lo que descarga queda en la carpeta trabajo/: no toca el resto del sistema, y para empezar de cero basta borrarla.
@@ -72,10 +73,28 @@ else
   fi
 fi
 
-# ---------- 3. El código: Telegram con los cambios de Ferraga -----------
+# lo de Firebase es opcional: sirve para que lleguen los avisos con la app cerrada (README.md)
+if [ -z "${CI:-}" ] && [ -f google-services.json ]; then GOOGLE_SERVICES_JSON="$(cat google-services.json)"; fi
+if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then
+  falla="$(PYTHONDONTWRITEBYTECODE=1 python3 herramientas/revisar_firebase.py 2>&1 <<< "$GOOGLE_SERVICES_JSON")" || alto "$falla"
+fi
+
+# lo que la app dice de quien la publica: no es secreto, está en datos.txt
+CORREO="" POLITICA="" CODIGO=""
+while IFS= read -r linea || [ -n "$linea" ]; do
+  case "$linea" in CORREO=* | POLITICA=* | CODIGO=*) declare "${linea%%=*}=$(tr -d '[:space:]' <<< "${linea#*=}")" ;; esac
+done < datos.txt
+if [ -n "${TEXTGRAM_PRUEBAS:-}" ] && [ -z "$CORREO" ]; then CORREO=contacto.feraga.app@example.com; fi
+es_correo='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+es_enlace='^https://[A-Za-z0-9._~:/?#@!&=%+-]+$'
+[[ -z "$CORREO" || "$CORREO" =~ $es_correo ]] || alto "En datos.txt, CORREO no parece un correo: $CORREO"
+[[ -z "$POLITICA" || "$POLITICA" =~ $es_enlace ]] || alto "En datos.txt, POLITICA debe ser una dirección que empiece con https://"
+[[ -z "$CODIGO" || "$CODIGO" =~ $es_enlace ]] || alto "En datos.txt, CODIGO debe ser una dirección que empiece con https://"
+
+# ---------- 3. El código: Telegram con los cambios de FERAGA -----------
 mkdir -p "$TRABAJO"
 : > "$REGISTRO"
-# si cambió algo de Ferraga desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
+# si cambió algo de FERAGA desde la última vez, se vuelve a armar (sin descargar otra vez lo que ya está)
 version_textgram="${TEXTGRAM_PRUEBAS:+prueba-}$(find preparar.sh version-base.txt parches nuevo textos herramientas ${TEXTGRAM_PRUEBAS:+pruebas/app pruebas/gancho.patch} -type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c 1-16)"
 if [ "$(cat "$TRABAJO/telegram/.textgram" 2> /dev/null)" != "$version_textgram" ]; then
   rm -f "$TRABAJO/telegram/.textgram"
@@ -118,7 +137,6 @@ if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::add-mask::$clave"; fi
 "$TRABAJO/python/bin/pip" install -q --disable-pip-version-check cryptography==50.0.1
 TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave"
 
-if [ -z "${CI:-}" ] && [ -f google-services.json ]; then GOOGLE_SERVICES_JSON="$(cat google-services.json)"; fi
 export GRADLE_USER_HOME="$TRABAJO/gradle"
 mkdir -p "$GRADLE_USER_HOME"
 rm -f "$GRADLE_USER_HOME/gradle.properties"
@@ -133,6 +151,11 @@ rm -f "$GRADLE_USER_HOME/gradle.properties"
     echo "TEXTGRAM_MAPS_KEY=$(tr -d '[:space:]' <<< "${GOOGLE_MAPS_KEY:-}")"
     echo "TEXTGRAM_UPDATES_URL=${TEXTGRAM_UPDATES_URL:-}"
     echo "TEXTGRAM_ABIS=${TEXTGRAM_ABIS:-}"
+    # el número de la compilación: GitHub las cuenta. Android no deja instalar una versión encima de otra con un número mayor
+    echo "TEXTGRAM_BUILD=${TEXTGRAM_BUILD:-${GITHUB_RUN_NUMBER:-0}}"
+    echo "TEXTGRAM_CONTACT=$CORREO"
+    echo "TEXTGRAM_POLICY_URL=$POLITICA"
+    echo "TEXTGRAM_SOURCE_URL=$CODIGO"
     if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then echo "TEXTGRAM_PUSH=true"; fi
   } > "$GRADLE_USER_HOME/gradle.properties"
 )
@@ -159,12 +182,30 @@ echo "Armando el APK"
 gradle :TMessagesProj_App:assembleAfatRelease --stacktrace || alto "No compiló. El detalle quedó en trabajo/registro.txt"
 
 # ---------- 7. El APK ----------
-apk="Ferraga-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
+apk="FERAGA-$(grep -oP '^APP_VERSION_NAME=\K\S+' "$TRABAJO/telegram/gradle.properties").apk"
 hecho="$(find "$TRABAJO/telegram/TMessagesProj_App/build/outputs/apk/afat/release" -name '*.apk' | head -n 1)"
 [ -n "$hecho" ] || alto "Terminó sin dejar el APK. El detalle quedó en trabajo/registro.txt"
 firma="$("$SDK/build-tools/$(version ANDROID_BUILD_TOOLS_VERSION)/apksigner" verify --print-certs "$hecho")" || alto "El APK salió sin una firma válida."
 mv "$hecho" "$apk"
+
+# ---------- 8. El paquete para Google Play, si se pide ----------
+if [ "${TEXTGRAM_TIENDA:-}" = true ]; then
+  paquete="${apk%.apk}.aab"
+  # lleva otra firma (ver herramientas/firma.py), sirve también en teléfonos de 32 bits y manda a la tienda por versiones nuevas
+  TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave" tienda
+  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a" "-PTEXTGRAM_UPDATES_URL=https://play.google.com/store/apps/details?id=$(grep -oP '^APP_PACKAGE=\K\S+' "$TRABAJO/telegram/gradle.properties")")
+  echo "Compilando la parte nativa para teléfonos de 32 bits"
+  gradle :TMessagesProj:externalNativeBuildRelease "${tienda[@]}" || true
+  echo "Armando el paquete para Google Play"
+  gradle :TMessagesProj_App:bundleBundleAfatRelease "${tienda[@]}" --stacktrace || alto "No salió el paquete para Google Play. El detalle quedó en trabajo/registro.txt"
+  hecho="$(find "$TRABAJO/telegram/TMessagesProj_App/build/outputs/bundle/bundleAfatRelease" -name '*.aab' | head -n 1)"
+  [ -n "$hecho" ] || alto "Terminó sin dejar el paquete para Google Play. El detalle quedó en trabajo/registro.txt"
+  "$JAVA_HOME/bin/jarsigner" -J-Duser.language=en -verify "$hecho" | grep -q '^jar verified' || alto "El paquete para Google Play salió sin una firma válida."
+  mv "$hecho" "$paquete"
+fi
+
 echo
 echo "Listo: $AQUI/$apk"
 echo "Pásalo a tu teléfono Android y ábrelo para instalarlo."
 grep 'SHA-256 digest' <<< "$firma" || true
+if [ -n "${paquete:-}" ]; then echo "Para Google Play: $AQUI/$paquete"; fi

@@ -111,6 +111,10 @@ A_NOTAS, AL_CHAT = ("Guardar en Notas", "Save to Notes"), ("Abrir el mensaje en 
 AJUSTES, AYUDA, SIN_COMPRAS = ("Ajustes", "Settings"), ("Ayuda de FERAGA", "FERAGA Help"), ("No disponible en FERAGA", "Not available in FERAGA")
 ACERCA, POLITICA = ("Acerca de FERAGA", "About FERAGA"), ("Política de privacidad", "Privacy Policy")
 CERRAR, ACEPTAR, CANCELAR = ("Cerrar", "Close"), ("OK", "Aceptar"), ("Cancelar", "Cancel")
+PERFIL, OTRA_CUENTA, CERRAR_SESION = ("Perfil", "Profile"), ("Añadir cuenta", "Add Account"), ("Cerrar sesión", "Log Out", "Log out")
+FIJAR, NO_LEIDOS = ("Fijar", "Pin to top"), ("Show Unread", "Mostrar no leídos")
+DE_PAGA, VER_DE_PAGA, PROBAR = ("Versión de paga", "Paid version"), ("Ver la versión de paga", "See the paid version"), ("Probar la versión de paga", "Try the paid version")
+LIMITE_DE_CUENTAS, LIMITE_DE_FIJADOS = ("Llegaste al límite de cuentas", "You reached the account limit"), ("Llegaste al límite de chats fijados", "You reached the pinned chat limit")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -145,9 +149,16 @@ def toca(x, y=None, largo=False, pausa=1.3, **k):
     time.sleep(pausa)
 
 
+def anuncio():
+    """La fila de anuncio de la lista de chats, si está a la vista."""
+    return next((n for n in nodos() if n["desc"].startswith(("Anuncio. ", "Ad. "))), None)
+
+
 def fila(i):
     """Dónde está el chat número i de la lista (desde 0): las filas no dicen su texto a los servicios de accesibilidad."""
-    return ANCHO // 2, centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
+    y = centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
+    a = anuncio()
+    return ANCHO // 2, y + dp(70.5) if a and y > a["caja"][1] else y
 
 
 def arrastra(x0, y0, x1, y1, ms=250, pausa=1.2):
@@ -296,7 +307,7 @@ def parte_carpetas():
     paso("otra-carpeta", lambda: toca(*centro(carpetas()[2]), pausa=2))
     paso("con-el-dedo", lambda: arrastra(ANCHO * 0.85, ALTO * 0.4, ANCHO * 0.15, ALTO * 0.4, 200, 2))
     paso("carpeta-inicial", lambda: toca(*centro(carpetas()[0]), pausa=2))
-    paso("solo-no-leidos", lambda: toca(*centro(carpetas()[2]), pausa=2), lambda: toca(*centro(carpetas()[2]), largo=True), lambda: toca(("Show Unread", "Mostrar no leídos"), pausa=2.5))
+    paso("solo-no-leidos", lambda: toca(*centro(carpetas()[2]), pausa=2), lambda: toca(*centro(carpetas()[2]), largo=True), lambda: toca(NO_LEIDOS, pausa=2.5))
 
 
 def parte_busqueda():
@@ -311,6 +322,7 @@ def parte_marcar():
     paso("grupo-con-temas", lambda: toca(*fila(8), pausa=3))
     paso("de-vuelta-de-los-temas", lambda: atras(2.5))
     paso("escoger-un-chat", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Hola -n {APP}/org.telegram.ui.LaunchActivity"), lambda: time.sleep(4))
+    comprobar("al escoger un chat no sale el anuncio", not anuncio())
 
 
 def parte_adjuntar():
@@ -836,6 +848,290 @@ def parte_documentos():
         en_espanol()
 
 
+vuelta = 0
+
+
+def estado(que="nada", *chats):
+    """Le pide algo a la versión de prueba (Fijados.java) y devuelve cómo quedaron los chats fijados y las cuentas."""
+    global vuelta
+    vuelta += 1
+    sh(f"am broadcast -n {APP}/mx.textgram.pruebas.Fijados --ei vuelta {vuelta} --es que {que}" + (f" --es chats {','.join(map(str, chats))}" if chats else ""))
+    for _ in range(12):
+        time.sleep(0.8)
+        dicho = re.findall(rf" vuelta {vuelta} (.*)", adb("logcat", "-d", "-s", "FERAGA:I"))
+        if dicho:
+            r = json.loads(dicho[-1])
+            r["fijados"], r["guardados"] = [x[0] for x in r["lista"]], [x[0] for x in r["base"]]
+            return r
+    raise LookupError(f"la versión de prueba no contestó a «{que}»")
+
+
+def cambiar_de_version(de_paga):
+    """Enciende o apaga la versión de paga en su pantalla, a la que se llega desde Ajustes."""
+    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+    toca(*hasta(DE_PAGA), pausa=2.5)
+    toca(PROBAR, exacto=True, pausa=1.5)
+    captura("de-paga" if de_paga else "gratuita")
+    atras(2)
+    busca(("Activada en este teléfono", "Turned on for this phone") if de_paga else ("Sin anuncios y con límites", "No ads and higher"))
+    toca(CHATS, exacto=True, abajo=True, pausa=2)
+
+
+def parte_anuncio():
+    """La fila de anuncio de la versión gratuita: dónde sale, dónde no, y que la versión de paga la quita."""
+    def sale(que, si=True):
+        a = anuncio()
+        comprobar(que, bool(a) == si, str(a))
+
+    def en_la_fila(i):
+        a, y = anuncio(), centro(busca(MAS, exacto=True))[1] + dp(63 + 70.5 * i)
+        comprobar(f"está después de {i} filas y mide lo mismo que un chat", a and abs(centro(a)[1] - y) < dp(8) and abs(a["caja"][3] - a["caja"][1] - dp(70)) <= dp(2), f"{a}, se esperaba en {y}")
+    reiniciar(conservar=False)
+    reiniciar()
+    paso("lista", lambda: en_la_fila(2))
+    anotar(f"{parte}: la fila dice {(anuncio() or {}).get('desc')!r}")
+    paso("otra-carpeta", lambda: toca(*centro(carpetas()[1]), pausa=2), lambda: sale("no sale en las carpetas", False))
+    paso("carpeta-inicial", lambda: toca(*centro(carpetas()[0]), pausa=2), lambda: sale("vuelve a salir en la lista principal"))
+    paso("con-un-chat-marcado", lambda: toca(*fila(2), largo=True, pausa=2), lambda: toca(*centro(anuncio()), pausa=1.5), lambda: sale("si hay un chat marcado, tocar el anuncio no hace nada"))
+    atras()
+    paso("pantalla", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(PROBAR, exacto=True), lambda: busca(("Hasta 10 cuentas", "Up to 10 accounts")), lambda: busca(("Hasta 20 chats", "Up to 20 pinned")))
+    anotar(f"{parte}: la pantalla dice: " + " · ".join(textos_de_la_pagina(3)))
+    paso("encendida", lambda: toca(PROBAR, exacto=True, pausa=1.5))
+    paso("sin-anuncio", lambda: atras(2), lambda: sale("con la versión de paga ya no sale", False))
+    reiniciar()
+    sale("sigue sin salir al volver a abrir la app", False)
+    cambiar_de_version(False)
+    paso("otra-vez-gratis", lambda: en_la_fila(2))
+
+    estado("archivar", 9007)
+    paso("con-archivo", lambda: arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.6, 300), lambda: en_la_fila(3))
+    paso("en-el-archivo", lambda: toca(ANCHO // 2, centro(busca(MAS, exacto=True))[1] + dp(63), pausa=2.5), lambda: sale("no sale en los chats archivados", False))
+    atras(2)
+    estado("desarchivar", 9007)
+    estado("quitar", 9001, -8001)
+    reiniciar()
+    paso("sin-chats-fijados", lambda: en_la_fila(0))
+    paso("solo-no-leidos", lambda: toca(*centro(carpetas()[0]), largo=True), lambda: toca(NO_LEIDOS, pausa=2.5), lambda: sale("no sale al ver solo los no leídos", False))
+
+    sh("cmd uimode night yes; setprop debug.feraga.tresrenglones si")
+    reiniciar()
+    paso("oscura-de-tres-renglones", lambda: sale("sale con la lista de tres renglones"))
+    paso("pantalla-oscura", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(PROBAR, exacto=True))
+    sh("cmd uimode night no; setprop debug.feraga.tresrenglones no")
+    reiniciar()
+    if API < 37:  # el de pruebas automáticas no gira
+        paso("acostado", lambda: girar(1), lambda: sale("sale con el teléfono acostado"))
+        paso("pantalla-acostada", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(("Sin anuncios", "No ads")))
+        girar(0)
+    if API >= 33:
+        sh(f"cmd locale set-app-locales {APP} --locales en-US")
+        reiniciar()
+        paso("en-ingles", lambda: comprobar("en inglés dice que es un anuncio", anuncio()["desc"].startswith("Ad. "), str(anuncio())))
+        paso("pantalla-en-ingles", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca("Try the paid version"))
+        en_espanol()
+
+    sh("setprop debug.feraga.tienda si")  # así va el paquete de Google Play mientras no se pueda comprar ahí
+    reiniciar()
+    paso("en-google-play", lambda: sale("en el paquete de Google Play no sale", False))
+    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+    vistos = textos_de_la_pagina()
+    comprobar("ni la menciona en los Ajustes", vistos and not [x for x in vistos if x in DE_PAGA], repr(vistos))
+
+
+def abrir_cuentas():
+    toca(PERFIL, exacto=True, abajo=True, largo=True, pausa=2)
+
+
+def lugares():
+    """Los lugares de cuenta que la app ha abierto. El primero usa la carpeta principal y cada uno de los demás, la suya."""
+    return [0] + sorted(int(x[7:]) for x in sh(f"ls /data/data/{APP}/files").split() if re.fullmatch(r"account\d", x))
+
+
+def al_abrir():
+    """Cuánto tarda en abrir, cuánta memoria ocupa y cuántos hilos usa."""
+    sh(f"am force-stop {APP}")
+    tarda = re.search(r"TotalTime: (\d+)", sh(f"am start -W -n {APP}/org.telegram.ui.LaunchActivity"))
+    time.sleep(12)
+    memoria = re.search(r"TOTAL(?: PSS)?:? +(\d+)", sh(f"dumpsys meminfo {APP}"))
+    return f"abre en {tarda[1] if tarda else '?'} ms, ocupa {int(memoria[1]) // 1024 if memoria else '?'} MB, {len(sh(f'ls /proc/$(pidof {APP})/task').split())} hilos"
+
+
+def parte_cuentas():
+    """Más de cuatro cuentas. Son inventadas, así que el inicio de sesión solo se abre: no se escribe ningún número."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    comprobar("con una sola cuenta no se abren los lugares de más", lugares() == [0, 1, 2, 3], str(lugares()))
+    anotar(f"{parte}: con una cuenta, " + al_abrir())
+    sh("setprop debug.feraga.cuentas 3")
+    reiniciar()
+    paso("tres", abrir_cuentas, lambda: busca(OTRA_CUENTA, exacto=True))
+    paso("limite-gratis", lambda: toca(OTRA_CUENTA, exacto=True, pausa=2), lambda: busca(LIMITE_DE_CUENTAS, exacto=True))
+    paso("lleva-a-la-de-paga", lambda: toca(VER_DE_PAGA, exacto=True, pausa=2.5), lambda: busca(PROBAR, exacto=True))
+    atras(2)
+    paso("en-los-ajustes-de-la-cuenta", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: toca(*hasta(("Cuenta", "Account")), pausa=2.5), lambda: hasta_que_diga(("Puedes tener hasta 3 cuentas", "You can have up to 3 accounts")))
+    reiniciar()
+    cambiar_de_version(True)
+    paso("inicio-de-sesion", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
+
+    sh("setprop debug.feraga.cuentas 4")
+    reiniciar()
+    paso("quinta", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
+    comprobar("al agregar la quinta se abre su lugar, y ningún otro", lugares() == [0, 1, 2, 3, 4], str(lugares()))
+    paso("quinta-cancelada", atras, atras, lambda: busca(CHATS, exacto=True))
+
+    sh("setprop debug.feraga.cuentas 10")
+    reiniciar()
+    time.sleep(8)  # la primera vez escribe los datos de las que faltan
+    anotar(f"{parte}: con diez cuentas, " + al_abrir())
+    e = estado()
+    comprobar("caben diez", e["cuentas"] == list(range(10)) and e["cuentas_max"] == 10 and lugares() == list(range(10)), f"{e} {lugares()}")
+    paso("diez", abrir_cuentas, lambda: busca("Cuenta 10"))
+    try:
+        busca(OTRA_CUENTA, exacto=True, espera=1)
+        anotar(f"FALTÓ {parte}: con diez cuentas todavía deja agregar otra")
+    except LookupError:
+        anotar(f"{parte}: con diez cuentas ya no ofrece agregar otra")
+    paso("en-la-ultima", lambda: toca("Cuenta 10", pausa=5))
+    comprobar("se puede pasar a la última", estado()["cuenta"] == 9, str(estado()["cuenta"]))
+    reiniciar()
+    comprobar("y al volver a abrir la app sigue ahí", estado()["cuenta"] == 9, str(estado()["cuenta"]))
+
+    sh("input keyevent 3")
+    time.sleep(2)
+    for cuenta in (0, 3, 4, 5, 9):  # los avisos de unas no deben quitar los de otras
+        sh(f"am broadcast -n {APP}/mx.textgram.pruebas.MensajeNuevo --ei cuenta {cuenta} --el chat {10001 + cuenta * 100 if cuenta else 9001} --es texto 'Para la cuenta {cuenta + 1}'")
+        time.sleep(3)
+    hay = set(re.findall(rf"NotificationRecord\(\S+ pkg={APP} \S+ id=(\d+)", sh("dumpsys notification --noredact", limite=60)))
+    comprobar("los avisos de cinco cuentas están a la vez", {"1", "103", "104", "105", "109"} <= hay, str(sorted(hay)))
+    sh("cmd statusbar expand-notifications")
+    time.sleep(2)
+    captura("avisos")
+    sh("cmd statusbar collapse")
+
+    reiniciar()
+    paso("cerrar-sesion", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5), lambda: toca(MAS, exacto=True, pausa=1.5), lambda: toca(CERRAR_SESION, pausa=2.5))
+    paso("cerrar-sesion-segunda-vez", lambda: toca(CERRAR_SESION, exacto=True, abajo=True, pausa=2))
+    paso("sesion-cerrada", lambda: toca(CERRAR_SESION, exacto=True, abajo=True, pausa=6), lambda: busca(CHATS, exacto=True))
+    e = estado()
+    comprobar("al cerrar la sesión de la última quedan nueve y se abre otra", e["cuentas"] == list(range(9)) and e["cuenta"] == 0, str(e))
+    paso("lugar-libre", abrir_cuentas, lambda: toca(OTRA_CUENTA, exacto=True, pausa=3), lambda: busca(None, clase="EditText"))
+
+
+def hasta_que_diga(que):
+    """Baja hasta que aparezca un texto que contenga eso."""
+    for _ in range(12):
+        n = [x for x in nodos() if any(q in x["texto"] for q in que) and x["caja"][3] < ALTO * 0.95]
+        if n:
+            return centro(n[0])
+        arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.4, 350, 0.8)
+    raise LookupError(f"no apareció {que}")
+
+
+def mover(desde, hacia):
+    """Deja el dedo sobre un chat, lo arrastra y lo suelta."""
+    (x, y0), (_, y1) = fila(desde), fila(hacia)
+    y1 += dp(20) * (1 if y1 > y0 else -1)
+    pasos = [round(y0 + (y1 - y0) * i / 12) for i in range(1, 13)]
+    sh(f"input motionevent DOWN {x} {round(y0)}; sleep 1.2; " + "; ".join(f"input motionevent MOVE {x} {y}" for y in pasos) + f"; sleep 0.5; input motionevent UP {x} {pasos[-1]}")
+    time.sleep(1.5)
+
+
+def parte_fijados():
+    """Hasta 20 chats fijados: los que acepta Telegram en su servidor y el resto en el teléfono."""
+    def quedan(que, esperados, en_telegram, e=None, mandado=False):
+        """esperados: todos los fijados, en orden. Los primeros en_telegram son los de Telegram."""
+        e = e or estado()
+        de_telegram, de_aqui = esperados[:en_telegram], esperados[en_telegram:]
+        numeros = [x[1] for x in e["lista"]]
+        bien = e["fijados"] == esperados and e["guardados"] == de_telegram and e["aqui"] == ",".join(map(str, de_aqui)) and all(n > 0 for n in numeros[:en_telegram]) and all(n < 0 for n in numeros[en_telegram:]) and sorted(set(numeros), reverse=True) == numeros
+        comprobar(que, bien and (not mandado or e["servidor"] == de_telegram), f"{e}, se esperaban {de_telegram} y {de_aqui}")
+        return e
+
+    def marcar(*filas):
+        for n, i in enumerate(filas):
+            toca(*fila(i), largo=n == 0, pausa=1.5 if n == 0 else 0.8)
+    reiniciar(conservar=False)
+    reiniciar()
+    quedan("al empezar hay dos", [9001, -8001], 2)
+    paso("limite-gratis", lambda: marcar(2, 3, 4, 5), lambda: toca(FIJAR, pausa=2), lambda: busca(LIMITE_DE_FIJADOS, exacto=True))
+    quedan("en la gratuita no se pasa de cinco", [9001, -8001], 2)
+    paso("cinco", lambda: toca(CERRAR, exacto=True, abajo=True), lambda: toca(*fila(5), pausa=1), lambda: toca(FIJAR, pausa=2.5))
+    cinco = [9003, -7001, 9002, 9001, -8001]
+    quedan("los primeros cinco se fijan en Telegram, como siempre", cinco, 5, mandado=True)
+
+    cambiar_de_version(True)
+    paso("sexto", lambda: marcar(5), lambda: toca(FIJAR, pausa=2.5))
+    quedan("el sexto se queda en el teléfono", cinco + [-8002], 5, mandado=True)
+    mas = [9004, 9005, -8003, -7002, 9006, -8004, 9007] + list(range(9101, 9108))
+    veinte = cinco + mas[::-1] + [-8002]
+    quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
+    paso("veinte", lambda: time.sleep(1))
+    paso("limite-de-paga", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)], lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), lambda: toca(FIJAR, pausa=2), lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    reiniciar()
+    paso("al-volver-a-abrir", lambda: time.sleep(0.5))
+    quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
+
+    paso("para-mover", lambda: marcar(0))
+    paso("movido", lambda: mover(6, 3))
+    veinte = veinte[:3] + [veinte[6]] + veinte[3:6] + veinte[7:]
+    paso("orden-nuevo", lambda: atras(2))
+    quedan("al subir uno de los del teléfono, el último de Telegram baja a los del teléfono", veinte, 5, mandado=True)
+    reiniciar()
+    quedan("el orden nuevo se conserva", veinte, 5)
+
+    otro = veinte[8]
+    veinte = [otro] + [x for x in veinte if x != otro]
+    quedan("si uno del teléfono se fija desde otro aparato, pasa a los de Telegram", veinte, 6, estado("otro-aparato-fija", otro))
+    quitados = veinte[1:3]
+    veinte = [x for x in veinte if x not in quitados]
+    quedan("si desde otro aparato se quitan dos de Telegram, los del teléfono siguen", veinte, 4, estado("otro-aparato-quita", *quitados))
+    quitado = veinte.pop(1)
+    quedan("al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres", veinte, 5, estado("quitar", quitado), mandado=True)
+    nuevos = [9110, veinte[7], 9111]
+    veinte = nuevos + [x for x in veinte[5:] if x not in nuevos]
+    quedan("cuando llega la lista de Telegram, los del teléfono siguen", veinte, 3, estado("llega-lista", *nuevos))
+    borrado, archivado = veinte.pop(5), veinte[6]
+    quedan("uno que se borra deja de estar fijado", veinte, 3, estado("borrar", borrado))
+    e = estado("archivar", archivado)
+    comprobar("uno archivado no sale entre los fijados", e["fijados"] == [x for x in veinte if x != archivado], str(e))
+    estado("desarchivar", archivado)
+    quedan("y al sacarlo del archivo vuelve a su lugar", veinte, 3)
+
+    cambiar_de_version(False)
+    e = estado()
+    comprobar("al volver a la gratuita quedan los de Telegram, y los otros se recuerdan", e["fijados"] == veinte[:3] and e["aqui"] == ",".join(map(str, veinte[3:])), str(e))
+    paso("otra-vez-gratis", lambda: comprobar("el anuncio está después de los fijados", anuncio() and abs(centro(anuncio())[1] - centro(busca(MAS, exacto=True))[1] - dp(63 + 70.5 * 3)) < dp(8), str(anuncio())))
+    cambiar_de_version(True)
+    quedan("al encenderla otra vez regresan", veinte, 3)
+
+    sh("setprop debug.feraga.muchos si")  # más chats de los que se leen de una vez al abrir
+    reiniciar(conservar=False)
+    reiniciar()
+    cambiar_de_version(True)
+    for _ in range(14):
+        arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
+    estado("fijar", 9002, 9003, 9004, 9005, 9006)
+    antes = quedan("se fija uno muy viejo", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5, estado("fijar", 9450))
+    reiniciar()
+    e = quedan("al volver a abrir la app, el viejo está en su lugar aunque no se hayan cargado todos", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
+    comprobar("no se habían cargado todos", e["chats"] < antes["chats"], f"{e['chats']} de {antes['chats']}")
+    for _ in range(14):
+        arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
+    e = quedan("al bajar hasta el final siguen igual", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
+    comprobar("y no falta ningún chat", e["chats"] == antes["chats"], f"{e['chats']} de {antes['chats']}")
+    paso("lista-final", lambda: time.sleep(0.5))
+    sh("setprop debug.feraga.muchos no; setprop debug.feraga.premium si")
+
+    reiniciar(conservar=False)
+    reiniciar()
+    e = estado("fijar", 9002, 9003, 9004, 9005, 9006, 9007, 9101, 9102)
+    quedan("con Telegram Premium caben diez en Telegram", [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001], 10, e, mandado=True)
+    comprobar("y cuatro cuentas", e["cuentas_max"] == 4, str(e["cuentas_max"]))
+    cambiar_de_version(True)
+    quedan("el once se queda en el teléfono", [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001, 9103], 10, estado("fijar", 9103), mandado=True)
+
+
 def avisos_a_la_vista():
     """Los avisos de la app que hay en el teléfono, con su canal, qué tan notorios son y cómo avisan."""
     r = []
@@ -922,7 +1218,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "documentos": parte_documentos, "avisos": parte_avisos, "anuncio": parte_anuncio, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():
@@ -942,6 +1238,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
+                sh("for p in cuentas muchos premium tienda tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done")  # por si la parte anterior no terminó
                 PARTES[parte]()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

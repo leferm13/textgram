@@ -14,6 +14,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
@@ -30,7 +31,7 @@ public final class DatosDePrueba {
 
     private static final long YO = 9000;
 
-    private static final TLRPC.TL_messages_dialogs datos = new TLRPC.TL_messages_dialogs();
+    private static TLRPC.TL_messages_dialogs datos = new TLRPC.TL_messages_dialogs();
     private static final ArrayList<TLRPC.Message> conversacion = new ArrayList<>();
     private static int ahora;
     private static int mensaje = 100;
@@ -41,6 +42,9 @@ public final class DatosDePrueba {
     /** Antes de que la app lea la cuenta guardada. */
     public static void preparar() {
         try {
+            if ("si".equals(leer("debug.feraga.tresrenglones"))) { // como en Ajustes → Chats → Lista de chats
+                SharedConfig.useThreeLinesLayout = true;
+            }
             if ("alta".equals(leer("debug.feraga.clase"))) {
                 SharedConfig.overrideDevicePerformanceClass(SharedConfig.PERFORMANCE_CLASS_HIGH);
             }
@@ -48,6 +52,13 @@ public final class DatosDePrueba {
             config.loadConfig();
             if (config.getCurrentUser() == null) {
                 crear(config);
+            }
+            final String cuentas = leer("debug.feraga.cuentas");
+            for (int a = 1; cuentas.matches("\\d+") && a < Integer.parseInt(cuentas); a++) {
+                UserConfig.getInstance(a).loadConfig();
+                if (UserConfig.getInstance(a).getCurrentUser() == null) {
+                    crearOtra(a);
+                }
             }
             AndroidUtilities.runOnUIThread(DatosDePrueba::ponerRecibidos, 2500);
             if ("si".equals(leer("debug.feraga.historias"))) {
@@ -63,6 +74,7 @@ public final class DatosDePrueba {
         ahora = (int) (System.currentTimeMillis() / 1000);
         final TLRPC.TL_user yo = usuario(YO, "Persona", "De Prueba", false);
         yo.self = true;
+        yo.premium = "si".equals(leer("debug.feraga.premium"));
 
         chat(usuario(9001, "Ana", "Torres", true), "¿Nos vemos a las 6 en el café de siempre?", 2, 4, true, false);
         chat(grupo(8001, "Familia Torres", false), "Mamá: Ya puse el pastel en el horno", 7, 11, true, false);
@@ -82,6 +94,11 @@ public final class DatosDePrueba {
         chat(usuario(9007, "Doctora", "Ramírez", false), "Su cita quedó para el lunes a las 9:30", 0, 330, false, false);
         for (int i = 1; i <= 14; i++) {
             chat(usuario(9100 + i, "Contacto", String.valueOf(i), i % 2 == 0), "Mensaje de prueba número " + i, i % 5 == 0 ? i : 0, 400 + i * 190, false, i % 3 == 0);
+        }
+        if ("si".equals(leer("debug.feraga.muchos"))) { // más de los que la app lee de una vez
+            for (int i = 1; i <= 150; i++) {
+                chat(usuario(9300 + i, "Viejo", String.valueOf(i), false), "Mensaje viejo número " + i, 0, 10_000 + i * 60, false, false);
+            }
         }
         final TLRPC.TL_channel queCobra = grupo(8005, "Asesoría con costo", false); // pide estrellas por cada mensaje
         queCobra.send_paid_messages_stars = 10;
@@ -115,6 +132,18 @@ public final class DatosDePrueba {
         conversacion.add(crearArchivo(9002, "Notas viejas.zip", 36, 60));
         conversacion.add(crearArchivo(9002, "Notas.feraga", 33, 61));
 
+        final MessagesStorage storage = guardar(0, yo);
+        storage.putMessages(conversacion, true, true, true, 0, 0, 0);
+        storage.getStorageQueue().postRunnable(DatosDePrueba::darPorCompletos);
+        carpeta(storage, 2, "Familia", 0, 9001L, -8001L, 9003L);
+        carpeta(storage, 3, "Trabajo", 0, 9002L, 9004L, -8002L);
+        carpeta(storage, 4, "Grupos", MessagesController.DIALOG_FILTER_FLAG_GROUPS);
+        carpeta(storage, 5, "Canales", MessagesController.DIALOG_FILTER_FLAG_CHANNELS);
+        carpeta(storage, 6, "No leídos", MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ);
+    }
+
+    private static MessagesStorage guardar(int cuenta, TLRPC.User yo) {
+        final UserConfig config = UserConfig.getInstance(cuenta);
         datos.users.add(yo);
         config.setCurrentUser(yo);
         for (int carpeta = 0; carpeta < 2; carpeta++) {
@@ -123,16 +152,23 @@ public final class DatosDePrueba {
         }
         config.saveConfig(true);
 
-        final MessagesStorage storage = MessagesStorage.getInstance(0);
+        final MessagesStorage storage = MessagesStorage.getInstance(cuenta);
         storage.putUsersAndChats(datos.users, datos.chats, true, true);
         storage.putDialogs(datos, 0);
-        storage.putMessages(conversacion, true, true, true, 0, 0, 0);
-        storage.getStorageQueue().postRunnable(DatosDePrueba::darPorCompletos);
-        carpeta(storage, 2, "Familia", 0, 9001L, -8001L, 9003L);
-        carpeta(storage, 3, "Trabajo", 0, 9002L, 9004L, -8002L);
-        carpeta(storage, 4, "Grupos", MessagesController.DIALOG_FILTER_FLAG_GROUPS);
-        carpeta(storage, 5, "Canales", MessagesController.DIALOG_FILTER_FLAG_CHANNELS);
-        carpeta(storage, 6, "No leídos", MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ);
+        return storage;
+    }
+
+    /** Las demás cuentas, con unos cuantos chats cada una: 9502 es la segunda, 9510 la décima. */
+    private static void crearOtra(int cuenta) {
+        ahora = (int) (System.currentTimeMillis() / 1000);
+        datos = new TLRPC.TL_messages_dialogs();
+        final TLRPC.TL_user yo = usuario(9501 + cuenta, "Cuenta", String.valueOf(cuenta + 1), false);
+        yo.self = true;
+        for (int i = 1; i <= 12; i++) {
+            chat(usuario(10_000 + cuenta * 100 + i, "Amiga " + i, "de la " + (cuenta + 1), true), "Hola, cuenta " + (cuenta + 1), i % 4 == 0 ? i : 0, i * 45, i == 1, false);
+        }
+        UserConfig.getInstance(cuenta).loginTime = ahora - 1000 + cuenta;
+        guardar(cuenta, yo);
     }
 
     private static void carpeta(MessagesStorage storage, int id, String nombre, int que, Long... chats) {
@@ -312,13 +348,13 @@ public final class DatosDePrueba {
     }
 
     /** Un mensaje nuevo, como los que llegan por Firebase (ver MensajeNuevo). */
-    static void llegar(long chat, String texto) {
+    static void llegar(int cuenta, long chat, String texto) {
         ahora = (int) (System.currentTimeMillis() / 1000);
         final TLRPC.Message m = crearMensaje(Math.abs(chat), chat < 0, texto, 0, false, 1_000_000 + (int) (System.currentTimeMillis() / 100 % 100_000_000));
         m.unread = true;
         final ArrayList<MessageObject> nuevos = new ArrayList<>();
-        nuevos.add(new MessageObject(0, m, true, true));
-        NotificationsController.getInstance(0).processNewMessages(nuevos, true, true, null);
+        nuevos.add(new MessageObject(cuenta, m, true, true));
+        NotificationsController.getInstance(cuenta).processNewMessages(nuevos, true, true, null);
     }
 
     private static void ponerHistorias() {
@@ -334,6 +370,21 @@ public final class DatosDePrueba {
             aviso.peer.user_id = 9000 + i;
             aviso.story = historia;
             MessagesStorage.getInstance(0).getStorageQueue().postRunnable(() -> MessagesController.getInstance(0).getStoriesController().processUpdate(aviso));
+        }
+    }
+
+    /** El último orden de los chats fijados que se le habría mandado a Telegram. */
+    static volatile ArrayList<Long> ordenMandado;
+
+    /** Lo que está por salir a la red. Aquí no hay, así que solo se anota. */
+    public static void peticion(TLObject que) {
+        if (que instanceof TLRPC.TL_messages_reorderPinnedDialogs) {
+            final ArrayList<Long> orden = new ArrayList<>();
+            for (TLRPC.InputDialogPeer con : ((TLRPC.TL_messages_reorderPinnedDialogs) que).order) {
+                final TLRPC.InputPeer quien = ((TLRPC.TL_inputDialogPeer) con).peer;
+                orden.add(quien.user_id != 0 ? quien.user_id : quien.chat_id != 0 ? -quien.chat_id : -quien.channel_id);
+            }
+            ordenMandado = orden;
         }
     }
 

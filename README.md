@@ -95,7 +95,7 @@ Falta programar el cobro. Por ahora cualquiera puede encender y apagar la versi�
 
 ## Los textos que se leen en la app
 
-Acerca de FERAGA, la licencia y la política de privacidad son archivos de esa misma carpeta, escritos con unas pocas marcas que explica [`Document.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Document.java). El correo se escribe una sola vez, en [`datos.txt`](datos.txt).
+Acerca de FERAGA, la licencia y la política de privacidad son archivos de [la carpeta `feraga`](nuevo/TMessagesProj/src/main/assets/feraga), escritos con unas pocas marcas que explica [`Document.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Document.java). El correo se escribe una sola vez, en [`datos.txt`](datos.txt).
 
 Para ver en tu teléfono cómo queda un borrador de la política sin publicarlo aquí, compila con `TEXTGRAM_POLITICA=borrador.md bash compilar.sh`. En GitHub, *Run workflow* tiene un espacio para pegarlo, convertido con `base64 -w0 borrador.md`.
 

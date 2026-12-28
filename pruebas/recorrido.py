@@ -149,14 +149,16 @@ def toca(x, y=None, largo=False, pausa=1.3, **k):
     time.sleep(pausa)
 
 
-def hasta_el_fondo(veces):
-    """Baja por la lista de chats. En un teléfono lento, un movimiento tan rápido a veces cuenta como un toque y abre un chat."""
-    for _ in range(4):
-        for _ in range(veces):
-            arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
-        if any(n["texto"] in CHATS for n in nodos()):
+def hasta_el_fondo():
+    """Baja por la lista de chats hasta el renglón que hay después del último."""
+    for _ in range(40):
+        arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 250, 0.7)
+        vistos = [n["texto"] for n in nodos()]
+        if any("start a new chat" in x or "nuevo chat" in x for x in vistos):
             return
-        atras(2)
+        if not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
+            atras(2)
+    raise LookupError("no se llegó al final de la lista")
 
 
 def anuncio():
@@ -332,6 +334,7 @@ def parte_marcar():
     estado("fijar", -8003)
     paso("grupo-con-temas", lambda: toca(*fila(0), pausa=3))
     paso("de-vuelta-de-los-temas", lambda: atras(2.5))
+    estado("quitar", -8003)  # las partes que siguen esperan los chats en su orden
     paso("escoger-un-chat", lambda: sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT Hola -n {APP}/org.telegram.ui.LaunchActivity"), lambda: time.sleep(4))
     comprobar("al escoger un chat no sale el anuncio", not anuncio())
 
@@ -1103,7 +1106,7 @@ def parte_fijados():
     veinte = cinco + mas[::-1] + [-8002]
     quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
     paso("veinte", lambda: time.sleep(1))
-    paso("limite-de-paga", lambda: hasta_el_fondo(5), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    paso("limite-de-paga", lambda: hasta_el_fondo(), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
     reiniciar()
     paso("al-volver-a-abrir", lambda: time.sleep(0.5))
     quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
@@ -1145,14 +1148,14 @@ def parte_fijados():
     reiniciar(conservar=False)
     reiniciar()
     cambiar_de_version(True)
-    hasta_el_fondo(14)
+    hasta_el_fondo()
     estado("fijar", 9002, 9003, 9004, 9005, 9006)
     antes = quedan("se fija uno muy viejo", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5, estado("fijar", 9450))
     reiniciar()
     quedan("al volver a abrir la app sigue en su lugar", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
     e = lo_anotado("primera")
     comprobar(f"desde el principio, cuando solo se han leído {e['chats']} de {antes['chats']} chats", e["chats"] < antes["chats"] and e["fijados"] == antes["fijados"], str(e))
-    hasta_el_fondo(14)
+    hasta_el_fondo()
     e = quedan("al bajar hasta el final siguen igual", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
     comprobar("y no falta ningún chat", e["chats"] == antes["chats"], f"{e['chats']} de {antes['chats']}")
     paso("lista-final", lambda: time.sleep(0.5))
@@ -1240,6 +1243,7 @@ def parte_iconos():
 
 def parte_oscuro():
     sh("cmd uimode night yes")
+    reiniciar(conservar=False)
     reiniciar(historias=True)
     lista(volver=False)  # con historias, jalar de más abre la primera
     reiniciar(historias=True)

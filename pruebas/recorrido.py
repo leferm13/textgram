@@ -1161,9 +1161,11 @@ def parte_sitios():
     sh("input keyevent 3")
     abrir(4)
     paso("en-grande", lambda: toca("Verlo en grande", exacto=True, pausa=3))
-    comprobar("en grande no se ve nada más", not [n for n in nodos() if n["texto"] in CHATS], str([n["texto"] for n in nodos()]))
+    comprobar("en grande ocupa toda la pantalla", any(n["texto"] == "caja" and n["caja"][0] == n["caja"][1] == 0 and n["caja"][2] >= ANCHO and n["caja"][3] >= ALTO * 0.97 for n in nodos()), str([n["caja"] for n in nodos() if n["texto"] == "caja"]))
     paso("ya-no-en-grande", lambda: atras(2.5), lambda: dicho("ya no está en grande"), lambda: busca(CHATS, exacto=True))
-    paso("texto-escogido", lambda: toca("ancho ", largo=True, pausa=2), lambda: busca(("Copiar", "Copy"), exacto=True))
+    paso("texto-escogido", lambda: toca("ancho ", largo=True, pausa=2))
+    # el menú para copiar es otra ventana, y los servicios de accesibilidad solo dicen lo que hay en la principal
+    comprobar("al dejar el dedo sobre un texto sale el menú para copiarlo", re.search(r"PopupWindow|floating.?toolbar", sh("dumpsys window windows"), re.I), "")
     toca("caja", exacto=True, pausa=1)
     paso("dedo-en-un-enlace", lambda: toca("Segunda página", exacto=True, largo=True, pausa=2), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
     paso("en-otra-pagina", lambda: toca(("Abrir en otra página", "Open in a new page"), exacto=True, pausa=4), lambda: busca("Es la segunda"))

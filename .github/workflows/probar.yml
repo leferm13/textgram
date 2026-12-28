@@ -131,7 +131,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas sitios navegador premium fijados
+          python3 pruebas/recorrido.py capturas ${{ matrix.partes && 'claro carpetas busqueda marcar mensajes compras ayuda documentos avisos cuentas sitios' || 'claro carpetas busqueda marcar adjuntar notas respaldo mensajes compras ayuda documentos avisos cuentas iconos oscuro sitios' }}
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

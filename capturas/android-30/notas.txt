@@ -1,0 +1,4 @@
+Android 30, 1080x2400, 420 ppp
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo' (409, 1989, 596, 2084), 'Grupos\n1 unread chat' (596, 1989, 819, 2084), 'Canales\n1 unread chat' (819, 1989, 1055, 2084), 'No leídos\n6 unread chats' (1055, 1989, 1069, 2084)
+--- claro: 43 s

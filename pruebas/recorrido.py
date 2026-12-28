@@ -150,15 +150,10 @@ def toca(x, y=None, largo=False, pausa=1.3, **k):
 
 
 def hasta_el_fondo():
-    """Baja por la lista de chats hasta el renglón que hay después del último."""
-    for vez in range(40):
-        t = time.time()
+    """Baja por la lista de chats hasta el renglón que hay después del último. En algunos teléfonos avanza de cinco en cinco."""
+    for _ in range(80):
         arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 250, 0.7)
-        t1 = time.time()
         vistos = [n["texto"] for n in nodos()]
-        anotar(f"  vuelta {vez}: arrastrar {t1 - t:.1f} s, leer {time.time() - t1:.1f} s, {len(vistos)} cosas, lista={any(x in CHATS for x in vistos)}, {[x for x in vistos if x][-8:]}")
-        if vez % 6 == 5:
-            captura(f"vuelta-{vez}")
         if any("start a new chat" in x or "nuevo chat" in x for x in vistos):
             return
         if vistos and not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
@@ -1095,6 +1090,60 @@ def parte_fijados():
         """Con las carpetas a la vista, la opción está en el menú."""
         toca(MAS, exacto=True, pausa=1.5)
         toca(FIJAR, exacto=True, pausa=2.5)
+    reiniciar(conservar=False)
+    reiniciar()
+    quedan("al empezar hay dos", [9001, -8001], 2)
+    paso("limite-gratis", lambda: marcar(2, 3, 4, 5), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True))
+    quedan("en la gratuita no se pasa de cinco", [9001, -8001], 2)
+    paso("cinco", lambda: toca(CERRAR, exacto=True, abajo=True), lambda: toca(*fila(5), pausa=1), fijar)
+    cinco = [9003, -7001, 9002, 9001, -8001]
+    quedan("los primeros cinco se fijan en Telegram, como siempre", cinco, 5, mandado=True)
+
+    cambiar_de_version(True)
+    paso("sexto", lambda: marcar(5), fijar)
+    quedan("el sexto se queda en el teléfono", cinco + [-8002], 5, mandado=True)
+    mas = [9004, 9005, -8003, -7002, 9006, -8004, 9007] + list(range(9101, 9108))
+    veinte = cinco + mas[::-1] + [-8002]
+    quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
+    paso("veinte", lambda: time.sleep(1))
+    paso("limite-de-paga", lambda: hasta_el_fondo(), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    reiniciar()
+    paso("al-volver-a-abrir", lambda: time.sleep(0.5))
+    quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
+
+    paso("para-mover", lambda: marcar(0))
+    paso("movido", lambda: mover(6, 3))
+    veinte = veinte[:3] + [veinte[6]] + veinte[3:6] + veinte[7:]
+    paso("orden-nuevo", lambda: atras(2))
+    quedan("al subir uno de los del teléfono, el último de Telegram baja a los del teléfono", veinte, 5, mandado=True)
+    reiniciar()
+    quedan("el orden nuevo se conserva", veinte, 5)
+
+    otro = veinte[8]
+    veinte = [otro] + [x for x in veinte if x != otro]
+    quedan("si uno del teléfono se fija desde otro aparato, pasa a los de Telegram", veinte, 6, estado("otro-aparato-fija", otro))
+    quitados = veinte[1:3]
+    veinte = [x for x in veinte if x not in quitados]
+    quedan("si desde otro aparato se quitan dos de Telegram, los del teléfono siguen", veinte, 4, estado("otro-aparato-quita", *quitados))
+    quitado = veinte.pop(1)
+    quedan("al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres", veinte, 5, estado("quitar", quitado), mandado=True)
+    nuevos = [9110, veinte[7], 9111]
+    veinte = nuevos + [x for x in veinte[5:] if x not in nuevos]
+    quedan("cuando llega la lista de Telegram, los del teléfono siguen", veinte, 3, estado("llega-lista", *nuevos))
+    borrado, archivado = veinte.pop(5), veinte[6]
+    quedan("uno que se borra deja de estar fijado", veinte, 3, estado("borrar", borrado))
+    e = estado("archivar", archivado)
+    comprobar("uno archivado no sale entre los fijados", e["fijados"] == [x for x in veinte if x != archivado], str(e))
+    estado("desarchivar", archivado)
+    quedan("y al sacarlo del archivo vuelve a su lugar", veinte, 3)
+
+    cambiar_de_version(False)
+    e = estado()
+    comprobar("al volver a la gratuita quedan los de Telegram, y los otros se recuerdan", e["fijados"] == veinte[:3] and e["aqui"] == ",".join(map(str, veinte[3:])), str(e))
+    paso("otra-vez-gratis", lambda: comprobar("el anuncio está después de los fijados", anuncio() and abs(centro(anuncio())[1] - centro(busca(MAS, exacto=True))[1] - dp(63 + 70.5 * 3)) < dp(8), str(anuncio())))
+    cambiar_de_version(True)
+    quedan("al encenderla otra vez regresan", veinte, 3)
+
     sh("setprop debug.feraga.muchos si")  # más chats de los que se leen de una vez al abrir
     reiniciar(conservar=False)
     reiniciar()

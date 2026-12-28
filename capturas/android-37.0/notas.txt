@@ -1,19 +1,53 @@
 Android 37, 1080x2400, 420 ppp
-ayuda: dice qué versión es: ['Versión 13.4.6 (21)']
+claro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
+--- claro: 35 s
+--- carpetas: 41 s
+--- busqueda: 21 s
+--- marcar: 29 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798435869|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798432389|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-28 06.14.45.pdf|9000|9002|0|56|1798434849|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a113 ext_data_rw  4096 2026-12-28 06:14 .
+    drwxrws--- 6 u0_a113 ext_data_rw  4096 2026-12-28 06:14 ..
+    -rw-rw---- 1 u0_a113 ext_data_rw   512 2026-12-28 06:14 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a113 ext_data_rw 17606 2026-12-28 06:14 Fotos 2026-12-28 06.14.45.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 233 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (22) / App no oficial basada en Telegram
+compras: en los Ajustes no hay nada para comprar
+compras: el mensaje sigue en el cuadro, sin mandarse
+compras: en el perfil de un contacto no se ofrece regalar
+--- compras: 261 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (22)']
 ayuda: «Restaurar respaldo» abre el selector de archivos
 ayuda: al tocar «Escribirnos»: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
 ayuda: se abre fuera de la app: android/com.android.internal.app.ResolverActivity android/com.android.internal.app.ResolverActivity ['https://telegram.org/...']
 --- ayuda: 199 s
-documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (21) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Con esas condiciones puedes usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (21). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Acerca de FERAGA Go back Web tabs  Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
-documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (22) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram⁠@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (22). Escribe a feragagram⁠@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Acerca de FERAGA Go back Web tabs  Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+FALTÓ documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos. []
 documentos: no lleva a GitHub ni quedó algo sin llenar
 documentos: al tocar el correo: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
 giro 1: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
-FALTÓ documentos acerca-acostada: LookupError: no encontré «GNU»; había: 
+FALTÓ documentos acerca-acostada: LookupError: no encontré «('Telegram no la hace ni la respalda', "Telegram doesn't make it")»; había: 
 giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
 --- documentos: 216 s
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (21) / App no oficial basada en Telegram
-compras: en los Ajustes no hay nada para comprar
-compras: el mensaje sigue en el cuadro, sin mandarse
-compras: en el perfil de un contacto no se ofrece regalar
---- compras: 260 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_6103045009453662863 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_8626134345484851704 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_8626134345484851704 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-2862877891277212513 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_8626134345484851704 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 123 s

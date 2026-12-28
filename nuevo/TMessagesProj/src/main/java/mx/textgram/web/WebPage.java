@@ -74,6 +74,8 @@ final class WebPage {
     long seen;
     /** Los archivos que se están leyendo desde dentro de ella. */
     int downloads;
+    /** Todavía no enseña nada. Si solo sirve para descargar un archivo o abrir otra app, se queda así y se cierra. */
+    boolean empty = true;
     /** La página que la abrió, para volver a ella. */
     @Nullable WebPage opener;
 
@@ -149,7 +151,7 @@ final class WebPage {
 
         view.setWebViewClient(new Client());
         view.setWebChromeClient(new Chrome());
-        view.setDownloadListener((address, userAgent, disposition, mimeType, size) -> WebDownload.start(pages, this, address, disposition, mimeType, size, url == null || wasJustTouched()));
+        view.setDownloadListener((address, userAgent, disposition, mimeType, size) -> WebDownload.start(pages, this, address, disposition, mimeType, size, empty || wasJustTouched()));
         view.setOnLongClickListener(v -> pages.getScreen() != null && pages.getScreen().showPageMenu(this, ((WebView) v).getHitTestResult()));
     }
 
@@ -233,12 +235,16 @@ final class WebPage {
 
     /** true si la persona acaba de tocar la página: lo que esta pida es por eso. */
     boolean wasJustTouched() {
-        return view instanceof PageView && SystemClock.elapsedRealtime() - ((PageView) view).touched < 5000;
+        return wasTouched(5_000);
+    }
+
+    boolean wasTouched(int within) {
+        return view instanceof PageView && SystemClock.elapsedRealtime() - ((PageView) view).touched < within;
     }
 
     private static class PageView extends WebView {
 
-        private long touched = -5000;
+        private long touched = -1_000_000;
 
         PageView(Context context) {
             super(context);
@@ -279,7 +285,7 @@ final class WebPage {
                 return true;
             }
         }
-        if (url == null) { // la ventana solo era para abrir otra app
+        if (empty) {
             later(() -> pages.close(this));
         }
         return true;
@@ -294,18 +300,21 @@ final class WebPage {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return navigate(request.getUrl().toString(), request.isForMainFrame(), request.hasGesture() || request.isRedirect() && wasJustTouched());
+            return navigate(request.getUrl().toString(), request.isForMainFrame(), empty || request.hasGesture() || request.isRedirect() && wasJustTouched());
         }
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String address) { // en Android 6
-            return navigate(address, true, wasJustTouched());
+            return navigate(address, true, empty || wasJustTouched());
         }
 
         @Override
         public void onPageStarted(WebView view, String address, Bitmap icon) {
             if (WebSites.isWeb(address)) {
                 url = address;
+            }
+            if (!address.startsWith("about:")) {
+                empty = false;
             }
             error = null;
             progress = 0;

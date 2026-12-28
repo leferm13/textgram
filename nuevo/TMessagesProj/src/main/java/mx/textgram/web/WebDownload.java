@@ -58,7 +58,6 @@ final class WebDownload {
 
     private static int lastJob;
 
-    private final WebPages pages;
     private final WebPage page;
     private final WebView view;
     private final String url;
@@ -69,8 +68,7 @@ final class WebDownload {
     private long lastPart;
     private boolean finished;
 
-    private WebDownload(WebPages pages, WebPage page, String url, String name, String mimeType) {
-        this.pages = pages;
+    private WebDownload(WebPage page, String url, String name, String mimeType) {
         this.page = page;
         this.view = page.view;
         this.url = url;
@@ -80,8 +78,12 @@ final class WebDownload {
 
     /** asked: lo pidió la persona, no la página por su cuenta. */
     static void start(WebPages pages, WebPage page, String url, String disposition, String mimeType, long size, boolean asked) {
-        final Activity activity = pages.getActivity(page);
-        final WebView view = page.view;
+        // hay archivos que la página tarda en preparar, y mientras tanto la persona se va a sus chats
+        final boolean left = pages.getActivity(page) == null && page.wasTouched(120_000);
+        final Activity activity = left ? LaunchActivity.instance : pages.getActivity(page);
+        // si se manda descargar en una ventana nueva, el archivo lo tiene la página que la abrió
+        final WebPage source = page.empty && page.opener != null && page.opener.view != null ? page.opener : page;
+        final WebView view = source.view;
         if (activity == null || view == null) {
             return;
         }
@@ -97,22 +99,22 @@ final class WebDownload {
             }
             final boolean web = WebSites.isWeb(url);
             // lo que contesta un service worker solo existe para su página. Si es algo muy grande, seguro viene del servidor
-            final boolean fromPage = !web || worker && size < MAX_FROM_WORKER && WebSites.getHost(url).equals(WebSites.getHost(page.url));
+            final boolean fromPage = !web || worker && size < MAX_FROM_WORKER && WebSites.getHost(url).equals(WebSites.getHost(source.url));
             final String name = createName(!TextUtils.isEmpty(given) ? given : web ? URLUtil.guessFileName(url, disposition, mimeType) : "", mimeType);
             final String type = getType(name, mimeType);
             final Runnable download = () -> pages.prompts.withPermissions(activity, getPermissions(), granted -> {
-                if (!granted || page.view != view) {
+                if (!granted || source.view != view) {
                     showError();
                 } else if (fromPage) {
-                    new WebDownload(pages, page, url, name, type).read();
+                    new WebDownload(source, url, name, type).read();
                 } else {
                     enqueue(url, name, type, view.getSettings().getUserAgentString());
                 }
-                if (page.url == null) { // la ventana solo era para descargar
+                if (page.empty && page.downloads == 0) { // la ventana solo era para esto
                     AndroidUtilities.runOnUIThread(() -> pages.close(page));
                 }
             });
-            if (asked) {
+            if (asked || left) {
                 download.run();
                 return;
             }

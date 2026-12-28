@@ -29,7 +29,7 @@ PRINCIPAL = """<!doctype html>
 <h2>Sitio de prueba</h2>
 <p id="datos">sin datos</p><p id="dicho">nada todavía</p>
 <button id="ver">Ver datos</button><button id="entrar">Iniciar sesión</button><button id="leer">Tres sin leer</button><br>
-<button id="armar">Descargar armado</button><button id="armar2">Descargar suelto</button><a id="bajar" href="/recibo.pdf">Descargar del servidor</a><a href="/solo-worker.txt">Descargar del worker</a><br>
+<button id="armar">Descargar armado</button><button id="armar2">Descargar suelto</button><a id="bajar" href="/recibo.pdf">Descargar del servidor</a><a href="/solo-worker.txt">Descargar del worker</a><a href="/recibo.pdf" target="_blank">Recibo aparte</a><button id="aparte">Armado aparte</button><button id="tarde">Armado con calma</button><br>
 <a href="/segunda" target="_blank">Otra ventana</a><button id="hija">Ventana hija</button><button id="ventana">Ventana sin permiso</button><a href="/segunda">Segunda página</a><br>
 <button id="avisar">Avisar</button><button id="confirmar">Confirmar</button><button id="preguntar">Preguntar</button><br>
 <label>Escoger archivos<input type="file" id="archivos" accept=".pdf,image/*" multiple style="display:none"></label><button id="microfono">Usar micrófono</button><button id="ubicacion">Dónde estoy</button><br>
@@ -51,6 +51,8 @@ const armado = n => new Blob([new Uint8Array(n).map((x, i) => i * 7 % 251)], {ty
 $('armar').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(armado(2000001)); a.download = 'Contrato armado.pdf'; a.click(); URL.revokeObjectURL(a.href); di('armado'); }; // como los sitios que lo borran enseguida
 $('armar2').onclick = () => { const a = document.createElement('a'); a.download = 'suelto'; a.href = URL.createObjectURL(new Blob(['hola'], {type: 'text/plain'})); a.dispatchEvent(new MouseEvent('click')); di('suelto'); };
 $('hija').onclick = () => { open('/segunda?hija'); };
+$('aparte').onclick = () => { open(URL.createObjectURL(new Blob(['aparte'], {type: 'application/pdf'}))); di('aparte'); };
+$('tarde').onclick = () => { di('con calma'); setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['con calma'], {type: 'text/plain'})); a.download = 'con calma.txt'; a.click(); }, 8000); };
 $('ventana').onclick = () => setTimeout(() => di(open('/segunda?sola') ? 'se abrió sola' : 'no se abrió sola'), 7000);
 $('avisar').onclick = () => { alert('Aviso de prueba'); di('avisó'); };
 $('confirmar').onclick = () => di('confirmó ' + confirm('¿Seguro?'));

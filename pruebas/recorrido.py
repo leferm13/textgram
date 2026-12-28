@@ -1046,6 +1046,14 @@ def parte_navegador():
     sh("svc wifi disable; cmd connectivity airplane-mode enable")
     for tabla in ("iptables", "ip6tables"):
         sh(f"{tabla} -D OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    sh("rm -rf /sdcard/Download/*")
+    for boton, revisar in (("Recibo aparte", "recibo de prueba"), ("Armado aparte", "aparte")):
+        paso(boton.replace(" ", "-").lower(), lambda: toca(boton, exacto=True, pausa=6), lambda: busca("Ver datos", exacto=True))
+        comprobar(f"«{boton}»: lo que se descarga en otra ventana también llega, y la ventana se cierra", revisar in sh("cat /sdcard/Download/*.pdf"), sh("ls -la /sdcard/Download"))
+        sh("rm -rf /sdcard/Download/*")
+    paso("ya-en-los-chats", lambda: toca("Armado con calma", exacto=True, pausa=1), lambda: toca(CHATS, exacto=True, abajo=True, pausa=14))
+    comprobar("si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats", sh("cat '/sdcard/Download/con calma.txt'") == "con calma", sh("ls -la /sdcard/Download"))
+    paso("de-los-chats", al_navegador, lambda: busca("Ver datos", exacto=True))
 
     paso("menu", lambda: toca(MAS, exacto=True))
     atras()

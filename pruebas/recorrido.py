@@ -1300,7 +1300,7 @@ REDES_DE_GOOGLE = "64.233.160.0/19 66.102.0.0/20 66.249.64.0/19 72.14.192.0/18 7
 
 
 def parte_envio():
-    """Todo lo que Firebase manda de verdad, para compararlo con la política de privacidad. El proyecto es inventado: Google lo descarta."""
+    """Todo lo que Firebase manda de verdad, para compararlo con la política de privacidad. El proyecto es inventado: Google lo descarta. Al final quita la app."""
     con_permisos_de_raiz()
     propietario = sh(f"stat -c %u /data/data/{APP}").strip()
     for tabla in ("iptables", "ip6tables"):  # la app solo llega a Google: su cuenta de Telegram es inventada
@@ -1324,6 +1324,28 @@ def parte_envio():
     anotar(f"{parte}: manda los campos {campos}")
     comprobar("se ve lo que manda", "batch {" in dicho_por_firebase, dicho_por_firebase[-1500:])
     comprobar("no va nada de lo escrito", "secreto" not in dicho_por_firebase and "para mandar" not in dicho_por_firebase.lower())
+
+    # se apagan cuando todavía hay algo por mandar, que se apuntó sin conexión
+    sh("svc wifi disable; cmd connectivity airplane-mode enable")
+    nota_nueva("Sin conexión")
+    enlace("tg://settings/ask-question")
+    paso("apagadas", lambda: toca(*hasta(ENVIAR_ESTADISTICAS), pausa=3))
+    adb("logcat", "-c")
+    sh("cmd connectivity airplane-mode disable; svc wifi enable")
+    time.sleep(25)
+    nota_nueva("Apagadas")
+    reiniciar()
+    nota_nueva("Apagadas y la app abierta otra vez")
+    sh("input keyevent 3")
+    time.sleep(90)
+    dicho_por_firebase = dice_firebase()
+    with open(f"{SALIDA}/firebase-apagada.txt", "w", encoding="utf-8") as f:
+        f.write(dicho_por_firebase)
+    comprobar("apagadas ya no se manda nada, ni lo que estaba pendiente", "batch {" not in dicho_por_firebase and "note_created" not in dicho_por_firebase, dicho_por_firebase[-1500:])
+    adb("logcat", "-c")
+    adb("uninstall", APP)
+    time.sleep(60)
+    comprobar("ni al quitar la app", "batch {" not in dice_firebase(), dice_firebase()[-1500:])
     sh("setprop debug.firebase.analytics.app .none.")
     sh("svc wifi disable; cmd connectivity airplane-mode enable")
 

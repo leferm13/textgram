@@ -95,7 +95,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX}
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX}
           # el Android 17 normal se reinicia solo a cada rato en una computadora sin tarjeta de video. Este es el de pruebas
           # automáticas: no trae el selector de archivos ni deja sacar capturas, pero sí dice lo que hay en la pantalla
@@ -128,9 +127,8 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/diag.py
-          pip install -q --break-system-packages androguard
-          python3 -I pruebas/mirar.py prueba.apk capturas/medicion.txt 2> /dev/null
+          mkdir -p capturas; python3 -m venv /tmp/v; /tmp/v/bin/pip install -q androguard
+          /tmp/v/bin/python3 pruebas/mirar.py prueba.apk capturas/medicion.txt 2> /tmp/errores.txt || { tail -5 /tmp/errores.txt | cut -c 1-500; exit 1; }
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

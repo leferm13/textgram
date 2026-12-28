@@ -11,7 +11,8 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
 - **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
 - **Sin las compras de Telegram.** Las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
-- **Más cuentas y más chats fijados.** Hasta 10 cuentas y 20 chats fijados en la versión de paga, que además quita la fila de anuncio. Todavía no se cobra (ver [más abajo](#la-versión-gratuita-y-la-de-paga)).
+- **Navegador.** Una pestaña para abrir páginas que siguen ahí mientras estás en tus chats, con la sesión iniciada. Sirve para WhatsApp Web, que ya viene entre los accesos (ver [más abajo](#el-navegador)).
+- **Más cuentas y más chats fijados.** Hasta 10 cuentas y 20 chats fijados en la lista principal.
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
 FERAGA no pertenece a Telegram ni a Google, ni está avalada por ellos.
@@ -77,21 +78,27 @@ La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions �
 
 **No sale sin la política de privacidad.** Google la pide, y la app la muestra en su propia pantalla. Cuando esté aprobada, guárdala como `politica_es.md` en la carpeta de [los demás textos](nuevo/TMessagesProj/src/main/assets/feraga); mientras no exista, la app dice que está en revisión.
 
-**Todavía no habla de la versión de paga.** No tiene la fila de anuncio ni la opción en los Ajustes, y sus límites son los de la gratuita: mientras no se pueda comprar ahí, no hay qué ofrecer.
+## Lo que es gratis
 
-## La versión gratuita y la de paga
+Hoy todo es gratis: no hay anuncios propios, compras ni límites que se quiten pagando. Usar Telegram nunca se va a cobrar. Lo dice la app en *Ajustes → FERAGA Premium*, donde no se vende ni se anuncia nada que no esté terminado.
 
-| | Gratuita | De paga |
-|---|---|---|
-| Fila de anuncio en la lista de chats | sí | no |
-| Cuentas | 3, o 4 si alguna tiene Telegram Premium | 10 |
-| Chats fijados en la lista principal | 5, o 10 con Telegram Premium | 20 |
+Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java). Ahí mismo se puede apagar una función, como la pestaña del navegador, y dice qué hace falta para empezar a vender.
 
-Falta programar el cobro. Por ahora cualquiera puede encender y apagar la versión de paga en *Ajustes → Versión de paga*, para ver cómo queda.
+[`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java) tiene la lista de lo que se podría medir del uso de la app. Es solo el nombre de lo que pasó, sin contenido, y por ahora no se guarda ni se manda a ningún lado.
 
-- **El anuncio** va debajo de los chats fijados y dice que lo es. Hoy anuncia la propia versión de paga: no pide nada a internet ni manda datos.
-- **Los chats fijados.** Telegram guarda los primeros en su servidor, así que se ven en todos tus aparatos. Los demás se quedan en el teléfono: no pasan a otro, y se pierden al cerrar la sesión o al desinstalar la app.
-- **Los mensajes patrocinados** que Telegram pone en algunos canales no dependen de FERAGA y salen en las dos.
+## El navegador
+
+- **Las páginas no se cierran solas.** Siguen abiertas al ir a los chats, al cambiar de cuenta de Telegram o de tema. Se quedan cargadas las tres últimas; las demás, y todas si Android cierra la app, se cargan otra vez al mirarlas, con la sesión iniciada.
+- **Lo que está sin leer.** Si un sitio lo dice en su título, como WhatsApp Web, el número sale en la pestaña. El navegador no manda avisos.
+- **WhatsApp Web en el mismo teléfono.** No se puede escanear el código con la cámara. En la página elige entrar con tu número de teléfono y escribe en WhatsApp el código que te da. Se abre en la vista de computadora, la única en la que funciona; con dos dedos se acerca y con *⋮ → Pantalla completa* ocupa todo.
+- **Descargas.** Van a la carpeta Descargas.
+- **Privacidad.** Lo que guardan los sitios está aparte de lo que guardan las miniapps de Telegram, y se borra desde el inicio del navegador, en *⋮ → Borrar datos del navegador*. Las páginas pueden pedir el micrófono y la cámara, pero no la ubicación.
+
+Las páginas las dibuja Android System WebView, que se actualiza desde Google Play. Un sitio puede negarse a funcionar dentro de una app: WhatsApp, por ejemplo, solo dice que acepta los navegadores más conocidos.
+
+## Los chats fijados
+
+Telegram guarda los primeros en su servidor, 5 o 10 con Telegram Premium, y se ven en todos tus aparatos. Los demás se quedan en el teléfono: no pasan a otro, y se pierden al cerrar la sesión o al desinstalar la app.
 
 ## Los textos que se leen en la app
 
@@ -170,7 +177,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
 | `preparar.sh` | descarga Telegram y lo convierte en FERAGA |
-| `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, cuentas, chats fijados, versión de paga, ayuda, íconos y los textos que se leen en la app |
+| `nuevo/` | archivos propios: notas, respaldo, escáner, navegador, Drive, Keep, cuentas, chats fijados, planes, ayuda, íconos y los textos que se leen en la app |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `datos.txt` | tu correo, para la ayuda y para Acerca de FERAGA |
@@ -194,7 +201,7 @@ De dónde sale cada parte:
 | Parte | Origen | Condiciones |
 |---|---|---|
 | Chats, llamadas y el resto de la app | [Telegram para Android](https://github.com/DrKLO/Telegram) | GNU GPL v2 o posterior |
-| Notas, respaldo, Drive, Keep, manejo de los PDF y versión de paga | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
+| Notas, respaldo, navegador, Drive, Keep y manejo de los PDF | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
 | Avisos en ColorOS 16 y posteriores (`parches/11-avisos-coloros.patch`) | adaptado del arreglo de Artur Terkazarian para Telegram, [DrKLO/Telegram#2251](https://github.com/DrKLO/Telegram/pull/2251) | GNU GPL v2 o posterior |
 | Cámara del escáner, recorte y creación del PDF | [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
 | Nombre, monograma e íconos | del autor de la app, en `arte/` | |

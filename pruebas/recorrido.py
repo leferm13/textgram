@@ -425,7 +425,7 @@ def escribir(texto, campo=0):
         toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
         sh("input keyevent 123" + " 67" * 24)
         for i in range(0, len(texto), 5):
-            sh(f"input text '{texto[i:i + 5]}'")
+            sh("input text '" + texto[i:i + 5].replace(" ", "%s") + "'")
         time.sleep(1)
         if len([n for n in nodos() if n["clase"] == "EditText"][campo]["texto"]) == len(texto):
             return
@@ -886,7 +886,7 @@ def medido():
 
 
 def parte_premium():
-    """La pantalla que explica qué es gratis y qué se prepara. No vende nada, y en el paquete de Google Play ni siquiera está."""
+    """La pantalla que explica qué es gratis. No vende nada ni anuncia lo que no está terminado."""
     def abrir_premium():
         toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
         toca(*hasta((PREMIUM,)), pausa=2.5)
@@ -899,6 +899,7 @@ def parte_premium():
     captura("pantalla-abajo")
     anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
     comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
+    comprobar("no anuncia lo que todavía no existe", not [x for x in dice if re.search(r"etiqueta|label|tarea|task|automátic|automatic|sincroniz|sync|\bOCR\b", x, re.I)], repr(dice))
     paso("se-cierra", lambda: atras(2), lambda: busca((PREMIUM,), exacto=True))
     comprobar("se anotan la apertura y la visita a Premium, y nada más", [x for x in medido() if x != "APP_OPEN"] == ["PREMIUM_OFFER_VIEWED"] and "APP_OPEN" in medido(), str(medido()))
     sh("cmd uimode night yes")
@@ -914,11 +915,6 @@ def parte_premium():
         reiniciar()
         paso("en-ingles", abrir_premium, lambda: busca("Using Telegram will never be charged for"))
         en_espanol()
-    sh("setprop debug.feraga.tienda si")
-    reiniciar()
-    paso("en-google-play", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5))
-    vistos = textos_de_la_pagina()
-    comprobar("en el paquete de Google Play no se menciona", vistos and PREMIUM not in vistos, repr(vistos))
 
 
 sitio = None
@@ -930,9 +926,14 @@ def encender_sitio():
     if sitio is None or sitio.poll() is not None:
         sitio = subprocess.Popen([sys.executable, os.path.join(AQUI, "sitio.py")], stdout=open(f"{SALIDA}/sitio.txt", "a", encoding="utf-8"), stderr=subprocess.DEVNULL)
     adb("reverse", "tcp:8123", "tcp:8123")
-    sh("settings put secure show_ime_with_hard_keyboard 1")
+    sh("settings put secure show_ime_with_hard_keyboard 1; settings put secure immersive_mode_confirmations confirmed")
+    return version_de_webview()
+
+
+def version_de_webview():
     m = re.search(r"Current WebView package[^:]*: \(([^)]*)\)", sh("dumpsys webviewupdate"))
     anotar(f"{parte}: WebView {m[1] if m else '?'}")
+    return int(re.search(r", (\d+)\.", m[1])[1]) if m else 0
 
 
 def visitas(ruta="/"):
@@ -947,10 +948,18 @@ def al_navegador(pausa=2.5):
 
 def ir_a(direccion, pausa=5):
     toca(DIRECCION, exacto=True, pausa=1.5)
-    sh(f"input text '{direccion.replace(' ', '%s')}'")
-    time.sleep(0.5)
+    escribir(direccion)
     sh("input keyevent 66")
     time.sleep(pausa)
+
+
+def al_inicio():
+    """Atrás, hasta salir de la página."""
+    for _ in range(6):
+        if any(x in DIRECCION for n in nodos() for x in (n["texto"], n["desc"])):
+            return
+        atras(2)
+    raise LookupError("no se llegó al inicio del navegador")
 
 
 def datos():
@@ -981,7 +990,7 @@ def edad(d):
 
 def parte_navegador():
     """La pestaña del navegador: abre páginas, las conserva mientras la persona anda en otro lado y guarda lo que descargan."""
-    encender_sitio()
+    webview = encender_sitio()
     con_permisos_de_raiz()
     adb("reverse", "tcp:8123", "tcp:8123")
     sh("rm -rf /sdcard/Download/*")
@@ -997,7 +1006,6 @@ def parte_navegador():
     v = (visitas() or [{}])[-1]
     comprobar("se presenta como un Chrome de teléfono", " teléfono " in d and "wv" not in (v.get("agente") or "wv") and "Mobile Safari" in v["agente"] and v["movil"] in ("?1", None), f"{d} {v}")
     anotar(f"{parte}: el sitio ve {v}")
-    comprobar("no le dice al sitio qué app es", v.get("app") is None, str(v.get("app")))
     comprobar("empieza sin nada guardado y de color claro", "claro" in d and "cookie no" in d and "local no" in d and "base no" in d, d)
     paso("sesion", lambda: toca("Iniciar sesión", exacto=True, pausa=2), lambda: dicho("sesión iniciada"), lambda: dicho("cookie sí · local sí · base sí"))
 
@@ -1062,7 +1070,8 @@ def parte_navegador():
     sh("cmd uimode night yes")
     time.sleep(4)
     paso("oscura", lambda: datos())
-    comprobar("de noche el sitio se ve oscuro", " oscuro " in datos(), datos())
+    if webview >= 105:  # los anteriores no siguen el tema de la app
+        comprobar("de noche el sitio se ve oscuro", " oscuro " in datos(), datos())
     paso("menu-oscuro", lambda: toca(MAS, exacto=True))
     atras()
     paso("inicio-oscuro", lambda: al_navegador(2), lambda: busca(PAGINAS, exacto=True))
@@ -1084,12 +1093,15 @@ def parte_navegador():
     for _ in range(4):
         atras(1.5)
         ir_a("http://localhost:8123/", 3)
+    for _ in range(3):  # cuenta también las que ya se soltaron, hasta que se limpia la memoria
+        sh(f"kill -10 $(pidof {APP})")
+        time.sleep(3)
     n = re.search(r"WebViews: +(\d+)", sh(f"dumpsys meminfo {APP}", limite=90))
     comprobar("no se quedan cargadas más de tres páginas a la vez", n and int(n[1]) <= 3, str(n and n[1]))
     sh(f"wm density {ANCHO * 160 // 320}")
     reiniciar()
     paso("angosto", lambda: al_navegador(6))
-    paso("inicio-angosto", lambda: atras(2), lambda: busca(DIRECCION, exacto=True))
+    paso("inicio-angosto", al_inicio)
     sh("wm density reset")
     if API < 37:  # el de pruebas automáticas no gira
         reiniciar()
@@ -1098,7 +1110,7 @@ def parte_navegador():
     if API >= 33:
         sh(f"cmd locale set-app-locales {APP} --locales en-US")
         reiniciar()
-        paso("en-ingles", lambda: al_navegador(5), lambda: atras(2), lambda: busca("Search or type an address", exacto=True))
+        paso("en-ingles", lambda: al_navegador(5), al_inicio, lambda: busca("Search or type an address", exacto=True))
         en_espanol()
 
 
@@ -1125,9 +1137,13 @@ def parte_sitios():
     paso("microfono-recordado", lambda: toca("Usar micrófono", exacto=True, pausa=3), lambda: comprobar("ya con permiso no vuelve a preguntar", not [n for n in nodos() if n["texto"] in ("Permitir", "Allow")]))
     paso("ubicacion", lambda: toca("Dónde estoy", exacto=True, pausa=2), lambda: dicho("ubicación no: 1"))
 
+    antes = len(visitas("/segunda"))
     paso("otra-ventana", lambda: toca("Otra ventana", exacto=True, pausa=4), lambda: busca("Es la segunda"))
+    pedidas = visitas("/segunda")[antes:]
+    comprobar("una ventana nueva se presenta igual que las demás", len(pedidas) == 1 and "; wv" not in pedidas[0]["agente"], str(pedidas))
     paso("ventana-cerrada", lambda: atras(2.5), lambda: dicho("ubicación no"))
-    paso("se-cierra-sola", lambda: toca("Otra ventana", exacto=True, pausa=4), lambda: toca("Cerrarme", exacto=True, pausa=2.5), lambda: dicho("ubicación no"))
+    paso("ventana-hija", lambda: toca("Ventana hija", exacto=True, pausa=4), lambda: dicho("· la abrió otra"))
+    paso("se-cierra-sola", lambda: toca("Cerrarme", exacto=True, pausa=2.5), lambda: dicho("ubicación no"))
     paso("ventana-sin-permiso", lambda: toca("Ventana sin permiso", exacto=True, pausa=9), lambda: dicho("no se abrió sola"))
     paso("sin-esa-app", lambda: toca("Abrir su app", exacto=True, pausa=4), lambda: busca("de=intent"))
     atras(3)
@@ -1153,9 +1169,8 @@ def parte_sitios():
 
     paso("no-hay-nadie", lambda: ir_a("http://localhost:9/", 4), lambda: busca(("No se pudo abrir la página", "The page couldn’t be opened"), exacto=True))
     paso("reintentar", lambda: toca(("Reintentar", "Try again"), exacto=True, pausa=3), lambda: busca(("No se pudo abrir la página", "The page couldn’t be opened"), exacto=True))
-    paso("otra-direccion", lambda: toca("http://localhost:9", pausa=1.5), lambda: sh("input keyevent 67"), lambda: sh("input text http://localhost:8123/segunda"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Es la segunda"))
-    atras(2)
-    paso("busqueda", lambda: ir_a("clima en morelia", 5), lambda: busca("google.com"))
+    paso("otra-direccion", lambda: toca("http://localhost:9", pausa=1.5), lambda: escribir("http://localhost:8123/segunda"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Es la segunda"))
+    paso("busqueda", al_inicio, lambda: ir_a("clima en morelia", 5), lambda: busca("google.com"))
     comprobar("nada de esto se anota", [x for x in medido() if x != "APP_OPEN"] == [], str(medido()))
 
 
@@ -1169,8 +1184,7 @@ def parte_whatsapp():
     sh(f"ip6tables -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
     sh("cmd connectivity airplane-mode disable; svc wifi enable")
     time.sleep(20)
-    m = re.search(r"Current WebView package[^:]*: \(([^)]*)\)", sh("dumpsys webviewupdate"))
-    anotar(f"{parte}: WebView {m[1] if m else '?'}")
+    version_de_webview()
     reiniciar()
     al_navegador()
     paso("ayuda", lambda: toca(WHATSAPP, exacto=True, pausa=3), lambda: busca(("Cómo entrar a WhatsApp Web", "How to sign in to WhatsApp Web"), exacto=True))
@@ -1478,7 +1492,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos premium tienda tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos premium tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

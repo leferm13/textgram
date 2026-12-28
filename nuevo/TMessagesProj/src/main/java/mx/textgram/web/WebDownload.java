@@ -54,6 +54,8 @@ final class WebDownload {
     /** Si en este tiempo no llega nada, se da por perdida. */
     private static final int TIMEOUT = 60_000;
 
+    private static final long MAX_FROM_WORKER = 64L * 1024 * 1024;
+
     private static int lastJob;
 
     private final WebPages pages;
@@ -76,13 +78,13 @@ final class WebDownload {
         this.mimeType = mimeType;
     }
 
-    static void start(WebPages pages, WebPage page, String url, String disposition, String mimeType, long size) {
+    /** asked: lo pidió la persona, no la página por su cuenta. */
+    static void start(WebPages pages, WebPage page, String url, String disposition, String mimeType, long size, boolean asked) {
         final Activity activity = pages.getActivity(page);
         final WebView view = page.view;
         if (activity == null || view == null) {
             return;
         }
-        final boolean touched = page.wasJustTouched() || page.url == null;
         view.evaluateJavascript(WebScripts.describe(url), value -> {
             String given = "";
             boolean worker = false;
@@ -94,8 +96,8 @@ final class WebDownload {
                 FileLog.e(e);
             }
             final boolean web = WebSites.isWeb(url);
-            // lo que pasa por un service worker solo existe para esa página: si se pidiera desde fuera, el sitio no lo daría
-            final boolean fromPage = !web || worker && WebSites.getHost(url).equals(WebSites.getHost(page.url));
+            // lo que contesta un service worker solo existe para su página. Si es algo muy grande, seguro viene del servidor
+            final boolean fromPage = !web || worker && size < MAX_FROM_WORKER && WebSites.getHost(url).equals(WebSites.getHost(page.url));
             final String name = createName(!TextUtils.isEmpty(given) ? given : web ? URLUtil.guessFileName(url, disposition, mimeType) : "", mimeType);
             final String type = getType(name, mimeType);
             final Runnable download = () -> pages.prompts.withPermissions(activity, getPermissions(), granted -> {
@@ -110,7 +112,7 @@ final class WebDownload {
                     pages.close(page);
                 }
             });
-            if (touched) {
+            if (asked) {
                 download.run();
                 return;
             }

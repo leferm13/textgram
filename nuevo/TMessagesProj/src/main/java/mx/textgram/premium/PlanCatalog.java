@@ -4,14 +4,13 @@
  */
 package mx.textgram.premium;
 
-import org.telegram.messenger.BuildConfig;
-
 /**
  * Los planes de FERAGA y lo que lleva cada uno. Es el único lugar donde se decide.
  *
  * Hoy todo lo que existe es gratis y no se vende nada. Para llegar a vender Premium:
  *
- * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate antes de abrirlo, y aquí se marca con true.
+ * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate antes de abrirlo, y aquí se marca con true. Solo entonces se
+ *    anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
  * 2. Se conecta el cobro de Google Play en EntitlementManager. Quién pagó lo confirma un servidor, nunca un valor guardado en el
  *    teléfono, que cualquiera puede cambiar.
  * 3. Con la aprobación de la dirección, PREMIUM_ON_SALE pasa a true y se publica una versión nueva. Antes hay que poner al día la
@@ -51,18 +50,5 @@ public final class PlanCatalog {
     }
 
     private PlanCatalog() {
-    }
-
-    /** Si la app habla de Premium. El paquete para Google Play no lo menciona mientras no haya un beneficio terminado. */
-    public static boolean showsPremium() {
-        if (!BuildConfig.TEXTGRAM_TIENDA) {
-            return true;
-        }
-        for (Feature feature : Feature.values()) {
-            if (feature.plan == Plan.PREMIUM && feature.ready) {
-                return true;
-            }
-        }
-        return false;
     }
 }

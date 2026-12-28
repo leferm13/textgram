@@ -266,6 +266,10 @@ final class WebPrompts implements NotificationCenter.NotificationCenterDelegate 
             }
         });
         builder.show();
+        if (editText != null) {
+            editText.requestFocus();
+            AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(editText), 200);
+        }
         return true;
     }
 

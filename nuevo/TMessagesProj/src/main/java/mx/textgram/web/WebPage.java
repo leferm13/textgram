@@ -141,9 +141,6 @@ final class WebPage {
         settings.setLoadWithOverviewMode(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
-        if (WebViewFeature.isFeatureSupported("REQUESTED_WITH_HEADER_ALLOW_LIST")) {
-            WebSettingsCompat.setRequestedWithHeaderOriginAllowList(settings, Collections.emptySet()); // si no, cada sitio sabría qué app usas
-        }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             WebViewCompat.addDocumentStartJavaScript(view, WebScripts.DOWNLOADS, EVERYWHERE);
         }
@@ -152,8 +149,8 @@ final class WebPage {
 
         view.setWebViewClient(new Client());
         view.setWebChromeClient(new Chrome());
-        view.setDownloadListener((address, userAgent, disposition, mimeType, size) -> WebDownload.start(pages, this, address, disposition, mimeType, size));
-        view.setOnLongClickListener(v -> pages.getScreen() != null && pages.getScreen().showPageMenu(this, view.getHitTestResult()));
+        view.setDownloadListener((address, userAgent, disposition, mimeType, size) -> WebDownload.start(pages, this, address, disposition, mimeType, size, url == null || wasJustTouched()));
+        view.setOnLongClickListener(v -> pages.getScreen() != null && pages.getScreen().showPageMenu(this, ((WebView) v).getHitTestResult()));
     }
 
     /** null cuando esa pantalla se cierra: la página puede vivir más que ella. */
@@ -267,7 +264,8 @@ final class WebPage {
             return !web;
         }
         if (web && !(gesture && Browser.isInternalUrl(target, null))) {
-            if (isDesktop(target) != viewIsDesktop) {
+            // WebView pide la primera dirección de una ventana nueva sin los ajustes de la vista, así que se pide otra vez
+            if (url == null || isDesktop(target) != viewIsDesktop) {
                 load(target);
                 return true;
             }

@@ -34,12 +34,11 @@ import mx.textgram.Analytics;
 import mx.textgram.PinnedChats;
 import mx.textgram.TextGram;
 
-/** Qué es gratis en FERAGA y qué se prepara para Premium. Solo informa: aquí no se compra nada (ver PlanCatalog). */
+/** Qué es gratis en FERAGA. Solo informa: aquí no se compra nada ni se anuncia lo que no está terminado (ver PlanCatalog). */
 public class PremiumActivity extends UniversalFragment {
 
     private View headerView;
     private View[] free;
-    private View[] upcoming;
 
     @Override
     public boolean onFragmentCreate() {
@@ -77,13 +76,6 @@ public class PremiumActivity extends UniversalFragment {
             createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo)),
             createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
             createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official)),
-        };
-        upcoming = new View[]{
-            createRow(context, R.drawable.menu_tag_edit, R.string.TextGramPremiumLabels, getString(R.string.TextGramPremiumLabelsInfo)),
-            createRow(context, R.drawable.msg_search, R.string.TextGramPremiumSearch, getString(R.string.TextGramPremiumSearchInfo)),
-            createRow(context, R.drawable.msg_archive, R.string.TextGramPremiumBackup, getString(R.string.TextGramPremiumBackupInfo)),
-            createRow(context, R.drawable.msg_select, R.string.TextGramPremiumTasks, getString(R.string.TextGramPremiumTasksInfo)),
-            createRow(context, R.drawable.msg_retry, R.string.TextGramPremiumSync, getString(R.string.TextGramPremiumSyncInfo)),
         };
         fragmentView = super.createView(context);
         listView.setSections();
@@ -165,12 +157,6 @@ public class PremiumActivity extends UniversalFragment {
             items.add(UItem.asCustom(row));
         }
         items.add(UItem.asShadow(null));
-
-        items.add(UItem.asHeader(getString(R.string.TextGramPremiumUpcoming)));
-        for (View row : upcoming) {
-            items.add(UItem.asCustom(row));
-        }
-        items.add(UItem.asShadow(getString(R.string.TextGramPremiumUpcomingInfo)));
     }
 
     @Override

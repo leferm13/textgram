@@ -34,6 +34,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
+import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
@@ -124,6 +125,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     @Override
     public void clearViews() {
+        setExpanded(false);
         removePage();
         super.clearViews();
     }
@@ -159,8 +161,8 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         otherItem.addSubItem(MENU_CLEAR, R.drawable.msg_clearcache, getString(R.string.TextGramBrowserClear));
         otherItem.addSubItem(MENU_WHATSAPP, R.drawable.msg_help, getString(R.string.TextGramWhatsAppHow));
-        otherItem.addSubItem(MENU_EXPAND, R.drawable.ic_gofullscreen, getString(R.string.TextGramBrowserExpand));
-        otherItem.addSubItem(MENU_DESKTOP, R.drawable.device_desktop_other, getString(R.string.TextGramBrowserDesktop));
+        otherItem.addSubItem(MENU_EXPAND, R.drawable.textgram_browser_expand, getString(R.string.TextGramBrowserExpand));
+        otherItem.addSubItem(MENU_DESKTOP, R.drawable.textgram_browser_desktop, getString(R.string.TextGramBrowserDesktop));
         otherItem.addSubItem(MENU_SHORTCUT, R.drawable.menu_browser_bookmarks, getString(R.string.TextGramBrowserShortcutAdd));
         otherItem.addSubItem(MENU_NOTE, R.drawable.textgram_tab_notes_outline, getString(R.string.TextGramNoteSave));
         otherItem.addSubItem(MENU_SHARE, R.drawable.msg_share, getString(R.string.TextGramBrowserShare));
@@ -293,10 +295,14 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     private void updateHeader() {
         final WebPage page = pages.getCurrent();
-        simpleActionBar.setBackButtonDrawable(page != null ? new BackDrawable(false) : null);
-        simpleActionBar.setBackButtonContentDescription(getString(R.string.TextGramBrowserPages));
-        simpleActionBar.setTitle(page != null ? page.getTitle() : getString(R.string.TextGramBrowser));
-        simpleActionBar.setSubtitle(page != null && page.url != null ? WebSites.getLabel(page.url) : null);
+        if (page == null || simpleActionBar.getBackButtonDrawable() == null) {
+            simpleActionBar.setBackButtonDrawable(page != null ? new BackDrawable(false) : null);
+            simpleActionBar.setBackButtonContentDescription(getString(R.string.TextGramBrowserPages));
+        }
+        final String title = page != null ? page.getTitle() : getString(R.string.TextGramBrowser);
+        final String address = page != null ? WebSites.getLabel(page.url) : "";
+        simpleActionBar.setTitle(title);
+        simpleActionBar.setSubtitle(address.isEmpty() || address.equals(title) ? null : address);
         simpleActionBar.setTitleClickListener(page != null ? this::editAddress : null, false);
         addressItem.setVisibility(page == null ? View.VISIBLE : View.GONE);
         reloadItem.setVisibility(page != null ? View.VISIBLE : View.GONE);
@@ -306,7 +312,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         }
         if (page != null) {
             otherItem.setSubItemShown(MENU_WHATSAPP, WebSites.getHost(page.url).equals(WebSites.getHost(WebSites.WHATSAPP)));
-            setSubItem(MENU_DESKTOP, page.isDesktop() ? R.drawable.device_phone_android : R.drawable.device_desktop_other, page.isDesktop() ? R.string.TextGramBrowserMobile : R.string.TextGramBrowserDesktop);
+            setSubItem(MENU_DESKTOP, page.isDesktop() ? R.drawable.textgram_browser_phone : R.drawable.textgram_browser_desktop, page.isDesktop() ? R.string.TextGramBrowserMobile : R.string.TextGramBrowserDesktop);
             final boolean saved = pages.findShortcut(page.url) != null;
             setSubItem(MENU_SHORTCUT, saved ? R.drawable.msg_delete : R.drawable.menu_browser_bookmarks, saved ? R.string.TextGramBrowserShortcutRemove : R.string.TextGramBrowserShortcutAdd);
         }
@@ -324,6 +330,9 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         final String error = page == null ? null : page.error;
         errorView.setVisibility(error != null ? View.VISIBLE : View.GONE);
         errorTextView.setText(error);
+        if (shownView != null) {
+            shownView.setVisibility(error != null ? View.INVISIBLE : View.VISIBLE); // debajo está el aviso de error de WebView
+        }
         if (page != null) {
             final boolean loading = page.progress < 100 && error == null;
             if (loading && progressView.getCurrentProgress() > page.progress / 100f) {
@@ -335,10 +344,10 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     /** Quita la página de la pantalla. Sigue abierta en WebPages. */
     private void removePage() {
-        if (shownView != null) {
-            AndroidUtilities.removeFromParent(shownView);
-            shownView = null;
+        if (shownView != null && shownView.getParent() == pageLayout) { // si no, ya la tiene otra pantalla
+            pageLayout.removeView(shownView);
         }
+        shownView = null;
     }
 
     private void updateColors() {
@@ -503,7 +512,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         }
         if (image) {
             showDialog(new BottomSheet.Builder(activity, false, getResourceProvider())
-                .setItems(new CharSequence[]{getString(R.string.TextGramBrowserSaveImage)}, new int[]{R.drawable.msg_download}, (dialog, which) -> WebDownload.start(pages, page, url, null, "image/jpeg", 0))
+                .setItems(new CharSequence[]{getString(R.string.TextGramBrowserSaveImage)}, new int[]{R.drawable.msg_download}, (dialog, which) -> WebDownload.start(pages, page, url, null, "image/jpeg", 0, true))
                 .create());
         } else {
             showDialog(new BottomSheet.Builder(activity, false, getResourceProvider())
@@ -529,7 +538,9 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
             return;
         }
         expanded = value;
-        simpleActionBar.setVisibility(value ? View.GONE : View.VISIBLE);
+        if (simpleActionBar != null) {
+            simpleActionBar.setVisibility(value ? View.GONE : View.VISIBLE);
+        }
         if (getParentLayout() != null) {
             for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
                 if (fragment instanceof MainTabsActivity) {
@@ -552,6 +563,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         video.setBackgroundColor(0xFF000000);
         ((ViewGroup) activity.getWindow().getDecorView()).addView(video, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        activity.findViewById(android.R.id.content).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS); // lo que quedó tapado
         setSystemBarsVisible(activity, false);
     }
 
@@ -567,6 +579,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         videoCallback = null;
         if (activity != null) {
             activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            activity.findViewById(android.R.id.content).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
             setSystemBarsVisible(activity, true);
         }
     }
@@ -623,6 +636,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     @Override
     public void onPause() {
         super.onPause();
+        hideVideo(); // taparía el código de bloqueo al regresar
         AndroidUtilities.removeAdjustResize(getParentActivity(), classGuid);
         if (simpleActionBar != null) {
             simpleActionBar.closeSearchField();
@@ -652,7 +666,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     @Nullable
     @Override
     public Activity getVisibleActivity() {
-        return visible && !isPaused ? getParentActivity() : null;
+        return visible && !isPaused && !SharedConfig.appLocked ? getParentActivity() : null;
     }
 
     private void checkWhatsAppHelp() {

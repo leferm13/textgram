@@ -29,8 +29,8 @@ PRINCIPAL = """<!doctype html>
 <h2>Sitio de prueba</h2>
 <p id="datos">sin datos</p><p id="dicho">nada todavía</p>
 <button id="ver">Ver datos</button><button id="entrar">Iniciar sesión</button><button id="leer">Tres sin leer</button><br>
-<button id="armar">Descargar armado</button><button id="armar2">Descargar suelto</button><a id="bajar" href="/recibo.pdf">Descargar del servidor</a><a id="deSW" href="/solo-worker.txt" download="del worker.txt">Descargar del worker</a><br>
-<a href="/segunda" target="_blank">Otra ventana</a><button id="ventana">Ventana sin permiso</button><a href="/segunda">Segunda página</a><br>
+<button id="armar">Descargar armado</button><button id="armar2">Descargar suelto</button><a id="bajar" href="/recibo.pdf">Descargar del servidor</a><a href="/solo-worker.txt">Descargar del worker</a><br>
+<a href="/segunda" target="_blank">Otra ventana</a><button id="hija">Ventana hija</button><button id="ventana">Ventana sin permiso</button><a href="/segunda">Segunda página</a><br>
 <button id="avisar">Avisar</button><button id="confirmar">Confirmar</button><button id="preguntar">Preguntar</button><br>
 <label>Escoger archivos<input type="file" id="archivos" accept=".pdf,image/*" multiple style="display:none"></label><button id="microfono">Usar micrófono</button><button id="ubicacion">Dónde estoy</button><br>
 <a href="tel:5550001111">Llamar</a><a href="intent://nada#Intent;scheme=nadieabreesto;S.browser_fallback_url=http%3A%2F%2Flocalhost%3A8123%2Fsegunda%3Fde%3Dintent;end">Abrir su app</a><button id="grande">Verlo en grande</button>
@@ -50,6 +50,7 @@ $('leer').onclick = () => { document.title = '(3) Sitio de prueba'; di('tres'); 
 const armado = n => new Blob([new Uint8Array(n).map((x, i) => i * 7 % 251)], {type: 'application/pdf'});
 $('armar').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(armado(2000001)); a.download = 'Contrato armado.pdf'; a.click(); URL.revokeObjectURL(a.href); di('armado'); }; // como los sitios que lo borran enseguida
 $('armar2').onclick = () => { const a = document.createElement('a'); a.download = 'suelto'; a.href = URL.createObjectURL(new Blob(['hola'], {type: 'text/plain'})); a.dispatchEvent(new MouseEvent('click')); di('suelto'); };
+$('hija').onclick = () => { open('/segunda?hija'); };
 $('ventana').onclick = () => setTimeout(() => di(open('/segunda?sola') ? 'se abrió sola' : 'no se abrió sola'), 7000);
 $('avisar').onclick = () => { alert('Aviso de prueba'); di('avisó'); };
 $('confirmar').onclick = () => di('confirmó ' + confirm('¿Seguro?'));
@@ -65,11 +66,11 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script></body></html>"""
 
 SEGUNDA = """<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Segunda página</title></head>
-<body style="font:20px sans-serif"><h2>Es la segunda</h2><p id="de"></p><button onclick="close()">Cerrarme</button><script>de.textContent='llegó con '+location.search+' · ancho '+innerWidth</script></body></html>"""
+<body style="font:20px sans-serif"><h2>Es la segunda</h2><p id="de"></p><button onclick="close()">Cerrarme</button><script>de.textContent='llegó con '+location.search+' · ancho '+innerWidth+(opener?' · la abrió otra':'')</script></body></html>"""
 
 WORKER = """self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
-self.addEventListener('fetch', e => { if (e.request.url.endsWith('/solo-worker.txt')) e.respondWith(new Response('esto lo dio el worker', {headers: {'Content-Type': 'text/plain', 'Content-Disposition': 'attachment'}})); });"""
+self.addEventListener('fetch', e => { if (e.request.url.endsWith('/solo-worker.txt')) e.respondWith(new Response('esto lo dio el worker', {headers: {'Content-Type': 'text/plain', 'Content-Disposition': 'attachment; filename="del worker.txt"'}})); });"""
 
 
 def icono():

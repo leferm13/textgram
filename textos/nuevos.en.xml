@@ -148,7 +148,7 @@
     <string name="TextGramPremium">FERAGA Premium</string>
     <string name="TextGramPremiumSummary">In the works. Everything is free today</string>
     <string name="TextGramPremiumTitle">Everything is free today</string>
-    <string name="TextGramPremiumText">Premium doesn’t exist yet and isn’t on sale. This is what’s being prepared.</string>
+    <string name="TextGramPremiumText">Premium doesn’t exist yet and isn’t on sale. When it’s ready, you’ll see here what it includes, how much it costs and how to cancel, before you pay.</string>
     <string name="TextGramFree">What you already have for free</string>
     <string name="TextGramFreeMessages">Your messaging</string>
     <string name="TextGramFreeMessagesInfo">Chats, groups, channels and calls. Using Telegram will never be charged for.</string>
@@ -158,18 +158,6 @@
     <string name="TextGramFreeFilesInfo">Open web pages without leaving the app and send files from Google Drive.</string>
     <string name="TextGramFreeLimits">More accounts and pinned chats</string>
     <string name="TextGramFreeLimitsInfo">Up to %1$d accounts and %2$d pinned chats. The first %3$d show on all your devices and the rest only on this phone.</string>
-    <string name="TextGramPremiumUpcoming">What’s being prepared for Premium</string>
-    <string name="TextGramPremiumLabels">Note labels</string>
-    <string name="TextGramPremiumLabelsInfo">To sort them by topic.</string>
-    <string name="TextGramPremiumSearch">Search inside your documents</string>
-    <string name="TextGramPremiumSearchInfo">Find a word in what you scanned.</string>
-    <string name="TextGramPremiumBackup">Automatic backup</string>
-    <string name="TextGramPremiumBackupInfo">Encrypted, without having to remember it.</string>
-    <string name="TextGramPremiumTasks">From a message to a task</string>
-    <string name="TextGramPremiumTasksInfo">Turn what people ask you in a chat into a to-do.</string>
-    <string name="TextGramPremiumSync">Your notes on several devices</string>
-    <string name="TextGramPremiumSyncInfo">What you write on one shows up on the others.</string>
-    <string name="TextGramPremiumUpcomingInfo">None of this is finished. When it goes on sale, you’ll see here what it includes, how much it costs and how to cancel, before you pay.</string>
     <string name="TextGramBrowser">Browser</string>
     <string name="TextGramBrowserAddress">Search or type an address</string>
     <string name="TextGramBrowserPages">Open pages</string>

@@ -149,6 +149,16 @@ def toca(x, y=None, largo=False, pausa=1.3, **k):
     time.sleep(pausa)
 
 
+def hasta_el_fondo(veces):
+    """Baja por la lista de chats. En un teléfono lento, un movimiento tan rápido a veces cuenta como un toque y abre un chat."""
+    for _ in range(4):
+        for _ in range(veces):
+            arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
+        if any(n["texto"] in CHATS for n in nodos()):
+            return
+        atras(2)
+
+
 def anuncio():
     """La fila de anuncio de la lista de chats, si está a la vista."""
     return next((n for n in nodos() if n["desc"].startswith(("Anuncio. ", "Ad. "))), None)
@@ -928,6 +938,11 @@ def parte_anuncio():
     paso("oscura-de-tres-renglones", lambda: sale("sale con la lista de tres renglones"))
     paso("pantalla-oscura", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(PROBAR, exacto=True))
     sh("cmd uimode night no; setprop debug.feraga.tresrenglones no")
+    sh(f"wm density {ANCHO * 160 // 320}")  # como en un teléfono angosto, donde el texto no cabe en un renglón
+    reiniciar()
+    paso("angosto", lambda: sale("sale en un teléfono angosto"))
+    paso("pantalla-angosta", lambda: toca(*centro(anuncio()), pausa=2.5), lambda: busca(("Hasta 20 chats", "Up to 20 pinned")))
+    sh("wm density reset")
     reiniciar()
     if API < 37:  # el de pruebas automáticas no gira
         paso("acostado", lambda: girar(1), lambda: sale("sale con el teléfono acostado"))
@@ -1088,7 +1103,7 @@ def parte_fijados():
     veinte = cinco + mas[::-1] + [-8002]
     quedan("caben veinte", veinte, 5, estado("fijar", *mas), mandado=True)
     paso("veinte", lambda: time.sleep(1))
-    paso("limite-de-paga", lambda: [arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7) for _ in range(5)], lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
+    paso("limite-de-paga", lambda: hasta_el_fondo(5), lambda: toca(ANCHO // 2, ALTO * 0.55, largo=True, pausa=2), fijar, lambda: busca(LIMITE_DE_FIJADOS, exacto=True), lambda: busca(("hasta 20 chats", "up to 20 chats")))
     reiniciar()
     paso("al-volver-a-abrir", lambda: time.sleep(0.5))
     quedan("al volver a abrir la app siguen los veinte, en el mismo orden", veinte, 5)
@@ -1130,16 +1145,14 @@ def parte_fijados():
     reiniciar(conservar=False)
     reiniciar()
     cambiar_de_version(True)
-    for _ in range(14):
-        arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
+    hasta_el_fondo(14)
     estado("fijar", 9002, 9003, 9004, 9005, 9006)
     antes = quedan("se fija uno muy viejo", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5, estado("fijar", 9450))
     reiniciar()
     quedan("al volver a abrir la app sigue en su lugar", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
     e = lo_anotado("primera")
     comprobar(f"desde el principio, cuando solo se han leído {e['chats']} de {antes['chats']} chats", e["chats"] < antes["chats"] and e["fijados"] == antes["fijados"], str(e))
-    for _ in range(14):
-        arrastra(ANCHO / 2, ALTO * 0.6, ANCHO / 2, ALTO * 0.12, 120, 0.7)
+    hasta_el_fondo(14)
     e = quedan("al bajar hasta el final siguen igual", [9004, 9003, 9002, 9001, -8001, 9450, 9006, 9005], 5)
     comprobar("y no falta ningún chat", e["chats"] == antes["chats"], f"{e['chats']} de {antes['chats']}")
     paso("lista-final", lambda: time.sleep(0.5))
@@ -1260,7 +1273,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos premium tienda tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos premium tienda tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
                 PARTES[parte]()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

@@ -81,7 +81,7 @@ public class AdCell extends FrameLayout {
         final TextView text = createText(context, 15, 2);
         text.setText(formatString(R.string.TextGramAdText, Plan.PAID_ACCOUNTS, Plan.PAID_PINNED));
         ThemeBind.textColor(text, Theme.key_chats_message_threeLines);
-        texts.addView(text, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));
+        texts.addView(text, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6.5f, 0, 0)); // a la misma altura que en un chat
 
         // para quien usa un lector de pantalla es una sola cosa, y lo primero que oye es que es un anuncio
         setContentDescription(label.getText() + ". " + title.getText() + ". " + text.getText());

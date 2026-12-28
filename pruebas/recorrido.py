@@ -1087,7 +1087,7 @@ def parte_navegador():
     paso("por-borrar", lambda: toca(MAS, exacto=True), lambda: toca(("Borrar datos del navegador", "Clear browser data"), exacto=True, pausa=2))
     paso("borrado", lambda: toca(("Eliminar", "Borrar", "Delete"), exacto=True, abajo=True, pausa=5), lambda: busca(DIRECCION, exacto=True))
     comprobar("al borrar se cierran las páginas y quedan los accesos", not [n for n in nodos() if n["texto"] in PAGINAS] and [n for n in nodos() if n["texto"] == WHATSAPP], str([n["texto"] for n in nodos()]))
-    ir_a("http://localhost:8123/")
+    paso("despues-de-borrar", lambda: ir_a("http://localhost:8123/"), lambda: busca("Ver datos", exacto=True, espera=20))
     d = datos()
     comprobar("y ya no queda nada de la sesión", "cookie no · local no · base no" in d, d)
     for _ in range(4):
@@ -1155,6 +1155,8 @@ def parte_sitios():
     paso("en-grande", lambda: toca("Verlo en grande", exacto=True, pausa=3))
     comprobar("en grande no se ve nada más", not [n for n in nodos() if n["texto"] in CHATS], str([n["texto"] for n in nodos()]))
     paso("ya-no-en-grande", lambda: atras(2.5), lambda: dicho("ya no está en grande"), lambda: busca(CHATS, exacto=True))
+    paso("texto-escogido", lambda: toca("ancho ", largo=True, pausa=2), lambda: busca(("Copiar", "Copy"), exacto=True))
+    toca("caja", exacto=True, pausa=1)
     paso("dedo-en-un-enlace", lambda: toca("Segunda página", exacto=True, largo=True, pausa=2), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
     paso("en-otra-pagina", lambda: toca(("Abrir en otra página", "Open in a new page"), exacto=True, pausa=4), lambda: busca("Es la segunda"))
     atras(2)
@@ -1174,14 +1176,19 @@ def parte_sitios():
     comprobar("nada de esto se anota", [x for x in medido() if x != "APP_OPEN"] == [], str(medido()))
 
 
+REDES_DE_WHATSAPP = "31.13.0.0/16 45.64.40.0/22 57.128.0.0/10 66.220.144.0/20 69.63.176.0/20 69.171.224.0/19 74.119.76.0/22 102.132.96.0/20 102.221.188.0/22 103.4.96.0/22 129.134.0.0/16 157.240.0.0/16 163.70.128.0/17 163.77.128.0/17 173.252.64.0/18 179.60.192.0/22 185.60.216.0/22 185.89.216.0/22".split()
+
+
 def parte_whatsapp():
     """La página verdadera de WhatsApp Web, con internet y hasta la entrada: no se escribe ningún número ni se escanea nada."""
     con_permisos_de_raiz()
     propietario = sh(f"stat -c %u /data/data/{APP}").strip()
     reiniciar(conservar=False)
-    for red in ("149.154.160.0/20", "91.108.0.0/16", "91.105.192.0/23", "95.161.64.0/20", "185.76.151.0/24"):  # la cuenta es inventada: que no llegue a Telegram
-        sh(f"iptables -I OUTPUT -m owner --uid-owner {propietario} -d {red} -j REJECT")
-    sh(f"ip6tables -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    # la app solo llega a los servidores de WhatsApp: su cuenta de Telegram es inventada y no debe salir de aquí
+    for tabla in ("iptables", "ip6tables"):
+        sh(f"{tabla} -I OUTPUT -m owner --uid-owner {propietario} ! -o lo -j REJECT")
+    for red in REDES_DE_WHATSAPP:
+        sh(f"iptables -I OUTPUT -m owner --uid-owner {propietario} -d {red} -j ACCEPT")
     sh("cmd connectivity airplane-mode disable; svc wifi enable")
     time.sleep(20)
     version_de_webview()

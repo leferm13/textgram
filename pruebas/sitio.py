@@ -66,7 +66,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script></body></html>"""
 
 SEGUNDA = """<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Segunda página</title></head>
-<body style="font:20px sans-serif"><h2>Es la segunda</h2><p id="de"></p><button onclick="close()">Cerrarme</button><script>de.textContent='llegó con '+location.search+' · ancho '+innerWidth+(opener?' · la abrió otra':'')</script></body></html>"""
+<body style="font:20px sans-serif"><h2>Es la segunda</h2><p id="de"></p><button onclick="window.close()">Cerrarme</button><script>de.textContent='llegó con '+location.search+' · ancho '+innerWidth+(opener?' · la abrió otra':'')</script></body></html>"""
 
 WORKER = """self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));

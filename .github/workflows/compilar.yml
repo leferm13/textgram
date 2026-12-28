@@ -12,6 +12,10 @@ on:
         description: Solo comprobar que compila (no pide claves ni entrega el APK)
         type: boolean
         default: false
+      tienda:
+        description: Hacer también el paquete para Google Play (.aab); tarda más
+        type: boolean
+        default: false
 
 permissions:
   contents: write # para crear el borrador con el APK
@@ -24,6 +28,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
+      # también se pide escribiendo [tienda] en el mensaje del cambio
+      TEXTGRAM_TIENDA: ${{ inputs.tienda || contains(github.event.head_commit.message, '[tienda]') }}
       # si subes el proyecto antes de guardar tus claves, solo comprueba que compila
       TEXTGRAM_COMPROBAR: ${{ inputs.solo_comprobar || (github.event_name == 'push' && !(secrets.TELEGRAM_API_ID || secrets.APPAPIID)) }}
     steps:
@@ -96,6 +102,12 @@ jobs:
           version="$(basename "$hecho" .apk | cut -d - -f 2)"
           apk="FERAGA-$version-$GITHUB_RUN_NUMBER.apk"
           mv "$hecho" "$apk"
-          gh release create "v$version-$GITHUB_RUN_NUMBER" "$apk" --draft --target "$GITHUB_SHA" --title "FERAGA $version ($GITHUB_RUN_NUMBER)" \
-            --notes "Este borrador solo lo ves tú. Descarga $apk en tu teléfono Android e instálalo."
+          archivos=("$apk")
+          notas="Este borrador solo lo ves tú. Descarga $apk en tu teléfono Android e instálalo."
+          if ls FERAGA-*.aab 2> /dev/null; then
+            mv FERAGA-*.aab "${apk%.apk}.aab"
+            archivos+=("${apk%.apk}.aab")
+            notas="$notas El otro, ${apk%.apk}.aab, no se instala: es el que se sube a Google Play."
+          fi
+          gh release create "v$version-$GITHUB_RUN_NUMBER" "${archivos[@]}" --draft --target "$GITHUB_SHA" --title "FERAGA $version ($GITHUB_RUN_NUMBER)" --notes "$notas"
           echo "### Listo: [descarga $apk]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases)" >> "$GITHUB_STEP_SUMMARY"

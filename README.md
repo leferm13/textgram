@@ -9,6 +9,8 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
 - **Google Keep.** Importa todas tus notas de Keep de una vez, manda una nota a Keep y guarda en Notas lo que compartas desde ahí o desde cualquier app.
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
+- **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle.
+- **Sin compras.** No vende ni cobra nada: las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
 FERAGA no pertenece a Telegram ni a Google, ni está avalada por ellos.
@@ -55,6 +57,8 @@ GitHub lo compila gratis en sus computadoras, y se puede hacer todo desde el tel
 
 Si subes el proyecto antes de guardar los secretos, GitHub solo comprueba que compila. Guárdalos y elige *Actions → Compilar FERAGA → Run workflow*.
 
+Cada compilación lleva un número que siempre sube. En la app se ve entre paréntesis, en Ajustes: `13.4.6 (12)`. Android no deja instalar una versión encima de otra con un número mayor. En tu computadora ese número es 0; si vas a instalar encima de una hecha en GitHub, pon uno más alto: `TEXTGRAM_BUILD=50 bash compilar.sh`.
+
 ### 4. Instala
 
 Pasa el APK a tu teléfono y ábrelo. Android te pedirá permiso para instalar apps de esa fuente. FERAGA queda junto al Telegram oficial, no lo reemplaza.
@@ -63,6 +67,14 @@ Desde enero de 2027, Google irá exigiendo en todo el mundo que las apps vengan 
 
 - conéctalo por cable a la computadora donde compilaste, activa la depuración USB y escribe `trabajo/sdk/platform-tools/adb install -r FERAGA-13.4.6.apk`;
 - o abre una [cuenta gratuita de distribución limitada](https://developer.android.com/developer-verification/guides), que sirve para hasta 50 dispositivos.
+
+## El paquete para Google Play
+
+La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions → Compilar FERAGA → Run workflow* y marca la casilla del paquete; en tu computadora, `TEXTGRAM_TIENDA=true bash compilar.sh`. Sale junto al APK, con el mismo número, y sirve también en teléfonos de 32 bits.
+
+**Llevan firmas distintas.** El `.aab` va firmado con otra llave que también sale de tu frase: con ella Google sabe que quien lo sube eres tú. La app que instala la gente la firma Google con una llave suya. Por eso, para pasar del APK a la versión de la tienda hay que hacer un respaldo de las notas, desinstalar el APK, instalar desde Google Play y restaurar.
+
+**Lo que la app dice de ti** está en [`datos.txt`](datos.txt): un correo para que te escriban, la dirección de tu política de privacidad y la de este código. Se ve en Ajustes → Ayuda de FERAGA. Lo que dejes vacío no se muestra.
 
 ## Respaldar y recuperar tus notas
 
@@ -121,7 +133,10 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 - En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.
 - Valen las mismas reglas que en cualquier app de Telegram: el spam o las automatizaciones pueden hacer que bloqueen la cuenta.
-- No incluye lo que solo funciona con la firma oficial: llaves de acceso, compra de Premium con Google Play y verificación automática por SMS.
+- No incluye lo que solo funciona con la firma oficial: llaves de acceso y verificación automática por SMS.
+- No se puede comprar, regalar ni usar estrellas, ni escribir en chats que cobran por mensaje: FERAGA avisa que no está disponible. Quien ya tiene Premium lo conserva. Pagarle con tarjeta a un bot algo que no es de Telegram sigue como en la app oficial.
+- En algunos países Telegram cobra por mandar el código de entrada. Ahí hay que crear la cuenta con la app oficial; después, el código para entrar a FERAGA llega en esa app.
+- La cuenta es de Telegram, así que se elimina en [su página](https://telegram.org/deactivate). FERAGA lleva ahí desde la ayuda y desde Ajustes → Privacidad y seguridad.
 - Tampoco pide permiso para leer el registro de llamadas, que Google Play ya no acepta para entrar a una cuenta. Si Telegram confirma tu número con una llamada, escribe tú los dígitos que pide.
 
 ## Qué hay aquí
@@ -135,6 +150,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 | `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, íconos |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
+| `datos.txt` | tu correo y tu política de privacidad, para la ayuda de la app |
 | `arte/` | el monograma de cada ícono, de donde salen todas las imágenes |
 | `herramientas/` | cambio de nombre, firma, dibujo de los íconos, lector de respaldos y revisión del archivo de Firebase |
 | `pruebas/` | versión de prueba con datos inventados y recorrido en un teléfono virtual |

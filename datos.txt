@@ -1,0 +1,10 @@
+# Lo que la app dice de ti, en Ajustes → Ayuda de FERAGA. Lo que quede vacío no se muestra.
+
+# Correo para que te escriban. Lo podrá ver cualquiera que use la app.
+CORREO=
+
+# Página con tu política de privacidad, cuando esté publicada
+POLITICA=
+
+# Dónde está el código de la app. La licencia pide decirlo.
+CODIGO=https://github.com/leferm13/textgram

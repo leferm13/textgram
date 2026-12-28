@@ -1,0 +1,494 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+index 1e01520..cff7691 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
+@@ -39,6 +39,14 @@ public class AppGlobalConfig {
+         this.account = account;
+     }
+ 
++    /**
++     * [TEXTGRAM] FERAGA no vende ni cobra nada (ver mx.textgram.NoPurchases). Estos ajustes quedan como en los lugares donde
++     * Telegram no vende, y así su propio código esconde casi todo. El servidor nunca manda ese nombre: el valor no cambia.
++     */
++    private ConfigBoolean fixed(String name, boolean value) {
++        return ConfigBoolean.builder().name("textgram_" + name).defaultValue(value).build(registry);
++    }
++
+     /** For defaults that differ between the test and the production servers; read when a default is needed. */
+     private boolean isTestBackend() {
+         return ConnectionsManager.getInstance(account).isTestBackend();
+@@ -69,9 +77,9 @@ public class AppGlobalConfig {
+     public final ConfigLong tonStarGiftResaleAmountMax = ConfigLong.builder().name("ton_stargift_resale_amount_max").defaultValue(10_000_000_000_000L).range(0, Long.MAX_VALUE).build(registry);
+ 
+     /** The server sends this one only while it is on, never as false: without the key Fragment lots are off. */
+-    public final ConfigBoolean stargiftsFragmentResaleEnabled = ConfigBoolean.builder().name("stargifts_fragment_resale_enabled").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean stargiftsFragmentResaleEnabled = fixed("stargifts_fragment_resale_enabled", false); // [TEXTGRAM]
+     /** Standalone fixed price sale contracts (layer 234): new listings; the catalog lists them with the TON ones. Off while the key is absent. */
+-    public final ConfigBoolean stargiftsFixedSaleEnabled = ConfigBoolean.builder().name("stargifts_fixed_sale_enabled").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean stargiftsFixedSaleEnabled = fixed("stargifts_fixed_sale_enabled", false); // [TEXTGRAM]
+     /**
+      * The market's "For Stars" / "For TON" filters: "default" shown and picked when the catalog opens, "visible" shown
+      * but not picked, "hidden" not shown. Read through {@link #resaleFilterMode}. A key that didn't come means
+@@ -95,7 +103,7 @@ public class AppGlobalConfig {
+      * A listing for Stars can be paid with Grams from the built-in wallet (payments.buyStarGiftOnchain on a Stars
+      * lot: the payment is credited as Stars that buy the gift). Per user; off while the key is absent.
+      */
+-    public final ConfigBoolean starsResaleTonTopupEnabled = ConfigBoolean.builder().name("stars_resale_ton_topup_enabled").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean starsResaleTonTopupEnabled = fixed("stars_resale_ton_topup_enabled", false); // [TEXTGRAM]
+     public final ConfigBoolean stargiftsCraftMintedFirstSource = ConfigBoolean.builder().name("stargifts_craft_minted_first_source").build(registry);
+ 
+     /**
+@@ -201,13 +209,13 @@ public class AppGlobalConfig {
+     public final ConfigStringSet botAllowedSuffixes = ConfigStringSet.builder().name("bot_allowed_suffixes").defaultValue(Collections.singleton("bot")).build(registry);
+ 
+     /** The built-in wallet: switched off by leaving the key out, so an absent key is the default. */
+-    public final ConfigBoolean walletAvailable = ConfigBoolean.builder().name("wallet_available").defaultValue(BuildVars.DEBUG_VERSION).ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean walletAvailable = fixed("wallet_available", false); // [TEXTGRAM]
+     public final ConfigBoolean walletPaidMessageRecipientMessageAmountCheck = ConfigBoolean.builder().name("wallet_paid_message_recipient_message_amount_check").defaultValue(true).build(registry);
+     public final ConfigLong walletTransferMinNanos = ConfigLong.builder().name("wallet_transfer_min_nanos").defaultValue(100_000_000).range(0, Long.MAX_VALUE).build(registry);
+     public final ConfigLong walletGaslessMinNanos = ConfigLong.builder().name("wallet_gasless_min_nanos").defaultValue(100_000_000).range(0, Long.MAX_VALUE).build(registry);
+     public final ConfigStringSet walletCardBgGifts = ConfigStringSet.builder().name("wallet_card_bg_gifts").build(registry);
+     /** Gram staking in the wallet: sent only while the wallet is ready, an absent key hides it. */
+-    public final ConfigBoolean walletStaking = ConfigBoolean.builder().name("wallet_staking").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean walletStaking = fixed("wallet_staking", false); // [TEXTGRAM]
+ 
+     public final ConfigLongSet agentBotIds = ConfigLongSet.builder().name("agent_bot_ids").build(registry);
+ 
+@@ -296,12 +304,12 @@ public class AppGlobalConfig {
+     public final ConfigLong starsPaidMessageAmountMax = ConfigLong.builder().name("stars_paid_message_amount_max").storageKey("starsPaidMessageAmountMax").defaultValue(10_000L).build(registry);
+     public final ConfigInt starsPaidMessageCommissionPermille = ConfigInt.builder().name("stars_paid_message_commission_permille").storageKey("starsPaidMessageCommissionPermille").defaultValue(850).build(registry);
+     public final ConfigInt stargiftsPinnedToTopLimit = ConfigInt.builder().name("stargifts_pinned_to_top_limit").storageKey("stargiftsPinnedToTopLimit").defaultValue(6).build(registry);
+-    public final ConfigBoolean starsPaidMessagesAvailable = ConfigBoolean.builder().name("stars_paid_messages_available").storageKey("starsPaidMessagesAvailable").defaultValue(true).build(registry);
++    public final ConfigBoolean starsPaidMessagesAvailable = fixed("stars_paid_messages_available", false); // [TEXTGRAM]
+     public final ConfigBoolean enableGiftsInProfile = ConfigBoolean.builder().name("enable_gifts_in_profile").storageKey("enableGiftsInProfile").defaultValue(true).build(registry);
+     public final ConfigString storiesEntities = ConfigString.builder().name("stories_entities").storageKey("storiesEntities").defaultValue("premium").build(registry);
+     public final ConfigBoolean storiesExportNopublicLink = ConfigBoolean.builder().name("stories_export_nopublic_link").storageKey("storiesExportNopublicLink").build(registry);
+     public final ConfigInt quoteLengthMax = ConfigInt.builder().name("quote_length_max").storageKey("quoteLengthMax").defaultValue(1024).build(registry);
+-    public final ConfigBoolean giveawayGiftsPurchaseAvailable = ConfigBoolean.builder().name("giveaway_gifts_purchase_available").storageKey("giveawayGiftsPurchaseAvailable").build(registry);
++    public final ConfigBoolean giveawayGiftsPurchaseAvailable = fixed("giveaway_gifts_purchase_available", false); // [TEXTGRAM]
+     public final ConfigInt transcribeAudioTrialDurationMax = ConfigInt.builder().name("transcribe_audio_trial_duration_max").storageKey("transcribeAudioTrialDurationMax").defaultValue(300).build(registry);
+     public final ConfigInt recommendedChannelsLimitDefault = ConfigInt.builder().name("recommended_channels_limit_default").storageKey("recommendedChannelsLimitDefault").defaultValue(10).build(registry);
+     public final ConfigInt recommendedChannelsLimitPremium = ConfigInt.builder().name("recommended_channels_limit_premium").storageKey("recommendedChannelsLimitPremium").defaultValue(100).build(registry);
+@@ -335,12 +343,12 @@ public class AppGlobalConfig {
+     public final ConfigString tonProxyAddress = ConfigString.builder().name("ton_proxy_address").storageKey("tonProxyAddress").defaultValue("magic.org").build(registry);
+     public final ConfigString weatherSearchUsername = ConfigString.builder().name("weather_search_username").storageKey("weatherSearchUsername").defaultValue("izweatherbot").build(registry);
+     public final ConfigBoolean storyWeatherPreload = ConfigBoolean.builder().name("story_weather_preload").storageKey("storyWeatherPreload").defaultValue(true).build(registry);
+-    public final ConfigBoolean starsGiftsEnabled = ConfigBoolean.builder().name("stars_gifts_enabled").storageKey("starsGiftsEnabled").defaultValue(true).build(registry);
+-    public final ConfigBoolean stargiftsBlocked = ConfigBoolean.builder().name("stargifts_blocked").storageKey("stargiftsBlocked").defaultValue(true).build(registry);
++    public final ConfigBoolean starsGiftsEnabled = fixed("stars_gifts_enabled", false); // [TEXTGRAM]
++    public final ConfigBoolean stargiftsBlocked = fixed("stargifts_blocked", true); // [TEXTGRAM]
+     public final ConfigLong starsPaidReactionAmountMax = ConfigLong.builder().name("stars_paid_reaction_amount_max").storageKey("starsPaidReactionAmountMax").defaultValue(10_000L).build(registry);
+     public final ConfigLong starsSubscriptionAmountMax = ConfigLong.builder().name("stars_subscription_amount_max").storageKey("starsSubscriptionAmountMax").defaultValue(2500L).build(registry);
+     public final ConfigBoolean sponsoredLinksInappAllow = ConfigBoolean.builder().name("sponsored_links_inapp_allow").storageKey("sponsoredLinksInappAllow").build(registry);
+-    public final ConfigBoolean starrefProgramAllowed = ConfigBoolean.builder().name("starref_program_allowed").storageKey("starrefProgramAllowed").build(registry);
++    public final ConfigBoolean starrefProgramAllowed = fixed("starref_program_allowed", false); // [TEXTGRAM]
+     public final ConfigBoolean starrefConnectAllowed = ConfigBoolean.builder().name("starref_connect_allowed").storageKey("starrefConnectAllowed").build(registry);
+     public final ConfigInt starrefMinCommissionPermille = ConfigInt.builder().name("starref_min_commission_permille").storageKey("starrefMinCommissionPermille").defaultValue(1).build(registry);
+     public final ConfigInt starrefMaxCommissionPermille = ConfigInt.builder().name("starref_max_commission_permille").storageKey("starrefMaxCommissionPermille").defaultValue(400).build(registry);
+@@ -355,7 +363,7 @@ public class AppGlobalConfig {
+     public final ConfigInt starsGroupcallMessageAmountMax = ConfigInt.builder().name("stars_groupcall_message_amount_max").storageKey("starsGroupcallMessageAmountMax").defaultValue(10_000).build(registry);
+     public final ConfigLong tonStakeddiceStakeAmountMin = ConfigLong.builder().name("ton_stakedice_stake_amount_min").storageKey("tonStakeddiceStakeAmountMin").defaultValue(100000000L).build(registry);
+     public final ConfigLong tonStakeddiceStakeAmountMax = ConfigLong.builder().name("ton_stakedice_stake_amount_max").storageKey("tonStakeddiceStakeAmountMax").defaultValue(50000000000L).build(registry);
+-    public final ConfigBoolean starsLocked = ConfigBoolean.builder().name("stars_purchase_blocked").storageKey("starsLocked").defaultValue(true).ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
++    public final ConfigBoolean starsLocked = fixed("stars_purchase_blocked", true); // [TEXTGRAM]
+     public final ConfigString verifyAgeBotUsername = ConfigString.builder().name("verify_age_bot_username").storageKey("verifyAgeBotUsername").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+     public final ConfigString verifyAgeCountry = ConfigString.builder().name("verify_age_country").storageKey("verifyAgeCountry").defaultValue("GB").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+     public final ConfigBoolean getfileExperimentalParams = ConfigBoolean.builder().name("getfile_experimental_params").storageKey("getfileExperimentalParams").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+@@ -368,7 +376,7 @@ public class AppGlobalConfig {
+     public final ConfigLong freezeSinceDate = ConfigLong.builder().name("freeze_since_date").storageKey("freezeSinceDate").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+     public final ConfigLong freezeUntilDate = ConfigLong.builder().name("freeze_until_date").storageKey("freezeUntilDate").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+     public final ConfigString freezeAppealUrl = ConfigString.builder().name("freeze_appeal_url").storageKey("freezeAppealUrl").defaultValue("t.me/spambot").ifAbsent(AbsentPolicy.RESET_TO_DEFAULT).build(registry);
+-    public final ConfigBoolean premiumLocked = ConfigBoolean.builder().name("premium_purchase_blocked").storageKey("premiumLocked").build(registry);
++    public final ConfigBoolean premiumLocked = fixed("premium_purchase_blocked", true); // [TEXTGRAM]
+     public final ConfigFloat animatedEmojisZoom = ConfigFloat.builder().name("emojies_animated_zoom").storageKey("animatedEmojisZoom").defaultValue(0.625f).build(registry);
+ 
+     public final ConfigLong storiesChangelogUserId = ConfigLong.builder().name("stories_changelog_user_id").defaultValue(777000).build(registry);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BillingController.java b/TMessagesProj/src/main/java/org/telegram/messenger/BillingController.java
+index 188f7d4..0b3ecfb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/BillingController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/BillingController.java
+@@ -142,7 +142,7 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
+     }
+ 
+     public void startConnection() {
+-        if (isReady()) {
++        if (BuildVars.IS_BILLING_UNAVAILABLE || isReady()) { // [TEXTGRAM]
+             return;
+         }
+         try {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+index 7c46423..915844c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -11433,6 +11433,7 @@ public class MessageObject {
+     }
+ 
+     public boolean isStakeableDice() {
++        if (BuildVars.IS_BILLING_UNAVAILABLE) return false; // [TEXTGRAM] sin apuestas
+         final TLRPC.TL_messageMediaDice mediaDice = getMedia(messageOwner, TLRPC.TL_messageMediaDice.class);
+         return mediaDice != null && TextUtils.equals("\uD83C\uDFB2", mediaDice.emoticon);
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 5e8a3a7..e610035 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -9270,11 +9270,12 @@ public class MessagesController extends BaseController implements NotificationCe
+      * keeps the dismissed set, which the server did not report.
+      */
+     private void applyServerSuggestions(ArrayList<String> pending, ArrayList<String> dismissed, TLRPC.TL_pendingSuggestion custom) {
++        pending = mx.textgram.NoPurchases.withoutOffers(pending); // [TEXTGRAM]
+         pendingSuggestions = pending != null ? new HashSet<>(pending) : new HashSet<>();
+         if (dismissed != null) {
+             dismissedSuggestions = new HashSet<>(dismissed);
+         }
+-        customPendingSuggestion = custom;
++        customPendingSuggestion = mx.textgram.NoPurchases.isOffer(custom) ? null : custom; // [TEXTGRAM]
+         getNotificationCenter().postNotificationName(NotificationCenter.newSuggestionsAvailable);
+ 
+         SharedPreferences.Editor editor = mainPreferences.edit();
+diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+index 56b762c..fe79152 100644
+--- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+@@ -424,6 +424,18 @@ public class ConnectionsManager extends BaseController {
+         if (BuildVars.LOGS_ENABLED) {
+             FileLog.d("send request " + object + " with token = " + requestToken);
+         }
++        if (mx.textgram.NoPurchases.stopsRequest(object)) { // [TEXTGRAM]
++            mx.textgram.NoPurchases.show();
++            final TLRPC.TL_error error = new TLRPC.TL_error();
++            error.code = 400;
++            error.text = "BALANCE_TOO_LOW"; // el código de Telegram ya sabe qué hacer con esto donde no vende
++            if (onComplete != null) {
++                onComplete.run(null, error);
++            } else if (onCompleteTimestamp != null) {
++                onCompleteTimestamp.run(null, error, 0);
++            }
++            return;
++        }
+         try {
+             NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
+             object.serializeToStream(buffer);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
+index 6295e10..912e611 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
+@@ -2067,7 +2067,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+         boolean preview = params.preview;
+         ActionBarPopupWindow.ActionBarPopupWindowLayout menu = params.menuView;
+ 
+-        if (fragment == null || checkTransitionAnimation() || delegate != null && check && !delegate.needPresentFragment(this, params) || !fragment.onFragmentCreate()) {
++        if (fragment == null || checkTransitionAnimation() || mx.textgram.NoPurchases.stops(fragment) /* [TEXTGRAM] */ || delegate != null && check && !delegate.needPresentFragment(this, params) || !fragment.onFragmentCreate()) {
+             return false;
+         }
+         final EdgeToEdgeSupportMode edgeToEdgeSupportMode = fragment.getEdgeToEdgeSupportMode();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+index b152aac..71a88a6 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BaseFragment.java
+@@ -983,6 +983,9 @@ public abstract class BaseFragment {
+         if (dialog == null || parentLayout == null || parentLayout.isTransitionAnimationInProgress() || parentLayout.isSwipeInProgress() || !allowInTransition && parentLayout.checkTransitionAnimation()) {
+             return null;
+         }
++        if (mx.textgram.NoPurchases.stops(dialog)) { // [TEXTGRAM]
++            return null;
++        }
+         if (sheetsStack != null) {
+             for (int i = sheetsStack.size() - 1; i >= 0; --i) {
+                 if (sheetsStack.get(i).isShown()) {
+@@ -1159,7 +1162,7 @@ public abstract class BaseFragment {
+     }
+ 
+     public INavigationLayout[] showAsSheet(BaseFragment fragment, BottomSheetParams params) {
+-        if (getParentActivity() == null) {
++        if (getParentActivity() == null || mx.textgram.NoPurchases.stops(fragment)) { // [TEXTGRAM]
+             return null;
+         }
+         BottomSheet[] bottomSheet = new BottomSheet[1];
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
+index 36f37e5..10822ac 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/BottomSheet.java
+@@ -1770,6 +1770,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
+     @Override
+     public void show() {
+         if (!AndroidUtilities.isSafeToShow(getContext())) return;
++        if (mx.textgram.NoPurchases.stops(this)) return; // [TEXTGRAM]
+         if (attachedFragment != null) {
+             onCreateInternal();
+         } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java
+index 858a80f..bf3a660 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChangeUsernameActivity.java
+@@ -57,6 +57,7 @@ import androidx.recyclerview.widget.RecyclerView;
+ import org.telegram.messenger.AndroidUtilities;
+ import org.telegram.messenger.ApplicationLoader;
+ import org.telegram.messenger.BotWebViewVibrationEffect;
++import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.FileLog;
+ import org.telegram.messenger.LocaleController;
+ import org.telegram.messenger.MessagesController;
+@@ -1373,7 +1374,7 @@ public class ChangeUsernameActivity extends BaseFragment {
+                                     statusTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+                                     statusTextView.setTag(Theme.key_text_RedRegular);
+                                     ThemeBind.textColor(statusTextView, Theme.key_text_RedRegular);
+-                                } else if (error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
++                                } else if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
+                                     if (req.username.length() == 4) {
+                                         statusTextView.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                                     } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
+index e1e9d5f..539e840 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChannelCreateActivity.java
+@@ -47,6 +47,7 @@ import android.widget.TextView;
+ import androidx.annotation.NonNull;
+ 
+ import org.telegram.messenger.AndroidUtilities;
++import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.ChatObject;
+ import org.telegram.messenger.FileLog;
+ import org.telegram.messenger.ImageLocation;
+@@ -1333,7 +1334,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
+                         if (error != null && "USERNAME_INVALID".equals(error.text) && req.username.length() == 4) {
+                             checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+                             ThemeBind.textColor(checkTextView, Theme.key_text_RedRegular);
+-                        } else if (error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
++                        } else if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
+                             if (req.username.length() == 4) {
+                                 checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                             } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 4bf31f3..2911636 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -29607,7 +29607,7 @@ public class ChatActivity extends BaseFragment implements
+         final boolean barAnimated = animated || openAnimationEnded && bottomChannelButtonsLayout.isLaidOut();
+         bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_SEARCH, showSearchButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+         bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, showSuggestButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+-        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIFT, showGiftButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
++        bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIFT, !BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && showGiftButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+         bottomChannelButtonsLayout.showButton(ChatActivityChannelButtonsLayout.BUTTON_GIGA_GROUP_INFO, showGigaGroupButton && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE, barAnimated);
+ 
+         checkRaiseSensors();
+@@ -46385,7 +46385,7 @@ public class ChatActivity extends BaseFragment implements
+             TL_account.checkUsername req2 = new TL_account.checkUsername();
+             req2.username = username;
+             int reqId2 = getConnectionsManager().sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
+-                final boolean selling = err2 != null && "USERNAME_PURCHASE_AVAILABLE".equals(err2.text);
++                final boolean selling = !BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && err2 != null && "USERNAME_PURCHASE_AVAILABLE".equals(err2.text);
+                 if (cachedObject != null || err2 == null && res2 instanceof TLRPC.TL_boolTrue) {
+                     open.run(cachedObject, selling);
+                 } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java
+index 981479b..dcdbb72 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatEditTypeActivity.java
+@@ -48,6 +48,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
+ import androidx.recyclerview.widget.RecyclerView;
+ 
+ import org.telegram.messenger.AndroidUtilities;
++import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.ChatObject;
+ import org.telegram.messenger.LocaleController;
+ import org.telegram.messenger.MessagesController;
+@@ -1522,7 +1523,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
+                         if (error != null && "USERNAME_INVALID".equals(error.text) && req.username.length() == 4) {
+                             checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+                             ThemeBind.textColor(checkTextView.getTextView(), Theme.key_text_RedRegular);
+-                        } else if (error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
++                        } else if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && error != null && "USERNAME_PURCHASE_AVAILABLE".equals(error.text)) {
+                             if (req.username.length() == 4) {
+                                 checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                             } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+index 4078acc..930fc31 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+@@ -2385,6 +2385,9 @@ public class AlertsCreator {
+         final long totalPrice = _totalPrice * Math.max(1, messagesCount);
+         final int totalChats = _totalChatsCount;
+ 
++        if (totalPrice > 0 && mx.textgram.NoPurchases.show()) { // [TEXTGRAM]
++            return true;
++        }
+         if (allDontAsk || totalPrice <= 0) {
+             confirmed.run(prices);
+             return false;
+@@ -2459,6 +2462,9 @@ public class AlertsCreator {
+         final long price = count * send_paid_messages_stars;
+ 
+         StarsController.getInstance(currentAccount).sendingMessagesCount.put(dialogId, count);
++        if (price > 0 && mx.textgram.NoPurchases.show()) { // [TEXTGRAM]
++            return true;
++        }
+         if (price <= 0 || stars == price) {
+             confirmedPrice.run(price);
+             return false;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java
+index 6d54093..34a6e09 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Gifts/ProfileGiftsContainer.java
+@@ -56,6 +56,7 @@ import androidx.recyclerview.widget.RecyclerView;
+ 
+ import org.telegram.messenger.AndroidUtilities;
+ import org.telegram.messenger.BirthdayController;
++import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.ChatObject;
+ import org.telegram.messenger.DialogObject;
+ import org.telegram.messenger.LocaleController;
+@@ -1690,8 +1691,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
+         bulletinContainer.setTranslationY(lerp(bulletinTy + dp(60), bulletinTy, factor) - dp(200));
+         buttonContainer.setTranslationY(ty - buttonContainerOffset);
+         buttonContainer.setAlpha(alpha);
+-        buttonContainer.setVisibility(alpha > 0 ? View.VISIBLE : View.INVISIBLE);
+-        button.setText(!collections.isMine() || viewPager.getPositionAnimated() < 0.5f ? sendGiftsToFriendsText : addGiftsText, true);
++        final boolean sending = !collections.isMine() || viewPager.getPositionAnimated() < 0.5f;
++        final boolean noButton = BuildVars.IS_BILLING_UNAVAILABLE && sending && !canSwitchNotify(); // [TEXTGRAM]
++        buttonContainer.setVisibility(alpha > 0 && !noButton ? View.VISIBLE : View.INVISIBLE);
++        button.setText(sending ? sendGiftsToFriendsText : addGiftsText, true);
+         Bulletin.updateCurrentPosition();
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 03e6ff1..9210c78 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -1797,6 +1797,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+     private boolean isRequestingFirebaseSms;
+     private void fillNextCodeParams(Bundle params, TLRPC.auth_SentCode res, boolean animate) {
++        if (res instanceof TLRPC.TL_auth_sentCodePaymentRequired && BuildVars.IS_BILLING_UNAVAILABLE) { // [TEXTGRAM]
++            needShowAlert(getString(R.string.TextGramNoPurchases), getString(R.string.TextGramNoPurchasesLogin));
++            return;
++        }
+         if (res instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
+             final TLRPC.TL_auth_sentCodePaymentRequired auth = (TLRPC.TL_auth_sentCodePaymentRequired) res;
+             params.putString("product", auth.store_product);
+@@ -4413,6 +4417,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+                             nextType = AUTH_TYPE_WORD;
+                         }
+                         fillNextCodeParams(nextCodeParams, nextCodeAuth);
++                    } else if (response instanceof TLRPC.TL_auth_sentCodePaymentRequired && BuildVars.IS_BILLING_UNAVAILABLE) { // [TEXTGRAM]
++                        needShowAlert(getString(R.string.TextGramNoPurchases), getString(R.string.TextGramNoPurchasesLogin));
+                     } else if (response instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
+                         final TLRPC.TL_auth_sentCodePaymentRequired auth = (TLRPC.TL_auth_sentCodePaymentRequired) response;
+                         params.putString("product", auth.store_product);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java b/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
+index c9e6d51..c8f9085 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
+@@ -19,6 +19,7 @@ import android.text.style.URLSpan;
+ import org.telegram.PhoneFormat.PhoneFormat;
+ import org.telegram.messenger.AndroidUtilities;
+ import org.telegram.messenger.ApplicationLoader;
++import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.ChatObject;
+ import org.telegram.messenger.ContactsController;
+ import org.telegram.messenger.DialogObject;
+@@ -399,7 +400,7 @@ public class NewsLinks {
+         TL_account.checkUsername req2 = new TL_account.checkUsername();
+         req2.username = username;
+         int reqId2 = connections.sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
+-            final boolean selling = err2 != null && "USERNAME_PURCHASE_AVAILABLE".equals(err2.text);
++            final boolean selling = !BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && err2 != null && "USERNAME_PURCHASE_AVAILABLE".equals(err2.text);
+             if (cachedObject != null || err2 == null && res2 instanceof TLRPC.TL_boolTrue) {
+                 open.run(cachedObject, selling);
+             } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+index a31f2dc..1861ff8 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+@@ -531,7 +531,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
+                             int selectedTab = 0;
+                             for (int i = 0; i < gifts.size(); ++i) {
+                                 final TL_stars.StarGift starGift = gifts.get(i);
+-                                if ((type == PAGE_PROFILE || type == PAGE_NAME && starGift.peer_color_available) && starGift.availability_resale > 0) {
++                                if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] regalos en venta */ && (type == PAGE_PROFILE || type == PAGE_NAME && starGift.peer_color_available) && starGift.availability_resale > 0) {
+                                     if (selectedTabGift == starGift) {
+                                         selectedTab = tabs.size();
+                                     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+index 68a3150..4f4f07c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+@@ -11706,7 +11706,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                     starsRow = rowCount++;
+                 }
+                 StarsController.getInstance(currentAccount, true).getBalance();
+-                if (ApplicationLoader.isBetaBuild() || ApplicationLoader.isStandaloneBuild() || ApplicationLoader.isHuaweiStoreBuild() || (StarsController.getInstance(currentAccount, true).balanceAvailable() && (StarsController.getInstance(currentAccount, true).hasTransactions() || StarsController.getInstance(currentAccount, true).getBalance().positive()))) {
++                if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && (ApplicationLoader.isBetaBuild() || ApplicationLoader.isStandaloneBuild() || ApplicationLoader.isHuaweiStoreBuild() || (StarsController.getInstance(currentAccount, true).balanceAvailable() && (StarsController.getInstance(currentAccount, true).hasTransactions() || StarsController.getInstance(currentAccount, true).getBalance().positive())))) {
+                     tonRow = rowCount++;
+                 }
+                 if (!getMessagesController().premiumFeaturesBlocked()) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index 6c90195..8e0fa25 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -821,7 +821,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+         }
+         final StarsController tonEarnings = StarsController.getTonInstance(currentAccount);
+         final TL_stars.StarsAmount tonBalance = tonEarnings.getBalance();
+-        if (tonEarnings.balanceAvailable() && tonBalance.positive()) {
++        if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] */ && tonEarnings.balanceAvailable() && tonBalance.positive()) {
+             items.add(SettingCell.Factory.of(13, 0xFF1BA4ED, 0xFF1488E1, R.drawable.filled_gram_earnings, getString(R.string.GramEarnings), null, StarsIntroActivity.formatStarsAmount(tonBalance, 0.85f, ' ')));
+         }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
+index f5cb36f..740c758 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stars/StarsController.java
+@@ -749,6 +749,7 @@ public class StarsController {
+     }
+ 
+     public void showStarsTopup(Activity activity, long amount, String purpose) {
++        if (mx.textgram.NoPurchases.show()) return; // [TEXTGRAM]
+         if (!balanceAvailable()) {
+             getBalance(() -> {
+                 showStarsTopupInternal(activity, amount, purpose);
+@@ -1279,6 +1280,15 @@ public class StarsController {
+ 
+     public void openPaymentForm(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Runnable whenShown, Utilities.Callback<String> whenAllDone) {
+         if (form == null || form.invoice == null || paymentFormOpened) return;
++        if (mx.textgram.NoPurchases.show()) { // [TEXTGRAM]
++            if (whenShown != null) {
++                whenShown.run();
++            }
++            if (whenAllDone != null) {
++                whenAllDone.run("cancelled");
++            }
++            return;
++        }
+         MessagesController.getInstance(currentAccount).putUsers(form.users, false);
+ 
+         final Context context = LaunchActivity.instance != null ? LaunchActivity.instance : ApplicationLoader.applicationContext;
+@@ -1397,6 +1407,12 @@ public class StarsController {
+ 
+     public void subscribeTo(String hash, TLRPC.ChatInvite chatInvite, Utilities.Callback2<String, Long> whenAllDone) {
+         if (chatInvite == null || chatInvite.subscription_pricing == null) return;
++        if (mx.textgram.NoPurchases.show()) { // [TEXTGRAM]
++            if (whenAllDone != null) {
++                whenAllDone.run("cancelled", 0L);
++            }
++            return;
++        }
+ 
+         final Context context = LaunchActivity.instance != null ? LaunchActivity.instance : ApplicationLoader.applicationContext;
+         final Theme.ResourcesProvider resourcesProvider = getResourceProvider();
+@@ -1466,6 +1482,7 @@ public class StarsController {
+     }
+ 
+     public static void showNoSupportDialog(Context context, Theme.ResourcesProvider resourcesProvider) {
++        if (mx.textgram.NoPurchases.show()) return; // [TEXTGRAM]
+         new AlertDialog.Builder(context, resourcesProvider)
+             .setTitle(getString(R.string.StarsNotAvailableTitle))
+             .setMessage(getString(R.string.StarsNotAvailableText))
+@@ -2156,6 +2173,7 @@ public class StarsController {
+         boolean checkBalance,
+         Long peer
+     ) {
++        if (mx.textgram.NoPurchases.show()) return null; // [TEXTGRAM]
+         final MessageId key = MessageId.from(messageObject);
+         final StarsController s = StarsController.getInstance(currentAccount);
+         final long totalStars = amount;

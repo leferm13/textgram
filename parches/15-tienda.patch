@@ -1,0 +1,174 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 3e6afe1..8f8c28a 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -14,6 +14,8 @@
+     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+     <uses-feature android:name="android.hardware.wifi" android:required="false" />
+     <uses-feature android:name="android.hardware.screen.PORTRAIT" android:required="false" />
++    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" /> <!-- [TEXTGRAM] -->
++    <uses-feature android:name="android.hardware.bluetooth" android:required="false" /> <!-- [TEXTGRAM] -->
+     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+     <uses-feature android:name="android.hardware.camera" android:required="false" />
+     <uses-feature android:name="android.hardware.camera2" android:required="false" />
+@@ -79,7 +81,7 @@
+     <uses-permission android:name="com.oppo.launcher.permission.WRITE_SETTINGS"/>
+     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ"/>
+     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"/>
+-    <uses-permission android:name="com.android.vending.BILLING"/>
++    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/> <!-- [TEXTGRAM] no se vende nada -->
+     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace" />
+ 
+     <uses-sdk tools:overrideLibrary="com.google.mlkit.vision.segmentation.subject"/>
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+index c2cd72c..60c1e33 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java
+@@ -6734,24 +6734,7 @@ public class AndroidUtilities {
+ 
+     public static String getBuildVersionInfo() {
+         try {
+-            PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+-            int code = pInfo.versionCode / 10;
+-            String abi = "";
+-            switch (pInfo.versionCode % 10) {
+-                case 1:
+-                case 2:
+-                    abi = "store bundled " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    break;
+-                default:
+-                case 9:
+-                    if (ApplicationLoader.isStandaloneBuild()) {
+-                        abi = "direct " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    } else {
+-                        abi = "universal " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    }
+-                    break;
+-            }
+-            return formatString("TelegramVersion", R.string.TelegramVersion, String.format(Locale.US, "v%s (%d) %s", pInfo.versionName, code, abi));
++            return formatString("TelegramVersion", R.string.TelegramVersion, mx.textgram.TextGram.getVersion()); // [TEXTGRAM]
+         } catch (Exception e) {
+             FileLog.e(e);
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+index 4546dbf..bbf0cd4 100644
+--- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+@@ -230,8 +230,7 @@ public class ConnectionsManager extends BaseController {
+             systemLangCode = LocaleController.getSystemLocaleStringIso639().toLowerCase();
+             langCode = LocaleController.getLocaleStringIso639().toLowerCase();
+             deviceModel = Build.MANUFACTURER + Build.MODEL;
+-            PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+-            appVersion = pInfo.versionName + " (" + pInfo.versionCode + ")";
++            appVersion = mx.textgram.TextGram.getVersion(); // [TEXTGRAM]
+             if (BuildVars.DEBUG_PRIVATE_VERSION) {
+                 appVersion += " pbeta";
+             } else if (BuildVars.DEBUG_VERSION) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
+index b24af06..608edcd 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SessionsActivity.java
+@@ -758,11 +758,10 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
+         session.platform = "Android";
+         session.device_model = Build.MANUFACTURER + " " + Build.MODEL;
+         session.system_version = "SDK " + Build.VERSION.SDK_INT;
+-        session.app_name = "Telegram Android";
++        session.app_name = mx.textgram.TextGram.NAME + " Android"; // [TEXTGRAM]
+         session.app_version = "";
+         try {
+-            final PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+-            session.app_version = pInfo.versionName + " (" + pInfo.versionCode + ")";
++            session.app_version = mx.textgram.TextGram.getVersion(); // [TEXTGRAM]
+             if (BuildVars.DEBUG_PRIVATE_VERSION) {
+                 session.app_version += " pbeta";
+             } else if (BuildVars.DEBUG_VERSION) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index 54f89bc..b07caad 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -1017,24 +1017,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+ 
+     public String getVersionName() {
+         try {
+-            PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+-            int code = pInfo.versionCode / 10;
+-            String abi = "";
+-            switch (pInfo.versionCode % 10) {
+-                case 1:
+-                case 2:
+-                    abi = "store bundled " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    break;
+-                default:
+-                case 9:
+-                    if (ApplicationLoader.isStandaloneBuild()) {
+-                        abi = "direct " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    } else {
+-                        abi = "universal " + Build.CPU_ABI + " " + Build.CPU_ABI2;
+-                    }
+-                    break;
+-            }
+-            return formatString(R.string.TelegramVersion, String.format(Locale.US, "v%s (%d)\n%s", pInfo.versionName, code, abi));
++            return formatString(R.string.TelegramVersion, mx.textgram.TextGram.getVersion()); // [TEXTGRAM]
+         } catch (Exception e) {
+             FileLog.e(e);
+         }
+diff --git a/TMessagesProj_App/build.gradle b/TMessagesProj_App/build.gradle
+index ed7bc49..09fda2d 100644
+--- a/TMessagesProj_App/build.gradle
++++ b/TMessagesProj_App/build.gradle
+@@ -99,7 +99,7 @@ android {
+             shrinkResources true
+             multiDexEnabled true
+             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
+-            ndk.debugSymbolLevel = 'FULL'
++            ndk.debugSymbolLevel = 'SYMBOL_TABLE' // [TEXTGRAM] con FULL el paquete de la tienda pesaría cientos de MB más
+         }
+     }
+ 
+@@ -120,7 +120,10 @@ android {
+     productFlavors {
+         bundleAfat {
+             ndk {
+-                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
++                abiFilters.addAll(textgram("ABIS", "armeabi-v7a,arm64-v8a").split(",").toList()) // [TEXTGRAM]
++            }
++            sourceSets.release {
++                manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_SDK23.xml' // [TEXTGRAM] el mismo que el APK
+             }
+             buildConfigField "boolean", "BUNDLE", "true"
+         }
+diff --git a/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt b/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
+index 3a211e4..213402a 100644
+--- a/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
++++ b/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt
+@@ -22,11 +22,6 @@ abstract class TelegramAppExtension {
+ 
+ class TelegramBuildAppPlugin : Plugin<Project> {
+ 
+-    private companion object {
+-        // Last digit of the APK/AAB version code, by the "minApi" flavor.
+-        val ABI_VERSION_CODES = mapOf("bundleAfat" to 1, "afat" to 9)
+-    }
+-
+     override fun apply(project: Project) {
+         val telegramModule = project.project(":TMessagesProj")
+         val androidComponents =
+@@ -43,14 +38,14 @@ class TelegramBuildAppPlugin : Plugin<Project> {
+         }
+ 
+         androidComponents.onVariants { variant ->
+-            val flavor = variant.productFlavors.single { it.first == "minApi" }.second
+-            val abiVersionCode = ABI_VERSION_CODES[flavor]
+-                ?: error("No version code digit for flavor '$flavor' in ${project.path}")
++            // [TEXTGRAM] El APK y el paquete de la tienda llevan el mismo número, y sube con cada compilación (ver compilar.sh):
++            // Android y Google Play solo aceptan una versión nueva si el suyo es mayor
++            val build = project.findProperty("TEXTGRAM_BUILD")?.toString()?.trim()?.toIntOrNull() ?: 0
+             val baseVersionCode = project.extensions.getByType(ApplicationExtension::class.java)
+                 .defaultConfig.versionCode
+                 ?: error("defaultConfig.versionCode is not set in ${project.path}")
+             (variant as ApplicationVariant).outputs.forEach { output ->
+-                output.versionCode.set(baseVersionCode * 10 + abiVersionCode)
++                output.versionCode.set(baseVersionCode * 10000 + build)
+                 if (telegramApp.apkName.isPresent) {
+                     output.outputFileName.set(telegramApp.apkName)
+                 }

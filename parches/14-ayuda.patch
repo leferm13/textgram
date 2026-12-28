@@ -1,0 +1,175 @@
+diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
+index 262d851..f15fe13 100644
+--- a/TMessagesProj/build.gradle
++++ b/TMessagesProj/build.gradle
+@@ -169,6 +169,9 @@ android {
+         buildConfigField "String", "TEXTGRAM_API_HASH", "\"" + textgram("API_HASH", "") + "\""
+         buildConfigField "String", "TEXTGRAM_UPDATES_URL", "\"" + textgram("UPDATES_URL", "https://telegram.org/apps") + "\""
+         buildConfigField "boolean", "TEXTGRAM_PUSH", textgram("PUSH", "false")
++        buildConfigField "String", "TEXTGRAM_CONTACT", "\"" + textgram("CONTACT", "") + "\""
++        buildConfigField "String", "TEXTGRAM_POLICY_URL", "\"" + textgram("POLICY_URL", "") + "\""
++        buildConfigField "String", "TEXTGRAM_SOURCE_URL", "\"" + textgram("SOURCE_URL", "https://github.com/leferm13/textgram") + "\""
+         ndk.abiFilters.addAll(textgram("ABIS", "arm64-v8a").split(",").toList())
+ 
+         externalNativeBuild {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+index 930fc31..5c11b44 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AlertsCreator.java
+@@ -1913,6 +1913,7 @@ public class AlertsCreator {
+         if (fragment == null || fragment.getParentActivity() == null) {
+             return null;
+         }
++        if (mx.textgram.HelpActivity.open(fragment)) return null; // [TEXTGRAM] los voluntarios de Telegram atienden sus apps oficiales
+         final LinkSpanDrawable.LinksTextView message = new LinkSpanDrawable.LinksTextView(fragment.getParentActivity(), fragment.getResourceProvider());
+         Spannable spanned = new SpannableString(Html.fromHtml(LocaleController.getString(R.string.AskAQuestionInfo).replace("\n", "<br>")));
+         URLSpan[] spans = spanned.getSpans(0, spanned.length(), URLSpan.class);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+index c68ad19..3603333 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+@@ -1253,7 +1253,7 @@ public class LinkManager {
+         }
+ 
+         if ("ask-question".equalsIgnoreCase(first) || "ask-a-question".equalsIgnoreCase(first)) {
+-            AlertsCreator.createSupportAlert(getLastFragment(), null).show();
++            presentFragment(new mx.textgram.HelpActivity()); // [TEXTGRAM]
+             return true;
+         }
+         if ("faq".equalsIgnoreCase(first)) {
+@@ -1265,7 +1265,7 @@ public class LinkManager {
+             return true;
+         }
+         if ("privacy-policy".equalsIgnoreCase(first)) {
+-            Browser.openUrl(activity, LocaleController.getString(R.string.PrivacyPolicyUrl));
++            Browser.openUrl(activity, mx.textgram.HelpActivity.getPolicyUrl()); // [TEXTGRAM]
+             return true;
+         }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
+index 5fc9f58..53a433c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
+@@ -142,6 +142,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+     private int advancedSectionRow;
+     @Keep
+     private int deleteAccountRow;
++    private int deleteAccountNowRow; // [TEXTGRAM]
+     private int deleteAccountDetailRow;
+     private int botsSectionRow;
+     private int passportRow;
+@@ -339,6 +340,8 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+             } else if (position == webSessionsRow) {
+                 webSessionsActivityPreload.resetFragment();
+                 presentFragment(webSessionsActivityPreload);
++            } else if (position == deleteAccountNowRow) { // [TEXTGRAM]
++                mx.textgram.HelpActivity.askDeleteAccount(this);
+             } else if (position == deleteAccountRow) {
+                 if (getParentActivity() == null) {
+                     return;
+@@ -780,6 +783,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+         }
+         advancedSectionRow = rowCount++;
+         deleteAccountRow = rowCount++;
++        deleteAccountNowRow = rowCount++; // [TEXTGRAM]
+         deleteAccountDetailRow = rowCount++;
+         botsSectionRow = rowCount++;
+         if (getUserConfig().hasSecureData) {
+@@ -1049,7 +1053,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+                     position == phoneNumberRow && !getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_PHONE) ||
+                     position == voicesRow && !getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES) ||
+                     position == noncontactsRow ||
+-                    position == deleteAccountRow && !getContactsController().getLoadingDeleteInfo() ||
++                    position == deleteAccountRow && !getContactsController().getLoadingDeleteInfo() || position == deleteAccountNowRow /* [TEXTGRAM] */ ||
+                     position == newChatsRow && !getContactsController().getLoadingGlobalSettings() ||
+                     position == emailLoginRow || position == paymentsClearRow || position == secretMapRow ||
+                     position == contactsSyncRow || position == passportRow || position == contactsDeleteRow ||
+@@ -1099,7 +1103,10 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+                     holder.itemView.setTag(position);
+                     TextSettingsCell textCell = (TextSettingsCell) holder.itemView;
+                     textCell.setBetterLayout(true);
+-                    if (position == webSessionsRow) {
++                    ThemeBind.textColor(textCell.getTextView(), position == deleteAccountNowRow ? Theme.key_text_RedRegular : Theme.key_windowBackgroundWhiteBlackText); // [TEXTGRAM]
++                    if (position == deleteAccountNowRow) { // [TEXTGRAM]
++                        textCell.setText(getString(R.string.TextGramDeleteAccountNow), false);
++                    } else if (position == webSessionsRow) {
+                         textCell.setText(getString("WebSessionsTitle", R.string.WebSessionsTitle), false);
+                     } else if (position == phoneNumberRow) {
+                         if (getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_PHONE)) {
+@@ -1217,7 +1224,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+                                 value = formatPluralString("Days", ttl);
+                             }
+                         }
+-                        textCell.setTextAndValue(getString("DeleteAccountIfAwayFor3", R.string.DeleteAccountIfAwayFor3), value, deleteAccountUpdate, false);
++                        textCell.setTextAndValue(getString("DeleteAccountIfAwayFor3", R.string.DeleteAccountIfAwayFor3), value, deleteAccountUpdate, true); // [TEXTGRAM]
+                         deleteAccountUpdate = false;
+                     } else if (position == paymentsClearRow) {
+                         textCell.setText(getString("PrivacyPaymentsClear", R.string.PrivacyPaymentsClear), true);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+index 4f4f07c..d5393a3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+@@ -4994,7 +4994,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+             } else if (position == faqRow) {
+                 Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.TelegramFaqUrl));
+             } else if (position == policyRow) {
+-                Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.PrivacyPolicyUrl));
++                Browser.openUrl(getParentActivity(), mx.textgram.HelpActivity.getPolicyUrl()); // [TEXTGRAM]
+             } else if (position == sendLogsRow) {
+                 sendLogs(getParentActivity(), false);
+             } else if (position == sendLastLogsRow) {
+@@ -14716,11 +14716,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                     } else if (position == liteModeRow) {
+                         textCell.setTextAndIcon(LocaleController.getString(R.string.PowerUsage), R.drawable.msg2_battery, true);
+                     } else if (position == questionRow) {
+-                        textCell.setTextAndIcon(LocaleController.getString(R.string.AskAQuestion), R.drawable.msg2_ask_question, true);
++                        textCell.setTextAndIcon(LocaleController.getString(R.string.TextGramHelp), R.drawable.msg2_ask_question, true); // [TEXTGRAM]
+                     } else if (position == faqRow) {
+-                        textCell.setTextAndIcon(LocaleController.getString(R.string.TelegramFAQ), R.drawable.msg2_help, true);
++                        textCell.setTextAndIcon(LocaleController.getString(R.string.TextGramTelegramFaq), R.drawable.msg2_help, true); // [TEXTGRAM]
+                     } else if (position == policyRow) {
+-                        textCell.setTextAndIcon(LocaleController.getString(R.string.PrivacyPolicy), R.drawable.msg2_policy, false);
++                        textCell.setTextAndIcon(mx.textgram.HelpActivity.getPolicyName(), R.drawable.msg2_policy, false); // [TEXTGRAM]
+                     } else if (position == sendLogsRow) {
+                         textCell.setText(LocaleController.getString(R.string.DebugSendLogs), true);
+                     } else if (position == sendLastLogsRow) {
+@@ -15708,9 +15708,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+                     new SearchResult(405, getString(R.string.ShowTranslateButton), getString(R.string.Language), R.drawable.msg2_language, () -> f.presentFragment(new LanguageSelectActivity())).withLink("tg://settings/language/show-button"),
+                     MessagesController.getInstance(currentAccount).getTranslateController().isContextTranslateEnabled() ? new SearchResult(406, getString(R.string.DoNotTranslate), getString(R.string.Language), R.drawable.msg2_language, () -> f.presentFragment(new LanguageSelectActivity())).withLink("tg://settings/language/do-not-translate") : null,
+ 
+-                    new SearchResult(402, getString(R.string.AskAQuestion), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> f.showDialog(AlertsCreator.createSupportAlert(f, null))).withLink("tg://settings/ask-question"),
+-                    new SearchResult(403, getString(R.string.TelegramFAQ), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), getString(R.string.TelegramFaqUrl))).withLink("tg://settings/faq"),
+-                    new SearchResult(404, getString(R.string.PrivacyPolicy), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), getString(R.string.PrivacyPolicyUrl))).withLink("tg://settings/privacy-policy"),
++                    new SearchResult(402, getString(R.string.TextGramHelp /* [TEXTGRAM] */), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> f.showDialog(AlertsCreator.createSupportAlert(f, null))).withLink("tg://settings/ask-question"),
++                    new SearchResult(403, getString(R.string.TextGramTelegramFaq /* [TEXTGRAM] */), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), getString(R.string.TelegramFaqUrl))).withLink("tg://settings/faq"),
++                    new SearchResult(404, mx.textgram.HelpActivity.getPolicyName(), getString(R.string.SettingsHelp), R.drawable.msg2_help, () -> Browser.openUrl(f.getParentActivity(), mx.textgram.HelpActivity.getPolicyUrl()) /* [TEXTGRAM] */).withLink("tg://settings/privacy-policy"),
+             };
+         }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index 8e0fa25..54f89bc 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -835,10 +835,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             items.add(UItem.asShadow(null));
+ 
+         items.add(UItem.asHeader(getString(R.string.SettingsHelp)));
+-        items.add(SettingCell.Factory.of(17, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_ask, getString(R.string.AskAQuestion)));
+-        items.add(SettingCell.Factory.of(18, IconBackgroundColors.BLUE_LIGHT.top, IconBackgroundColors.BLUE_LIGHT.bottom, R.drawable.settings_faq, getString(R.string.TelegramFAQ)));
++        items.add(SettingCell.Factory.of(17, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_ask, getString(R.string.TextGramHelp), getString(R.string.TextGramHelpInfo))); // [TEXTGRAM]
++        items.add(SettingCell.Factory.of(18, IconBackgroundColors.BLUE_LIGHT.top, IconBackgroundColors.BLUE_LIGHT.bottom, R.drawable.settings_faq, getString(R.string.TextGramTelegramFaq))); // [TEXTGRAM]
+         items.add(SettingCell.Factory.of(23, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_features, getString(R.string.TelegramFeatures)));
+-        items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, getString(R.string.PrivacyPolicy)));
++        items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, mx.textgram.HelpActivity.getPolicyName())); // [TEXTGRAM]
+ 
+         if (BuildVars.LOGS_ENABLED || BuildVars.DEBUG_PRIVATE_VERSION) {
+             items.add(UItem.asShadow(null));
+@@ -961,7 +961,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+                 Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.TelegramFaqUrl));
+                 break;
+             case 19:
+-                Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.PrivacyPolicyUrl));
++                Browser.openUrl(getParentActivity(), mx.textgram.HelpActivity.getPolicyUrl()); // [TEXTGRAM]
+                 break;
+ 
+             case 20:

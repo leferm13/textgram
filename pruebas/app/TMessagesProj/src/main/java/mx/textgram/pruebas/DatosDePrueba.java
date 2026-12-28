@@ -83,6 +83,10 @@ public final class DatosDePrueba {
         for (int i = 1; i <= 14; i++) {
             chat(usuario(9100 + i, "Contacto", String.valueOf(i), i % 2 == 0), "Mensaje de prueba número " + i, i % 5 == 0 ? i : 0, 400 + i * 190, false, i % 3 == 0);
         }
+        final TLRPC.TL_channel queCobra = grupo(8005, "Asesoría con costo", false); // pide estrellas por cada mensaje
+        queCobra.send_paid_messages_stars = 10;
+        queCobra.flags2 |= 16384;
+        chat(queCobra, "Escribe aquí tu pregunta", 0, 9000, false, false);
 
         // una conversación con la primera persona
         final String[] textos = {"Hola, ¿ya saliste del trabajo?", "Todavía no, me falta cerrar un reporte", "Va, avísame", "Terminé. ¿Quieres café?", "Sí, y pan", "¿Nos vemos a las 6 en el café de siempre?"};
@@ -230,7 +234,7 @@ public final class DatosDePrueba {
     private static void darPorCompletos() {
         try {
             for (String tabla : new String[]{"messages_holes", "media_holes_v2"}) {
-                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, 9003, 9004, -8002)").stepThis().dispose();
+                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, 9003, 9004, -8002, -8005)").stepThis().dispose();
             }
         } catch (Exception e) {
             FileLog.e(e);

@@ -108,6 +108,8 @@ NOTAS, IMPORTAR_KEEP, ELEGIR, IMPORTAR = ("Notas", "Notes"), ("Importar de Googl
 AUTOMATICO, AZUL, MORADO = ("Automático", "Automatic"), ("Azul", "Blue"), ("Morado", "Purple")
 CREAR_RESPALDO, RESTAURAR_RESPALDO, RESTAURAR = ("Crear respaldo", "Create backup"), ("Restaurar respaldo", "Restore backup"), ("Restaurar", "Restore")
 A_NOTAS, AL_CHAT = ("Guardar en Notas", "Save to Notes"), ("Abrir el mensaje en el chat", "Open the message in the chat")
+AJUSTES, AYUDA, SIN_COMPRAS = ("Ajustes", "Settings"), ("Ayuda de FERAGA", "FERAGA Help"), ("No disponible en FERAGA", "Not available in FERAGA")
+CERRAR, ACEPTAR, CANCELAR = ("Cerrar", "Close"), ("OK", "Aceptar"), ("Cancelar", "Cancel")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -657,6 +659,114 @@ def parte_mensajes():
     sh("cmd uimode night no")
 
 
+def enlace(direccion, pausa=3.5):
+    """Lo abre como si se hubiera tocado en otra app."""
+    sh(f"am start -a android.intent.action.VIEW -d '{direccion}' {APP}")
+    time.sleep(pausa)
+
+
+def textos_de_la_pagina(vueltas=14):
+    """Todo lo que dice una pantalla larga, de arriba abajo."""
+    vistos, sin_cambio = [], 0
+    for _ in range(vueltas):
+        nuevos = [t for n in nodos() for t in (n["texto"], n["desc"]) if t and t not in vistos]
+        vistos += nuevos
+        sin_cambio = 0 if nuevos else sin_cambio + 1
+        if sin_cambio == 2:
+            break
+        arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.35, 350, 0.8)
+    return vistos
+
+
+DE_PAGO = re.compile(r"premium|estrellas|\bstars\b|regal|\bgifts?\b|cartera|wallet|\bTON\b|\bgrams?\b|business|empresa", re.I)
+
+
+def parte_compras():
+    """FERAGA no vende nada: no debe quedar a la vista, y si se llega por un enlace debe decirlo."""
+    reiniciar()
+    paso("ajustes", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5))
+    vistos = textos_de_la_pagina()
+    captura("ajustes-final")
+    anotar(f"{parte}: los Ajustes dicen: " + " · ".join(x.replace("\n", " / ") for x in vistos)[:1500])
+    de_pago = [x for x in vistos if DE_PAGO.search(x)]
+    comprobar("en los Ajustes no hay nada para comprar", vistos and not de_pago, repr(de_pago))
+
+    for nombre, direccion in (("premium", "tg://premium_offer"), ("estrellas", "tg://stars"), ("mas-estrellas", "tg://stars_topup?balance=500&purpose=subs"), ("regalar-estrellas", "tg://settings/stars/gift"), ("cartera", "tg://ton"),
+                              ("negocios", "tg://settings/business"), ("regalo-a-alguien", "tg://send_gift?to=9001"), ("regalo", "tg://settings/send-gift")):
+        reiniciar()
+        paso(nombre, lambda: enlace(direccion), lambda: busca(SIN_COMPRAS, exacto=True))
+        paso(f"{nombre}-despues", lambda: toca(ACEPTAR, exacto=True, abajo=True), lambda: busca(CHATS, exacto=True))
+
+    reiniciar()
+    paso("cobra-por-mensaje", lambda: enlace("tg://openmessage?chat_id=8005"), lambda: toca(*centro(busca(None, clase="EditText")), pausa=1.5), lambda: sh("input text hola"), lambda: time.sleep(1))
+    paso("no-se-paga", lambda: toca(*en_el_boton_de_mandar(), pausa=2), lambda: busca(SIN_COMPRAS, exacto=True))
+    paso("sigue-escrito", lambda: toca(ACEPTAR, exacto=True, abajo=True), lambda: comprobar("el mensaje sigue en el cuadro, sin mandarse", busca(None, clase="EditText")["texto"] == "hola", busca(None, clase="EditText")["texto"]))
+
+    reiniciar()
+    paso("perfil", lambda: toca(*fila(0), pausa=3), lambda: toca("Ana Torres", pausa=3))
+    vistos = textos_de_la_pagina(3)
+    de_pago = [x for x in vistos if DE_PAGO.search(x)]
+    comprobar("en el perfil de un contacto no se ofrece regalar", "Ana Torres" in " ".join(vistos) and not de_pago, repr(de_pago or vistos))
+
+
+def en_el_boton_de_mandar():
+    """A la derecha del cuadro para escribir."""
+    n = busca(None, clase="EditText")
+    return ANCHO - dp(30), centro(n)[1]
+
+
+def parte_ayuda():
+    """La ayuda propia, a la que se llega desde Ajustes, y la forma de borrar la cuenta."""
+    reiniciar(conservar=False)
+    reiniciar()
+    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+
+    def hasta(que):
+        for _ in range(12):
+            n = [x for x in nodos() if x["texto"] in que and x["caja"][3] < ALTO * 0.85]
+            if n:
+                return centro(n[0])
+            arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.4, 350, 0.8)
+        raise LookupError(f"no apareció {que}")
+    paso("en-los-ajustes", lambda: hasta(AYUDA))
+    paso("ayuda", lambda: toca(*hasta(AYUDA), pausa=2.5), lambda: busca(("Tus notas", "Your notes")))
+    version = [n["texto"] for n in nodos() if re.fullmatch(r"(Versión|Version) \d+\.\d+\.\d+ \(\d+\)", n["texto"])]
+    comprobar(f"dice qué versión es: {version}", len(version) == 1)
+    temas = (("respaldo", ("Guardar un respaldo", "Save a backup"), CREAR_RESPALDO), ("recuperar", ("Recuperar mis notas", "Get my notes back"), RESTAURAR_RESPALDO), ("telefono", ("Cambiar de teléfono", "Switch phones"), CREAR_RESPALDO), ("olvido", ("Olvidé la contraseña", "I forgot the password"), CREAR_RESPALDO), ("donde", ("Dónde se guardan", "Where they are stored"), CREAR_RESPALDO))
+    for nombre, tema, boton in temas:
+        paso(nombre, lambda: toca(*hasta(tema), pausa=1.5), lambda: busca(boton, exacto=True))
+        toca(CERRAR, exacto=True, abajo=True)
+    paso("respaldo-sin-notas", lambda: toca(*hasta(temas[0][1]), pausa=1.5), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=1.5), lambda: busca(("Aún no hay notas", "no notes")))
+    paso("elegir-respaldo", lambda: toca(*hasta(temas[1][1]), pausa=1.5), lambda: toca(RESTAURAR_RESPALDO, exacto=True, abajo=True, pausa=4))
+    comprobar("«Restaurar respaldo» abre el selector de archivos", API >= 37 or en_el_selector(), al_frente())
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("desde-un-enlace", lambda: busca(("Tus notas", "Your notes")))
+    paso("final", lambda: hasta(("Código fuente", "Source code")), lambda: arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.3, 300))
+    paso("correo", lambda: toca(*hasta(("Escribirnos", "Write to us")), pausa=2.5))
+    anotar(f"{parte}: al tocar «Escribirnos»: " + (al_frente() or "?"))
+
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("eliminar-cuenta", lambda: toca(*hasta(("Eliminar mi cuenta de Telegram", "Delete my Telegram account")), pausa=1.5), lambda: busca(("Ir a la página", "Go to the website"), exacto=True))
+    paso("se-puede-cancelar", lambda: toca(CANCELAR, exacto=True, abajo=True), lambda: busca(("Tus notas", "Your notes", "Tu cuenta", "Your account")))
+    reiniciar()
+    enlace("tg://settings/privacy")
+    ahora = ("Eliminar mi cuenta ahora", "Delete my account now")
+    paso("en-privacidad", lambda: hasta(ahora))
+    paso("eliminar-desde-privacidad", lambda: toca(*hasta(ahora), pausa=1.5), lambda: busca(("Ir a la página", "Go to the website"), exacto=True))
+    adb("logcat", "-c")
+    paso("pagina-de-telegram", lambda: toca(("Ir a la página", "Go to the website"), exacto=True, pausa=4))
+    abierto = sorted(set(re.findall(r"dat=(https://\S+)", adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I"))))
+    comprobar(f"se abre fuera de la app: {al_frente()} {abierto}", APP not in al_frente() or API >= 37, str(abierto))
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    enlace("tg://settings/ask-question")
+    paso("oscura", lambda: busca(("Tus notas", "Your notes")))
+    sh("cmd uimode night no")
+
+
 def avisos_a_la_vista():
     """Los avisos de la app que hay en el teléfono, con su canal, qué tan notorios son y cómo avisan."""
     r = []
@@ -743,7 +853,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "compras": parte_compras, "ayuda": parte_ayuda, "avisos": parte_avisos, "iconos": parte_iconos, "oscuro": parte_oscuro}
 
 
 def preparar_telefono():

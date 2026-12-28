@@ -74,7 +74,7 @@ public final class NotesBackupUi {
 
     /* Crear */
 
-    static void create(BaseFragment fragment) {
+    public static void create(BaseFragment fragment) {
         final NotesStore store = NotesStore.getInstance();
         store.whenLoaded(() -> {
             final Activity activity = fragment.getParentActivity();
@@ -227,7 +227,7 @@ public final class NotesBackupUi {
 
     /* Restaurar */
 
-    static void chooseFile(BaseFragment fragment) {
+    public static void chooseFile(BaseFragment fragment) {
         final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;

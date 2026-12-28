@@ -1,0 +1,89 @@
+name: "[temporal] La versión nueva sobre la anterior"
+on:
+  push:
+    branches: [pruebas-doble]
+permissions:
+  contents: write
+concurrency:
+  group: doble
+  cancel-in-progress: true
+jobs:
+  telefono:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        android: [30, 35, 36]
+    env:
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          gh release download v13.4.6-11 -p '*.apk' -O anterior.apk
+          gh release download v13.4.6-12 -p '*.apk' -O nueva.apk
+          sha256sum *.apk
+      - name: Encender
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          imagen="system-images;android-${{ matrix.android }};google_apis;x86_64"
+          h="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes 2> /dev/null | "$h/sdkmanager" --licenses > /dev/null || true
+          "$h/sdkmanager" emulator platform-tools "$imagen" > /dev/null
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$h/avdmanager" create avd -n prueba -k "$imagen" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          bash pruebas/telefono.sh -change-locale es-MX
+          sleep 40
+      - name: Actualizar y revisar
+        run: python3 pruebas/encima.py
+      - name: Dejar el resultado en esta rama
+        if: ${{ !cancelled() }}
+        run: |
+          pip install -q --break-system-packages pillow
+          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/encima-${{ matrix.android }}"
+          cd /tmp/rama
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturas; git commit -q -m "La versión nueva sobre la anterior en Android ${{ matrix.android }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done
+  paquete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: 17}
+      - name: El paquete para la tienda
+        run: |
+          mkdir r; gh release download v13.4.6-12 -p '*.aab' -O x.aab; gh release download v13.4.6-12 -p '*.apk' -O x.apk
+          curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          b() { java -jar bundletool.jar "$@"; }
+          { ls -l x.aab x.apk; sha256sum x.aab x.apk; } > r/archivos.txt
+          b validate --bundle=x.aab > r/validar.txt 2>&1 && echo VÁLIDO >> r/archivos.txt || echo "NO VÁLIDO" >> r/archivos.txt
+          b dump manifest --bundle=x.aab > r/manifiesto-aab.xml
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging x.apk > r/apk.txt 2> /dev/null || true
+          keytool -J-Duser.language=en -printcert -jarfile x.aab > r/firma.txt 2>&1
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs x.apk >> r/firma.txt
+          mkdir a p; unzip -q x.aab 'base/dex/*' 'base/lib/*' -d a; unzip -q x.apk 'classes*.dex' -d p
+          for t in 'play.google.com/store/apps/details?id=mx.feraga.app' 'github.com/leferm13/textgram/releases' 'BEGIN PRIVATE KEY' 'BEGIN EC PRIVATE KEY' 'service_account' 'mx/textgram/pruebas'; do echo "$t: paquete $(cat a/base/dex/*.dex | grep -aoF "$t" | wc -l), APK $(cat p/*.dex | grep -aoF "$t" | wc -l)"; done > r/textos.txt
+          for f in a/base/lib/arm64-v8a/*.so; do echo "$(basename "$f") $(readelf -lW "$f" | awk '$1 == "LOAD" { print $NF }' | sort -u | tr '\n' ' ')"; done > r/paginas.txt
+          keytool -genkeypair -keystore debug.ks -storepass android -keypass android -alias d -keyalg RSA -dname CN=d
+          for abi in armeabi-v7a arm64-v8a; do
+            echo "{\"supportedAbis\":[\"$abi\"],\"supportedLocales\":[\"es-MX\"],\"screenDensity\":420,\"sdkVersion\":34}" > "$abi.json"
+            b build-apks --bundle=x.aab --output="$abi.apks" --device-spec="$abi.json" --ks=debug.ks --ks-pass=pass:android --ks-key-alias=d
+            echo "$abi $(b get-size total --apks="$abi.apks" | tail -n 1)" >> r/archivos.txt
+          done
+          cat r/archivos.txt r/textos.txt r/paginas.txt; tail -n 12 r/firma.txt
+      - name: Dejar el resultado en esta rama
+        if: ${{ !cancelled() }}
+        run: |
+          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          rm -rf /tmp/rama/capturas/paquete; mkdir -p /tmp/rama/capturas; cp -r r /tmp/rama/capturas/paquete
+          cd /tmp/rama; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturas; git commit -q -m "Revisión del paquete para la tienda"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

@@ -9,7 +9,7 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
 - **Google Keep.** Importa todas tus notas de Keep de una vez, manda una nota a Keep y guarda en Notas lo que compartas desde ahí o desde cualquier app.
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
-- **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
+- **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta, a quién escribirle y el interruptor de las estadísticas de uso. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
 - **Sin las compras de Telegram.** Las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
 - **Navegador.** Una pestaña para abrir páginas que siguen ahí mientras estás en tus chats, con la sesión iniciada. Sirve para WhatsApp Web, que ya viene entre los accesos (ver [más abajo](#el-navegador)).
 - **Más cuentas y más chats fijados.** Hasta 10 cuentas y 20 chats fijados en la lista principal.
@@ -84,7 +84,15 @@ Hoy todo es gratis: no hay anuncios propios, compras ni límites que se quiten p
 
 Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java). Ahí mismo se puede apagar una función, como la pestaña del navegador, y dice qué hace falta para empezar a vender.
 
-[`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java) tiene la lista de lo que se podría medir del uso de la app. Es solo el nombre de lo que pasó, sin contenido, y por ahora no se guarda ni se manda a ningún lado.
+## Las estadísticas de uso
+
+Cuentan cuánta gente usa la app y qué funciones: abrirla, terminar la bienvenida, entrar a la cuenta, crear una nota, guardar un escaneo, adjuntar desde Google Drive y ver la pantalla de Premium. De cada cosa se manda solo su nombre, nunca su contenido. La lista está en [`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java); lo que se agregue ahí hay que decirlo también en la política de privacidad.
+
+Las guarda Firebase Analytics, de Google, con un número al azar de la instalación y el identificador de los avisos. Lo de publicidad está apagado. Cada persona puede apagarlas, o pedir que se borre lo que ya se mandó, en *Ajustes → Ayuda de FERAGA*. Sin `google-services.json` ([más abajo](#opcional)) no se mide nada y el interruptor no sale.
+
+Para verlas, en Firebase, *Configuración del proyecto → Integraciones → Google Analytics*, elige *Habilitar*. No actives las casillas para compartir los datos con Google ni enlaces una cuenta de anuncios. Después, en Google Analytics, *Administrar → Retención de datos*, elige 14 meses, que es lo que dice la política.
+
+Para borrar las de alguien que lo pidió, en Google Analytics abre *Explorar → Galería de plantillas → Explorador de usuarios*, entra al número que mandó en su correo y toca el bote de basura.
 
 ## El navegador
 
@@ -147,7 +155,7 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 
 **Avisos con la app cerrada.** Los avisos de Android pasan por Firebase, de Google, y cada app necesita el suyo (es gratis). Sin él, FERAGA avisa mientras siga abierta en segundo plano, y muchos teléfonos la cierran al rato.
 
-1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto, sin Google Analytics, y agrégale una app Android con el nombre de paquete `mx.feraga.app`.
+1. En [console.firebase.google.com](https://console.firebase.google.com) crea un proyecto y agrégale una app Android con el nombre de paquete `mx.feraga.app`.
 2. Descarga `google-services.json`. En tu computadora, déjalo en la carpeta del proyecto; en GitHub, guarda todo su contenido en el secreto `GOOGLESERVICES`. No es un archivo secreto, porque viaja dentro de la app, pero así no queda suelto en el repositorio.
 3. En Firebase, *Configuración del proyecto → Cuentas de servicio*, genera una clave privada. Ese archivo **sí es secreto**: súbelo a tu app en [my.telegram.org](https://my.telegram.org), en el apartado de credenciales para avisos (*Push credentials → FCM*), y no lo guardes en ningún otro lado. Con él, los servidores de Telegram mandan los avisos a nombre de tu app.
 4. Compila de nuevo.

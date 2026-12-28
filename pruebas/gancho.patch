@@ -25,13 +25,22 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java b/TMe
 diff --git a/TMessagesProj/src/main/java/mx/textgram/Analytics.java b/TMessagesProj/src/main/java/mx/textgram/Analytics.java
 --- a/TMessagesProj/src/main/java/mx/textgram/Analytics.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/Analytics.java
-@@ -30,5 +30,6 @@
+@@ -46,6 +46,7 @@
+ 
+     /** Sin un proyecto de Firebase no hay a quién mandarle nada. */
+     public static boolean isAvailable() {
++        if ("si".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.medir"))) return true; // en las pruebas
+         return BuildConfig.TEXTGRAM_PUSH;
+     }
+ 
+@@ -66,6 +67,7 @@
      }
  
      public static void log(Event event) {
 +        android.util.Log.i("FERAGA-medir", event.name()); // en las pruebas
-     }
- }
+         if (!isEnabled()) {
+             return;
+         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index a2ad8f3..3d40f4e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java

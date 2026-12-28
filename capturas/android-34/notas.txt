@@ -1,7 +1,54 @@
 Android 34, 1080x2400, 420 ppp
+medir: sin un proyecto de Firebase no hay interruptor ni se apunta nada
+medir: apagada, abre en 1602 ms, ocupa 84 MB, 66 hilos
+medir: apuntó origin=app,name=app_open,params=Bundle[{ga_event_origin(_o)=app}]
+medir: apuntó origin=app,name=note_created,params=Bundle[{ga_event_origin(_o)=app}]
+medir: apunta que se abrió la app y que se creó una nota
+medir: no apunta en qué pantalla está ni nada de lo escrito
+medir: encendida, abre en 1484 ms, ocupa 85 MB, 72 hilos
+medir: hay un número de instalación: 69401c0289a43700de289f8652da9372
+medir: al pedirlo queda al frente com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+medir: al apagarlas ya no ofrece pedir que se borre
+medir: al apagarlas se borra el número de la instalación
+medir: apagadas no se apunta nada, ni al volver a abrir
+medir: al encenderlas otra vez se apunta con un número nuevo
+--- medir: 239 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (41)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 253 s
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (41) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas, un escáner de documentos y un navegador. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (41). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Acerca de FERAGA Go back Web tabs  Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
+documentos: no lleva a GitHub ni quedó algo sin llenar
+documentos: al tocar el correo: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- documentos: 269 s
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 43 s
+--- notas: 80 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 112 s
+premium: la pantalla dice: Hoy todo es gratis · Premium todavía no existe ni se vende. Cuando esté listo, aquí dirá qué incluye, cuánto cuesta y cómo se cancela, antes de que pagues. · Lo que ya tienes gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Navegador y archivos · Abrir páginas sin salir de la app y mandar archivos de Google Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · FERAGA Premium · Go back · Web tabs 
+premium: no hay precios ni con qué comprar
+premium: no anuncia lo que todavía no existe
+premium: se anotan la apertura y la visita a Premium, y nada más
+--- premium: 116 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-6294076022838323974 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_3305952432500112032 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_3305952432500112032 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-4376472483791473477 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_3305952432500112032 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 140 s
 envio: manda los campos ['admob_app_id', 'app_id', 'app_instance_id', 'app_store', 'app_version', 'app_version_major', 'bundle_sequential_index', 'consent_signals', 'dev_cert_hash', 'device_model', 'ds_id', 'dynamite_version', 'end_timestamp_millis', 'firebase_instance_id', 'gmp_app_id', 'gmp_version', 'health_monitor', 'int_value', 'name', 'os_version', 'platform', 'previous_bundle_end_timestamp_millis', 'previous_bundle_start_timestamp_millis', 'previous_timestamp_millis', 'protocol_version', 'resettable_device_id', 'service_upload', 'set_timestamp_millis', 'start_timestamp_millis', 'string_value', 'target_os_version', 'time_zone_offset_minutes', 'timestamp_millis', 'upload_timestamp_millis', 'uploading_gmp_version', 'user_default_language']
 envio: se ve lo que manda
 envio: no va nada de lo escrito
 envio: apagadas ya no se manda nada, ni lo que estaba pendiente
 envio: ni al quitar la app
---- envio: 362 s
+--- envio: 363 s

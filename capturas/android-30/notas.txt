@@ -1,19 +1,70 @@
 Android 30, 1080x2400, 420 ppp
-ayuda: dice qué versión es: ['Versión 13.4.6 (21)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 208 s
-documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (21) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Con esas condiciones puedes usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (21). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Acerca de FERAGA Go back Web tabs  Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
-documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
-documentos: no lleva a GitHub ni quedó algo sin llenar
-documentos: al tocar el correo: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-FALTÓ documentos acerca-acostada: LookupError: no encontré «GNU»; había: Acerca de FERAGA, Contacto, FERAGA, FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos., Go back, No es una app oficial. Telegram no la hace ni la respalda., Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com., Qué es, Versión 13.4.6 (21), Web tabs 
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
---- documentos: 208 s
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (21) / App no oficial basada en Telegram
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo' (409, 1989, 596, 2084), 'Grupos\n1 unread chat' (596, 1989, 819, 2084), 'Canales\n1 unread chat' (819, 1989, 1055, 2084), 'No leídos\n6 unread chats' (1055, 1989, 1069, 2084)
+--- claro: 44 s
+--- carpetas: 43 s
+--- busqueda: 32 s
+--- marcar: 32 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 82 s
+--- notas: 70 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-28 06.17.37.feraga
+respaldo: el respaldo pesa 1866 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+respaldo: no quedó ninguna copia abierta del respaldo
+--- respaldo: 361 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798436443|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798432963|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-28 06.24.57.pdf|9000|9002|0|56|1798435423|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-28 06:24 .
+    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-28 06:24 ..
+    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-28 06:24 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-28 06:24 Fotos 2026-12-28 06.24.57.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 270 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (22) / App no oficial basada en Telegram
 compras: en los Ajustes no hay nada para comprar
 compras: el mensaje sigue en el cuadro, sin mandarse
 compras: en el perfil de un contacto no se ofrece regalar
---- compras: 269 s
+--- compras: 276 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (22)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 214 s
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (22) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram⁠@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (22). Escribe a feragagram⁠@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Acerca de FERAGA Go back Web tabs  Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+FALTÓ documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos. []
+documentos: no lleva a GitHub ni quedó algo sin llenar
+documentos: al tocar el correo: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- documentos: 215 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_1448416394712869918 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-8315987716941760788 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-8315987716941760788 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-7030090422560341101 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-8315987716941760788 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 133 s
+cajon-claro: ícono en (237, 588, 439, 924)
+cajon-oscuro: ícono en (237, 588, 439, 924)
+cajon-morado: ícono en (237, 588, 439, 924)
+cajon-de-dia-otra-vez: ícono en (237, 588, 439, 924)
+--- iconos: 202 s
+oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- oscuro: 92 s

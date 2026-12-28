@@ -1,15 +1,19 @@
 Android 37, 1080x2400, 420 ppp
+premium: la pantalla dice: Hoy todo es gratis · Premium todavía no existe ni se vende. Cuando esté listo, aquí dirá qué incluye, cuánto cuesta y cómo se cancela, antes de que pagues. · Lo que ya tienes gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Navegador y archivos · Abrir páginas sin salir de la app y mandar archivos de Google Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · FERAGA Premium · Go back · Web tabs 
+premium: no hay precios ni con qué comprar
+premium: no anuncia lo que todavía no existe
+premium: se anotan la apertura y la visita a Premium, y nada más
+--- premium: 113 s
 navegador: WebView com.android.webview, 145.0.7632.218
 navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
 navegador: se presenta como un Chrome de teléfono
 navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
-FALTÓ navegador: no le dice al sitio qué app es. mx.feraga.app
 navegador: empieza sin nada guardado y de color claro
 navegador: el teclado no tapa el renglón de abajo
 navegador: al volver de los chats la página sigue como estaba
 navegador: «Contrato armado.pdf» llega entero a Descargas
 navegador: «suelto.txt» llega entero a Descargas
-FALTÓ navegador: «del worker.txt» llega entero a Descargas. 0 bytes; hay total 1968 | -rwxrwx--- 1 u0_a91 media_rw 2000001 2026-12-28 17:16 Contrato armado.pdf | -rwxrwx--- 1 u0_a91 media_rw       4 2026-12-28 17:16 suelto.txt | 
+navegador: «del worker.txt» llega entero a Descargas
 navegador: si ya había uno con ese nombre, no lo encima
 navegador: lo que manda el servidor se baja con la sesión iniciada
 navegador: la vista de computadora es ancha y así se presenta
@@ -20,18 +24,50 @@ navegador: de noche el sitio se ve oscuro
 navegador: al abrir la app otra vez la sesión sigue iniciada
 navegador: al borrar se cierran las páginas y quedan los accesos
 navegador: y ya no queda nada de la sesión
-FALTÓ navegador: no se quedan cargadas más de tres páginas a la vez. 4
-FALTÓ navegador en-ingles: LookupError: no encontré «Search or type an address»; había: Browser, Chats, Contacts, FERAGA, More options, New Message, Notes, Post Story, Profile, Search Chats, Settings, Tap on the button to start a new chat, Web tabs 
---- navegador: 515 s
+navegador: no se quedan cargadas más de tres páginas a la vez
+--- navegador: 566 s
 sitios: WebView com.android.webview, 145.0.7632.218
-FALTÓ sitios respuesta: LookupError: la página no dijo «contestó AnaLuisa»; decía: Sitio de prueba | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Sitio de prueba | Sitio de prueba | ancho 411 · teléfono · claro · cookie no · local no · base no · abierta hace 0 s · visible | contestó Ana | Ver datos | Iniciar sesión | Tres sin leer | Descargar armado | Descargar suelto | Descargar del servidor | Descargar del servidor | Descargar del worker | Descar
 sitios: micrófono sí
 sitios: ya con permiso no vuelve a preguntar
-FALTÓ sitios se-cierra-sola: LookupError: la página no dijo «ubicación no»; decía: Segunda página | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Chats | Contacts | Notas | Navegador | Settings | Profile | Web tabs 
-FALTÓ sitios ventana-sin-permiso: LookupError: no encontré «Ventana sin permiso»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-FALTÓ sitios sin-esa-app: LookupError: no encontré «Abrir su app»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-sitios: un teléfono se abre en la app de llamadas
-FALTÓ sitios: en grande no se ve nada más. ['', '', '', '', 'Sitio de prueba', 'caja', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Sitio de prueba', 'http://localhost:8123', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Chats', '', '', 'Contacts', '', '', 'Notas', '', '', 'Navegador', '', '', 'Settings', '', '', 'Profile', '', '']
-FALTÓ sitios busqueda: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había:  no se pudo cargar porque:, Chats, Contacts, La página web de , More options, Navegador, No se pudo abrir la página, Notas, Profile, Página web no disponible, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_UNSAFE_PORT, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:9, http://localhost:9/, net::ERR_UNSAFE_PORT, x+AAAAAElFTkSuQmCC
-sitios: nada de esto se anota
---- sitios: 273 s
+FALTÓ sitios otra-ventana: LookupError: no encontré «Es la segunda»; había: 
+FALTÓ sitios: una ventana nueva se presenta igual que las demás. []
+FALTÓ sitios ventana-cerrada: LookupError: la página no dijo «ubicación no»; decía: 
+FALTÓ sitios ventana-hija: LookupError: no encontré «Ventana hija»; había: 
+FALTÓ sitios se-cierra-sola: LookupError: no encontré «Cerrarme»; había: 
+FALTÓ sitios ventana-sin-permiso: LookupError: no encontré «Ventana sin permiso»; había: 
+FALTÓ sitios sin-esa-app: LookupError: no encontré «Abrir su app»; había: 
+FALTÓ sitios: LookupError: no encontré «Llamar»; había: 
+cuentas: con una sola cuenta no se abren los lugares de más
+cuentas: con una cuenta, abre en 317 ms, ocupa 89 MB, 66 hilos
+cuentas: al agregar la quinta se abre su lugar, y ningún otro
+cuentas: con diez cuentas, abre en 339 ms, ocupa 85 MB, 78 hilos
+cuentas: caben diez
+cuentas: con diez cuentas ya no ofrece agregar otra
+cuentas: se puede pasar a la última
+cuentas: y al volver a abrir la app sigue ahí
+cuentas: los avisos de cinco cuentas están a la vez
+cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
+--- cuentas: 247 s
+fijados: al empezar hay dos
+fijados: los primeros cinco se fijan en Telegram, como siempre
+fijados: el sexto se queda en el teléfono
+fijados: caben veinte
+fijados: al volver a abrir la app siguen los veinte, en el mismo orden
+fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
+fijados: el orden nuevo se conserva
+fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
+fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
+fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
+fijados: cuando llega la lista de Telegram, los del teléfono siguen
+fijados: uno que se borra deja de estar fijado
+fijados: uno archivado no sale entre los fijados
+fijados: y al sacarlo del archivo vuelve a su lugar
+fijados: se fija uno muy viejo
+fijados: al volver a abrir la app sigue en su lugar
+fijados: desde el principio, cuando solo se han leído 100 de 178 chats
+fijados: al bajar hasta el final siguen igual
+fijados: y no falta ningún chat
+FALTÓ fijados: con Telegram Premium caben diez en Telegram. {'cuenta': 0, 'cuentas': [0], 'cuentas_max': 10, 'lista': [[9004, 5], [9003, 4], [9002, 3], [9001, 2], [-8001, 1], [9102, -1], [9101, -2], [9007, -3], [9006, -4], [9005, -5]], 'base': [[9004, 5], [9003, 4], [9002, 3], [9001, 2], [-8001, 1]], 'aqui': '9102,9101,9007,9006,9005', 'servidor': [9004, 9003, 9002, 9001, -8001], 'chats': 28, 'fijados': [9004, 9003, 9002, 9001, -8001, 9102, 9101, 9007, 9006, 9005], 'guardados': [9004, 9003, 9002, 9001, -8001]}, se esperaban [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001] y []
+FALTÓ fijados: el once se queda en el teléfono. {'cuenta': 0, 'cuentas': [0], 'cuentas_max': 10, 'lista': [[9004, 5], [9003, 4], [9002, 3], [9001, 2], [-8001, 1], [9103, -1], [9102, -2], [9101, -3], [9007, -4], [9006, -5], [9005, -6]], 'base': [[9004, 5], [9003, 4], [9002, 3], [9001, 2], [-8001, 1]], 'aqui': '9103,9102,9101,9007,9006,9005', 'servidor': [9004, 9003, 9002, 9001, -8001], 'chats': 28, 'fijados': [9004, 9003, 9002, 9001, -8001, 9103, 9102, 9101, 9007, 9006, 9005], 'guardados': [9004, 9003, 9002, 9001, -8001]}, se esperaban [9102, 9101, 9007, 9006, 9005, 9004, 9003, 9002, 9001, -8001] y [9103]
+--- fijados: 258 s
+LA APP SE CERRÓ SOLA. Detalle en cierres.txt

@@ -167,14 +167,15 @@ public class HelpActivity extends UniversalFragment {
 
         items.add(UItem.asHeader(getString(R.string.TextGramHelpMore)));
         if (!TextUtils.isEmpty(TextGram.CONTACT)) {
-            items.add(UItem.asButton(ID_CONTACT, R.drawable.msg2_email, getString(R.string.TextGramHelpContact), TextGram.CONTACT));
+            items.add(UItem.asButton(ID_CONTACT, R.drawable.msg2_email, getString(R.string.TextGramHelpContact)));
         }
         items.add(UItem.asButton(ID_SOURCE, R.drawable.msg2_link2, getString(R.string.TextGramHelpSource), "GNU GPL v2"));
         if (!TextUtils.isEmpty(TextGram.POLICY_URL)) {
             items.add(UItem.asButton(ID_POLICY, R.drawable.msg2_policy, getString(R.string.TextGramHelpPolicy)));
         }
         items.add(UItem.asButton(ID_TELEGRAM_POLICY, R.drawable.msg2_policy, getString(R.string.TextGramTelegramPolicy)));
-        items.add(UItem.asShadow(null));
+        // el correo va aquí y no en su renglón, porque uno largo no cabe
+        items.add(UItem.asShadow(TextUtils.isEmpty(TextGram.CONTACT) ? null : formatString(R.string.TextGramHelpContactInfo, TextGram.CONTACT)));
     }
 
     @Override

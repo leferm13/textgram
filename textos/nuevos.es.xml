@@ -128,6 +128,7 @@
     <string name="TextGramHelpAccount">Tu cuenta</string>
     <string name="TextGramHelpMore">Acerca de FERAGA</string>
     <string name="TextGramHelpContact">Escribirnos</string>
+    <string name="TextGramHelpContactInfo">¿Dudas o problemas? Escribe a %1$s</string>
     <string name="TextGramHelpContactCopied">Correo copiado</string>
     <string name="TextGramHelpSource">Código fuente</string>
     <string name="TextGramHelpPolicy">Política de privacidad de FERAGA</string>

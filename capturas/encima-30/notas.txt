@@ -1,13 +1,13 @@
 Android 30
 la anterior: bien
-notas en la anterior: 1798498718795|Una nota|hecha en la versión anterior / 1798498724768|Otra más|con acentos: ñandú y camión
+notas en la anterior: 1798499194396|Una nota|hecha en la versión anterior / 1798499200507|Otra más|con acentos: ñandú y camión
 bien: la anterior guardó dos notas
 la nueva encima: bien
 bien: las estadísticas quedaron apagadas antes de abrirla
 bien: se instaló sin quitar la anterior y con la misma firma
 permisos que ya no pide: ninguno; que pide de más: ninguno
 bien: el número de versión sube: 74210015 → 74210016
-notas en la nueva: 1798498718795|Una nota|hecha en la versión anterior / 1798498724768|Otra más|con acentos: ñandú y camión / 1798498757127|Con la nueva|hecha después de actualizar
+notas en la nueva: 1798499194396|Una nota|hecha en la versión anterior / 1798499200507|Otra más|con acentos: ñandú y camión / 1798499232914|Con la nueva|hecha después de actualizar
 bien: las notas de antes siguen iguales y se agregó la otra
 bien: la base ya guarda de qué mensaje salió cada nota
 bien: Firebase dio el permiso para avisar (142 letras)

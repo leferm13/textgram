@@ -1,0 +1,18 @@
+Android 30, 1080x2400, 420 ppp
+medir: sin un proyecto de Firebase no hay interruptor ni se apunta nada
+medir: apagada, abre en 1848 ms, ocupa 96 MB, 65 hilos
+FALTÓ medir: apunta que se abrió la app y que se creó una nota. set()
+medir: no apunta en qué pantalla está ni nada de lo escrito
+medir: encendida, abre en 1690 ms, ocupa 95 MB, 67 hilos
+medir: hay un número de instalación: caf1093a430c1d8e34394a7dcc2c3da2
+medir: al pedirlo queda al frente com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+medir: al apagarlas ya no ofrece pedir que se borre
+medir: al apagarlas se borra el número de la instalación
+medir: apagadas no se apunta nada, ni al volver a abrir
+FALTÓ medir: al encenderlas otra vez se apunta con un número nuevo. ea15ac5996ff74755ad66d38bd775f6b []
+--- medir: 229 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (37)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 234 s

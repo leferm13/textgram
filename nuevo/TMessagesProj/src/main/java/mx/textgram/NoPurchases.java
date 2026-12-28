@@ -46,8 +46,8 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 /**
- * FERAGA no vende ni cobra nada: las estrellas, los regalos, Premium y la cartera son de la app oficial, y una tienda solo deja
- * cobrar lo digital con su propio sistema.
+ * Las estrellas, los regalos, Premium y la cartera los vende Telegram en su app oficial. FERAGA no los ofrece: no son suyos, y
+ * una tienda solo deja cobrar lo digital con su propio sistema.
  *
  * Casi todo queda escondido con los ajustes fijos de AppGlobalConfig, los mismos que Telegram usa donde no vende. Esta clase
  * detiene lo que falta: las pantallas a las que se llega por un enlace o por un mensaje con precio, y cualquier pago que

@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
-index 3e6afe1..8f8c28a 100644
+index 3e6afe1..0c0b3c4 100644
 --- a/TMessagesProj/src/main/AndroidManifest.xml
 +++ b/TMessagesProj/src/main/AndroidManifest.xml
 @@ -14,6 +14,8 @@
@@ -16,7 +16,7 @@ index 3e6afe1..8f8c28a 100644
      <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ"/>
      <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"/>
 -    <uses-permission android:name="com.android.vending.BILLING"/>
-+    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/> <!-- [TEXTGRAM] no se vende nada -->
++    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/> <!-- [TEXTGRAM] era para lo que vende Telegram -->
      <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace" />
  
      <uses-sdk tools:overrideLibrary="com.google.mlkit.vision.segmentation.subject"/>
@@ -83,7 +83,7 @@ index b24af06..608edcd 100644
                  session.app_version += " pbeta";
              } else if (BuildVars.DEBUG_VERSION) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-index 54f89bc..b07caad 100644
+index 4cd5db9..e17ea23 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 @@ -1017,24 +1017,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter

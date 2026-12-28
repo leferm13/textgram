@@ -9,8 +9,8 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
 - **Google Keep.** Importa todas tus notas de Keep de una vez, manda una nota a Keep y guarda en Notas lo que compartas desde ahí o desde cualquier app.
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
-- **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle.
-- **Sin compras.** No vende ni cobra nada: las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
+- **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta y a quién escribirle. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
+- **Sin las compras de Telegram.** Las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
 FERAGA no pertenece a Telegram ni a Google, ni está avalada por ellos.
@@ -48,7 +48,7 @@ Si falta algún programa, te dice con qué comando instalarlo. Después te pide 
 
 GitHub lo compila gratis en sus computadoras, y se puede hacer todo desde el teléfono.
 
-1. Crea una cuenta en [GitHub](https://github.com) y un repositorio **público**. Público, porque así la compilación es gratis y sin límite, y porque la licencia pide que el código esté disponible para quien reciba la app. Tus claves y el APK no quedan a la vista.
+1. Crea una cuenta en [GitHub](https://github.com) y un repositorio **público**. Público, porque así la compilación es gratis, sin límite de minutos y en computadoras más potentes que las de uno privado. Tus claves y el APK no quedan a la vista.
 2. En *Settings → Secrets and variables → Actions → New repository secret*, guarda tres secretos: `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` y `TEXTGRAM_FIRMA` (la frase).
 3. Sube el proyecto.
    - Desde el teléfono: sube `FERAGA.zip` tal cual (*Add file → Upload files*). Luego crea el archivo `.github/workflows/compilar.yml` (*Add file → Create new file*) y pega el contenido de ese mismo archivo, que viene dentro del ZIP.
@@ -74,7 +74,13 @@ La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions �
 
 **Llevan firmas distintas.** El `.aab` va firmado con otra llave que también sale de tu frase: con ella Google sabe que quien lo sube eres tú. La app que instala la gente la firma Google con una llave suya. Por eso, para pasar del APK a la versión de la tienda hay que hacer un respaldo de las notas, desinstalar el APK, instalar desde Google Play y restaurar.
 
-**Lo que la app dice de ti** está en [`datos.txt`](datos.txt): un correo para que te escriban, la dirección de tu política de privacidad y la de este código. Se ve en Ajustes → Ayuda de FERAGA. Lo que dejes vacío no se muestra.
+**No sale sin la política de privacidad.** Google la pide, y la app la muestra en su propia pantalla. Cuando esté aprobada, guárdala como `politica_es.md` en la carpeta de [los demás textos](nuevo/TMessagesProj/src/main/assets/feraga); mientras no exista, la app dice que está en revisión.
+
+## Los textos que se leen en la app
+
+Acerca de FERAGA, la licencia y la política de privacidad son archivos de esa misma carpeta, escritos con unas pocas marcas que explica [`Document.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Document.java). El correo se escribe una sola vez, en [`datos.txt`](datos.txt).
+
+Para ver en tu teléfono cómo queda un borrador de la política sin publicarlo aquí, compila con `TEXTGRAM_POLITICA=borrador.md bash compilar.sh`. En GitHub, *Run workflow* tiene un espacio para pegarlo, convertido con `base64 -w0 borrador.md`.
 
 ## Respaldar y recuperar tus notas
 
@@ -147,10 +153,10 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
 | `preparar.sh` | descarga Telegram y lo convierte en FERAGA |
-| `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, íconos |
+| `nuevo/` | archivos propios: notas, respaldo, escáner, Drive, Keep, ayuda, íconos y los textos que se leen en la app |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
-| `datos.txt` | tu correo y tu política de privacidad, para la ayuda de la app |
+| `datos.txt` | tu correo, para la ayuda y para Acerca de FERAGA |
 | `arte/` | el monograma de cada ícono, de donde salen todas las imágenes |
 | `herramientas/` | cambio de nombre, firma, dibujo de los íconos, lector de respaldos y revisión del archivo de Firebase |
 | `pruebas/` | versión de prueba con datos inventados y recorrido en un teléfono virtual |
@@ -162,7 +168,9 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 
 ## Licencia
 
-GNU GPL versión 2 o posterior, igual que Telegram para Android (ver `LICENSE`). Si le pasas el APK a alguien, dile también dónde está este código.
+GNU GPL versión 2 o posterior, igual que Telegram para Android (ver `LICENSE`). Permite cobrar por la app. Lo que no permite es negarle el código a quien la recibe, ni impedirle que lo copie o lo cambie.
+
+Por eso *Acerca de FERAGA* le ofrece a cualquiera el código fuente completo de su versión, por correo, sin costo y al menos por tres años. Para poder cumplirlo, no borres el historial de este repositorio: ahí queda el código de cada versión que repartiste.
 
 De dónde sale cada parte:
 

@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
-index 1e01520..cff7691 100644
+index 1e01520..a0f8eac 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/AppGlobalConfig.java
 @@ -39,6 +39,14 @@ public class AppGlobalConfig {
@@ -7,8 +7,8 @@ index 1e01520..cff7691 100644
      }
  
 +    /**
-+     * [TEXTGRAM] FERAGA no vende ni cobra nada (ver mx.textgram.NoPurchases). Estos ajustes quedan como en los lugares donde
-+     * Telegram no vende, y así su propio código esconde casi todo. El servidor nunca manda ese nombre: el valor no cambia.
++     * [TEXTGRAM] FERAGA no ofrece lo que vende Telegram (ver mx.textgram.NoPurchases). Estos ajustes quedan como en los lugares
++     * donde no lo vende, y así su propio código esconde casi todo. El servidor nunca manda ese nombre: el valor no cambia.
 +     */
 +    private ConfigBoolean fixed(String name, boolean value) {
 +        return ConfigBoolean.builder().name("textgram_" + name).defaultValue(value).build(registry);

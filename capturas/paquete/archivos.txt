@@ -1,0 +1,7 @@
+-rw-r--r-- 1 runner runner 117572936 Dec 28 03:24 x.aab
+-rw-r--r-- 1 runner runner  45731195 Dec 28 03:25 x.apk
+6d283210c3f77fbc5b0b166d8bdf03c4d24204dd3ecc266096c1c314b56d4fb0  x.aab
+3c8ff3a9acae502329a38a0e0fcacd9f559c573c0dbae0d0cb13696887064354  x.apk
+VÁLIDO
+armeabi-v7a 41485742,41485742
+arm64-v8a 42092647,42092647

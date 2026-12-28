@@ -1,0 +1,6 @@
+play.google.com/store/apps/details?id=mx.feraga.app: paquete 1, APK 0
+github.com/leferm13/textgram/releases: paquete 0, APK 1
+BEGIN PRIVATE KEY: paquete 0, APK 0
+BEGIN EC PRIVATE KEY: paquete 0, APK 0
+service_account: paquete 0, APK 0
+mx/textgram/pruebas: paquete 0, APK 0

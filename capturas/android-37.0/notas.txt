@@ -1,62 +1,70 @@
 Android 37, 1080x2400, 420 ppp
+claro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
+--- claro: 35 s
+--- carpetas: 41 s
+--- busqueda: 21 s
+--- marcar: 31 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798485723|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798482243|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-28 20.05.39.pdf|9000|9002|0|56|1798484703|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a113 ext_data_rw  4096 2026-12-28 20:05 .
+    drwxrws--- 6 u0_a113 ext_data_rw  4096 2026-12-28 20:05 ..
+    -rw-rw---- 1 u0_a113 ext_data_rw   512 2026-12-28 20:05 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a113 ext_data_rw 17606 2026-12-28 20:05 Fotos 2026-12-28 20.05.39.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 233 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · En preparación. Hoy todo es gratis · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (35) / App no oficial basada en Telegram
+FALTÓ compras: en los Ajustes no hay nada para comprar. ['FERAGA Premium']
+compras: el mensaje sigue en el cuadro, sin mandarse
+compras: en el perfil de un contacto no se ofrece regalar
+--- compras: 260 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (35)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+ayuda: se abre fuera de la app: android/com.android.internal.app.ResolverActivity android/com.android.internal.app.ResolverActivity ['https://telegram.org/...']
+--- ayuda: 199 s
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (35) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas, un escáner de documentos y un navegador. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (35). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Telegram para Android: © Nikolai Kudashov y los demás autores. Acerca de FERAGA Go back Web tabs  Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
+documentos: no lleva a GitHub ni quedó algo sin llenar
+documentos: al tocar el correo: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- documentos: 196 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-6375505404416310626 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-3127468725457516292 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-3127468725457516292 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-6754784210444785118 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-3127468725457516292 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 122 s
+cuentas: con una sola cuenta no se abren los lugares de más
+cuentas: con una cuenta, abre en 240 ms, ocupa 88 MB, 66 hilos
+cuentas: al agregar la quinta se abre su lugar, y ningún otro
+cuentas: con diez cuentas, abre en 272 ms, ocupa 93 MB, 78 hilos
+cuentas: caben diez
+cuentas: con diez cuentas ya no ofrece agregar otra
+cuentas: se puede pasar a la última
+cuentas: y al volver a abrir la app sigue ahí
+cuentas: los avisos de cinco cuentas están a la vez
+cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
+--- cuentas: 244 s
 sitios: WebView com.android.webview, 145.0.7632.218
 sitios: micrófono sí
 sitios: ya con permiso no vuelve a preguntar
 sitios: una ventana nueva se presenta igual que las demás
 sitios: un teléfono se abre en la app de llamadas
-FALTÓ sitios: en grande no se ve nada más. ['', '', '', '', 'Sitio de prueba', 'caja', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Sitio de prueba', 'http://localhost:8123', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Chats', '', '', 'Contacts', '', '', 'Notas', '', '', 'Navegador', '', '', 'Settings', '', '', 'Profile', '', '']
-FALTÓ sitios texto-escogido: LookupError: no encontré «('Copiar', 'Copy')»; había: Abrir su app, Armado aparte, Armado con calma, Avisar, Chats, Confirmar, Contacts, Descargar armado, Descargar del servidor, Descargar del worker, Descargar suelto, Dónde estoy, Escoger archivos, Iniciar sesión, Llamar, More options, Navegador, Notas, Otra ventana, Preguntar, Profile, Páginas abiertas, Recibo aparte, Segunda página, Settings, Sitio de prueba, Tres sin leer, Usar micrófono, Ventana hija, Ventana sin permiso, Ver datos, Verlo en grande, Volver a cargar, Web tabs , ancho 411 · telé
+sitios: en grande ocupa toda la pantalla
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
 sitios: nada de esto se anota
---- sitios: 318 s
-navegador: WebView com.android.webview, 145.0.7632.218
-navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: de noche el sitio se ve oscuro
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
---- navegador: 602 s
-premium: la pantalla dice: Hoy todo es gratis · Premium todavía no existe ni se vende. Cuando esté listo, aquí dirá qué incluye, cuánto cuesta y cómo se cancela, antes de que pagues. · Lo que ya tienes gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Navegador y archivos · Abrir páginas sin salir de la app y mandar archivos de Google Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · FERAGA Premium · Go back · Web tabs 
-premium: no hay precios ni con qué comprar
-premium: no anuncia lo que todavía no existe
-premium: se anotan la apertura y la visita a Premium, y nada más
---- premium: 110 s
-fijados: al empezar hay dos
-fijados: los primeros cinco se fijan en Telegram, como siempre
-fijados: el sexto se queda en el teléfono
-fijados: caben veinte
-fijados: al volver a abrir la app siguen los veinte, en el mismo orden
-fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
-fijados: el orden nuevo se conserva
-fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
-fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
-fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
-fijados: cuando llega la lista de Telegram, los del teléfono siguen
-fijados: uno que se borra deja de estar fijado
-fijados: uno archivado no sale entre los fijados
-fijados: y al sacarlo del archivo vuelve a su lugar
-fijados: se fija uno muy viejo
-fijados: al volver a abrir la app sigue en su lugar
-fijados: desde el principio, cuando solo se han leído 100 de 178 chats
-fijados: al bajar hasta el final siguen igual
-fijados: y no falta ningún chat
-fijados: con Telegram Premium caben diez en Telegram
-fijados: el once se queda en el teléfono
---- fijados: 252 s
+--- sitios: 310 s

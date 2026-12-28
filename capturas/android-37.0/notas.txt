@@ -1,4 +1,37 @@
 Android 37, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
---- claro: 35 s
+navegador: WebView com.android.webview, 145.0.7632.218
+navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
+FALTÓ navegador: no le dice al sitio qué app es. mx.feraga.app
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+FALTÓ navegador: «del worker.txt» llega entero a Descargas. 0 bytes; hay total 1968 | -rwxrwx--- 1 u0_a91 media_rw 2000001 2026-12-28 17:16 Contrato armado.pdf | -rwxrwx--- 1 u0_a91 media_rw       4 2026-12-28 17:16 suelto.txt | 
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: de noche el sitio se ve oscuro
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+FALTÓ navegador: no se quedan cargadas más de tres páginas a la vez. 4
+FALTÓ navegador en-ingles: LookupError: no encontré «Search or type an address»; había: Browser, Chats, Contacts, FERAGA, More options, New Message, Notes, Post Story, Profile, Search Chats, Settings, Tap on the button to start a new chat, Web tabs 
+--- navegador: 515 s
+sitios: WebView com.android.webview, 145.0.7632.218
+FALTÓ sitios respuesta: LookupError: la página no dijo «contestó AnaLuisa»; decía: Sitio de prueba | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Sitio de prueba | Sitio de prueba | ancho 411 · teléfono · claro · cookie no · local no · base no · abierta hace 0 s · visible | contestó Ana | Ver datos | Iniciar sesión | Tres sin leer | Descargar armado | Descargar suelto | Descargar del servidor | Descargar del servidor | Descargar del worker | Descar
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+FALTÓ sitios se-cierra-sola: LookupError: la página no dijo «ubicación no»; decía: Segunda página | http://localhost:8123 | Páginas abiertas | Volver a cargar | More options | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Chats | Contacts | Notas | Navegador | Settings | Profile | Web tabs 
+FALTÓ sitios ventana-sin-permiso: LookupError: no encontré «Ventana sin permiso»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ sitios sin-esa-app: LookupError: no encontré «Abrir su app»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+sitios: un teléfono se abre en la app de llamadas
+FALTÓ sitios: en grande no se ve nada más. ['', '', '', '', 'Sitio de prueba', 'caja', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Sitio de prueba', 'http://localhost:8123', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Chats', '', '', 'Contacts', '', '', 'Notas', '', '', 'Navegador', '', '', 'Settings', '', '', 'Profile', '', '']
+FALTÓ sitios busqueda: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había:  no se pudo cargar porque:, Chats, Contacts, La página web de , More options, Navegador, No se pudo abrir la página, Notas, Profile, Página web no disponible, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_UNSAFE_PORT, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:9, http://localhost:9/, net::ERR_UNSAFE_PORT, x+AAAAAElFTkSuQmCC
+sitios: nada de esto se anota
+--- sitios: 273 s

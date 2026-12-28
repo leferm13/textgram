@@ -128,7 +128,7 @@
     <string name="TextGramHelpAccount">Your account</string>
     <string name="TextGramHelpMore">About FERAGA</string>
     <string name="TextGramHelpContact">Write to us</string>
-    <string name="TextGramHelpContactInfo">Questions or problems? Write to %1$s</string>
+    <string name="TextGramHelpContactInfo">Questions or problems? Write to:\n%1$s</string>
     <string name="TextGramHelpContactCopied">Email address copied</string>
     <string name="TextGramHelpSource">Source code</string>
     <string name="TextGramHelpPolicy">FERAGA Privacy Policy</string>

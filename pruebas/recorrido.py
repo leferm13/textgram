@@ -156,7 +156,7 @@ def hasta_el_fondo():
         vistos = [n["texto"] for n in nodos()]
         if any("start a new chat" in x or "nuevo chat" in x for x in vistos):
             return
-        if not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
+        if vistos and not any(x in CHATS for x in vistos):  # en un teléfono lento, a veces cuenta como un toque y abre un chat
             atras(2)
     raise LookupError("no se llegó al final de la lista")
 

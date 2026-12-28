@@ -36,6 +36,7 @@ public final class DriveFiles {
             OtherApps.askInstall(fragment, OtherApps.DRIVE, "Google Drive");
             return;
         }
+        Analytics.log(Analytics.Event.DRIVE_ATTACH_STARTED);
         final Intent own = createIntent(Intent.ACTION_GET_CONTENT).setPackage(OtherApps.DRIVE);
         if (own.resolveActivity(activity.getPackageManager()) != null && start(fragment, own, requestCode)) {
             return;

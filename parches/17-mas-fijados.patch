@@ -89,14 +89,14 @@ index 42c618c..800220c 100644
      }
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index ad6fed3..260c50e 100644
+index ad6fed3..6080c3b 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 @@ -8748,6 +8748,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      maxPinnedCount = getMessagesController().config.maxPinnedDialogsCountDefault.get();
                  }
              }
-+            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.Plan.maxPinned(maxPinnedCount); // [TEXTGRAM]
++            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.PinnedChats.getLimit(maxPinnedCount); // [TEXTGRAM]
              hasPinAction[0] = !(newPinnedSecretCount + pinnedSecretCount > maxPinnedCount || newPinnedCount + pinnedCount - alreadyAdded > maxPinnedCount);
          }
  
@@ -104,12 +104,12 @@ index ad6fed3..260c50e 100644
              } else {
                  maxPinnedCount = getUserConfig().isPremium() ? getMessagesController().config.dialogFiltersPinnedLimitPremium.get() : getMessagesController().config.dialogFiltersPinnedLimitDefault.get();
              }
-+            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.Plan.maxPinned(maxPinnedCount); // [TEXTGRAM]
++            if (folderId == 0 && filter == null) maxPinnedCount = mx.textgram.PinnedChats.getLimit(maxPinnedCount); // [TEXTGRAM]
              if (newPinnedSecretCount + pinnedSecretCount > maxPinnedCount || newPinnedCount + pinnedCount - alreadyAdded > maxPinnedCount) {
                  if (folderId != 0 || filter != null) {
                      AlertsCreator.showSimpleAlert(DialogsActivity.this, LocaleController.formatString("PinFolderLimitReached", R.string.PinFolderLimitReached, LocaleController.formatPluralString("Chats", maxPinnedCount)));
 -                } else {
-+                } else if (!mx.textgram.Plan.showPinnedLimit(this, maxPinnedCount)) { // [TEXTGRAM]
++                } else if (!mx.textgram.PinnedChats.showLimit(this, maxPinnedCount)) { // [TEXTGRAM]
                      LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(this, getParentActivity(), LimitReachedBottomSheet.TYPE_PIN_DIALOGS, currentAccount, null);
                      showDialog(limitReachedBottomSheet);
                  }

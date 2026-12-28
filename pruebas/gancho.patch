@@ -22,17 +22,27 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/DocumentActivity.java b/TMe
          try (InputStream in = ApplicationLoader.applicationContext.getAssets().open("feraga/" + name)) {
              final ByteArrayOutputStream out = new ByteArrayOutputStream();
              final byte[] buffer = new byte[8192];
-diff --git a/TMessagesProj/src/main/java/mx/textgram/Plan.java b/TMessagesProj/src/main/java/mx/textgram/Plan.java
---- a/TMessagesProj/src/main/java/mx/textgram/Plan.java
-+++ b/TMessagesProj/src/main/java/mx/textgram/Plan.java
-@@ -48,6 +48,7 @@
- 
-     /** true si la app habla de la versión de paga. */
-     public static boolean isOffered() {
-+        if ("si".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.tienda"))) return false; // en las pruebas
-         return !BuildConfig.TEXTGRAM_TIENDA;
+diff --git a/TMessagesProj/src/main/java/mx/textgram/Analytics.java b/TMessagesProj/src/main/java/mx/textgram/Analytics.java
+--- a/TMessagesProj/src/main/java/mx/textgram/Analytics.java
++++ b/TMessagesProj/src/main/java/mx/textgram/Analytics.java
+@@ -30,5 +30,6 @@
      }
  
+     public static void log(Event event) {
++        android.util.Log.i("FERAGA-medir", event.name()); // en las pruebas
+     }
+ }
+diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java b/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
+--- a/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
++++ b/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
+@@ -59,6 +59,7 @@
+ 
+     /** Si la app habla de Premium. El paquete para Google Play no lo menciona mientras no haya un beneficio terminado. */
+     public static boolean showsPremium() {
++        if ("si".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.tienda"))) return false; // en las pruebas
+         if (!BuildConfig.TEXTGRAM_TIENDA) {
+             return true;
+         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
 index a2ad8f3..3d40f4e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java

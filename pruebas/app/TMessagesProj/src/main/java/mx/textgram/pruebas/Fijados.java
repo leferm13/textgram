@@ -24,7 +24,7 @@ import org.telegram.tgnet.tl.TL_update;
 import java.util.ArrayList;
 
 import mx.textgram.PinnedChats;
-import mx.textgram.Plan;
+import mx.textgram.Accounts;
 
 /**
  * Para revisar los chats fijados y las cuentas: hace lo que se le pide y anota en el registro cómo quedó todo.
@@ -129,7 +129,7 @@ public final class Fijados extends BroadcastReceiver {
                 }
             }
             Log.i("FERAGA", cual + " " + new JSONObject()
-                .put("cuenta", cuenta).put("cuentas", abiertas).put("cuentas_max", Plan.maxAccounts())
+                .put("cuenta", cuenta).put("cuentas", abiertas).put("cuentas_max", Accounts.getLimit())
                 .put("lista", lista).put("base", base == null ? new JSONArray() : base).put("aqui", UserConfig.getInstance(cuenta).getPreferences().getString("textgramPinnedChats", ""))
                 .put("servidor", DatosDePrueba.ordenMandado == null ? JSONObject.NULL : new JSONArray(DatosDePrueba.ordenMandado))
                 .put("chats", controller.getDialogs(0).size()));

@@ -5,16 +5,20 @@
 package mx.textgram;
 
 import static org.telegram.messenger.LocaleController.formatString;
+import static org.telegram.messenger.LocaleController.getString;
 
-import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.LoginActivity;
+
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 
 /**
  * Las cuentas que caben en la app.
@@ -24,6 +28,9 @@ import org.telegram.ui.LoginActivity;
  * hasta que se usan.
  */
 public final class Accounts {
+
+    /** Las que permite la app oficial a quien tiene Telegram Premium en alguna. A los demás, 3. */
+    public static final int TELEGRAM_PREMIUM_LIMIT = 4;
 
     private static final int ALWAYS_OPEN = 4;
 
@@ -49,13 +56,27 @@ public final class Accounts {
         DownloadController.getInstance(account);
     }
 
+    /** Cuántas se pueden tener. Quien ya tenga más no pierde ninguna: solo no puede agregar otra. */
+    public static int getLimit() {
+        if (FeatureGate.isOpen(PlanCatalog.Feature.MORE_ACCOUNTS)) {
+            return UserConfig.MAX_ACCOUNT_COUNT;
+        }
+        return UserConfig.hasPremiumOnAccounts() ? TELEGRAM_PREMIUM_LIMIT : UserConfig.MAX_ACCOUNT_DEFAULT_COUNT;
+    }
+
     /**
      * Abre el inicio de sesión para otra cuenta o, si ya no caben más, dice por qué. Siempre devuelve true, para escribir
      * «if (add(fragment)) return» antes de lo que hace la app oficial.
      */
     public static boolean add(BaseFragment fragment) {
-        if (UserConfig.getActivatedAccountsCount() >= Plan.maxAccounts()) {
-            Plan.showAccountsLimit(fragment);
+        if (UserConfig.getActivatedAccountsCount() >= getLimit()) {
+            if (fragment.getParentActivity() != null) {
+                fragment.showDialog(new AlertDialog.Builder(fragment.getParentActivity(), fragment.getResourceProvider())
+                    .setTitle(getString(R.string.TextGramAccountsLimit))
+                    .setMessage(formatString(R.string.TextGramAccountsLimitText, getLimit()))
+                    .setPositiveButton(getString(R.string.OK), null)
+                    .create());
+            }
             return true;
         }
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -67,12 +88,8 @@ public final class Accounts {
         return true;
     }
 
-    /** «Puedes tener hasta 3 cuentas. Con la versión de paga, hasta 10.», con el enlace a esa pantalla. */
-    public static CharSequence getLimitText(BaseFragment fragment) {
-        if (!Plan.showsAds()) {
-            return formatString(R.string.TextGramAccountsInfoMax, Plan.maxAccounts());
-        }
-        return AndroidUtilities.replaceSingleTag(formatString(R.string.TextGramAccountsInfoFree, Plan.maxAccounts(), Plan.PAID_ACCOUNTS), () -> Plan.open(fragment));
+    public static String getLimitText() {
+        return formatString(R.string.TextGramAccountsInfo, getLimit());
     }
 
     /**

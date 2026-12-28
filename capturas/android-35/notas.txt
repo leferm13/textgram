@@ -1,13 +1,63 @@
 Android 35, 1080x2400, 420 ppp
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, cuenta y contacto · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad de Telegram · FERAGA 13.4.6 (18) / App no oficial basada en Telegram
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 40 s
+--- carpetas: 43 s
+--- busqueda: 25 s
+--- marcar: 31 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 84 s
+--- notas: 67 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-28 02.43.42.feraga
+respaldo: el respaldo pesa 1864 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+respaldo: no quedó ninguna copia abierta del respaldo
+--- respaldo: 337 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798423593|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798420113|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-28 02.50.46.pdf|9000|9002|0|56|1798422573|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a209 ext_data_rw  4096 2026-12-28 02:50 .
+    drwxrws--- 6 u0_a209 ext_data_rw  4096 2026-12-28 02:50 ..
+    -rw-rw---- 1 u0_a209 ext_data_rw   512 2026-12-28 02:50 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a209 ext_data_rw 17606 2026-12-28 02:50 Fotos 2026-12-28 02.50.46.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 274 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad de Telegram · FERAGA 13.4.6 (19) / App no oficial basada en Telegram
 compras: en los Ajustes no hay nada para comprar
 compras: el mensaje sigue en el cuadro, sin mandarse
 compras: en el perfil de un contacto no se ofrece regalar
---- compras: 301 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (18)']
-FALTÓ ayuda respaldo-sin-notas: LookupError: no encontré «('Aún no hay notas', 'no notes')»; había: Acerca de FERAGA, App no oficial, hecha con el código abierto de Telegram., Ayuda de FERAGA, Cambiar de teléfono, Código fuente, Código fuente: GNU GPL v2, Dónde se guardan, Eliminar mi cuenta de Telegram, Es la misma cuenta que usas en la app oficial. Se elimina en la página de Telegram., Escribirnos, Escribirnos: ayuda@example.com, FERAGA, GNU GPL v2, Go back, Guardar un respaldo, Olvidé la contraseña, Política de privacidad de Telegram, Recuperar mis notas, Tu cuenta, Tus notas, Versión 13.4.
+--- compras: 279 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (19)']
 ayuda: «Restaurar respaldo» abre el selector de archivos
-FALTÓ ayuda final: LookupError: no apareció ('Código fuente', 'Source code')
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
 ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 295 s
+--- ayuda: 219 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_7322078293021956430 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_2404779540212758102 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_2404779540212758102 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_2841168298801516845 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_2404779540212758102 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 131 s
+cajon-claro: ícono en (787, 1047, 1034, 1362)
+cajon-oscuro: ícono en (787, 1047, 1034, 1362)
+cajon-morado: ícono en (787, 1047, 1034, 1362)
+cajon-de-dia-otra-vez: ícono en (787, 1047, 1034, 1362)
+--- iconos: 226 s
+oscuro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- oscuro: 79 s

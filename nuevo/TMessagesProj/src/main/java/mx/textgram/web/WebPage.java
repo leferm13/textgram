@@ -266,7 +266,7 @@ final class WebPage {
         if (web && !(gesture && Browser.isInternalUrl(target, null))) {
             // WebView pide la primera dirección de una ventana nueva sin los ajustes de la vista, así que se pide otra vez
             if (url == null || isDesktop(target) != viewIsDesktop) {
-                load(target);
+                later(() -> load(target));
                 return true;
             }
             return false;
@@ -275,14 +275,19 @@ final class WebPage {
         if (gesture && activity != null) {
             final String fallback = WebPrompts.openOutside(activity, target);
             if (fallback != null) {
-                load(fallback);
+                later(() -> load(fallback));
                 return true;
             }
         }
         if (url == null) { // la ventana solo era para abrir otra app
-            pages.close(this);
+            later(() -> pages.close(this));
         }
         return true;
+    }
+
+    /** Cuando WebView termine lo que está haciendo: si a media pregunta se le pide otra dirección, o se le quita la vista, cierra la app. */
+    private static void later(Runnable action) {
+        AndroidUtilities.runOnUIThread(action);
     }
 
     private class Client extends WebViewClient {
@@ -401,7 +406,7 @@ final class WebPage {
 
         @Override
         public void onCloseWindow(WebView window) {
-            pages.close(WebPage.this);
+            later(() -> pages.close(WebPage.this));
         }
 
         @Override

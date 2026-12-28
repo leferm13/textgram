@@ -193,5 +193,5 @@
     <string name="TextGramBrowserSaved">**%1$s** ya está en Descargas</string>
     <string name="TextGramBrowserDownloadError">No se pudo descargar</string>
     <string name="TextGramWhatsAppHow">Cómo entrar a WhatsApp Web</string>
-    <string name="TextGramWhatsAppHowText">Si tu WhatsApp está en este mismo teléfono, no podrás escanear el código con la cámara. Entra con tu número:\n\n**1.** En la página, elige iniciar sesión con número de teléfono y escribe el tuyo.\n\n**2.** Te da un código de ocho caracteres.\n\n**3.** En WhatsApp, toca ⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con el número de teléfono, y escribe ese código.\n\nLa página es de WhatsApp. FERAGA solo la muestra: no lee tus mensajes.</string>
+    <string name="TextGramWhatsAppHowText">Si tu WhatsApp está en este mismo teléfono, no podrás escanear el código con la cámara. Entra con tu número:\n\n**1.** La página se ve pequeña: acércala con dos dedos, toca «Iniciar sesión con número de teléfono» y escribe el tuyo.\n\n**2.** Te da un código de ocho caracteres.\n\n**3.** En WhatsApp, toca ⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con el número de teléfono, y escribe ese código.\n\nLa página es de WhatsApp. FERAGA solo la muestra: no lee tus mensajes.</string>
 </resources>

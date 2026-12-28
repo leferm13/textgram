@@ -72,7 +72,7 @@ public class PremiumActivity extends UniversalFragment {
         headerView = createHeader(context);
         final int official = getMessagesController().config.maxPinnedDialogsCountDefault.get();
         free = new View[]{
-            createRow(context, R.drawable.msg_message, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo)),
+            createRow(context, R.drawable.settings_chat, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo)),
             createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo)),
             createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
             createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official)),

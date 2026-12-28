@@ -193,5 +193,5 @@
     <string name="TextGramBrowserSaved">**%1$s** is in Downloads</string>
     <string name="TextGramBrowserDownloadError">The download failed</string>
     <string name="TextGramWhatsAppHow">How to sign in to WhatsApp Web</string>
-    <string name="TextGramWhatsAppHowText">If your WhatsApp is on this same phone, you can’t scan the code with the camera. Use your number instead:\n\n**1.** On the page, choose to log in with your phone number and type it.\n\n**2.** You’ll get an eight-character code.\n\n**3.** In WhatsApp, tap ⋮ → Linked devices → Link a device → Link with phone number instead, and type that code.\n\nThe page belongs to WhatsApp. FERAGA only shows it: it doesn’t read your messages.</string>
+    <string name="TextGramWhatsAppHowText">If your WhatsApp is on this same phone, you can’t scan the code with the camera. Use your number instead:\n\n**1.** The page looks small: zoom in with two fingers, tap “Log in with phone number” and type yours.\n\n**2.** You’ll get an eight-character code.\n\n**3.** In WhatsApp, tap ⋮ → Linked devices → Link a device → Link with phone number instead, and type that code.\n\nThe page belongs to WhatsApp. FERAGA only shows it: it doesn’t read your messages.</string>
 </resources>

@@ -196,8 +196,15 @@ public final class WebPages {
 
     private void add(WebPage page) {
         pages.add(0, page);
-        while (pages.size() > MAX_OPEN) {
-            pages.remove(pages.size() - 1).release();
+        if (pages.size() > MAX_OPEN) { // se cierra la que lleva más tiempo sin mirarse, aunque se haya abierto después que otras
+            WebPage oldest = null;
+            for (WebPage other : pages) {
+                if (other != page && other != page.opener && (oldest == null || other.seen <= oldest.seen)) {
+                    oldest = other;
+                }
+            }
+            pages.remove(oldest);
+            oldest.release();
         }
         show(page);
     }
@@ -395,6 +402,7 @@ public final class WebPages {
                 final JSONObject object = list.getJSONObject(a);
                 final WebPage page = new WebPage(this, object.getString("url"));
                 page.title = object.optString("title");
+                page.seen = object.optLong("seen");
                 page.desktop = object.has("desktop") ? object.getBoolean("desktop") : null;
                 pages.add(page);
             }
@@ -428,7 +436,7 @@ public final class WebPages {
                 if (page == current) {
                     index = list.length();
                 }
-                final JSONObject object = new JSONObject().put("url", page.url).put("title", page.title);
+                final JSONObject object = new JSONObject().put("url", page.url).put("title", page.title).put("seen", page.seen);
                 if (page.desktop != null) {
                     object.put("desktop", page.desktop.booleanValue());
                 }

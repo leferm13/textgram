@@ -109,7 +109,7 @@ final class WebDownload {
                     enqueue(url, name, type, view.getSettings().getUserAgentString());
                 }
                 if (page.url == null) { // la ventana solo era para descargar
-                    pages.close(page);
+                    AndroidUtilities.runOnUIThread(() -> pages.close(page));
                 }
             });
             if (asked) {

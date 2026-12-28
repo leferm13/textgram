@@ -1,0 +1,5 @@
+content-desc="Switch to night theme"
+content-desc="Web tabs "
+text="App no oficial para la red de Telegram,&#10;con notas y escáner de documentos."
+text="Empezar a chatear"
+text="FERAGA"

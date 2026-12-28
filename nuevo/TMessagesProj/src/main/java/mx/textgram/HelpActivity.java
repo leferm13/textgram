@@ -87,7 +87,6 @@ public class HelpActivity extends UniversalFragment {
             .setMessage(getString(R.string.TextGramDeleteAccountText))
             .setPositiveButton(getString(R.string.TextGramDeleteAccountButton), (dialog, which) -> Browser.openUrlInSystemBrowser(context, DELETE_ACCOUNT_URL))
             .setNegativeButton(getString(R.string.Cancel), null)
-            .makeRed(AlertDialog.BUTTON_POSITIVE)
             .create());
     }
 

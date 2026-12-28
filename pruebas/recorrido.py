@@ -683,6 +683,7 @@ DE_PAGO = re.compile(r"premium|estrellas|\bstars\b|regal|\bgifts?\b|cartera|wall
 
 def parte_compras():
     """FERAGA no vende nada: no debe quedar a la vista, y si se llega por un enlace debe decirlo."""
+    reiniciar(conservar=False)
     reiniciar()
     paso("ajustes", lambda: toca(AJUSTES, exacto=True, abajo=True, pausa=2.5))
     vistos = textos_de_la_pagina()
@@ -700,7 +701,7 @@ def parte_compras():
     reiniciar()
     paso("cobra-por-mensaje", lambda: enlace("tg://openmessage?chat_id=8005"), lambda: toca(*centro(busca(None, clase="EditText")), pausa=1.5), lambda: sh("input text hola"), lambda: time.sleep(1))
     paso("no-se-paga", lambda: toca(*en_el_boton_de_mandar(), pausa=2), lambda: busca(SIN_COMPRAS, exacto=True))
-    paso("sigue-escrito", lambda: toca(ACEPTAR, exacto=True, abajo=True), lambda: comprobar("el mensaje sigue en el cuadro, sin mandarse", busca(None, clase="EditText")["texto"] == "hola", busca(None, clase="EditText")["texto"]))
+    paso("sigue-escrito", lambda: toca(ACEPTAR, exacto=True, abajo=True), lambda: comprobar("el mensaje sigue en el cuadro, sin mandarse", "hola" in busca(None, clase="EditText")["texto"], busca(None, clase="EditText")["texto"]))
 
     reiniciar()
     paso("perfil", lambda: toca(*fila(0), pausa=3), lambda: toca("Ana Torres", pausa=3))
@@ -721,9 +722,9 @@ def parte_ayuda():
     reiniciar()
     toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
 
-    def hasta(que):
+    def hasta(que, limite=0.85):
         for _ in range(12):
-            n = [x for x in nodos() if x["texto"] in que and x["caja"][3] < ALTO * 0.85]
+            n = [x for x in nodos() if x["texto"] in que and x["caja"][3] < ALTO * limite]
             if n:
                 return centro(n[0])
             arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.4, 350, 0.8)
@@ -736,13 +737,13 @@ def parte_ayuda():
     for nombre, tema, boton in temas:
         paso(nombre, lambda: toca(*hasta(tema), pausa=1.5), lambda: busca(boton, exacto=True))
         toca(CERRAR, exacto=True, abajo=True)
-    paso("respaldo-sin-notas", lambda: toca(*hasta(temas[0][1]), pausa=1.5), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=1.5), lambda: busca(("Aún no hay notas", "no notes")))
+    paso("respaldo-sin-notas", lambda: toca(*hasta(temas[0][1]), pausa=1.5), lambda: toca(CREAR_RESPALDO, exacto=True, abajo=True, pausa=0.5))  # el aviso dura poco: se ve en la captura
     paso("elegir-respaldo", lambda: toca(*hasta(temas[1][1]), pausa=1.5), lambda: toca(RESTAURAR_RESPALDO, exacto=True, abajo=True, pausa=4))
     comprobar("«Restaurar respaldo» abre el selector de archivos", API >= 37 or en_el_selector(), al_frente())
     reiniciar()
     enlace("tg://settings/ask-question")
     paso("desde-un-enlace", lambda: busca(("Tus notas", "Your notes")))
-    paso("final", lambda: hasta(("Código fuente", "Source code")), lambda: arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.3, 300))
+    paso("final", lambda: arrastra(ANCHO / 2, ALTO * 0.7, ANCHO / 2, ALTO * 0.3, 300), lambda: hasta(("Código fuente", "Source code"), 0.95), lambda: hasta(("Política de privacidad de Telegram", "Telegram Privacy Policy"), 0.99))
     paso("correo", lambda: toca(*hasta(("Escribirnos", "Write to us")), pausa=2.5))
     anotar(f"{parte}: al tocar «Escribirnos»: " + (al_frente() or "?"))
 

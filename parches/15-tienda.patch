@@ -51,7 +51,7 @@ index c2cd72c..60c1e33 100644
              FileLog.e(e);
          }
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-index 4546dbf..bbf0cd4 100644
+index fe79152..c950866 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 @@ -230,8 +230,7 @@ public class ConnectionsManager extends BaseController {

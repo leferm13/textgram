@@ -111,14 +111,14 @@
     <string name="TextGramNoPurchasesText">FERAGA no vende ni cobra nada: aquí no se compran ni se usan estrellas, regalos ni Telegram Premium.</string>
     <string name="TextGramNoPurchasesLogin">Para este número, Telegram cobra el envío del código, y FERAGA no cobra nada.\n\nEntra primero con la app oficial de Telegram: así el código para entrar aquí te llegará en esa app.</string>
     <string name="TextGramHelp">Ayuda de FERAGA</string>
-    <string name="TextGramHelpInfo">Notas, cuenta y contacto</string>
+    <string name="TextGramHelpInfo">Notas, respaldo y cuenta</string>
     <string name="TextGramHelpVersion">Versión %1$s</string>
     <string name="TextGramHelpAbout">App no oficial, hecha con el código abierto de Telegram.</string>
     <string name="TextGramHelpNotes">Tus notas</string>
     <string name="TextGramHelpBackup">Guardar un respaldo</string>
-    <string name="TextGramHelpBackupText">El respaldo es un archivo con todas tus notas y documentos, protegido con una contraseña que tú eliges.\n\n1. Abre Notas y toca ⋮.\n2. Elige «Crear respaldo».\n3. Mándalo a Mensajes guardados, o guárdalo en el teléfono o en Drive.\n4. Elige la contraseña y guárdala bien.\n\nHaz uno nuevo de vez en cuando: no se actualiza solo.</string>
+    <string name="TextGramHelpBackupText">El respaldo es un archivo con todas tus notas y documentos, protegido con una contraseña que tú eliges.\n\n1. Abre Notas y toca ⋮, arriba a la derecha.\n2. Elige «Crear respaldo».\n3. Mándalo a Mensajes guardados, o guárdalo en el teléfono o en Drive.\n4. Elige la contraseña y guárdala bien.\n\nHaz uno nuevo de vez en cuando: no se actualiza solo.</string>
     <string name="TextGramHelpRestore">Recuperar mis notas</string>
-    <string name="TextGramHelpRestoreText">1. Abre Notas y toca ⋮.\n2. Elige «Restaurar respaldo» y busca el archivo que termina en .feraga.\n3. Escribe su contraseña.\n\nSi lo mandaste a Mensajes guardados, basta con tocarlo ahí.\n\nLas notas que ya están en este teléfono no se borran.</string>
+    <string name="TextGramHelpRestoreText">1. Abre Notas y toca ⋮, arriba a la derecha.\n2. Elige «Restaurar respaldo» y busca el archivo que termina en .feraga.\n3. Escribe su contraseña.\n\nSi lo mandaste a Mensajes guardados, basta con tocarlo ahí.\n\nLas notas que ya están en este teléfono no se borran.</string>
     <string name="TextGramHelpMove">Cambiar de teléfono</string>
     <string name="TextGramHelpMoveText">Tus chats aparecen al entrar con tu número. Las notas no: hay que llevarlas.\n\n1. En el teléfono de antes, crea un respaldo y mándalo a Mensajes guardados.\n2. En el nuevo, instala FERAGA y entra con la misma cuenta.\n3. Abre Mensajes guardados, toca el archivo y escribe su contraseña.</string>
     <string name="TextGramHelpForgot">Olvidé la contraseña</string>

@@ -111,14 +111,14 @@
     <string name="TextGramNoPurchasesText">FERAGA doesn\'t sell or charge for anything: stars, gifts and Telegram Premium can\'t be bought or used here.</string>
     <string name="TextGramNoPurchasesLogin">For this number, Telegram charges for sending the code, and FERAGA doesn\'t charge for anything.\n\nLog in with the official Telegram app first: the code to log in here will then arrive in that app.</string>
     <string name="TextGramHelp">FERAGA Help</string>
-    <string name="TextGramHelpInfo">Notes, account and contact</string>
+    <string name="TextGramHelpInfo">Notes, backup and account</string>
     <string name="TextGramHelpVersion">Version %1$s</string>
     <string name="TextGramHelpAbout">Unofficial app, made with Telegram\'s open source code.</string>
     <string name="TextGramHelpNotes">Your notes</string>
     <string name="TextGramHelpBackup">Save a backup</string>
-    <string name="TextGramHelpBackupText">The backup is a file with all your notes and documents, protected with a password you choose.\n\n1. Open Notes and tap ⋮.\n2. Choose “Create backup”.\n3. Send it to Saved Messages, or save it on the phone or in Drive.\n4. Choose the password and keep it safe.\n\nMake a new one from time to time: it doesn\'t update by itself.</string>
+    <string name="TextGramHelpBackupText">The backup is a file with all your notes and documents, protected with a password you choose.\n\n1. Open Notes and tap ⋮, at the top right.\n2. Choose “Create backup”.\n3. Send it to Saved Messages, or save it on the phone or in Drive.\n4. Choose the password and keep it safe.\n\nMake a new one from time to time: it doesn\'t update by itself.</string>
     <string name="TextGramHelpRestore">Get my notes back</string>
-    <string name="TextGramHelpRestoreText">1. Open Notes and tap ⋮.\n2. Choose “Restore backup” and find the file ending in .feraga.\n3. Enter its password.\n\nIf you sent it to Saved Messages, just tap it there.\n\nThe notes already on this phone aren\'t deleted.</string>
+    <string name="TextGramHelpRestoreText">1. Open Notes and tap ⋮, at the top right.\n2. Choose “Restore backup” and find the file ending in .feraga.\n3. Enter its password.\n\nIf you sent it to Saved Messages, just tap it there.\n\nThe notes already on this phone aren\'t deleted.</string>
     <string name="TextGramHelpMove">Switch phones</string>
     <string name="TextGramHelpMoveText">Your chats show up when you log in with your number. Notes don\'t: you have to bring them.\n\n1. On the old phone, create a backup and send it to Saved Messages.\n2. On the new one, install FERAGA and log in with the same account.\n3. Open Saved Messages, tap the file and enter its password.</string>
     <string name="TextGramHelpForgot">I forgot the password</string>

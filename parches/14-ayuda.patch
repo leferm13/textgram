@@ -47,7 +47,7 @@ index c68ad19..3603333 100644
          }
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
-index 5fc9f58..53a433c 100644
+index 5fc9f58..3adf2eb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PrivacySettingsActivity.java
 @@ -142,6 +142,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
@@ -67,14 +67,14 @@ index 5fc9f58..53a433c 100644
              } else if (position == deleteAccountRow) {
                  if (getParentActivity() == null) {
                      return;
-@@ -780,6 +783,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+@@ -779,6 +782,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
+             newChatsSectionRow = -1;
          }
          advancedSectionRow = rowCount++;
-         deleteAccountRow = rowCount++;
 +        deleteAccountNowRow = rowCount++; // [TEXTGRAM]
+         deleteAccountRow = rowCount++;
          deleteAccountDetailRow = rowCount++;
          botsSectionRow = rowCount++;
-         if (getUserConfig().hasSecureData) {
 @@ -1049,7 +1053,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                      position == phoneNumberRow && !getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_PHONE) ||
                      position == voicesRow && !getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES) ||
@@ -91,20 +91,11 @@ index 5fc9f58..53a433c 100644
 -                    if (position == webSessionsRow) {
 +                    ThemeBind.textColor(textCell.getTextView(), position == deleteAccountNowRow ? Theme.key_text_RedRegular : Theme.key_windowBackgroundWhiteBlackText); // [TEXTGRAM]
 +                    if (position == deleteAccountNowRow) { // [TEXTGRAM]
-+                        textCell.setText(getString(R.string.TextGramDeleteAccountNow), false);
++                        textCell.setText(getString(R.string.TextGramDeleteAccountNow), true);
 +                    } else if (position == webSessionsRow) {
                          textCell.setText(getString("WebSessionsTitle", R.string.WebSessionsTitle), false);
                      } else if (position == phoneNumberRow) {
                          if (getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_PHONE)) {
-@@ -1217,7 +1224,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
-                                 value = formatPluralString("Days", ttl);
-                             }
-                         }
--                        textCell.setTextAndValue(getString("DeleteAccountIfAwayFor3", R.string.DeleteAccountIfAwayFor3), value, deleteAccountUpdate, false);
-+                        textCell.setTextAndValue(getString("DeleteAccountIfAwayFor3", R.string.DeleteAccountIfAwayFor3), value, deleteAccountUpdate, true); // [TEXTGRAM]
-                         deleteAccountUpdate = false;
-                     } else if (position == paymentsClearRow) {
-                         textCell.setText(getString("PrivacyPaymentsClear", R.string.PrivacyPaymentsClear), true);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 4f4f07c..d5393a3 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java

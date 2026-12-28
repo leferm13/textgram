@@ -42,6 +42,9 @@ import org.telegram.ui.Stars.StarsReactionsSheet;
 import org.telegram.ui.TON.TONIntroActivity;
 import org.telegram.ui.Wallet.WalletActivity;
 
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+
 /**
  * FERAGA no vende ni cobra nada: las estrellas, los regalos, Premium y la cartera son de la app oficial, y una tienda solo deja
  * cobrar lo digital con su propio sistema.
@@ -51,6 +54,9 @@ import org.telegram.ui.Wallet.WalletActivity;
  * estuviera por salir del teléfono. Pagarle con tarjeta a un bot algo que no es de Telegram, como una pizza, sigue igual.
  */
 public final class NoPurchases {
+
+    /** A dónde llevan los anuncios de Telegram que venden algo. */
+    private static final Pattern OFFERS = Pattern.compile("premium|stars|gift|nft|auction|wallet|fragment\\.com", Pattern.CASE_INSENSITIVE);
 
     private static long lastShown = -10_000;
 
@@ -107,6 +113,26 @@ public final class NoPurchases {
             || request instanceof TLRPC.TL_messages_sendMultiMedia && ((TLRPC.TL_messages_sendMultiMedia) request).allow_paid_stars > 0
             || request instanceof TLRPC.TL_messages_sendInlineBotResult && ((TLRPC.TL_messages_sendInlineBotResult) request).allow_paid_stars > 0
             || request instanceof TLRPC.TL_messages_forwardMessages && ((TLRPC.TL_messages_forwardMessages) request).allow_paid_stars > 0;
+    }
+
+    /** Las sugerencias del servidor para la parte de arriba de los chats, sin las que invitan a comprar. */
+    public static ArrayList<String> withoutOffers(ArrayList<String> suggestions) {
+        if (suggestions == null) {
+            return null;
+        }
+        final ArrayList<String> result = new ArrayList<>();
+        for (String suggestion : suggestions) {
+            // las llaves de acceso no se venden, pero solo funcionan en la app oficial
+            if (!suggestion.startsWith("PREMIUM_") && !suggestion.startsWith("STARS_") && !suggestion.startsWith("WALLET_") && !suggestion.equals("SETUP_PASSKEY")) {
+                result.add(suggestion);
+            }
+        }
+        return result;
+    }
+
+    /** true si es un anuncio del servidor que lleva a comprar algo. */
+    public static boolean isOffer(TLRPC.TL_pendingSuggestion suggestion) {
+        return suggestion != null && suggestion.url != null && OFFERS.matcher(suggestion.url).find();
     }
 
     /** Avisa que en FERAGA no se compra ni se paga nada. Siempre devuelve true, para escribir «if (show()) return». */

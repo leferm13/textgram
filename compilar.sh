@@ -84,7 +84,7 @@ CORREO="" POLITICA="" CODIGO=""
 while IFS= read -r linea || [ -n "$linea" ]; do
   case "$linea" in CORREO=* | POLITICA=* | CODIGO=*) declare "${linea%%=*}=$(tr -d '[:space:]' <<< "${linea#*=}")" ;; esac
 done < datos.txt
-if [ -n "${TEXTGRAM_PRUEBAS:-}" ] && [ -z "$CORREO" ]; then CORREO=ayuda@example.com; fi
+if [ -n "${TEXTGRAM_PRUEBAS:-}" ] && [ -z "$CORREO" ]; then CORREO=contacto.feraga.app@example.com; fi
 es_correo='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
 es_enlace='^https://[A-Za-z0-9._~:/?#@!&=%+-]+$'
 [[ -z "$CORREO" || "$CORREO" =~ $es_correo ]] || alto "En datos.txt, CORREO no parece un correo: $CORREO"

@@ -128,15 +128,34 @@ index 7c46423..915844c 100644
          final TLRPC.TL_messageMediaDice mediaDice = getMedia(messageOwner, TLRPC.TL_messageMediaDice.class);
          return mediaDice != null && TextUtils.equals("\uD83C\uDFB2", mediaDice.emoticon);
      }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 5e8a3a7..e610035 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -9270,11 +9270,12 @@ public class MessagesController extends BaseController implements NotificationCe
+      * keeps the dismissed set, which the server did not report.
+      */
+     private void applyServerSuggestions(ArrayList<String> pending, ArrayList<String> dismissed, TLRPC.TL_pendingSuggestion custom) {
++        pending = mx.textgram.NoPurchases.withoutOffers(pending); // [TEXTGRAM]
+         pendingSuggestions = pending != null ? new HashSet<>(pending) : new HashSet<>();
+         if (dismissed != null) {
+             dismissedSuggestions = new HashSet<>(dismissed);
+         }
+-        customPendingSuggestion = custom;
++        customPendingSuggestion = mx.textgram.NoPurchases.isOffer(custom) ? null : custom; // [TEXTGRAM]
+         getNotificationCenter().postNotificationName(NotificationCenter.newSuggestionsAvailable);
+ 
+         SharedPreferences.Editor editor = mainPreferences.edit();
 diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-index 56b762c..4546dbf 100644
+index 56b762c..fe79152 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -424,6 +424,17 @@ public class ConnectionsManager extends BaseController {
+@@ -424,6 +424,18 @@ public class ConnectionsManager extends BaseController {
          if (BuildVars.LOGS_ENABLED) {
              FileLog.d("send request " + object + " with token = " + requestToken);
          }
 +        if (mx.textgram.NoPurchases.stopsRequest(object)) { // [TEXTGRAM]
++            mx.textgram.NoPurchases.show();
 +            final TLRPC.TL_error error = new TLRPC.TL_error();
 +            error.code = 400;
 +            error.text = "BALANCE_TOO_LOW"; // el código de Telegram ya sabe qué hacer con esto donde no vende
@@ -377,6 +396,19 @@ index c9e6d51..c8f9085 100644
              if (cachedObject != null || err2 == null && res2 instanceof TLRPC.TL_boolTrue) {
                  open.run(cachedObject, selling);
              } else {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+index a31f2dc..1861ff8 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PeerColorActivity.java
+@@ -531,7 +531,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
+                             int selectedTab = 0;
+                             for (int i = 0; i < gifts.size(); ++i) {
+                                 final TL_stars.StarGift starGift = gifts.get(i);
+-                                if ((type == PAGE_PROFILE || type == PAGE_NAME && starGift.peer_color_available) && starGift.availability_resale > 0) {
++                                if (!BuildVars.IS_BILLING_UNAVAILABLE /* [TEXTGRAM] regalos en venta */ && (type == PAGE_PROFILE || type == PAGE_NAME && starGift.peer_color_available) && starGift.availability_resale > 0) {
+                                     if (selectedTabGift == starGift) {
+                                         selectedTab = tabs.size();
+                                     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 index 68a3150..4f4f07c 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java

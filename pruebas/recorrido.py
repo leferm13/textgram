@@ -786,7 +786,7 @@ def parte_documentos():
     reiniciar()
     enlace("tg://settings/ask-question")
     paso("acerca", lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca(("Telegram no la hace ni la respalda", "Telegram doesn't make it")))
-    vistos = " ".join(textos_de_la_pagina())
+    vistos = " ".join(textos_de_la_pagina()).replace("\u2060", "")  # la marca que mantiene entero el correo (Document.java)
     captura("acerca-final")
     correo = re.search(r"[\w.]+@[\w.]+", vistos)
     anotar(f"{parte}: «Acerca de» dice: {vistos}"[:1800])
@@ -825,8 +825,9 @@ def parte_documentos():
     bajar()
     captura("politica-oscura-tabla")
     paso("acerca-oscura", atras, lambda: enlace("tg://settings/ask-question"), lambda: toca(*hasta(ACERCA, 0.95), pausa=2.5), lambda: busca("GNU"))
-    paso("acerca-acostada", lambda: girar(1), lambda: busca(("Telegram no la hace ni la respalda", "Telegram doesn't make it")))
-    girar(0)
+    if API < 37:  # el de pruebas automáticas no gira
+        paso("acerca-acostada", lambda: girar(1), lambda: busca(("Telegram no la hace ni la respalda", "Telegram doesn't make it")))
+        girar(0)
     sh("cmd uimode night no")
     if API >= 33:
         sh(f"cmd locale set-app-locales {APP} --locales en-US")

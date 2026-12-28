@@ -1,100 +1,9 @@
 Android 30, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
---- claro: 43 s
---- carpetas: 41 s
---- busqueda: 29 s
 marcar: al escoger un chat no sale el anuncio
---- marcar: 36 s
-FALTÓ adjuntar adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: 
-FALTÓ adjuntar archivo: LookupError: no encontré «('Archivo', 'File')»; había: 
+--- marcar: 39 s
 Drive y Keep en el teléfono: package:com.google.android.apps.docs
-FALTÓ adjuntar drive: LookupError: no encontré «Google Drive»; había: 
-FALTÓ adjuntar sin-drive: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: 
---- adjuntar: 410 s
---- notas: 67 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-28 11.21.26.feraga
-respaldo: el respaldo pesa 1865 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 345 s
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798454660|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798451180|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-28 11.28.16.pdf|9000|9002|0|56|1798453640|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-28 11:28 .
-    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-28 11:28 ..
-    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-28 11:28 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-28 11:28 Fotos 2026-12-28 11.28.16.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 250 s
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · Versión de paga · Sin anuncios y con límites más altos · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Last Seen, Devices, Passkeys · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · QR Code · Search · More options · Chats · Contacts · Notas · Settings · Profile · Web tabs  · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (26) / App no oficial basada en Telegram
-compras: en los Ajustes no hay nada para comprar
-compras: el mensaje sigue en el cuadro, sin mandarse
-compras: en el perfil de un contacto no se ofrece regalar
---- compras: 265 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (26)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 203 s
-documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (26) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas y un escáner de documentos. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (26). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Acerca de FERAGA Go back Web tabs  Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
-documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
-documentos: no lleva a GitHub ni quedó algo sin llenar
-documentos: al tocar el correo: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
---- documentos: 218 s
-avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-2377829612722978511 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
-avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-8539464636931911768 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-8539464636931911768 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
-avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-8982749755385717144 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
-avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-8539464636931911768 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
---- avisos: 130 s
-anuncio: está después de 2 filas y mide lo mismo que un chat
-anuncio: la fila dice 'Anuncio. FERAGA sin anuncios. Un solo pago: 10 cuentas y 20 chats fijados'
-anuncio: no sale en las carpetas
-anuncio: vuelve a salir en la lista principal
-anuncio: si hay un chat marcado, tocar el anuncio no hace nada
-anuncio: la pantalla dice: FERAGA sin anuncios · Un solo pago, sin mensualidades · Qué incluye · Sin anuncios · Se quita la fila de anuncio de tu lista de chats. · Hasta 10 cuentas · La versión gratuita permite 3. · Hasta 20 chats fijados · La versión gratuita permite 5. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · Telegram pone sus propios mensajes patrocinados en algunos canales. No dependen de FERAGA y se siguen viendo. · Telegram pone sus propios mensajes patrocinados en algunos canales. No dependen de FERAGA y se siguen viendo. · Probar la versión de paga · Probar la versión de paga · Todavía no se cobra. Enciéndela para ver cómo queda y apágala para volver a la gratuita. · Todavía no se cobra. Enciéndela para ver cómo queda y apágala para volver a la gratuita. · Versión de paga · Go back · Web tabs 
-anuncio: con la versión de paga ya no sale
-anuncio: sigue sin salir al volver a abrir la app
-anuncio: está después de 2 filas y mide lo mismo que un chat
-anuncio: está después de 3 filas y mide lo mismo que un chat
-anuncio: no sale en los chats archivados
-anuncio: está después de 0 filas y mide lo mismo que un chat
-anuncio: no sale al ver solo los no leídos
-anuncio: vuelve a salir al ver todos
-anuncio: sale con la lista de tres renglones
-anuncio: sale en un teléfono angosto
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-anuncio: sale con el teléfono acostado
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
-anuncio: en el paquete de Google Play no sale
-anuncio: ni la menciona en los Ajustes
---- anuncio: 243 s
-cuentas: con una sola cuenta no se abren los lugares de más
-cuentas: con una cuenta, abre en 971 ms, ocupa 90 MB, 63 hilos
-cuentas: al agregar la quinta se abre su lugar, y ningún otro
-cuentas: con diez cuentas, abre en 915 ms, ocupa 94 MB, 77 hilos
-cuentas: caben diez
-cuentas: con diez cuentas ya no ofrece agregar otra
-cuentas: se puede pasar a la última
-cuentas: y al volver a abrir la app sigue ahí
-cuentas: los avisos de cinco cuentas están a la vez
-cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
---- cuentas: 280 s
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 90 s
 fijados: al empezar hay dos
 fijados: en la gratuita no se pasa de cinco
 fijados: los primeros cinco se fijan en Telegram, como siempre
@@ -121,14 +30,9 @@ fijados: y no falta ningún chat
 fijados: con Telegram Premium caben diez en Telegram
 fijados: y cuatro cuentas
 fijados: el once se queda en el teléfono
---- fijados: 384 s
-cajon-claro: ícono en (237, 588, 439, 924)
-cajon-oscuro: ícono en (237, 588, 439, 924)
-cajon-morado: ícono en (237, 588, 439, 924)
-cajon-de-dia-otra-vez: ícono en (237, 588, 439, 924)
---- iconos: 170 s
+--- fijados: 592 s
 oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
 oscuro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
 giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
 giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
---- oscuro: 87 s
+--- oscuro: 103 s

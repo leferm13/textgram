@@ -34,6 +34,7 @@ import mx.textgram.notes.Note;
 import mx.textgram.notes.NotesDatabase;
 import mx.textgram.notes.NotesStore;
 import mx.textgram.scan.ScanFiles;
+import mx.textgram.tasks.Task;
 import mx.textgram.tasks.TasksStore;
 
 /** Lo que {@link Sync} necesita de este teléfono. Se usa desde el hilo de la copia, y espera al principal para tocar las listas. */
@@ -133,6 +134,14 @@ final class CloudPhone implements Sync.Phone, Sync.Memory {
             done &= tasks.receive(new ArrayList<>(merge.tasks.values()), merge.goneTasks, before.tasks);
             notes.setBases(merge.noteBases);
             tasks.setBases(merge.taskBases);
+            final ArrayList<String> labels = new ArrayList<>();
+            for (Note note : merge.notes.values()) {
+                labels.addAll(note.labels);
+            }
+            for (Task task : merge.tasks.values()) {
+                labels.addAll(task.labels);
+            }
+            LabelsStore.getInstance().ensure(labels); // una pudo borrarse en un teléfono mientras en otro se le ponía a una nota
             return done;
         });
         flush(failures);

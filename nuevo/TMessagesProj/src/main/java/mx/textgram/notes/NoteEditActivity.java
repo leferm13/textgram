@@ -36,6 +36,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import java.io.File;
 
 import mx.textgram.cloud.Cloud;
+import mx.textgram.cloud.CloudActivity;
 import mx.textgram.premium.FeatureGate;
 import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
@@ -311,11 +312,25 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         }
         final boolean untouched = titleField.getText().toString().equals(shownTitle) && bodyField.getText().toString().equals(shownBody);
         if (untouched && (!note.title.equals(shownTitle) || !note.body.equals(shownBody))) {
+            final String title = shownTitle, body = shownBody;
             fillFields();
+            if (store.isReceiving()) {
+                showReceived(title, body);
+            }
         }
         updateMenu();
         updateLabels();
         updateScans();
+    }
+
+    private void showReceived(String title, String body) {
+        String other = null;
+        for (Note candidate : store.snapshot()) {
+            if (CloudActivity.isOtherVersion(candidate.title, candidate.body, title, body)) {
+                other = candidate.title;
+            }
+        }
+        CloudActivity.showChanged(this, other);
     }
 
     @Override

@@ -149,6 +149,12 @@ final class DocumentCell extends LinearLayout {
         return text.append(title.isEmpty() ? LocaleController.stringForMessageListDate(item.note.updated / 1000L) : title).toString();
     }
 
+    /** De lado a lado: la lista solo le dice cuánto cabe. */
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), heightMeasureSpec);
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);

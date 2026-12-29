@@ -156,6 +156,12 @@ public final class TaskCell extends LinearLayout {
         return LocaleController.isRTL ? x > getWidth() - dp(CHECK_AREA) : x < dp(CHECK_AREA);
     }
 
+    /** De lado a lado: la lista solo le dice cuánto cabe. */
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), heightMeasureSpec);
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);

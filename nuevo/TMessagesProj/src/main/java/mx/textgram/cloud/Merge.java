@@ -44,6 +44,8 @@ final class Merge {
     /** Lo de este teléfono. Al terminar es lo de todos junto. */
     final Snapshot local;
     private final Files files;
+    static final String SEPARATOR = " · ";
+
     private final String otherVersion;
     private final String device;
     private final long now;
@@ -243,7 +245,7 @@ final class Merge {
     }
 
     private String addOtherVersion(String title) {
-        return title.isEmpty() ? otherVersion : title + " · " + otherVersion;
+        return title.isEmpty() ? otherVersion : title + SEPARATOR + otherVersion;
     }
 
     /** El primer renglón pasó a ser el título. */

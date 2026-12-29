@@ -379,4 +379,8 @@
     <string name="TextGramPremiumReader">Buscar dentro de los documentos</string>
     <string name="TextGramPremiumReaderInfo">El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto.</string>
     <string name="TextGramCloudProblemCode">%1$s\n\nCódigo de Google: %2$d</string>
+    <string name="TextGramCloudWaiting_one">%1$d documento espera a que haya Wi-Fi.</string>
+    <string name="TextGramCloudWaiting_other">%1$d documentos esperan a que haya Wi-Fi.</string>
+    <string name="TextGramCloudChanged">Se actualizó con un cambio de otro teléfono</string>
+    <string name="TextGramCloudChangedBoth">También cambió en otro teléfono. Lo que tenías aquí quedó en «%1$s».</string>
 </resources>

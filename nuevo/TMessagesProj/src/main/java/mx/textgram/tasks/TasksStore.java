@@ -48,6 +48,7 @@ public final class TasksStore {
     private boolean loaded;
     private long lastId;
     private int quiet;
+    private boolean receiving;
 
     private TasksStore() {
     }
@@ -283,9 +284,16 @@ public final class TasksStore {
             }
         }
         if (any) {
+            receiving = true;
             notifyChanged();
+            receiving = false;
         }
         return all;
+    }
+
+    /** true mientras se avisa de un cambio que llegó de otro teléfono. */
+    boolean isReceiving() {
+        return receiving;
     }
 
     private static boolean isAsSeen(Task local, Version seen) {

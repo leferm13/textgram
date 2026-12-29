@@ -37,6 +37,7 @@ import org.telegram.ui.Components.CheckBox2;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
 
+import mx.textgram.cloud.CloudActivity;
 import mx.textgram.notes.ItemRow;
 import mx.textgram.notes.LabelsUi;
 import mx.textgram.notes.MessageNotes;
@@ -311,9 +312,23 @@ public final class TaskEditActivity extends BaseFragment implements TasksStore.L
         }
         final boolean untouched = titleField.getText().toString().equals(shownTitle) && bodyField.getText().toString().equals(shownBody);
         if (untouched && (!task.title.equals(shownTitle) || !task.body.equals(shownBody))) {
+            final String title = shownTitle, body = shownBody;
             fillFields();
+            if (store.isReceiving()) {
+                showReceived(title, body);
+            }
         }
         updateRows();
+    }
+
+    private void showReceived(String title, String body) {
+        String other = null;
+        for (Task candidate : store.snapshot()) {
+            if (CloudActivity.isOtherVersion(candidate.title, candidate.body, title, body)) {
+                other = candidate.title;
+            }
+        }
+        CloudActivity.showChanged(this, other);
     }
 
     @Override

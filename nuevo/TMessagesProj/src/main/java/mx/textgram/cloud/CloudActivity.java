@@ -5,6 +5,7 @@
 package mx.textgram.cloud;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.LocaleController.formatPluralString;
 import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
@@ -21,8 +22,10 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
@@ -96,9 +99,6 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
         fragmentView = super.createView(context);
         listView.setSections();
         listView.setSectionsDrawBackground(true);
-        if (Cloud.wasErased()) {
-            AndroidUtilities.runOnUIThread(() -> showMessage(R.string.TextGramCloudErasedTitle, R.string.TextGramCloudErasedText), 300);
-        }
         return fragmentView;
     }
 
@@ -128,6 +128,14 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
     public void onCloudChanged() {
         if (listView != null) {
             listView.adapter.update(true);
+            AndroidUtilities.runOnUIThread(this::showErased, 300); // si se está abriendo, cuando ya se vea
+        }
+    }
+
+    /** Si alguien borró desde otro teléfono lo que había en Drive, dice una vez por qué esta pantalla regresó al principio. */
+    private void showErased() {
+        if (getParentActivity() != null && Cloud.wasErased()) {
+            showMessage(R.string.TextGramCloudErasedTitle, R.string.TextGramCloudErasedText);
         }
     }
 
@@ -184,7 +192,8 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
             items.add(UItem.asShadow(getString(R.string.TextGramCloudSyncInfo)));
         }
         items.add(UItem.asCheck(WIFI_ONLY, getString(R.string.TextGramCloudWifi)).setChecked(Cloud.isWifiOnly()));
-        items.add(UItem.asShadow(getString(R.string.TextGramCloudWifiInfo)));
+        final int waiting = Cloud.getWaitingDocuments();
+        items.add(UItem.asShadow(waiting > 0 ? formatPluralString("TextGramCloudWaiting", waiting) : getString(R.string.TextGramCloudWifiInfo)));
         items.add(UItem.asButton(PASSWORD, R.drawable.msg2_secret, getString(R.string.TextGramCloudChangePassword)));
         items.add(UItem.asButton(DISCONNECT, R.drawable.msg_leave, getString(R.string.TextGramCloudDisconnect)));
         items.add(UItem.asButton(ERASE, R.drawable.msg_delete, getString(R.string.TextGramCloudErase)).red());
@@ -326,6 +335,33 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
                 showProblem(problem);
             }
         }));
+    }
+
+    /* Lo que dicen las demás pantallas */
+
+    /** true si esa nota o tarea es la que se hizo para guardar aparte este texto (ver {@link Merge}). */
+    public static boolean isOtherVersion(String otherTitle, String otherBody, String title, String body) {
+        final String mark = getString(R.string.TextGramCloudOtherVersion);
+        if (!otherTitle.endsWith(mark)) {
+            return false;
+        }
+        String start = otherTitle.substring(0, otherTitle.length() - mark.length());
+        if (start.endsWith(Merge.SEPARATOR)) {
+            start = start.substring(0, start.length() - Merge.SEPARATOR.length());
+        }
+        return (start + "\n" + otherBody).trim().equals((title + "\n" + body).trim());
+    }
+
+    /**
+     * Mientras se veía una nota o una tarea, llegó un cambio de otro teléfono.
+     *
+     * @param other cómo se llama la que guarda lo que tenía aquí; null si no hizo falta
+     */
+    public static void showChanged(BaseFragment fragment, String other) {
+        if (BulletinFactory.canShowBulletin(fragment)) {
+            final String text = other == null ? getString(R.string.TextGramCloudChanged) : formatString(R.string.TextGramCloudChangedBoth, other);
+            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, text, 4, other == null ? Bulletin.DURATION_LONG : Bulletin.DURATION_PROLONG).show();
+        }
     }
 
     /** La llama LaunchActivity con cada resultado. Devuelve true si era del permiso de Google. */

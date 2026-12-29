@@ -54,6 +54,7 @@ public class NotesStore {
     private boolean loaded;
     private long lastId;
     private int quiet;
+    private boolean receiving;
 
     private NotesStore() {
     }
@@ -341,9 +342,16 @@ public class NotesStore {
             }
         }
         if (any) {
+            receiving = true;
             notifyChanged();
+            receiving = false;
         }
         return all;
+    }
+
+    /** true mientras se avisa de un cambio que llegó de otro teléfono. */
+    boolean isReceiving() {
+        return receiving;
     }
 
     private static boolean isAsSeen(Note local, Version seen) {

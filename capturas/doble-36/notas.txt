@@ -1,0 +1,83 @@
+Android 36, 1080x2400, 420 ppp
+tareas: la tarea lleva el texto y de qué mensaje salió
+FALTÓ tareas tarea-abierta: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas cada-semana: LookupError: no encontré «('No se repite', 'Does not repeat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas hecha-y-la-siguiente: LookupError: no encontré «('Marcar como hecha', 'Mark as done')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente. 1798621200000 → 0
+FALTÓ tareas de-vuelta-al-mensaje: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-1016297193|tarea|10216 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+FALTÓ tareas atrasada: LookupError: no encontré «('Atrasadas', 'Overdue')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas abierta-desde-el-aviso: LookupError: no encontré «Gracias, me sirvió»; había: 100%, 2, 8:13, 8:13 p.m., Administrar, Afecta el rendimiento. Para inhabilitarla, verifica el bootloader., Batería cargando: 100%, Bluetooth, Bluetooth, Desactivado, Diseño de teclado establecido en Español. Presiona para cambiar esta opción., Expandir, Internet, Internet, Modo avión, Linterna, Linterna, Desactivada, Mar 29 de dic, Modo avión, Modo avión., Modos, Modos, No hay modos activos, Modos. No hay modos activos, Se configuró AT Translated Set 2 keyboard, Se habilitó la consola en serie, 
+FALTÓ tareas hechas: LookupError: no encontré «('Marcar como hecha: Gracias', 'Mark as done: Gracias')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas deshacer: LookupError: no encontré «('Deshacer', 'Undo')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: se borran solo las hechas. 
+FALTÓ tareas buscar: LookupError: no encontré «('Buscar', 'Search')»; había: Aún no hay tareas, Buscar tareas, Chats, Contacts, Crea una con el botón de más. También puedes tocar un mensaje en un chat y elegir «Crear tarea»., Documentos, More options, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: LookupError: no encontré «('Chats',)»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+FALTÓ etiquetas buscar-por-etiqueta: LookupError: no encontré «('Buscar', 'Search')»; había: 8:14 PM, 8:15 PM, Azulejos, Banco, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Hogar, More options, Navegador, Nota nueva, Notas, Profile, Settings, Tareas, Todas, Web tabs , Zapatos, texto secreto
+FALTÓ etiquetas: se busca también por etiqueta. 
+--- etiquetas: 273 s
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad\nRecibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+FALTÓ lectura buscar-en-notas: LookupError: no encontré «('Buscar', 'Search')»; había: 1 documento, 1 página, 2 páginas, 24.12.25, 8:19 PM, 8:20 PM, Archivo roto, Buscar notas, Chats, Comisión Federal de Electricidad Recibo de energía eléctrica Total a pagar: 1,250.00 pesos Fecha límite: 15 de enero Consumo de los últimos meses Noviembre 310 kWh, Contacts, Documentos, Escanear documento, Hoja en blanco, Luz, More options, Navegador, Nota nueva, Notas, Profile, Settings, Tareas, Web tabs 
+FALTÓ lectura cambiar-nombre: LookupError: no encontré «('Documentos', 'Documents')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura nombre-cambiado: LookupError: no encontré «('Guardar', 'Save', 'GUARDAR', 'SAVE')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura: cambió el archivo y la nota, y no lo volvió a leer. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Blanco.pdf|2
+Escaneo 2026-12-01.pdf|1
+Roto.pdf|3
+FALTÓ lectura sin-texto: LookupError: no encontré «Blanco.pdf»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura ir-a-la-nota: LookupError: no encontré «Recibo de diciembre.pdf»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura menu-del-documento: LookupError: no encontré «Recibo de diciembre.pdf»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura borrar-documento: LookupError: no encontré «('Eliminar', 'Delete')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mar 29 de dic, Mensajes, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Archivo roto|0	Roto.pdf
+Luz|2	Escaneo 2026-12-01.pdf
+Hoja en blanco|1	Blanco.pdf
+--- lectura: 169 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+--- gratis: 168 s
+copia: en Drive quedó: llave, doc-6d00f676cc6a04198ed752453cb2daf56f7307e5, estado-32ace44b, copia-1798576007733-32ace44b
+copia: subió la llave, el documento, cómo está este teléfono y la primera copia
+copia: nada de eso se puede leer sin la contraseña
+copia: con ella, otro programa lee las notas, la tarea y el documento
+copia: este teléfono se llama «sdk_gphone64_x86_64»
+copia: se juntó lo que cambió el otro teléfono
+copia: y bajó su documento
+copia: si se escribió en los dos, quedan las dos versiones
+copia: lo de aquí sube aunque se cierre la app
+copia: la copia a mano se guarda aunque ya hubiera una de hoy
+FALTÓ copia abajo: LookupError: no apareció ('Borrar lo que hay en Drive', 'Erase what is in Drive')
+FALTÓ copia pide-la-contrasena: LookupError: no encontré «('Contraseña incorrecta', 'Wrong password')»; había: Abrir, Cancelar, Contraseña, Contraseña de tu copia, Esta cuenta ya tiene datos de FERAGA. Escribe la contraseña que elegiste al conectarla., La olvidé, Mostrar contraseña, ••••••••••
+copia: regresaron las notas, la tarea y los documentos
+copia: se borró
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a216/74131: f337808 mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: Android puede hacer la copia con la app cerrada
+FALTÓ copia se-borro-en-otro: LookupError: no encontré «('Conectar mi Google Drive', 'Connect my Google Drive')»; había: Al día. Última vez: today at 8:33 PM, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Las notas y las tareas pesan muy poco: se copian con cualquier conexión., Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, y se conservan las últimas 1
+copia: las notas siguen aquí
+FALTÓ copia con-fallas: LookupError: no encontré «('Conectar mi Google Drive', 'Connect my Google Drive')»; había: Alguien borró desde otro teléfono lo que FERAGA tenía en tu Google Drive. Tus notas siguen aquí. Si quieres volver a copiarlas, conecta tu Drive otra vez., OK, Se borró la copia
+FALTÓ copia sin-drive: LookupError: no encontré «('Hacer una copia ahora', 'Back up now')»; había: Alguien borró desde otro teléfono lo que FERAGA tenía en tu Google Drive. Tus notas siguen aquí. Si quieres volver a copiarlas, conecta tu Drive otra vez., OK, Se borró la copia
+--- copia: 719 s

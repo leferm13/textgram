@@ -1,30 +1,19 @@
 Android 30, 1080x2400, 420 ppp
---- notas: 70 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-29 21.10.46.feraga
-respaldo: el respaldo pesa 2082 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 347 s
 tareas: la tarea lleva el texto y de qué mensaje salió
 tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
 tareas: la nueva se guardó con su fecha
 tareas: Android tiene anotada la hora del aviso
 tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1012299749|tarea|10167 groupAlertBehavior=0']
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1008614498|tarea|10167 groupAlertBehavior=0']
 tareas: al posponerlo se quita y queda para dentro de una hora
 tareas: avisa otra vez
 tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
 tareas: deshacer la regresa a pendientes
 tareas: se borran solo las hechas
 tareas: de un mensaje protegido no se hace una tarea
---- tareas: 414 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 243 s
+--- tareas: 433 s
 FALTÓ lectura: leyó los tres: uno con texto, uno vacío y uno dañado. Roto.pdf:3:0
 lectura: leyó: ''
 FALTÓ lectura: entendió los acentos y los números. ''
@@ -51,8 +40,13 @@ Roto.pdf
 Archivo roto|0	Roto.pdf
 Luz|2	Escaneo 2026-12-01.pdf
 Hoja en blanco|1	Blanco.pdf
---- lectura: 304 s
-copia: en Drive quedó: llave, estado-fe40b4b3, copia-1798579954943-fe40b4b3
-FALTÓ copia: subió la llave, el documento, cómo está este teléfono y la primera copia. ['llave', 'estado-fe40b4b3', 'copia-1798579954943-fe40b4b3']
+--- lectura: 308 s
+copia: en Drive quedó: llave, estado-cd80cd18, copia-1798583419814-cd80cd18
+FALTÓ copia: subió la llave, el documento, cómo está este teléfono y la primera copia. ['llave', 'estado-cd80cd18', 'copia-1798583419814-cd80cd18']
 copia: nada de eso se puede leer sin la contraseña
 FALTÓ copia: KeyError: 'scans'
+google: quedó delante ['mx.feraga.app/org.telegram.messenger.DefaultIcon']; dice: No se pudo · Google todavía no reconoce esta versión de FERAGA, así que no puede dar permiso para usar Drive.
+
+Código de Google: 10 · OK
+google: la app no se cerró
+--- google: 75 s

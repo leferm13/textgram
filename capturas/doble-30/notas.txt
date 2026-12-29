@@ -1,0 +1,68 @@
+Android 30, 1080x2400, 420 ppp
+tareas: la tarea lleva el texto y de qué mensaje salió
+FALTÓ tareas tarea-abierta: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas cada-semana: LookupError: no encontré «('No se repite', 'Does not repeat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas hecha-y-la-siguiente: LookupError: no encontré «('Marcar como hecha', 'Mark as done')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente. 1798621200000 → 0
+FALTÓ tareas de-vuelta-al-mensaje: LookupError: no encontré «('Abrir el mensaje en el chat', 'Open the message in the chat')»; había: 1, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 1, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1016327108|tarea|10167 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+FALTÓ tareas atrasada: LookupError: no encontré «('Atrasadas', 'Overdue')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas abierta-desde-el-aviso: LookupError: no encontré «Gracias, me sirvió»; había: 100 %, 20:12, Activado, Administrar, Afecta el rendimiento. Para inhabilitarla, verifica el bootloader., Ahorro de batería, Batería cargando: 100%, Bluetooth, Desactivado, Girar la pantalla automáticamente, Linterna, Mar. 29 de dic., Modo avión, No interrumpir., Se habilitó la consola en serie, Silenciadas, Sistema Android, Tres barras de teléfono, Wi-Fi,
+FALTÓ tareas hechas: LookupError: no encontré «('Marcar como hecha: Gracias', 'Mark as done: Gracias')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas deshacer: LookupError: no encontré «('Deshacer', 'Undo')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: se borran solo las hechas. 
+FALTÓ tareas buscar: LookupError: no encontré «('Buscar', 'Search')»; había: Aún no hay tareas, Buscar tareas, Chats, Contacts, Crea una con el botón de más. También puedes tocar un mensaje en un chat y elegir «Crear tarea»., Documentos, More options, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas: LookupError: no encontré «('Chats',)»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+FALTÓ etiquetas buscar-por-etiqueta: LookupError: no encontré «('Buscar', 'Search')»; había: 20:14, Azulejos, Banco, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Hogar, More options, Navegador, Nota nueva, Notas, Profile, Settings, Tareas, Todas, Web tabs , Zapatos, texto secreto
+FALTÓ etiquetas: se busca también por etiqueta. 
+--- etiquetas: 248 s
+FALTÓ lectura: leyó los tres: uno con texto, uno vacío y uno dañado. Roto.pdf:3:0
+lectura: leyó: ''
+FALTÓ lectura: entendió los acentos y los números. ''
+FALTÓ lectura buscar: LookupError: no encontré «Escaneo 2026-12-01.pdf»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+lectura: los demás no salen
+FALTÓ lectura texto-con-lo-que-se-busco: LookupError: no encontré «Escaneo 2026-12-01.pdf»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+FALTÓ lectura agregar-a-la-nota: LookupError: no encontré «('Más opciones', 'More options')»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+FALTÓ lectura: el texto quedó en la nota. Archivo roto|
+Luz|
+Hoja en blanco|
+FALTÓ lectura buscar-en-notas: LookupError: no encontré «('Buscar', 'Search')»; había: 1 documento, 1 página, 2 páginas, 20:18, 24.12.25, Archivo roto, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Hoja en blanco, Luz, More options, Navegador, Nota nueva, Notas, Profile, Settings, Tareas, Web tabs 
+FALTÓ lectura cambiar-nombre: LookupError: no encontré «('Documentos', 'Documents')»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura nombre-cambiado: LookupError: no encontré «('Guardar', 'Save', 'GUARDAR', 'SAVE')»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura: cambió el archivo y la nota, y no lo volvió a leer. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Roto.pdf|3
+FALTÓ lectura sin-texto: LookupError: no encontré «Blanco.pdf»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura ir-a-la-nota: LookupError: no encontré «Recibo de diciembre.pdf»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura menu-del-documento: LookupError: no encontré «Recibo de diciembre.pdf»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura borrar-documento: LookupError: no encontré «('Eliminar', 'Delete')»; había: 40°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Martes 29 de dic., Mensajes, Nublado (40°F)
+FALTÓ lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Archivo roto|0	Roto.pdf
+Luz|2	Escaneo 2026-12-01.pdf
+Hoja en blanco|1	Blanco.pdf
+--- lectura: 272 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+--- gratis: 145 s
+copia: en Drive quedó: llave, estado-fe55565e, copia-1798576020481-fe55565e
+FALTÓ copia: subió la llave, el documento, cómo está este teléfono y la primera copia. ['llave', 'estado-fe55565e', 'copia-1798576020481-fe55565e']
+copia: nada de eso se puede leer sin la contraseña
+FALTÓ copia: KeyError: 'scans'

@@ -1,0 +1,56 @@
+Android 36, 1080x2400, 420 ppp
+FALTÓ notas keep-listas: LookupError: no encontré «('Importar', 'Import')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ notas nota-abierta: LookupError: no encontré «Recibo de la luz»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ notas sin-keep: LookupError: no encontré «('Enviar a Google Keep', 'Send to Google Keep')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Copia y sincronización, Crear respaldo, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., Etiquetas, Importar de Google Keep, More options, Navegador, Nota nueva, Notas, Ordenar, Profile, Recuperar de Google Drive, Restaurar respaldo, Settings, Tareas, Web tabs 
+--- notas: 102 s
+FALTÓ respaldo keep-listas: LookupError: no encontré «('Importar', 'Import')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ respaldo respaldo-clave: LookupError: no encontré «('Guardar en el teléfono o en Drive', 'Save to your phone or Drive')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ respaldo respaldo-corta: IndexError: list index out of range
+FALTÓ respaldo respaldo-distinta: IndexError: list index out of range
+FALTÓ respaldo respaldo-a-la-vista: LookupError: no encontré «('Mostrar contraseña', 'Show password')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ respaldo respaldo-guardado: LookupError: no encontré «('Crear respaldo', 'Create backup')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+respaldo: quedó en ?
+FALTÓ respaldo respaldo-revisado: FileNotFoundError: [Errno 2] No such file or directory: 'capturas/respaldo.feraga'
+FALTÓ respaldo pide-la-clave: LookupError: no se pudo elegir el archivo
+FALTÓ respaldo clave-equivocada: IndexError: list index out of range
+FALTÓ respaldo confirmar: IndexError: list index out of range
+FALTÓ respaldo restauradas: LookupError: no encontré «('Restaurar', 'Restore')»; había: 1.52 kB, 8:07 p.m., Archivos en Descargas, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Obtener vista previa del archivo keep-de-prueba.zip, Videos, Vista de lista, keep-de-prueba.zip
+FALTÓ respaldo nota-con-su-pdf: LookupError: no encontré «Recibo de la luz»; había: 1.52 kB, 8:07 p.m., Archivos en Descargas, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Obtener vista previa del archivo keep-de-prueba.zip, Videos, Vista de lista, keep-de-prueba.zip
+FALTÓ respaldo chat-pide-la-clave: LookupError: no encontré «('Abrir', 'Open')»; había: 29 de diciembre, Attach media, Emoji, stickers, and GIFs, FERAGA file, Notas.feraga Downloaded 0 KB of 2.0 KB, 2.0 KB Sent at 7:35 PM, Seen , Foto Received at 7:16 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Message, More options, PDF file, Contrato firmado.pdf, 2.0 KB Aquí va el contrato Received at 7:10 PM , Record voice message, Te mandé el contrato firmado en PDF Sent at 7:49 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2.0 KB Sent at 7:32 PM
+FALTÓ respaldo clave-equivocada: LookupError: no encontré «('Abrir', 'Open')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2.0 KB, 2.0 KB Sent at 7:35 PM, Seen , Foto Received at 7:16 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., More options, PDF file, Contrato firmado.pdf, 2.0 KB Aquí va el contrato Received at 7:10 PM , Te mandé el contrato firmado en PDF Sent at 7:49 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2.0 KB Sent at 7:32 PM, Seen , no-es-esta, ¿Me pasas tus notas? Received at 
+FALTÓ respaldo confirmar: LookupError: no encontré «('Abrir', 'Open')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2.0 KB, 2.0 KB Sent at 7:35 PM, Seen , Foto Received at 7:16 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Luna-llena-27, More options, PDF file, Contrato firmado.pdf, 2.0 KB Aquí va el contrato Received at 7:10 PM , Te mandé el contrato firmado en PDF Sent at 7:49 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2.0 KB Sent at 7:32 PM, Seen , ¿Me pasas tus notas? Received 
+FALTÓ respaldo ya-estaban: LookupError: no encontré «('Restaurar', 'Restore')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2.0 KB, 2.0 KB Sent at 7:35 PM, Seen , Foto Received at 7:16 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Luna-llena-27, More options, PDF file, Contrato firmado.pdf, 2.0 KB Aquí va el contrato Received at 7:10 PM , Te mandé el contrato firmado en PDF Sent at 7:49 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2.0 KB Sent at 7:32 PM, Seen , ¿Me pasas tus notas? Received 
+FALTÓ respaldo con-la-anterior: LookupError: no encontré «('Notas', 'Notes')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2.0 KB, 2.0 KB Sent at 7:35 PM, Seen , Foto Received at 7:16 PM , Go back, Luis Herrera, Luis Herrera Waiting for network..., Luna-llena-27, More options, PDF file, Contrato firmado.pdf, 2.0 KB Aquí va el contrato Received at 7:10 PM , Te mandé el contrato firmado en PDF Sent at 7:49 PM, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2.0 KB Sent at 7:32 PM, Seen , ¿Me pasas tus notas? Received 
+respaldo: no quedó ninguna copia abierta del respaldo
+FALTÓ respaldo a-guardados: LookupError: no encontré «('Crear respaldo', 'Create backup')»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
+FALTÓ respaldo en-guardados: LookupError: no encontré «('Chats',)»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
+--- respaldo: 463 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798572821|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798569341|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-29 20.18.28.pdf|9000|9002|0|56|1798571801|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a216 ext_data_rw  4096 2026-12-29 20:18 .
+    drwxrws--- 6 u0_a216 ext_data_rw  4096 2026-12-29 20:18 ..
+    -rw-rw---- 1 u0_a216 ext_data_rw   512 2026-12-29 20:18 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a216 ext_data_rw 17606 2026-12-29 20:18 Fotos 2026-12-29 20.18.28.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 316 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · FERAGA Premium · Go back · Web tabs  · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan la apertura y la visita a Premium, y nada más
+--- premium: 121 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (44)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 276 s

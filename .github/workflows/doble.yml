@@ -17,15 +17,9 @@ jobs:
       matrix:
         include:
           - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
-          - {android: "37.0", imagen: google_atd, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
-          - {android: "37.0", imagen: google_atd, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
+          - {android: 28, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro notas tareas etiquetas lectura gratis premium}
+          - {android: 26, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro notas tareas etiquetas lectura gratis premium}
+          - {android: 23, imagen: google_apis, idioma: , grupo: 1, partes: claro notas tareas etiquetas lectura gratis premium}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -80,4 +74,22 @@ jobs:
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A capturas; git commit -q -m "Capturas (segunda fila) de Android ${{ matrix.android }}, corrida ${{ github.run_id }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done
+
+  niveles:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk-de-prueba
+          run-id: 52609860333
+          github-token: ${{ github.token }}
+      - run: |
+          x="$(ls $ANDROID_HOME/platforms/android-*/data/api-versions.xml | sort -V | tail -1)"; d="$(ls $ANDROID_HOME/build-tools/*/dexdump | sort -V | tail -1)"; echo "$x $d"
+          python3 pruebas/niveles.py prueba.apk "$x" "$d" 23 | tee niveles.txt
+          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          cp niveles.txt /tmp/rama/capturas/niveles.txt; cd /tmp/rama
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturas; git commit -q -m "Qué usa el código que no existe en Android 6"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

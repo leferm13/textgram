@@ -1796,7 +1796,7 @@ def nota_con_pdf(titulo, archivo, *paginas):
     ruta = pdf_con_texto("/tmp/documento.pdf", *paginas)
     sh(f"mkdir -p {ESCANEOS}")
     adb("push", ruta, f"{ESCANEOS}/{archivo}")
-    if API >= 30:  # antes lo pone Android solo
+    if API > 30:  # antes lo pone Android solo
         sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")  # 1078: ext_data_rw
     ahora = round(time.time() * 1000)
     base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated) VALUES({ahora}, '{titulo}', '', '{len(paginas)}' || char(9) || '{archivo}', {ahora}, {ahora})")
@@ -1960,6 +1960,8 @@ def parte_copia():
     en_reposo()
     comprobar("lo de aquí sube aunque se cierre la app", espera_a(lambda: any(x["v"].get("title") == "Escrita en el teléfono" for x in otro.estado(en_drive("estado-")[0] if en_drive("estado-")[0] != "estado-0ab1c2d3" else en_drive("estado-")[1])[1]), 100, 8))
     abrir(6)
+    if not a_la_vista(NOTAS):  # Android no la había cerrado: sigue abierta la nota
+        atras(2)
     a_las_notas()
     paso("telefonos", a_la_copia, lambda: busca("Tablet de Ana"))
     paso("copiar-ahora", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=5))
@@ -2019,7 +2021,7 @@ def parte_copia():
     pide_a_drive("fallas?de=0")
     drive.kill()
     drive.wait()
-    paso("sin-drive", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=16), lambda: busca(("Sin conexión a internet", "No internet connection")))
+    paso("sin-drive", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=16), lambda: busca(("Sin conexión a internet", "No internet connection"), espera=40))
     encender_drive()
     sh("cmd uimode night yes")
     reiniciar()
@@ -2031,6 +2033,32 @@ def parte_copia():
     a_las_notas()
     paso("angosta", a_la_copia)
     sh("wm density reset")
+    sin_conexion()
+
+
+def parte_google():
+    """El permiso de Drive con Google de verdad. En estos teléfonos no hay ninguna cuenta: solo se ve que la app lo pide y que sigue ahí al regresar."""
+    con_permisos_de_raiz()
+    sh("setprop debug.feraga.cuenta google")
+    con_conexion()
+    time.sleep(8)
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    paso("antes", a_la_copia, lambda: busca(CONECTAR))
+    paso("pedir-permiso", lambda: toca(CONECTAR, exacto=True, pausa=15))
+    delante = re.findall(r"(?:topResumedActivity|mResumedActivity)[^\n]*? (\S+/\S+)", sh("dumpsys activity activities", limite=60))
+    anotar(f"{parte}: quedó delante {delante[:1]}; dice: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:400])
+    for _ in range(4):
+        if a_la_vista(CONECTAR):
+            break
+        if a_la_vista(ACEPTAR):
+            toca(ACEPTAR, exacto=True, pausa=2)
+        else:
+            atras(3)
+    paso("de-regreso", lambda: busca(CONECTAR))
+    comprobar("la app no se cerró", APP not in adb("logcat", "-d", "-b", "crash"))
+    sh("setprop debug.feraga.cuenta ana")
     sin_conexion()
 
 
@@ -2153,7 +2181,7 @@ def parte_oscuro():
 
 
 PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
+CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
 
 
 def preparar_telefono():

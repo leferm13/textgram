@@ -1,30 +1,19 @@
 Android 37, 1080x2400, 420 ppp
---- notas: 61 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-29 21.09.42.feraga
-respaldo: el respaldo pesa 2088 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 305 s
 tareas: la tarea lleva el texto y de qué mensaje salió
 tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
 tareas: la nueva se guardó con su fecha
 tareas: Android tiene anotada la hora del aviso
 tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-1012385096|tarea|10113 groupAlertBehavior=0']
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-1008639906|tarea|10113 groupAlertBehavior=0']
 tareas: al posponerlo se quita y queda para dentro de una hora
 tareas: avisa otra vez
 tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
 tareas: deshacer la regresa a pendientes
 tareas: se borran solo las hechas
 tareas: de un mensaje protegido no se hace una tarea
---- tareas: 406 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 235 s
+--- tareas: 415 s
 lectura: leyó los tres: uno con texto, uno vacío y uno dañado
 lectura: leyó: 'Comisión Federal de Electricidad\nRecibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero^LConsumo de los últimos meses\nNoviembre 310 kWh'
 lectura: entendió los acentos y los números
@@ -33,7 +22,7 @@ lectura: el texto quedó en la nota
 lectura: cambió el archivo y la nota, y no lo volvió a leer
 lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
 --- lectura: 162 s
-copia: en Drive quedó: llave, doc-a6c0fb48c59886b05508627f5c0dc308c3da4a1e, estado-d30867f1, copia-1798579702578-d30867f1
+copia: en Drive quedó: llave, doc-a4f8c3cb4f7ab17fb8dec39acb9b43534b2c8b0b, estado-03c84d14, copia-1798583219874-03c84d14
 copia: subió la llave, el documento, cómo está este teléfono y la primera copia
 copia: nada de eso se puede leer sin la contraseña
 copia: con ella, otro programa lee las notas, la tarea y el documento
@@ -46,9 +35,11 @@ copia: la copia a mano se guarda aunque ya hubiera una de hoy
 copia: regresaron las notas, la tarea y los documentos
 copia: se borró
 copia: regresó con su documento
-copia: trabajos pendientes: JOB #u0a113/74131: bca66d8 mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: trabajos pendientes: JOB #u0a113/74131: 6b6bb6a mx.feraga.app/mx.textgram.cloud.CloudJob
 copia: Android puede hacer la copia con la app cerrada
 copia: no se volvió a subir nada
 copia: las notas siguen aquí
-FALTÓ copia sin-drive: LookupError: no encontré «('Sin conexión a internet', 'No internet connection')»; había: Borrar lo que hay en Drive, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Las copias siguen en tu Drive aunque desinstales FERAGA. Para quitarlas, bórralas aquí., Las notas y las tareas pesan muy poco: se copian con cualquier conexión., Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., No se pudo
---- copia: 579 s
+--- copia: 573 s
+google: quedó delante ['com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity']; dice: SKIP · NEXT
+google: la app no se cerró
+--- google: 79 s

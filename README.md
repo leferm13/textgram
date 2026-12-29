@@ -150,7 +150,7 @@ FERAGA no tiene servidores: todo pasa entre el teléfono y el Drive de cada pers
 1. En [Google Cloud](https://console.cloud.google.com), elige ese proyecto y habilita **Google Drive API** (*APIs y servicios → Biblioteca*).
 2. En *Google Auth Platform*, llena los datos de la app y elige público *Externo*. En *Acceso a los datos*, agrega el permiso `.../auth/drive.appdata`.
 3. En *Clientes*, crea uno de tipo *Android* con el paquete `mx.feraga.app` y la huella SHA-1 de tu firma. La dice la compilación, al final; cuando la app esté en Google Play, agrega otro con la huella que da la tienda.
-4. Mientras la app esté en modo de prueba, solo entran las cuentas que agregues en *Público → Usuarios de prueba*. Para abrirla a todos, publícala ahí mismo.
+4. En *Público*, publica la app. Ese permiso no necesita que Google la revise antes. Si se queda en modo de prueba, solo entran las cuentas que agregues ahí a mano, y Google les vuelve a pedir permiso cada siete días.
 
 ## Guardar mensajes en las notas
 

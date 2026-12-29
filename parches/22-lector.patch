@@ -1,0 +1,13 @@
+diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
+index 9fb30f7..7741b43 100644
+--- a/TMessagesProj/build.gradle
++++ b/TMessagesProj/build.gradle
+@@ -91,6 +91,8 @@ dependencies {
+     implementation 'com.google.android.gms:play-services-mlkit-image-labeling:16.0.8'
+     // [TEXTGRAM] Escáner de documentos: la cámara y el recorte los ponen los Servicios de Google Play
+     implementation 'com.google.android.gms:play-services-mlkit-document-scanner:16.0.0'
++    // [TEXTGRAM] Lectura de texto en los documentos. Viene completa en la app: trabaja dentro del teléfono y sin internet
++    implementation 'com.google.mlkit:text-recognition:16.0.1'
+ 
+     // Pinned: firebase-pnv alone would pull credentials 1.5.0 (passkeys were built on 1.6.0-alpha04).
+     implementation "androidx.credentials:credentials:1.6.0-alpha04"

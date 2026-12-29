@@ -36,10 +36,10 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.OutlineTextContainerView;
 
 /** El cuadro donde se escribe la contraseña de un respaldo: dos veces al crearlo y una al abrirlo. */
-final class BackupPasswordDialog {
+public final class BackupPasswordDialog {
 
     /** Prueba una contraseña. Al terminar llama a close, o a retry si no era la correcta y hay que pedirla otra vez. */
-    interface Attempt {
+    public interface Attempt {
         void run(String password, Runnable close, Runnable retry);
     }
 
@@ -48,9 +48,13 @@ final class BackupPasswordDialog {
 
     /** Para un respaldo nuevo: la entrega cuando es bastante larga y las dos veces se escribió igual. */
     static void askNew(Activity activity, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<String> onReady) {
+        askNew(activity, resourcesProvider, R.string.TextGramBackupPasswordNewTitle, R.string.TextGramBackupPasswordNewText, R.string.TextGramBackupCreate, onReady);
+    }
+
+    public static void askNew(Activity activity, Theme.ResourcesProvider resourcesProvider, int title, int text, int button, Utilities.Callback<String> onReady) {
         final Field field = new Field(activity, getString(R.string.TextGramBackupPassword), resourcesProvider);
         final Field repeated = new Field(activity, getString(R.string.TextGramBackupPasswordRepeat), resourcesProvider);
-        final AlertDialog dialog = create(activity, resourcesProvider, R.string.TextGramBackupPasswordNewTitle, R.string.TextGramBackupPasswordNewText, R.string.TextGramBackupCreate, field, repeated);
+        final AlertDialog dialog = create(activity, resourcesProvider, title, text, button, null, field, repeated);
         show(dialog, () -> {
             final String password = field.getPassword();
             if (password.length() < BackupCrypto.MIN_PASSWORD_LENGTH) {
@@ -66,8 +70,13 @@ final class BackupPasswordDialog {
 
     /** Para abrir un respaldo: sigue en la pantalla hasta que se acierta o se cancela. */
     static void ask(Activity activity, Attempt attempt, Runnable onCancel) {
+        ask(activity, R.string.TextGramBackupPasswordTitle, R.string.TextGramBackupPasswordText, null, attempt, onCancel);
+    }
+
+    /** @param onForgot lo que hace el botón «La olvidé»; null para no mostrarlo */
+    public static void ask(Activity activity, int title, int text, Runnable onForgot, Attempt attempt, Runnable onCancel) {
         final Field field = new Field(activity, getString(R.string.TextGramBackupPassword), null);
-        final AlertDialog dialog = create(activity, null, R.string.TextGramBackupPasswordTitle, R.string.TextGramBackupPasswordText, R.string.TextGramBackupPasswordButton, field);
+        final AlertDialog dialog = create(activity, null, title, text, R.string.TextGramBackupPasswordButton, onForgot, field);
         dialog.setOnCancelListener(d -> onCancel.run());
         final boolean[] trying = new boolean[1];
         show(dialog, () -> {
@@ -90,20 +99,26 @@ final class BackupPasswordDialog {
         }, field);
     }
 
-    private static AlertDialog create(Activity activity, Theme.ResourcesProvider resourcesProvider, int title, int text, int button, Field... fields) {
+    private static AlertDialog create(Activity activity, Theme.ResourcesProvider resourcesProvider, int title, int text, int button, Runnable onForgot, Field... fields) {
         final LinearLayout container = new LinearLayout(activity);
         container.setOrientation(LinearLayout.VERTICAL);
         for (Field field : fields) {
             container.addView(field, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 22, field == fields[0] ? 0 : 8, 22, 0));
         }
         fields[0].addEye(resourcesProvider, fields);
-        final AlertDialog dialog = new AlertDialog.Builder(activity, resourcesProvider)
+        final AlertDialog.Builder builder = new AlertDialog.Builder(activity, resourcesProvider)
             .setTitle(getString(title))
             .setMessage(getString(text))
             .setView(container)
             .setPositiveButton(getString(button), null)
-            .setNegativeButton(getString(R.string.Cancel), (d, which) -> d.cancel())
-            .create();
+            .setNegativeButton(getString(R.string.Cancel), (d, which) -> d.cancel());
+        if (onForgot != null) {
+            builder.setNeutralButton(getString(R.string.TextGramCloudForgot), (d, which) -> {
+                d.dismiss();
+                onForgot.run();
+            });
+        }
+        final AlertDialog dialog = builder.create();
         dialog.setDismissDialogByButtons(false); // con un error se queda abierto, con lo que ya se escribió
         dialog.setCanceledOnTouchOutside(false);
         return dialog;

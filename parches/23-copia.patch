@@ -1,0 +1,17 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 1288845..8ebdd38 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -545,6 +545,12 @@
+             </intent-filter>
+         </receiver>
+ 
++        <!-- [TEXTGRAM] La copia en Google Drive, aunque la app esté cerrada -->
++        <service
++            android:name="mx.textgram.cloud.CloudJob"
++            android:exported="false"
++            android:permission="android.permission.BIND_JOB_SERVICE" />
++
+         <service
+             android:name=".KeepAliveJob"
+             android:exported="false"

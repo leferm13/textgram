@@ -5,15 +5,16 @@
 package mx.textgram.notes;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.PorterDuff;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -22,7 +23,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -34,39 +34,93 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.SimpleActionBarMenu;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.FragmentFloatingButton;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.UItem;
+import org.telegram.ui.Components.UniversalAdapter;
+import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.MainTabsActivity;
 import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import mx.textgram.cloud.Cloud;
+import mx.textgram.cloud.CloudActivity;
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
+import mx.textgram.tasks.Task;
+import mx.textgram.tasks.TaskActions;
+import mx.textgram.tasks.TaskCell;
+import mx.textgram.tasks.TaskEditActivity;
+import mx.textgram.tasks.TasksStore;
 
-/** La zona de notas: una de las pestañas principales de la app. */
-public class NotesActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotesStore.Listener {
+/** La zona de notas: una de las pestañas principales de la app. Arriba se elige qué se ve: las notas, las tareas o los documentos. */
+public class NotesActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotesStore.Listener, TasksStore.Listener {
 
     private static final int MENU_SEARCH = 1;
     private static final int MENU_OTHER = 2;
     private static final int MENU_BACKUP = 3;
     private static final int MENU_RESTORE = 4;
     private static final int MENU_KEEP = 5;
+    private static final int MENU_CLOUD = 6;
+    private static final int MENU_LABELS = 7;
+    private static final int MENU_SORT = 8;
+
+    private static final int ITEM_SHOW_DONE = 1;
+    private static final int ITEM_DELETE_DONE = 2;
+
+    private enum Section {
+        NOTES(R.string.TextGramNotes, R.string.TextGramNotesSearch, R.drawable.textgram_notes_empty, R.string.TextGramNotesEmpty, R.string.TextGramNotesEmptyInfo),
+        TASKS(R.string.TextGramTasks, R.string.TextGramTasksSearch, R.drawable.textgram_tasks_empty, R.string.TextGramTasksEmpty, R.string.TextGramTasksEmptyInfo),
+        DOCUMENTS(R.string.TextGramTabDocuments, R.string.TextGramDocumentsSearch, R.drawable.textgram_documents_empty, R.string.TextGramDocumentsEmpty, R.string.TextGramDocumentsEmptyInfo);
+
+        final int name;
+        final int search;
+        final int emptyIcon;
+        final int emptyTitle;
+        final int emptyText;
+
+        Section(int name, int search, int emptyIcon, int emptyTitle, int emptyText) {
+            this.name = name;
+            this.search = search;
+            this.emptyIcon = emptyIcon;
+            this.emptyTitle = emptyTitle;
+            this.emptyText = emptyText;
+        }
+    }
+
+    /** En el orden de Task.Group. */
+    private static final int[] TASK_GROUPS = {R.string.TextGramTasksLate, R.string.TextGramTasksToday, R.string.TextGramTasksTomorrow, R.string.TextGramTasksLater, R.string.TextGramTasksNoDate, R.string.TextGramTasksDone};
 
     private final NotesStore store = NotesStore.getInstance();
-    private ArrayList<Note> items = new ArrayList<>();
-    private String query = "";
+    private final TasksStore tasks = TasksStore.getInstance();
 
-    private RecyclerListView listView;
-    private ListAdapter adapter;
+    private Section section = Section.NOTES;
+    /** La etiqueta de lo que se ve, {@link NotesHeader#ARCHIVED} o null si se ve todo. */
+    private String filter;
+    private boolean showDone;
+    private String query = "";
+    /** Cuántas notas, tareas o documentos hay en la lista. */
+    private int count;
+
+    private UniversalRecyclerView listView;
+    private NotesHeader header;
+    private ActionBarMenuItem searchItem;
+    private ActionBarMenuItem otherItem;
     private LinearLayout emptyView;
+    private ImageView emptyImageView;
     private TextView emptyTitleView;
     private TextView emptyTextView;
+    private TextView emptyButton;
     private FragmentFloatingButton addButton;
     private FragmentFloatingButton scanButton;
 
@@ -79,6 +133,9 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
         store.addListener(this);
+        tasks.addListener(this);
+        LabelsStore.getInstance().whenLoaded(this::updateItems);
+        DocumentsStore.getInstance().whenLoaded(this::updateItems);
         NotesBackupUi.deleteSent();
         return true;
     }
@@ -86,12 +143,21 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     @Override
     public void onFragmentDestroy() {
         store.removeListener(this);
+        tasks.removeListener(this);
         super.onFragmentDestroy();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateItems(); // «hoy» y «atrasadas» cambian con la hora
+        Cloud.onNotesOpened();
     }
 
     @Override
     public void onPause() {
         super.onPause();
+        Cloud.onNotesClosed();
         if (simpleActionBar != null) {
             simpleActionBar.closeSearchField();
         }
@@ -113,17 +179,11 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
-                if (id == MENU_BACKUP) {
-                    NotesBackupUi.create(NotesActivity.this);
-                } else if (id == MENU_RESTORE) {
-                    NotesBackupUi.chooseFile(NotesActivity.this);
-                } else if (id == MENU_KEEP) {
-                    KeepUi.showImport(NotesActivity.this);
-                }
+                onMenuClick(id);
             }
         });
         final SimpleActionBarMenu menu = simpleActionBar.createMenu();
-        final ActionBarMenuItem searchItem = menu.addItem(MENU_SEARCH, R.drawable.outline_header_search);
+        searchItem = menu.addItem(MENU_SEARCH, R.drawable.outline_header_search);
         searchItem.setIsSearchField(true).setActionBarMenuItemSearchListener(new ActionBarMenuItem.ActionBarMenuItemSearchListener() {
             @Override
             public void onSearchExpand() {
@@ -143,13 +203,19 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
                 setQuery(editText.getText().toString());
             }
         });
-        searchItem.setSearchFieldHint(getString(R.string.TextGramNotesSearch));
 
-        final ActionBarMenuItem otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
+        otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        if (Cloud.isOpen()) {
+            otherItem.addSubItem(MENU_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramCloud));
+        }
         otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
         otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
         otherItem.addSubItem(MENU_KEEP, R.drawable.msg_download, getString(R.string.TextGramKeepImport));
+        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
+            otherItem.addSubItem(MENU_LABELS, R.drawable.menu_tag_rename, getString(R.string.TextGramLabels));
+            otherItem.addSubItem(MENU_SORT, R.drawable.textgram_sort, getString(R.string.TextGramSort));
+        }
 
         final FrameLayout contentView = new FrameLayout(context) {
             @Override
@@ -160,25 +226,12 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         };
         fragmentView = contentView;
 
-        listView = new RecyclerListView(context, getResourceProvider());
+        header = new NotesHeader(context, getResourceProvider());
+        listView = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
         listView.setCaptureSectionsDecoratorAllowed(true);
         listView.setSections();
         listView.setSectionsDrawBackground(true);
         listView.setClipToPadding(false);
-        listView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
-        listView.setAdapter(adapter = new ListAdapter(context));
-        listView.setOnItemClickListener((view, position) -> {
-            if (position >= 0 && position < items.size()) {
-                openNote(items.get(position));
-            }
-        });
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (position < 0 || position >= items.size()) {
-                return false;
-            }
-            showNoteMenu(view, items.get(position));
-            return true;
-        });
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
@@ -200,9 +253,15 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         contentView.addView(scanButton, FragmentFloatingButton.createSubButtonLayoutParams());
 
         addButton = new FragmentFloatingButton(context, getResourceProvider());
-        addButton.setImageResource(R.drawable.floating_pencil);
-        addButton.setContentDescription(getString(R.string.TextGramNoteNew));
-        addButton.setOnClickListener(v -> openNote(new Note()));
+        addButton.setOnClickListener(v -> {
+            if (section == Section.DOCUMENTS) {
+                scanDocument();
+            } else if (section == Section.TASKS) {
+                presentFragment(new TaskEditActivity(createTask()));
+            } else {
+                openNote(createNote());
+            }
+        });
         contentView.addView(addButton, FragmentFloatingButton.createDefaultLayoutParams());
 
         contentView.addView(simpleActionBar);
@@ -222,7 +281,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onInsetsInternal);
 
         updateButtonsPosition();
-        updateItems();
+        setSection(section);
         return fragmentView;
     }
 
@@ -231,10 +290,9 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         emptyView.setOrientation(LinearLayout.VERTICAL);
         emptyView.setGravity(Gravity.CENTER_HORIZONTAL);
 
-        final ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.textgram_notes_empty);
-        ThemeBind.colorFilter(imageView, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        emptyView.addView(imageView, LayoutHelper.createLinear(72, 72, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 14));
+        emptyImageView = new ImageView(context);
+        ThemeBind.colorFilter(emptyImageView, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        emptyView.addView(emptyImageView, LayoutHelper.createLinear(72, 72, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 14));
 
         emptyTitleView = new TextView(context);
         emptyTitleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
@@ -249,11 +307,175 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         emptyTextView.setLineSpacing(dp(2), 1f);
         ThemeBind.textColor(emptyTextView, Theme.key_windowBackgroundWhiteGrayText2, getResourceProvider());
         emptyView.addView(emptyTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, 8, 0, 0));
+
+        // en un teléfono nuevo es lo primero que se busca
+        emptyButton = new TextView(context);
+        emptyButton.setText(getString(R.string.TextGramCloudRecover));
+        emptyButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
+        emptyButton.setTypeface(AndroidUtilities.bold());
+        emptyButton.setGravity(Gravity.CENTER);
+        emptyButton.setPadding(dp(16), 0, dp(16), 0);
+        emptyButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(20), 0, getThemedColor(Theme.key_listSelector)));
+        ThemeBind.textColor(emptyButton, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider());
+        emptyButton.setOnClickListener(v -> presentFragment(new CloudActivity()));
+        emptyView.addView(emptyButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 40, Gravity.CENTER_HORIZONTAL, 0, 10, 0, 0));
+    }
+
+    private void onMenuClick(int id) {
+        if (id == MENU_BACKUP) {
+            NotesBackupUi.create(this);
+        } else if (id == MENU_RESTORE) {
+            NotesBackupUi.chooseFile(this);
+        } else if (id == MENU_KEEP) {
+            KeepUi.showImport(this);
+        } else if (id == MENU_CLOUD) {
+            presentFragment(new CloudActivity());
+        } else if (id == MENU_LABELS) {
+            presentFragment(new LabelsActivity());
+        } else if (id == MENU_SORT) {
+            chooseSort();
+        }
+    }
+
+    private void chooseSort() {
+        final Activity activity = getParentActivity();
+        if (activity == null) {
+            return;
+        }
+        final String[] names = {getString(R.string.TextGramSortUpdated), getString(R.string.TextGramSortCreated), getString(R.string.TextGramSortTitle)};
+        showDialog(AlertsCreator.createSingleChoiceDialog(activity, names, getString(R.string.TextGramSort), NotesStore.getSort().ordinal(), (dialog, which) -> store.setSort(Note.Sort.values()[which])));
+    }
+
+    /* Lo que se ve */
+
+    private static ArrayList<Section> getSections() {
+        final ArrayList<Section> result = new ArrayList<>();
+        result.add(Section.NOTES);
+        if (FeatureGate.isOpen(PlanCatalog.Feature.TASKS)) {
+            result.add(Section.TASKS);
+        }
+        if (FeatureGate.isOpen(PlanCatalog.Feature.DOCUMENT_TEXT)) {
+            result.add(Section.DOCUMENTS);
+        }
+        return result;
+    }
+
+    private void setSection(Section newSection) {
+        section = getSections().contains(newSection) ? newSection : Section.NOTES;
+        searchItem.setSearchFieldHint(getString(section.search));
+        otherItem.setSubItemShown(MENU_SORT, section != Section.TASKS); // las tareas van por fecha
+        addButton.setImageResource(section == Section.TASKS ? R.drawable.textgram_add : section == Section.DOCUMENTS ? R.drawable.textgram_scan : R.drawable.floating_pencil);
+        addButton.setContentDescription(getString(section == Section.TASKS ? R.string.TextGramTaskNew : section == Section.DOCUMENTS ? R.string.TextGramScanDocument : R.string.TextGramNoteNew));
+        updateItems();
+        listView.scrollToPosition(0);
+    }
+
+    private void setFilter(String newFilter) {
+        filter = newFilter;
+        updateItems();
+        listView.scrollToPosition(0);
+    }
+
+    /** La etiqueta elegida, si es una. */
+    private String getLabel() {
+        return NotesHeader.ARCHIVED.equals(filter) ? null : filter;
+    }
+
+    private boolean isArchive() {
+        return NotesHeader.ARCHIVED.equals(filter);
+    }
+
+    private void updateHeader() {
+        final ArrayList<Section> all = getSections();
+        final String[] names = new String[all.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = getString(all.get(i).name);
+        }
+        header.setSections(names, all.indexOf(section), index -> setSection(all.get(index)));
+
+        final boolean open = FeatureGate.isOpen(PlanCatalog.Feature.LABELS);
+        final List<Label> labels = open ? LabelsStore.getInstance().getAll() : new ArrayList<>();
+        final boolean archived = section != Section.TASKS && store.hasArchived();
+        if (isArchive() ? !archived : filter != null && (!open || LabelsStore.getInstance().isLoaded() && LabelsStore.getInstance().get(filter) == null)) {
+            filter = null; // se borró, o ya no queda nada archivado
+        }
+        header.setFilters(labels, archived, filter, this::setFilter);
+    }
+
+    private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        updateHeader();
+        if (!header.isEmpty()) {
+            items.add(UItem.asCustomShadow(header));
+        }
+        if (section == Section.TASKS) {
+            fillTasks(items);
+        } else if (section == Section.DOCUMENTS) {
+            final ArrayList<DocumentCell.Item> found = store.findDocuments(query, getLabel(), isArchive());
+            for (DocumentCell.Item document : found) {
+                items.add(DocumentCell.Factory.of(document));
+            }
+            count = found.size();
+        } else {
+            final ArrayList<Note> found = store.find(query, getLabel(), isArchive());
+            boolean archive = isArchive();
+            for (Note note : found) {
+                if (note.archived != archive) { // al buscar, las archivadas van después de las demás
+                    archive = note.archived;
+                    items.add(UItem.asShadow(null));
+                    items.add(UItem.asHeader(getString(archive ? R.string.TextGramNotesArchived : R.string.TextGramNotes)));
+                }
+                items.add(NoteCell.Factory.of(note, query));
+            }
+            count = found.size();
+        }
+    }
+
+    private void fillTasks(ArrayList<UItem> items) {
+        final ArrayList<Task> found = tasks.find(query, getLabel());
+        final boolean all = Note.words(query).length > 0;
+        final long now = System.currentTimeMillis();
+        int done = 0;
+        for (Task task : found) {
+            done += task.done > 0 ? 1 : 0;
+        }
+        Task.Group last = null;
+        for (Task task : found) {
+            final Task.Group group = task.getGroup(now);
+            if (group != last) {
+                if (last != null) {
+                    items.add(UItem.asShadow(null));
+                }
+                last = group;
+                if (group == Task.Group.DONE && !all) { // las hechas van al final y guardadas: serán cada vez más
+                    items.add(UItem.asButton(ITEM_SHOW_DONE, R.drawable.textgram_task, getString(showDone ? R.string.TextGramTasksDoneHide : R.string.TextGramTasksDoneShow), String.valueOf(done)));
+                } else {
+                    items.add(UItem.asHeader(getString(TASK_GROUPS[group.ordinal()])));
+                }
+            }
+            if (group == Task.Group.DONE && !all && !showDone) {
+                break;
+            }
+            items.add(TaskCell.Factory.of(task));
+        }
+        if (done > 0 && showDone && !all) {
+            items.add(UItem.asButton(ITEM_DELETE_DONE, R.drawable.msg_delete, getString(R.string.TextGramTasksDoneDelete)).red());
+        }
+        if (last != null) {
+            items.add(UItem.asShadow(null));
+        }
+        count = found.size();
     }
 
     @Override
     public void onNotesChanged() {
         updateItems();
+    }
+
+    @Override
+    public void onTasksChanged() {
+        if (section == Section.TASKS) {
+            updateItems(true);
+        }
     }
 
     private void setQuery(String newQuery) {
@@ -264,16 +486,23 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     }
 
     private void updateItems() {
-        items = store.find(query);
-        if (adapter == null || listView == null) {
+        updateItems(false);
+    }
+
+    private void updateItems(boolean animated) {
+        if (listView == null) {
             return;
         }
-        adapter.notifyDataSetChanged();
-        final boolean filtered = !query.trim().isEmpty();
-        emptyTitleView.setText(getString(filtered ? R.string.NoResult : R.string.TextGramNotesEmpty));
-        emptyTextView.setText(getString(R.string.TextGramNotesEmptyInfo));
-        emptyTextView.setVisibility(filtered ? View.GONE : View.VISIBLE);
-        emptyView.setVisibility(items.isEmpty() && store.isLoaded() ? View.VISIBLE : View.GONE);
+        listView.adapter.update(animated);
+        final boolean searched = Note.words(query).length > 0;
+        final boolean plain = !searched && filter == null;
+        emptyImageView.setImageResource(section.emptyIcon);
+        emptyTitleView.setText(getString(plain ? section.emptyTitle : R.string.NoResult));
+        final boolean cloud = Cloud.isOpen() && Cloud.isConnected();
+        emptyTextView.setText(section == Section.NOTES && cloud ? getString(R.string.TextGramNotesEmptyCloud) : searched || filter == null ? getString(section.emptyText) : formatString(R.string.TextGramLabelNothing, filter));
+        emptyTextView.setVisibility(searched ? View.GONE : View.VISIBLE);
+        emptyButton.setVisibility(plain && section == Section.NOTES && Cloud.isOpen() && !Cloud.isConnected() ? View.VISIBLE : View.GONE);
+        emptyView.setVisibility(count == 0 && (section == Section.TASKS ? tasks.isLoaded() : store.isLoaded()) ? View.VISIBLE : View.GONE);
         scrollingDown = false;
         updateButtonsVisible();
     }
@@ -281,7 +510,61 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     private void updateButtonsVisible() {
         final boolean visible = !searching && !scrollingDown;
         addButton.setButtonVisible(visible, true);
-        scanButton.setButtonVisible(visible, true);
+        scanButton.setButtonVisible(visible && section == Section.NOTES, true);
+    }
+
+    /* Lo que se hace */
+
+    private void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id == ITEM_SHOW_DONE) {
+            showDone = !showDone;
+            updateItems(true);
+        } else if (item.id == ITEM_DELETE_DONE) {
+            TaskActions.confirmDeleteDone(this);
+        } else if (item.object instanceof Note) {
+            openNote((Note) item.object);
+        } else if (item.object instanceof Task) {
+            if (((TaskCell) view).isOnCheckBox(x)) {
+                TaskActions.toggle(this, (Task) item.object);
+            } else {
+                presentFragment(new TaskEditActivity((Task) item.object));
+            }
+        } else if (item.object instanceof DocumentCell.Item) {
+            openDocument((DocumentCell.Item) item.object);
+        }
+    }
+
+    private boolean onLongClick(UItem item, View view, int position, float x, float y) {
+        final ItemOptions options = ItemOptions.makeOptions(this, view).setScrimViewBackground(listView.getClipBackground(view));
+        if (item.object instanceof Note) {
+            addNoteOptions(options, (Note) item.object);
+        } else if (item.object instanceof Task) {
+            TaskActions.addOptions(this, options, (Task) item.object);
+        } else if (item.object instanceof DocumentCell.Item) {
+            final DocumentCell.Item document = (DocumentCell.Item) item.object;
+            DocumentUi.addOptions(this, options, document.note, document.scan, query, false);
+        } else {
+            return false;
+        }
+        options.show();
+        return true;
+    }
+
+    /** Con la etiqueta que se está viendo, para que quede a la vista. */
+    private Note createNote() {
+        final Note note = new Note();
+        if (getLabel() != null) {
+            note.setLabel(getLabel(), true);
+        }
+        return note;
+    }
+
+    private Task createTask() {
+        final Task task = new Task();
+        if (getLabel() != null) {
+            task.setLabel(getLabel(), true);
+        }
+        return task;
     }
 
     private void openNote(Note note) {
@@ -289,21 +572,54 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     }
 
     private void scanDocument() {
-        DocScanner.start(getParentActivity(), (pdf, pages) -> openNote(store.createWithScan(pdf, pages)));
+        DocScanner.start(getParentActivity(), (pdf, pages) -> {
+            final Note note = createNote();
+            note.scans.add(new Note.Scan(pdf.getName(), pages));
+            store.save(note, true);
+            openNote(note);
+        });
     }
 
-    private void showNoteMenu(View view, Note note) {
-        ItemOptions.makeOptions(this, view)
-            .setScrimViewBackground(listView.getClipBackground(view))
+    /** Si se encontró por lo que dice, se abre el texto en ese lugar: el lector de PDF no sabe llegar ahí. */
+    private void openDocument(DocumentCell.Item item) {
+        final String text = DocumentsStore.getInstance().get(item.scan.fileName);
+        for (String word : Note.words(query)) {
+            if (text != null && text.contains(word)) {
+                presentFragment(new DocumentTextActivity(item.note, item.scan.fileName, query));
+                return;
+            }
+        }
+        DocumentUi.open(this, item.scan);
+    }
+
+    private void addNoteOptions(ItemOptions options, Note note) {
+        final boolean labels = FeatureGate.isOpen(PlanCatalog.Feature.LABELS);
+        final boolean text = !note.getShareText().isEmpty();
+        options
             .add(note.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin, getString(note.pinned ? R.string.UnpinFromTop : R.string.PinToTop), () -> {
                 note.pinned = !note.pinned;
                 store.save(note, false);
             })
+            .addIf(labels, R.drawable.menu_tag_edit, getString(R.string.TextGramLabels), () -> LabelsUi.choose(this, note.labels, (name, on) -> {
+                if (note.setLabel(name, on)) {
+                    store.save(note, false);
+                }
+            }))
+            .addIf(labels || note.archived, note.archived ? R.drawable.msg_unarchive : R.drawable.msg_archive, getString(note.archived ? R.string.TextGramNoteUnarchive : R.string.TextGramNoteArchive), () -> archive(this, note))
             .add(R.drawable.msg_forward, getString(R.string.TextGramNoteSend), () -> NoteSender.send(this, note))
-            .addIf(!note.getShareText().isEmpty(), R.drawable.msg_openin, getString(R.string.TextGramKeepSend), () -> KeepUi.send(this, note))
-            .addIf(!note.getShareText().isEmpty(), R.drawable.msg_copy, getString(R.string.Copy), () -> copy(this, note))
-            .add(R.drawable.msg_delete, getString(R.string.Delete), true, () -> confirmDelete(this, note, null))
-            .show();
+            .addIf(text, R.drawable.msg_openin, getString(R.string.TextGramKeepSend), () -> KeepUi.send(this, note))
+            .addIf(text, R.drawable.msg_copy, getString(R.string.Copy), () -> copy(this, note))
+            .add(R.drawable.msg_delete, getString(R.string.Delete), true, () -> confirmDelete(this, note, null));
+    }
+
+    /** La archiva o la regresa, y deja arrepentirse. */
+    static void archive(BaseFragment fragment, Note note) {
+        note.archived = !note.archived;
+        NotesStore.getInstance().save(note, false);
+        BulletinFactory.of(fragment).createSimpleBulletin(R.raw.contact_check, getString(note.archived ? R.string.TextGramNoteArchived : R.string.TextGramNoteUnarchived), getString(R.string.TextGramUndo), Bulletin.DURATION_PROLONG, () -> {
+            note.archived = !note.archived;
+            NotesStore.getInstance().save(note, false);
+        }).show();
     }
 
     static void copy(BaseFragment fragment, Note note) {
@@ -373,7 +689,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     @Override
     public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
-        return true;
+        return header == null || !header.canScroll(listView, ev.getX(), ev.getY());
     }
 
     @Override
@@ -397,36 +713,5 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     @Override
     public GlassSourceRenderNode getFrostedGlassSource() {
         return getBaseSimpleGlass().getFrostedGlassSource();
-    }
-
-    private class ListAdapter extends RecyclerListView.SelectionAdapter {
-
-        private final Context context;
-
-        ListAdapter(Context context) {
-            this.context = context;
-        }
-
-        @Override
-        public boolean isEnabled(RecyclerView.ViewHolder holder) {
-            return true;
-        }
-
-        @Override
-        public int getItemCount() {
-            return items.size();
-        }
-
-        @Override
-        public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-            final NoteCell cell = new NoteCell(context, getResourceProvider());
-            cell.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            return new RecyclerListView.Holder(cell);
-        }
-
-        @Override
-        public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
-            ((NoteCell) holder.itemView).setNote(items.get(position), position != items.size() - 1);
-        }
     }
 }

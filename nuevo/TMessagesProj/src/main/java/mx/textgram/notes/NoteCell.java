@@ -14,6 +14,7 @@ import android.graphics.PorterDuff;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -24,8 +25,12 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.UItem;
+import org.telegram.ui.Components.UniversalAdapter;
+import org.telegram.ui.Components.UniversalRecyclerView;
 
-/** Una nota en la lista: título, fecha, dos líneas de texto y, si los tiene, cuántas páginas de documentos y de qué chat salió. */
+/** Una nota en la lista: título, fecha, dos líneas de texto y, si los tiene, sus documentos, el chat del que salió y sus etiquetas. */
 @SuppressLint("ViewConstructor")
 public class NoteCell extends LinearLayout {
 
@@ -38,10 +43,13 @@ public class NoteCell extends LinearLayout {
     private final TextView scanView;
     private final ImageView originIconView;
     private final TextView originView;
+    private final LabelsLine labelsView;
+    private final Theme.ResourcesProvider resourcesProvider;
     private boolean needDivider;
 
     public NoteCell(Context context, Theme.ResourcesProvider resourcesProvider) {
         super(context);
+        this.resourcesProvider = resourcesProvider;
         setOrientation(VERTICAL);
         setPadding(dp(18), dp(9), dp(18), dp(11));
         setWillNotDraw(false);
@@ -94,6 +102,9 @@ public class NoteCell extends LinearLayout {
         originIconView = addInfoIcon(R.drawable.msg_msgbubble3, resourcesProvider);
         originView = addInfoText(resourcesProvider);
         originView.setEllipsize(TextUtils.TruncateAt.END);
+
+        labelsView = new LabelsLine(context, resourcesProvider);
+        addView(labelsView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 7, 0, 1));
     }
 
     private ImageView addInfoIcon(int icon, Theme.ResourcesProvider resourcesProvider) {
@@ -113,7 +124,8 @@ public class NoteCell extends LinearLayout {
         return view;
     }
 
-    public void setNote(Note note, boolean divider) {
+    /** @param query lo que se está buscando: si se encontró en un documento, en lugar del resumen va ese pedazo */
+    public void setNote(Note note, String query, boolean divider) {
         final boolean hasScans = !note.scans.isEmpty();
         String title = note.getListTitle();
         if (title.isEmpty()) {
@@ -123,9 +135,13 @@ public class NoteCell extends LinearLayout {
         dateView.setText(LocaleController.stringForMessageListDate(note.updated / 1000L));
         pinView.setVisibility(note.pinned ? VISIBLE : GONE);
 
-        final String preview = note.getListPreview();
+        final Note.Scan found = note.findScan(query);
+        CharSequence preview = found == null ? null : DocumentsStore.getInstance().getSnippet(found.fileName, query, Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider));
+        if (preview == null) {
+            preview = note.getListPreview();
+        }
         previewView.setText(preview);
-        previewView.setVisibility(preview.isEmpty() ? GONE : VISIBLE);
+        previewView.setVisibility(preview.length() == 0 ? GONE : VISIBLE);
 
         final Note.Origin origin = note.getOrigin();
         infoLayout.setVisibility(hasScans || origin != null ? VISIBLE : GONE);
@@ -140,6 +156,7 @@ public class NoteCell extends LinearLayout {
         if (origin != null) {
             originView.setText(origin.name);
         }
+        labelsView.setLabels(note.labels);
         if (needDivider != divider) {
             needDivider = divider;
             invalidate();
@@ -152,6 +169,41 @@ public class NoteCell extends LinearLayout {
         if (needDivider) {
             final int y = getMeasuredHeight() - 1;
             canvas.drawLine(LocaleController.isRTL ? 0 : dp(18), y, getMeasuredWidth() - (LocaleController.isRTL ? dp(18) : 0), y, Theme.dividerPaint);
+        }
+    }
+
+    static final class Factory extends UItem.UItemFactory<NoteCell> {
+        static {
+            setup(new Factory());
+        }
+
+        @Override
+        public NoteCell createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider) {
+            return new NoteCell(context, resourcesProvider);
+        }
+
+        @Override
+        public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
+            ((NoteCell) view).setNote((Note) item.object, item.text.toString(), divider);
+        }
+
+        static UItem of(Note note, String query) {
+            final UItem item = UItem.ofFactory(Factory.class);
+            item.object = note;
+            item.text = query;
+            return item;
+        }
+
+        /** La misma nota, aunque haya cambiado de lugar. */
+        @Override
+        public boolean equals(UItem a, UItem b) {
+            return a.object == b.object;
+        }
+
+        /** El objeto es el mismo y no se sabe qué le cambió: se vuelve a dibujar. */
+        @Override
+        public boolean contentsEquals(UItem a, UItem b) {
+            return false;
         }
     }
 }

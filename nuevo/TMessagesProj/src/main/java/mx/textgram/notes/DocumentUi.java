@@ -89,7 +89,7 @@ final class DocumentUi {
     static void addOptions(BaseFragment fragment, ItemOptions options, Note note, Note.Scan scan, String query, boolean open) {
         options
             .add(R.drawable.textgram_document, getString(R.string.Open), () -> open(fragment, scan))
-            .addIf(DocumentsStore.canRead(), R.drawable.msg_photo_text_regular, getString(R.string.TextGramDocumentText), () -> fragment.presentFragment(new DocumentTextActivity(note, scan.fileName, query)))
+            .addIf(DocumentsStore.canRead(), R.drawable.textgram_scan_text, getString(R.string.TextGramDocumentText), () -> fragment.presentFragment(new DocumentTextActivity(note, scan.fileName, query)))
             .addIf(!open, R.drawable.textgram_tab_notes_outline, getString(R.string.TextGramDocumentNote), () -> fragment.presentFragment(new NoteEditActivity(note)))
             .add(R.drawable.msg_forward, getString(R.string.TextGramNoteSend), () -> send(fragment, scan))
             .add(R.drawable.msg_edit, getString(R.string.TextGramDocumentRename), () -> rename(fragment, scan))

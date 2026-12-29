@@ -10,6 +10,7 @@ import static org.telegram.messenger.LocaleController.getString;
 import android.content.Context;
 import android.text.Editable;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -18,6 +19,8 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+
+import androidx.annotation.Nullable;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
@@ -41,6 +44,7 @@ import mx.textgram.premium.FeatureGate;
 import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
 import mx.textgram.scan.ScanFiles;
+import mx.textgram.scan.ScanText;
 
 /** Una nota abierta. Se guarda sola mientras se escribe y al salir. */
 public class NoteEditActivity extends BaseFragment implements NotesStore.Listener {
@@ -66,6 +70,7 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
     private View labelsLayout;
     private LabelsLine labelsLine;
     private LinearLayout scansLayout;
+    private ActionBarMenuItem scanItem;
     private ActionBarMenuSubItem pinItem;
     private ActionBarMenuSubItem archiveItem;
     /* Lo último que se puso en la pantalla o se guardó de ella: así se sabe si la nota cambió por otro lado */
@@ -101,7 +106,8 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         });
 
         final ActionBarMenu menu = actionBar.createMenu();
-        menu.addItem(MENU_SCAN, R.drawable.textgram_scan).setContentDescription(getString(R.string.TextGramScanDocument));
+        scanItem = menu.addItem(MENU_SCAN, R.drawable.textgram_scan);
+        scanItem.setContentDescription(getString(R.string.TextGramScanDocument));
         final ActionBarMenuItem otherItem = menu.addItem(0, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
@@ -220,7 +226,9 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
             finishFragment();
         } else if (id == MENU_SCAN) {
             save();
-            DocScanner.start(getParentActivity(), this::addScan);
+            ScanText.choose(this, scanItem,
+                () -> DocScanner.start(getParentActivity(), (pdf, pages) -> addScan(pdf, pages, null)),
+                () -> ScanText.start(getParentActivity(), this::addScan));
         } else if (id == MENU_SEND) {
             save();
             NoteSender.send(this, note);
@@ -374,20 +382,39 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
 
     /* Documentos escaneados */
 
-    private void addScan(File pdf, int pages) {
+    /** @param text lo que dice la hoja, si se pidió: se escribe al final, además de agregar el PDF */
+    private void addScan(File pdf, int pages, @Nullable String text) {
         if (deleted) {
             store.createWithScan(pdf, pages);
             return;
         }
+        save();
         note.scans.add(new Note.Scan(pdf.getName(), pages));
-        store.save(note, true);
+        if (!TextUtils.isEmpty(text)) {
+            note.addText(text);
+        }
+        store.save(note, true); // al avisar que cambió, se llenan los campos
         updateScans();
+    }
+
+    /** Lo que se muestra del texto de un documento: cómo empieza, vacío mientras se lee y null si no hace falta. */
+    @Nullable
+    private String getTextLine(Note.Scan scan) {
+        final DocumentsStore documents = DocumentsStore.getInstance();
+        if (!DocumentsStore.canRead()) {
+            return null;
+        }
+        if (documents.needsReading(scan.fileName)) {
+            return "";
+        }
+        final String start = documents.getStart(scan.fileName);
+        return start.isEmpty() || note.body.contains(DocumentsStore.toPlain(documents.getDoc(scan.fileName).text)) ? null : start;
     }
 
     private void updateScans() {
         final StringBuilder all = new StringBuilder();
         for (Note.Scan scan : note.scans) {
-            all.append(scan.fileName).append('\n').append(scan.pages).append(DocumentsStore.getInstance().isMissing(scan.fileName)).append('\n');
+            all.append(scan.fileName).append('\n').append(scan.pages).append(DocumentsStore.getInstance().isMissing(scan.fileName)).append(getTextLine(scan)).append('\n');
         }
         if (scansLayout == null || all.toString().equals(shownScans)) {
             return;
@@ -396,7 +423,24 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         scansLayout.removeAllViews();
         for (Note.Scan scan : note.scans) {
             scansLayout.addView(createScanView(scansLayout.getContext(), scan), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 2));
+            final String text = getTextLine(scan);
+            if (text != null) {
+                scansLayout.addView(createTextView(scansLayout.getContext(), scan, text), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 4, 0, 2));
+            }
         }
+    }
+
+    /** El texto que se leyó en el documento, debajo de él y a la vista. */
+    private View createTextView(Context context, Note.Scan scan, String text) {
+        final ItemRow row = new ItemRow(context, R.drawable.textgram_scan_text, getResourceProvider());
+        if (text.isEmpty()) {
+            return row.setText(getString(R.string.TextGramDocumentReading), null);
+        }
+        row.setOnClickListener(v -> {
+            save();
+            presentFragment(new DocumentTextActivity(note, scan.fileName, ""));
+        });
+        return row.setText(getString(R.string.TextGramDocumentText), text).addArrow();
     }
 
     private View createScanView(Context context, Note.Scan scan) {

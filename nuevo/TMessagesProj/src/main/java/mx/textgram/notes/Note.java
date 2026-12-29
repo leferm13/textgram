@@ -190,6 +190,12 @@ public class Note {
         return true;
     }
 
+    /** Escribe algo al final, después de un renglón vacío. */
+    public void addText(String text) {
+        final String before = body.trim();
+        setContent(title, before.isEmpty() ? text : before + "\n\n" + text);
+    }
+
     /** En la lista caben un par de renglones: no hace falta procesar una nota larga completa para mostrarla. */
     private static final int LIST_TEXT_LIMIT = 300;
 

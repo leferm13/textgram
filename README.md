@@ -6,7 +6,8 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Tareas.** Con fecha, aviso a su hora y repetición. Se crean a mano o tocando un mensaje: la tarea recuerda de cuál salió.
 - **De un mensaje a una nota.** Toca un mensaje, o marca varios, y elige Guardar en Notas. La nota lleva el texto, las fotos y los PDF que ya hayas descargado, y un enlace que regresa a ese mensaje.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
-- **Buscar dentro de los documentos.** El teléfono lee el texto de los escaneos y de los PDF, sin internet, para encontrarlos por lo que dicen y copiarlo.
+- **Escanear texto (OCR).** El escáner también entrega el texto de la hoja en cuanto se escanea: en Notas queda escrito junto con el PDF, y en un chat queda en el mensaje, listo para corregirlo y mandarlo. Lo lee el teléfono, sin internet.
+- **Buscar dentro de los documentos.** También lee los escaneos y los PDF que ya están en las notas, para encontrarlos por lo que dicen y copiar su texto.
 - **Copia automática y sincronización.** Las notas, las tareas y los documentos se copian solos a tu Google Drive y aparecen en tus otros teléfonos, cerrados con una contraseña que solo tú sabes (ver [más abajo](#la-copia-en-google-drive)).
 - **Búsqueda y carpetas abajo.** En la lista de chats quedan al alcance del pulgar, sobre las pestañas principales.
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
@@ -148,9 +149,13 @@ FERAGA no tiene servidores: todo pasa entre el teléfono y el Drive de cada pers
 **Para que Google lo permita** hay que registrar la app una sola vez, en el proyecto de Google que ya se usa para los avisos (ver [Opcional](#opcional)). No hace falta compilar otra vez.
 
 1. En [Google Cloud](https://console.cloud.google.com), elige ese proyecto y habilita **Google Drive API** (*APIs y servicios → Biblioteca*).
-2. En *Google Auth Platform*, llena los datos de la app y elige público *Externo*. En *Acceso a los datos*, agrega el permiso `.../auth/drive.appdata`.
+2. En *Google Auth Platform*, llena los datos de la app y elige público *Externo*. *Personal* solo deja entrar a una cuenta y no se puede cambiar después.
 3. En *Clientes*, crea uno de tipo *Android* con el paquete `mx.feraga.app` y la huella SHA-1 de tu firma. La dice la compilación, al final; cuando la app esté en Google Play, agrega otro con la huella que da la tienda.
-4. En *Público*, publica la app. Ese permiso no necesita que Google la revise antes. Si se queda en modo de prueba, solo entran las cuentas que agregues ahí a mano, y Google les vuelve a pedir permiso cada siete días.
+4. En *Público*, agrega como usuarios de prueba las cuentas que la van a usar, hasta 100. Google les vuelve a pedir permiso cada siete días.
+
+Los cambios pueden tardar de cinco minutos a unas horas. Mientras tanto, o si algo no coincide, Google contesta con el código 8 o el 10 y la app dice que todavía no la reconoce.
+
+Para abrirla a cualquiera, en *Acceso a los datos* agrega el permiso `.../auth/drive.appdata` y en *Público* toca *Publicar app*. Google pide tener antes en la web una página de la app y su política de privacidad.
 
 ## Guardar mensajes en las notas
 

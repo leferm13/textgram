@@ -8,6 +8,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.pdf.PdfRenderer;
 import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 
 import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.vision.common.InputImage;
@@ -19,6 +20,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.Utilities;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -48,6 +50,8 @@ public final class TextReader {
     private static final DispatchQueue QUEUE = new DispatchQueue("feragaReader", true, android.os.Process.THREAD_PRIORITY_BACKGROUND);
 
     private static boolean reading;
+    /** El que se está leyendo aparte porque la persona lo espera. */
+    private static String urgent;
 
     private TextReader() {
     }
@@ -90,13 +94,33 @@ public final class TextReader {
         });
     }
 
+    /**
+     * Lee uno en este momento, sin esperar a los demás: el que se acaba de escanear para sacarle el texto.
+     *
+     * @param onRead recibe el texto en el hilo principal; vacío si no tiene o no se pudo leer
+     */
+    static void readNow(File file, Utilities.Callback<String> onRead) {
+        final String name = file.getName();
+        final long size = file.length();
+        final long modified = file.lastModified();
+        urgent = name;
+        new Thread(() -> {
+            final Result result = read(file);
+            AndroidUtilities.runOnUIThread(() -> {
+                urgent = null;
+                DocumentsStore.getInstance().setText(name, size, modified, result.pages, result.state, result.text); // así no se lee otra vez
+                onRead.run(DocumentsStore.toPlain(result.text));
+            });
+        }, "feragaReadNow").start();
+    }
+
     /** Primero los de las notas más nuevas. */
     private static String findNext(DocumentsStore store) {
         final ArrayList<Note> notes = NotesStore.getInstance().snapshot();
         Note.sort(notes);
         for (Note note : notes) {
             for (Note.Scan scan : note.scans) {
-                if (store.needsReading(scan.fileName)) {
+                if (!scan.fileName.equals(urgent) && store.needsReading(scan.fileName)) {
                     return scan.fileName;
                 }
             }
@@ -105,6 +129,7 @@ public final class TextReader {
     }
 
     private static Result read(File file) {
+        final long start = SystemClock.elapsedRealtime();
         final Result result = new Result();
         final StringBuilder all = new StringBuilder();
         try (ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
@@ -131,6 +156,7 @@ public final class TextReader {
         } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
             FileLog.e(e);
         }
+        FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
         return result;
     }
 

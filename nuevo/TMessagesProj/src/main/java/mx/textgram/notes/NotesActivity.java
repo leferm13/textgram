@@ -49,6 +49,7 @@ import org.telegram.ui.MainTabsActivity;
 import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,6 +58,7 @@ import mx.textgram.cloud.CloudActivity;
 import mx.textgram.premium.FeatureGate;
 import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
+import mx.textgram.scan.ScanText;
 import mx.textgram.tasks.Task;
 import mx.textgram.tasks.TaskActions;
 import mx.textgram.tasks.TaskCell;
@@ -100,6 +102,9 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     /** En el orden de Task.Group. */
     private static final int[] TASK_GROUPS = {R.string.TextGramTasksLate, R.string.TextGramTasksToday, R.string.TextGramTasksTomorrow, R.string.TextGramTasksLater, R.string.TextGramTasksNoDate, R.string.TextGramTasksDone};
+
+    /** Lo que se pidió ver desde otra pantalla. */
+    private static Section requested;
 
     private final NotesStore store = NotesStore.getInstance();
     private final TasksStore tasks = TasksStore.getInstance();
@@ -147,10 +152,28 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         super.onFragmentDestroy();
     }
 
+    /** Desde otra pantalla: muestra la pestaña de las notas, ya en las tareas. */
+    public static void openTasks(BaseFragment from) {
+        requested = Section.TASKS;
+        MainTabsActivity.openTab(from, false);
+    }
+
+    /** Desde otra pantalla: muestra la pestaña de las notas, ya en los documentos. */
+    public static void openDocuments(BaseFragment from) {
+        requested = Section.DOCUMENTS;
+        MainTabsActivity.openTab(from, false);
+    }
+
     @Override
     public void onResume() {
         super.onResume();
-        updateItems(); // «hoy» y «atrasadas» cambian con la hora
+        if (requested != null) {
+            filter = null;
+            setSection(requested);
+            requested = null;
+        } else {
+            updateItems(); // «hoy» y «atrasadas» cambian con la hora
+        }
         Cloud.onNotesOpened();
     }
 
@@ -249,13 +272,13 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         scanButton = new FragmentFloatingButton(context, getResourceProvider(), true);
         scanButton.setImageResource(R.drawable.textgram_scan);
         scanButton.setContentDescription(getString(R.string.TextGramScanDocument));
-        scanButton.setOnClickListener(v -> scanDocument());
+        scanButton.setOnClickListener(this::chooseScan);
         contentView.addView(scanButton, FragmentFloatingButton.createSubButtonLayoutParams());
 
         addButton = new FragmentFloatingButton(context, getResourceProvider());
         addButton.setOnClickListener(v -> {
             if (section == Section.DOCUMENTS) {
-                scanDocument();
+                chooseScan(v);
             } else if (section == Section.TASKS) {
                 presentFragment(new TaskEditActivity(createTask()));
             } else {
@@ -412,7 +435,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         } else if (section == Section.DOCUMENTS) {
             final ArrayList<DocumentCell.Item> found = store.findDocuments(query, getLabel(), isArchive());
             for (DocumentCell.Item document : found) {
-                items.add(DocumentCell.Factory.of(document));
+                items.add(DocumentCell.Factory.of(document, v -> presentFragment(new DocumentTextActivity(document.note, document.scan.fileName, query))));
             }
             count = found.size();
         } else {
@@ -571,13 +594,23 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         presentFragment(new NoteEditActivity(note));
     }
 
-    private void scanDocument() {
-        DocScanner.start(getParentActivity(), (pdf, pages) -> {
-            final Note note = createNote();
-            note.scans.add(new Note.Scan(pdf.getName(), pages));
-            store.save(note, true);
-            openNote(note);
-        });
+    private void chooseScan(View button) {
+        ScanText.choose(this, button,
+            () -> DocScanner.start(getParentActivity(), (pdf, pages) -> openScan(this, createNote(), pdf, pages, null)),
+            () -> ScanText.start(getParentActivity(), (pdf, pages, text) -> openScan(this, createNote(), pdf, pages, text)));
+    }
+
+    /** Desde cualquier pantalla: escanea una hoja y deja su texto en una nota nueva. */
+    public static void scanText(BaseFragment fragment) {
+        ScanText.start(fragment.getParentActivity(), (pdf, pages, text) -> openScan(fragment, new Note(), pdf, pages, text));
+    }
+
+    /** @param text lo que dice la hoja, si se pidió: queda escrito en la nota, además del PDF */
+    private static void openScan(BaseFragment fragment, Note note, File pdf, int pages, @Nullable String text) {
+        note.scans.add(new Note.Scan(pdf.getName(), pages));
+        note.setContent("", text);
+        NotesStore.getInstance().save(note, true);
+        fragment.presentFragment(new NoteEditActivity(note));
     }
 
     /** Si se encontró por lo que dice, se abre el texto en ese lugar: el lector de PDF no sabe llegar ahí. */

@@ -162,3 +162,32 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.
          return feature.plan == PlanCatalog.Plan.FREE || !PlanCatalog.PREMIUM_ON_SALE || hasPremium();
      }
  
+diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
+--- a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
++++ b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
+@@ -50,6 +50,14 @@
+         if (activity == null || activity.isFinishing()) {
+             return;
+         }
++        final String test = AndroidUtilities.getSystemProperty("debug.feraga.escaneo");
++        if (test != null && !test.isEmpty()) { // en las pruebas la hoja ya viene escaneada: el teléfono virtual no tiene el escáner de Google
++            AndroidUtilities.runOnUIThread(() -> {
++                final File pdf = ScanFiles.copyPdf(new File(activity.getExternalFilesDir(null), test), getString(R.string.TextGramScanFileName) + " " + System.currentTimeMillis());
++                if (pdf == null) fail(activity, null); else callback.onScanned(pdf, 1);
++            }, 500);
++            return;
++        }
+         pendingCallback = callback;
+         try {
+             final GmsDocumentScannerOptions options = new GmsDocumentScannerOptions.Builder()
+diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
+--- a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
++++ b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
+@@ -156,6 +156,7 @@
+         } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
+             FileLog.e(e);
+         }
++        android.util.Log.i("FERAGA-leer", result.pages + " paginas en " + (SystemClock.elapsedRealtime() - start) + " ms"); // en las pruebas
+         FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
+         return result;
+     }

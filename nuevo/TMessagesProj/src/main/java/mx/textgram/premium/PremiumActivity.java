@@ -9,6 +9,8 @@ import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -18,6 +20,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -26,6 +29,7 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalFragment;
+import org.telegram.ui.MainTabsActivity;
 
 import java.util.ArrayList;
 
@@ -33,9 +37,18 @@ import mx.textgram.Accounts;
 import mx.textgram.Analytics;
 import mx.textgram.PinnedChats;
 import mx.textgram.TextGram;
+import mx.textgram.cloud.CloudActivity;
+import mx.textgram.notes.LabelsActivity;
+import mx.textgram.notes.NotesActivity;
 
-/** Qué es gratis en FERAGA y qué lleva Premium. Solo informa: aquí no se compra nada, y no se anuncia lo que no está terminado (ver PlanCatalog). */
+/**
+ * Qué es gratis en FERAGA y qué lleva Premium. Cada renglón de Premium abre su función. Aquí no se compra nada, y no se anuncia lo que no
+ * está terminado (ver PlanCatalog).
+ */
 public class PremiumActivity extends UniversalFragment {
+
+    /** El de las esquinas de la lista: ver RecyclerListView.setSections. */
+    private static final int SECTION_RADIUS = 16;
 
     private View headerView;
     private View[] free;
@@ -73,18 +86,21 @@ public class PremiumActivity extends UniversalFragment {
         headerView = createHeader(context);
         final int official = getMessagesController().config.maxPinnedDialogsCountDefault.get();
         free = new View[]{
-            createRow(context, R.drawable.settings_chat, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo)),
-            createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo)),
-            createRow(context, R.drawable.textgram_files_cloud, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
-            createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official)),
+            createRow(context, R.drawable.settings_chat, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo), null),
+            createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo), null),
+            createRow(context, R.drawable.textgram_files_cloud, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo), null),
+            createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official), null),
         };
         premium = new View[]{
-            createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramPremiumBrowser, getString(R.string.TextGramPremiumBrowserInfo)),
-            createRow(context, R.drawable.textgram_task, R.string.TextGramPremiumTasks, getString(R.string.TextGramPremiumTasksInfo)),
-            createRow(context, R.drawable.menu_tag_edit, R.string.TextGramPremiumLabels, getString(R.string.TextGramPremiumLabelsInfo)),
-            createRow(context, R.drawable.textgram_document, R.string.TextGramPremiumReader, getString(R.string.TextGramPremiumReaderInfo)),
-            createRow(context, R.drawable.textgram_cloud, R.string.TextGramPremiumCloud, getString(R.string.TextGramPremiumCloudInfo)),
+            createPremiumRow(context, PlanCatalog.Feature.BROWSER, R.drawable.textgram_tab_browser_filled, R.string.TextGramPremiumBrowser, R.string.TextGramPremiumBrowserInfo, () -> MainTabsActivity.openTab(this, true)),
+            createPremiumRow(context, PlanCatalog.Feature.TASKS, R.drawable.textgram_task, R.string.TextGramPremiumTasks, R.string.TextGramPremiumTasksInfo, () -> NotesActivity.openTasks(this)),
+            createPremiumRow(context, PlanCatalog.Feature.LABELS, R.drawable.menu_tag_edit, R.string.TextGramPremiumLabels, R.string.TextGramPremiumLabelsInfo, () -> presentFragment(new LabelsActivity())),
+            createPremiumRow(context, PlanCatalog.Feature.DOCUMENT_TEXT, R.drawable.textgram_scan_text, R.string.TextGramScanText, R.string.TextGramPremiumOcrInfo, () -> NotesActivity.scanText(this)),
+            createPremiumRow(context, PlanCatalog.Feature.DOCUMENT_TEXT, R.drawable.textgram_document, R.string.TextGramPremiumReader, R.string.TextGramPremiumReaderInfo, () -> NotesActivity.openDocuments(this)),
+            createPremiumRow(context, PlanCatalog.Feature.SYNC, R.drawable.textgram_cloud, R.string.TextGramPremiumCloud, R.string.TextGramPremiumCloudInfo, () -> presentFragment(new CloudActivity())),
         };
+        // al tocarlo, el último se pinta con las esquinas de la lista
+        premium[premium.length - 1].setBackground(createSelector(SECTION_RADIUS));
         fragmentView = super.createView(context);
         listView.setSections();
         listView.setSectionsDrawBackground(true);
@@ -130,7 +146,17 @@ public class PremiumActivity extends UniversalFragment {
         return view;
     }
 
-    private View createRow(Context context, int icon, int title, CharSequence text) {
+    private Drawable createSelector(int bottomRadius) {
+        return Theme.createRadSelectorDrawable(getThemedColor(Theme.key_listSelector), 0, bottomRadius);
+    }
+
+    /** Un renglón que abre su función. Si está cerrada en este plan, solo la explica. */
+    private View createPremiumRow(Context context, PlanCatalog.Feature feature, int icon, int title, int text, Runnable open) {
+        return createRow(context, icon, title, getString(text), FeatureGate.isOpen(feature) ? open : null);
+    }
+
+    /** @param open lo que pasa al tocarlo; null si solo informa */
+    private View createRow(Context context, int icon, int title, CharSequence text, Runnable open) {
         final LinearLayout layout = new LinearLayout(context);
         layout.setGravity(Gravity.CENTER_VERTICAL);
         layout.setPadding(dp(18), dp(11), dp(18), dp(12));
@@ -154,6 +180,19 @@ public class PremiumActivity extends UniversalFragment {
         textView.setLineSpacing(dp(1), 1f);
         ThemeBind.textColor(textView, Theme.key_windowBackgroundWhiteGrayText2, getResourceProvider());
         texts.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));
+
+        if (open != null) {
+            final ImageView arrow = new ImageView(context);
+            arrow.setScaleType(ImageView.ScaleType.CENTER);
+            arrow.setImageResource(R.drawable.msg_arrowright);
+            arrow.setScaleX(LocaleController.isRTL ? -1 : 1);
+            ThemeBind.colorFilter(arrow, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+            final LinearLayout.LayoutParams arrowParams = new LinearLayout.LayoutParams(dp(24), dp(24));
+            arrowParams.setMarginStart(dp(8));
+            layout.addView(arrow, arrowParams);
+            layout.setBackground(createSelector(0));
+            layout.setOnClickListener(v -> open.run());
+        }
         return layout;
     }
 

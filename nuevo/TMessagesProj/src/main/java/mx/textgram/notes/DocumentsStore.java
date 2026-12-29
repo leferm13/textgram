@@ -179,6 +179,17 @@ public final class DocumentsStore implements Note.DocumentTexts {
         return text;
     }
 
+    /** El texto para sacarlo de aquí: las páginas quedan separadas por un renglón vacío. */
+    public static String toPlain(String text) {
+        return text.replaceAll("\\s*" + PAGE + "\\s*", "\n\n").trim();
+    }
+
+    /** Cómo empieza, en un solo renglón; vacío si no se encontró texto. */
+    String getStart(String fileName) {
+        final Doc doc = docs.get(fileName);
+        return doc == null || doc.state != READ || !canRead() ? "" : doc.text.substring(0, Math.min(doc.text.length(), SNIPPET)).replaceAll("\\s+", " ").trim();
+    }
+
     /** Lo que se leyó. */
     public void setText(String fileName, long size, long modified, int pages, int state, String text) {
         final Doc doc = getOrCreate(fileName, size, modified);
@@ -241,7 +252,7 @@ public final class DocumentsStore implements Note.DocumentTexts {
     }
 
     /** Borra el archivo y lo que se sabía de él. */
-    void delete(String fileName) {
+    public void delete(String fileName) {
         docs.remove(fileName);
         NotesDatabase.post(db -> {
             db.delete("documents", "name = ?", new String[]{fileName});

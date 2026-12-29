@@ -102,7 +102,7 @@ index 7e3b6ac..ab2b962 100644
 diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
 --- a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
-@@ -33,7 +33,7 @@
+@@ -35,7 +35,7 @@
  final class DriveAuth {
  
      /** A quién se le pide la carpeta. */
@@ -111,7 +111,7 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMes
  
      private static final String SCOPE = "https://www.googleapis.com/auth/drive.appdata";
      /** No debe coincidir con otros códigos de LaunchActivity.onActivityResult. */
-@@ -67,6 +67,10 @@
+@@ -69,6 +69,10 @@
  
      /** Lo pide desde una pantalla. Si hace falta, Google muestra la suya encima. */
      static void ask(Activity activity, String email, OnReady onReady) {
@@ -122,7 +122,7 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMes
          Identity.getAuthorizationClient(activity).authorize(createRequest(email)).addOnSuccessListener(result -> {
              if (!result.hasResolution()) {
                  onReady.run(last = result.getAccessToken(), null);
-@@ -99,6 +103,10 @@
+@@ -102,6 +106,10 @@
  
      /** Lo pide sin pantalla, desde otro hilo. */
      static String getToken(String email, boolean renew) throws IOException {
@@ -133,7 +133,7 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMes
          try {
              if (renew && last != null) {
                  GoogleAuthUtil.clearToken(ApplicationLoader.applicationContext, last); // si no, entrega otra vez el mismo
-@@ -117,6 +125,12 @@
+@@ -120,6 +128,12 @@
          }
      }
  
@@ -143,9 +143,9 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMes
 +        return "no".equals(name) ? null : "cuenta-" + (name == null || name.isEmpty() ? "ana" : name);
 +    }
 +
-     /** El número con el que Google explica por qué no lo dio; 0 si no fue Google. */
-     static int getCode(Throwable error) {
-         for (Throwable e = error; e != null; e = e.getCause()) {
+     /** true si Google no conoce la app: falta registrarla en Google Cloud, o su firma no es la que se registró. */
+     static boolean isSetup(Throwable error) {
+         final String message = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
 diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
 --- a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java

@@ -1,56 +1,58 @@
 Android 30, 1080x2400, 420 ppp
-FALTÓ notas keep-listas: LookupError: no encontré «('Importar', 'Import')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-FALTÓ notas nota-abierta: LookupError: no encontré «Recibo de la luz»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-FALTÓ notas sin-keep: LookupError: no encontré «('Enviar a Google Keep', 'Send to Google Keep')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Copia y sincronización, Crear respaldo, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., Etiquetas, Importar de Google Keep, More options, Navegador, Nota nueva, Notas, Ordenar, Profile, Recuperar de Google Drive, Restaurar respaldo, Settings, Tareas, Web tabs 
---- notas: 89 s
-FALTÓ respaldo keep-listas: LookupError: no encontré «('Importar', 'Import')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-FALTÓ respaldo respaldo-clave: LookupError: no encontré «('Guardar en el teléfono o en Drive', 'Save to your phone or Drive')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-FALTÓ respaldo respaldo-corta: IndexError: list index out of range
-FALTÓ respaldo respaldo-distinta: IndexError: list index out of range
-FALTÓ respaldo respaldo-a-la-vista: LookupError: no encontré «('Mostrar contraseña', 'Show password')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-FALTÓ respaldo respaldo-guardado: LookupError: no encontré «('Crear respaldo', 'Create backup')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
-respaldo: quedó en ?
-FALTÓ respaldo respaldo-revisado: FileNotFoundError: [Errno 2] No such file or directory: 'capturas/respaldo.feraga'
-FALTÓ respaldo pide-la-clave: LookupError: no se pudo elegir el archivo
-FALTÓ respaldo clave-equivocada: IndexError: list index out of range
-FALTÓ respaldo confirmar: IndexError: list index out of range
-FALTÓ respaldo restauradas: LookupError: no encontré «('Restaurar', 'Restore')»; había: 1.52 KB, 20:06, ARCHIVOS EN DESCARGAS, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Obtener vista previa del archivo keep-de-prueba.zip, Videos, Vista de lista, keep-de-prueba.zip
-FALTÓ respaldo nota-con-su-pdf: LookupError: no encontré «Recibo de la luz»; había: 1.52 KB, 20:06, ARCHIVOS EN DESCARGAS, Audio, Buscar, Descargas, Documentos, Imágenes, Mostrar raíces, Más opciones, Obtener vista previa del archivo keep-de-prueba.zip, Videos, Vista de lista, keep-de-prueba.zip
-FALTÓ respaldo chat-pide-la-clave: LookupError: no encontré «('Abrir', 'Open')»; había: 29 de diciembre, Attach media, Emoji, stickers, and GIFs, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 19:35, Seen , Foto Received at 19:16 , Go back, Luis Herrera, Luis Herrera Waiting for network..., Message, More options, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 19:10 , Record voice message, Te mandé el contrato firmado en PDF Sent at 19:49, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2,0 KB Sent at 19:32, Seen , ¿
-FALTÓ respaldo clave-equivocada: LookupError: no encontré «('Abrir', 'Open')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 19:35, Seen , Foto Received at 19:16 , Go back, Luis Herrera, Luis Herrera Waiting for network..., More options, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 19:10 , Te mandé el contrato firmado en PDF Sent at 19:49, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2,0 KB Sent at 19:32, Seen , no-e-es, ¿Me pasas tus notas? Received at 19:28 
-FALTÓ respaldo confirmar: LookupError: no encontré «('Abrir', 'Open')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 19:35, Seen , Foto Received at 19:16 , Go back, Luis Herrera, Luis Herrera Waiting for network..., Lunalle-27, More options, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 19:10 , Te mandé el contrato firmado en PDF Sent at 19:49, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2,0 KB Sent at 19:32, Seen , ¿Me pasas tus notas? Received at 19:28 
-FALTÓ respaldo ya-estaban: LookupError: no encontré «('Restaurar', 'Restore')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 19:35, Seen , Foto Received at 19:16 , Go back, Luis Herrera, Luis Herrera Waiting for network..., Lunalle-27, More options, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 19:10 , Te mandé el contrato firmado en PDF Sent at 19:49, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2,0 KB Sent at 19:32, Seen , ¿Me pasas tus notas? Received at 19:28 
-FALTÓ respaldo con-la-anterior: LookupError: no encontré «('Notas', 'Notes')»; había: Emoji, stickers, and GIFs, Enviar, FERAGA file, Notas.feraga Downloaded 0 KB of 2,0 KB, 2,0 KB Sent at 19:35, Seen , Foto Received at 19:16 , Go back, Luis Herrera, Luis Herrera Waiting for network..., Lunalle-27, More options, PDF file, Contrato firmado.pdf, 2,0 KB Aquí va el contrato Received at 19:10 , Te mandé el contrato firmado en PDF Sent at 19:49, Seen , Waiting for network..., Web tabs , ZIP file, Notas viejas.zip, 2,0 KB Sent at 19:32, Seen , ¿Me pasas tus notas? Received at 19:28 
+--- notas: 70 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-29 21.10.46.feraga
+respaldo: el respaldo pesa 2082 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
 respaldo: no quedó ninguna copia abierta del respaldo
-FALTÓ respaldo a-guardados: LookupError: no encontré «('Crear respaldo', 'Create backup')»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
-FALTÓ respaldo en-guardados: LookupError: no encontré «('Chats',)»; había: Attach..., Clear history, Delete Chat, Mute, Search, Set Wallpaper
---- respaldo: 915 s
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798573246|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798569766|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-29 20.24.50.pdf|9000|9002|0|56|1798572226|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-29 20:24 .
-    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-29 20:24 ..
-    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-29 20:24 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-29 20:24 Fotos 2026-12-29 20.24.50.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 262 s
-premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · FERAGA Premium · Go back · Web tabs  · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
-premium: no hay precios ni con qué comprar
-premium: dice qué será siempre gratis
-premium: se anotan la apertura y la visita a Premium, y nada más
---- premium: 97 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (44)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 227 s
+--- respaldo: 347 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1012299749|tarea|10167 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 414 s
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+etiquetas: se busca también por etiqueta
+--- etiquetas: 243 s
+FALTÓ lectura: leyó los tres: uno con texto, uno vacío y uno dañado. Roto.pdf:3:0
+lectura: leyó: ''
+FALTÓ lectura: entendió los acentos y los números. ''
+FALTÓ lectura buscar: LookupError: no encontré «Escaneo 2026-12-01.pdf»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+lectura: los demás no salen
+FALTÓ lectura texto-con-lo-que-se-busco: LookupError: no encontré «Escaneo 2026-12-01.pdf»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+FALTÓ lectura agregar-a-la-nota: LookupError: no encontré «('Más opciones', 'More options')»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , energia electrica
+FALTÓ lectura: el texto quedó en la nota. Archivo roto|
+Luz|
+Hoja en blanco|
+FALTÓ lectura buscar-en-notas: LookupError: no encontré «Luz»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , noviembre
+FALTÓ lectura nombre-cambiado: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · No está en este teléfono, 2 páginas · No está en este teléfono, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura: cambió el archivo y la nota, y no lo volvió a leer. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Roto.pdf|3
+FALTÓ lectura sin-texto: LookupError: no encontré «('No se encontró texto', 'No text was found')»; había: Abrir, Blanco.pdf, Go back, No se encontró el archivo, Web tabs 
+FALTÓ lectura ir-a-la-nota: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · No está en este teléfono, 2 páginas · No está en este teléfono, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura menu-del-documento: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · No está en este teléfono, 2 páginas · No está en este teléfono, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura borrar-documento: LookupError: no encontré «('Eliminar', 'Delete')»; había: 1 página · No está en este teléfono, 2 páginas · No está en este teléfono, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Archivo roto|0	Roto.pdf
+Luz|2	Escaneo 2026-12-01.pdf
+Hoja en blanco|1	Blanco.pdf
+--- lectura: 304 s
+copia: en Drive quedó: llave, estado-fe40b4b3, copia-1798579954943-fe40b4b3
+FALTÓ copia: subió la llave, el documento, cómo está este teléfono y la primera copia. ['llave', 'estado-fe40b4b3', 'copia-1798579954943-fe40b4b3']
+copia: nada de eso se puede leer sin la contraseña
+FALTÓ copia: KeyError: 'scans'

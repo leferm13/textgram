@@ -8,10 +8,11 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-/** Una nota: título, texto y los documentos escaneados que lleva. Sin dependencias de Android, para poder probarla sola. */
+/** Una nota: título, texto, etiquetas y los documentos escaneados que lleva. Sin dependencias de Android, para poder probarla sola. */
 public class Note {
 
     /** Un documento escaneado de la nota: un PDF en la carpeta de escaneos. */
@@ -55,18 +56,56 @@ public class Note {
             }
             return new Origin(account, chat, Math.max(0, topic), message, Math.max(0, date), oneLine(name == null ? "" : name));
         }
+
+        /* También va en una sola columna, con tabuladores entre los datos y el nombre al final */
+
+        /** Vacío si no hay. */
+        public static String encode(Origin origin) {
+            return origin == null ? "" : origin.account + "\t" + origin.chat + "\t" + origin.topic + "\t" + origin.message + "\t" + origin.date + "\t" + origin.name;
+        }
+
+        /** null si no hay o si el dato está dañado: se conserva lo demás de la nota. */
+        public static Origin decode(String value) {
+            final String[] parts = value == null ? new String[0] : value.split("\t", 6);
+            if (parts.length < 6) {
+                return null;
+            }
+            try {
+                return of(Long.parseLong(parts[0]), Long.parseLong(parts[1]), Long.parseLong(parts[2]), Integer.parseInt(parts[3]), Integer.parseInt(parts[4]), parts[5]);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
     }
 
     public long id;
     public String title = "";
     public String body = "";
     public boolean pinned;
+    /** Fuera de la lista de siempre, pero sin borrarla. */
+    public boolean archived;
     public long created;
+    /** Cuándo cambió lo que dice o lo que lleva. Fijarla, archivarla o etiquetarla no cuenta. */
     public long updated;
     public final ArrayList<Scan> scans = new ArrayList<>();
+    public final ArrayList<String> labels = new ArrayList<>();
     private Origin origin;
 
+    /** Todos sus cambios, incluso los que no mueven {@link #updated}. */
+    public Version version = Version.NONE;
+    /** Cómo era la última vez que también la tenían así los demás teléfonos (ver ItemJson); vacío si nunca se ha sincronizado. */
+    public String base = "";
+
     private String searchText;
+
+    /** Lo que se leyó en un documento, ya normalizado para buscar en él. */
+    public interface DocumentTexts {
+        /** null si todavía no se lee o no tiene texto. */
+        String get(String fileName);
+    }
+
+    /** La pone DocumentsStore. Sin ella solo se busca en lo que está escrito en la nota. */
+    public static DocumentTexts documentTexts = fileName -> null;
 
     /**
      * Los id de las notas creadas aquí son milisegundos del reloj. Los de las que vienen de Google Keep son los microsegundos
@@ -78,8 +117,22 @@ public class Note {
         return Math.max(createdMicros, IMPORTED_FROM);
     }
 
-    boolean isImported() {
-        return id >= IMPORTED_FROM;
+    /** Los que se calculan para las copias que hace la sincronización van aparte de los otros dos: ver {@link #getCopyId}. */
+    private static final long COPIES_FROM = 200_000_000_000_000L;
+    private static final long COPIES = 100_000_000_000_000L;
+
+    /** true si el id salió del reloj de un teléfono. */
+    public static boolean isClockId(long id) {
+        return id < COPIES_FROM;
+    }
+
+    /** El mismo en cualquier teléfono que haga la misma copia: así no queda repetida. */
+    public static long getCopyId(long id, Version version) {
+        long hash = 1125899906842597L;
+        for (char c : (id + " " + version).toCharArray()) {
+            hash = 31 * hash + c;
+        }
+        return COPIES_FROM + Math.floorMod(hash, COPIES);
     }
 
     public boolean isEmpty() {
@@ -90,14 +143,28 @@ public class Note {
     public Note copy() {
         final Note copy = new Note();
         copy.id = id;
-        copy.title = title;
-        copy.body = body;
-        copy.pinned = pinned;
-        copy.created = created;
-        copy.updated = updated;
-        copy.scans.addAll(scans);
-        copy.origin = origin;
+        copy.set(this);
         return copy;
+    }
+
+    /** Pone aquí todo lo de la otra, menos su id. */
+    public void set(Note other) {
+        title = other.title;
+        body = other.body;
+        pinned = other.pinned;
+        archived = other.archived;
+        created = other.created;
+        updated = other.updated;
+        origin = other.origin;
+        version = other.version;
+        base = other.base;
+        if (other != this) {
+            scans.clear();
+            scans.addAll(other.scans);
+            labels.clear();
+            labels.addAll(other.labels);
+        }
+        searchText = null;
     }
 
     /** null si la nota no salió de un mensaje. */
@@ -152,26 +219,75 @@ public class Note {
         return b.trim().isEmpty() ? t : t + "\n\n" + b;
     }
 
-    /** Busca en el texto y en el nombre del chat del que salió, sin distinguir mayúsculas ni acentos; deben estar todas las palabras. */
+    /**
+     * Busca en el texto, las etiquetas, el nombre del chat del que salió y lo que dicen sus documentos, sin distinguir mayúsculas ni
+     * acentos; deben estar todas las palabras.
+     */
     public boolean matches(String query) {
-        final String q = normalize(query);
-        if (q.trim().isEmpty()) {
-            return true;
-        }
-        if (searchText == null) {
-            searchText = normalize(title + "\n" + body + (origin == null ? "" : "\n" + origin.name));
-        }
-        for (String word : q.trim().split("\\s+")) {
-            if (!searchText.contains(word)) {
+        for (String word : words(query)) {
+            if (!getSearchText().contains(word) && findInScans(word) == null) {
                 return false;
             }
         }
         return true;
     }
 
+    /** El documento por el que se encontró la nota; null si basta con lo que está escrito en ella. */
+    public Scan findScan(String query) {
+        for (String word : words(query)) {
+            if (!getSearchText().contains(word)) {
+                return findInScans(word);
+            }
+        }
+        return null;
+    }
+
+    private String getSearchText() {
+        if (searchText == null) {
+            searchText = normalize(title + "\n" + body + "\n" + Label.encode(labels) + (origin == null ? "" : "\n" + origin.name));
+        }
+        return searchText;
+    }
+
+    private Scan findInScans(String word) {
+        for (Scan scan : scans) {
+            final String text = documentTexts.get(scan.fileName);
+            if (text != null && text.contains(word) || normalize(scan.fileName).contains(word)) {
+                return scan;
+            }
+        }
+        return null;
+    }
+
+    /** Las palabras que se buscan, ya normalizadas. */
+    public static String[] words(String query) {
+        final String q = normalize(query).trim();
+        return q.isEmpty() ? new String[0] : q.split("\\s+");
+    }
+
+    /** Pone o quita una etiqueta. Devuelve true si cambió. */
+    public boolean setLabel(String name, boolean on) {
+        final boolean changed = on ? Label.add(labels, name) : Label.remove(labels, name);
+        if (changed) {
+            searchText = null;
+        }
+        return changed;
+    }
+
     public boolean hasScan(String fileName) {
         for (Scan scan : scans) {
             if (scan.fileName.equals(fileName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Cambia el nombre de uno de sus documentos. Devuelve false si no lo lleva. */
+    public boolean renameScan(String before, String after) {
+        for (int i = 0; i < scans.size(); i++) {
+            if (scans.get(i).fileName.equals(before)) {
+                scans.set(i, new Scan(after, scans.get(i).pages));
                 return true;
             }
         }
@@ -222,42 +338,59 @@ public class Note {
         }
     }
 
-    /* El origen también va en una sola columna, con tabuladores entre los datos y el nombre al final. */
-
     public String encodeOrigin() {
-        return origin == null ? "" : origin.account + "\t" + origin.chat + "\t" + origin.topic + "\t" + origin.message + "\t" + origin.date + "\t" + origin.name;
+        return Origin.encode(origin);
     }
 
     public void decodeOrigin(String value) {
-        setOrigin(null);
-        final String[] parts = value == null ? new String[0] : value.split("\t", 6);
-        if (parts.length < 6) {
-            return;
-        }
-        try {
-            setOrigin(Origin.of(Long.parseLong(parts[0]), Long.parseLong(parts[1]), Long.parseLong(parts[2]), Integer.parseInt(parts[3]), Integer.parseInt(parts[4]), parts[5]));
-        } catch (NumberFormatException ignore) {
-            // dato dañado: se conserva el resto de la nota
-        }
+        setOrigin(Origin.decode(value));
+    }
+
+    /** En qué orden se ven. */
+    public enum Sort {
+        UPDATED,
+        CREATED,
+        TITLE
     }
 
     /** Primero las fijadas y luego las más recientes. */
     public static void sort(List<Note> notes) {
+        sort(notes, Sort.UPDATED);
+    }
+
+    /** Primero las fijadas y luego según el orden. Las que no tienen con qué ordenarse por título van al final. */
+    public static void sort(List<Note> notes, Sort sort) {
+        final HashMap<Note, String> titles = new HashMap<>();
+        if (sort == Sort.TITLE) {
+            for (Note note : notes) {
+                titles.put(note, normalize(note.getListTitle()));
+            }
+        }
         Collections.sort(notes, new Comparator<Note>() {
             @Override
             public int compare(Note a, Note b) {
                 if (a.pinned != b.pinned) {
                     return a.pinned ? -1 : 1;
                 }
-                if (a.updated != b.updated) {
-                    return a.updated > b.updated ? -1 : 1;
+                if (sort == Sort.TITLE) {
+                    final String first = titles.get(a), second = titles.get(b);
+                    if (first.isEmpty() != second.isEmpty()) {
+                        return first.isEmpty() ? 1 : -1;
+                    }
+                    if (!first.equals(second)) {
+                        return first.compareTo(second);
+                    }
                 }
-                return a.id == b.id ? 0 : (a.id > b.id ? -1 : 1);
+                final long first = sort == Sort.CREATED ? a.created : a.updated, second = sort == Sort.CREATED ? b.created : b.updated;
+                if (first != second) {
+                    return first > second ? -1 : 1;
+                }
+                return Long.compare(b.id, a.id);
             }
         });
     }
 
-    static String normalize(String text) {
+    public static String normalize(String text) {
         if (text == null) {
             return "";
         }
@@ -270,7 +403,7 @@ public class Note {
         return end < 0 ? t : t.substring(0, end);
     }
 
-    private static String oneLine(String text) {
+    public static String oneLine(String text) {
         final String t = trimStart(text);
         return (t.length() > LIST_TEXT_LIMIT ? t.substring(0, LIST_TEXT_LIMIT) : t).replaceAll("\\s+", " ").trim();
     }

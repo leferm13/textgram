@@ -1,8 +1,0 @@
-Android 36, 1080x2400, 420 ppp
-FALTÓ tareas chat: LookupError: no encontré «('Más opciones', 'More options')»; había: 
-FALTÓ tareas menu-del-mensaje: LookupError: no encontré «Gracias, me sirvió»; había: 
-FALTÓ tareas para-cuando: LookupError: no encontré «('Crear tarea', 'Create task')»; había: 
-FALTÓ tareas: LookupError: no encontré «('Mañana, ', 'Tomorrow, ')»; había: 
-FALTÓ lectura: LookupError: no encontré «('Notas', 'Notes')»; había: 
-FALTÓ copia: LookupError: no encontré «('Notas', 'Notes')»; había: 
-FALTÓ google: LookupError: no encontré «('Notas', 'Notes')»; había: 

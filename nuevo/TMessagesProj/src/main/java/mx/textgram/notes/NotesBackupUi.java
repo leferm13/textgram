@@ -15,6 +15,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.provider.DocumentsContract;
+import android.text.TextUtils;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -45,7 +46,10 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import mx.textgram.cloud.CloudActivity;
 import mx.textgram.scan.ScanFiles;
+import mx.textgram.tasks.Task;
+import mx.textgram.tasks.TasksStore;
 
 /**
  * Lo que la persona ve del respaldo: su contraseña, a dónde mandarlo y de dónde restaurarlo. El archivo lo arma y lo lee
@@ -64,7 +68,7 @@ public final class NotesBackupUi {
     private static final String EXTENSION = ".feraga";
     private static final String KEY_LAST_BACKUP = "lastNotesBackup";
 
-    private static final BackupCrypto.KeyDerivation KEY_DERIVATION = (password, salt, key, iterations) -> Utilities.pbkdf2(password, salt, key, iterations) == 1;
+    public static final BackupCrypto.KeyDerivation KEY_DERIVATION = (password, salt, key, iterations) -> Utilities.pbkdf2(password, salt, key, iterations) == 1;
 
     /** El respaldo que espera a que se elija dónde guardarlo. */
     private static File pendingFile;
@@ -74,25 +78,39 @@ public final class NotesBackupUi {
 
     /* Crear */
 
+    /** Lo que se lleva el respaldo: una copia, porque lo original puede cambiar mientras se escribe. */
+    private static final class Everything {
+        final ArrayList<Note> notes = NotesStore.getInstance().snapshot();
+        final ArrayList<Task> tasks = TasksStore.getInstance().snapshot();
+        final ArrayList<Label> labels = LabelsStore.getInstance().snapshot();
+    }
+
+    private static void whenLoaded(Runnable action) {
+        NotesStore.getInstance().whenLoaded(() -> TasksStore.getInstance().whenLoaded(() -> LabelsStore.getInstance().whenLoaded(action)));
+    }
+
+    private static boolean isLoaded() {
+        return NotesStore.getInstance().isLoaded() && TasksStore.getInstance().isLoaded();
+    }
+
     public static void create(BaseFragment fragment) {
-        final NotesStore store = NotesStore.getInstance();
-        store.whenLoaded(() -> {
+        whenLoaded(() -> {
             final Activity activity = fragment.getParentActivity();
             if (activity == null) {
                 return;
             }
-            final ArrayList<Note> notes = store.snapshot();
-            if (!store.isLoaded()) {
+            if (!isLoaded()) {
                 showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
                 return;
             }
-            if (notes.isEmpty()) {
+            final Everything all = new Everything();
+            if (all.notes.isEmpty() && all.tasks.isEmpty()) {
                 BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.TextGramBackupNothing)).show();
                 return;
             }
             int scans = 0;
             long size = 0;
-            for (Note note : notes) {
+            for (Note note : all.notes) {
                 for (Note.Scan scan : note.scans) {
                     final File file = ScanFiles.get(scan.fileName);
                     if (file != null && file.isFile()) {
@@ -101,7 +119,7 @@ public final class NotesBackupUi {
                     }
                 }
             }
-            String info = formatString(R.string.TextGramBackupInfo, describe(notes.size(), scans, size));
+            String info = formatString(R.string.TextGramBackupInfo, describe(all.notes.size(), all.tasks.size(), scans, size));
             final long last = getPreferences().getLong(KEY_LAST_BACKUP, 0);
             if (last > 0) {
                 info += "\n" + formatString(R.string.TextGramBackupLast, LocaleController.formatDateChat(last / 1000));
@@ -115,20 +133,24 @@ public final class NotesBackupUi {
                 }, new int[]{
                     R.drawable.msg_saved,
                     R.drawable.msg_download
-                }, (dialog, which) -> BackupPasswordDialog.askNew(activity, fragment.getResourceProvider(), password -> write(fragment, notes, password, which == 0)))
+                }, (dialog, which) -> BackupPasswordDialog.askNew(activity, fragment.getResourceProvider(), password -> write(fragment, all, password, which == 0)))
                 .create());
         });
     }
 
-    private static void write(BaseFragment fragment, ArrayList<Note> notes, String password, boolean toSavedMessages) {
+    private static void write(BaseFragment fragment, Everything all, String password, boolean toSavedMessages) {
         final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;
         }
         final String prefix = getString(R.string.TextGramBackupFileName);
-        final String untitled = getString(R.string.TextGramNoteUntitled);
-        final String documents = getString(R.string.TextGramBackupDocuments);
-        final String origin = getString(R.string.TextGramBackupOrigin);
+        final NotesBackup.Words words = new NotesBackup.Words();
+        words.untitled = getString(R.string.TextGramNoteUntitled);
+        words.documents = getString(R.string.TextGramTabDocuments);
+        words.origin = getString(R.string.TextGramBackupOrigin);
+        words.labels = getString(R.string.TextGramLabels);
+        words.due = getString(R.string.TextGramBackupDue);
+        words.dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
         final AlertDialog progress = showProgress(activity);
         Utilities.globalQueue.postRunnable(() -> {
             File file = null;
@@ -140,8 +162,7 @@ public final class NotesBackupUi {
                 deleteOld(folder);
                 final Date now = new Date();
                 file = new File(folder, prefix + " " + new SimpleDateFormat("yyyy-MM-dd HH.mm.ss", Locale.US).format(now) + EXTENSION);
-                final DateFormat dates = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
-                NotesBackup.write(file, password, KEY_DERIVATION, notes, ScanFiles::get, now.getTime(), dates, untitled, documents, origin);
+                NotesBackup.write(file, password, KEY_DERIVATION, all.notes, all.tasks, all.labels, ScanFiles::get, now.getTime(), words);
             } catch (Exception e) {
                 FileLog.e(e);
                 file = null;
@@ -152,7 +173,7 @@ public final class NotesBackupUi {
                 if (result == null) {
                     showError(activity, R.string.TextGramBackupErrorTitle, R.string.TextGramBackupErrorText);
                 } else if (toSavedMessages) {
-                    send(fragment, result, notes.size());
+                    send(fragment, result, describe(all.notes.size(), all.tasks.size(), 0, 0));
                 } else {
                     chooseFolder(activity, result);
                 }
@@ -160,10 +181,10 @@ public final class NotesBackupUi {
         });
     }
 
-    private static void send(BaseFragment fragment, File file, int notes) {
+    private static void send(BaseFragment fragment, File file, String content) {
         final int account = fragment.getCurrentAccount();
         final String path = file.getAbsolutePath();
-        final String caption = formatString(R.string.TextGramBackupCaption, formatPluralString("TextGramNotesCount", notes));
+        final String caption = formatString(R.string.TextGramBackupCaption, content);
         SendMessagesHelper.prepareSendingDocument(AccountInstance.getInstance(account), path, path, null, caption, MIME_TYPE, UserConfig.getInstance(account).getClientUserId(), null, null, null, null, null, true, 0, null, null, false);
         saveLastBackup();
         (BulletinFactory.canShowBulletin(fragment) ? BulletinFactory.of(fragment) : BulletinFactory.global())
@@ -243,8 +264,11 @@ public final class NotesBackupUi {
         }
     }
 
-    /** La llama LaunchActivity con cada resultado. Devuelve true si era del respaldo o de Google Keep. */
+    /** La llama LaunchActivity con cada resultado. Devuelve true si era del respaldo, de la copia en Drive o de Google Keep. */
     public static boolean onActivityResult(Activity activity, int requestCode, int resultCode, Intent data) {
+        if (CloudActivity.onActivityResult(activity, requestCode, resultCode, data)) {
+            return true;
+        }
         if (requestCode != REQUEST_SAVE && requestCode != REQUEST_OPEN && requestCode != KeepUi.REQUEST_OPEN) {
             return false;
         }
@@ -378,7 +402,7 @@ public final class NotesBackupUi {
             final NotesBackup.Content content = read;
             AndroidUtilities.runOnUIThread(() -> {
                 progress.dismiss();
-                if (content == null || content.notes.isEmpty()) {
+                if (content == null || content.notes.isEmpty() && content.tasks.isEmpty()) {
                     delete(file, temporary);
                     showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupInvalidText);
                     return;
@@ -389,7 +413,7 @@ public final class NotesBackupUi {
                 }
                 new AlertDialog.Builder(activity)
                     .setTitle(getString(R.string.TextGramBackupRestoreTitle))
-                    .setMessage(formatString(R.string.TextGramBackupRestoreText, LocaleController.formatDateChat(content.created / 1000), describe(content.notes.size(), content.scans, content.scansSize)))
+                    .setMessage(formatString(R.string.TextGramBackupRestoreText, LocaleController.formatDateChat(content.created / 1000), describe(content.notes.size(), content.tasks.size(), content.scans, content.scansSize)))
                     .setPositiveButton(getString(R.string.TextGramBackupRestoreButton), (dialog, which) -> restore(activity, file, content, temporary))
                     .setNegativeButton(getString(R.string.Cancel), (dialog, which) -> delete(file, temporary))
                     .setOnCancelListener(dialog -> delete(file, temporary))
@@ -401,8 +425,8 @@ public final class NotesBackupUi {
     private static void restore(Activity activity, File file, NotesBackup.Content content, boolean temporary) {
         final NotesStore store = NotesStore.getInstance();
         final AlertDialog progress = showProgress(activity);
-        store.whenLoaded(() -> {
-            if (!store.isLoaded()) {
+        whenLoaded(() -> {
+            if (!isLoaded()) {
                 progress.dismiss();
                 delete(file, temporary);
                 showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
@@ -427,15 +451,18 @@ public final class NotesBackupUi {
                         showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
                         return;
                     }
-                    store.merge(notes, success -> {
+                    LabelsStore.getInstance().merge(content.labels);
+                    final boolean[] saved = {true};
+                    final int tasks = TasksStore.getInstance().merge(content.tasks, success -> saved[0] = success);
+                    store.merge(notes, success -> { // las dos se guardan en el mismo hilo: al terminar esta, la otra ya terminó
                         progress.dismiss();
-                        if (!success) {
+                        if (!success || !saved[0]) {
                             showError(activity, R.string.TextGramBackupInvalidTitle, R.string.TextGramBackupRestoreErrorText);
                             return;
                         }
-                        BulletinFactory.global().createSimpleBulletin(R.raw.contact_check, notes.isEmpty()
+                        BulletinFactory.global().createSimpleBulletin(R.raw.contact_check, notes.isEmpty() && tasks == 0
                             ? getString(R.string.TextGramBackupUpToDate)
-                            : formatPluralString("TextGramBackupRestored", notes.size())).show();
+                            : formatString(R.string.TextGramBackupRestored, describe(notes.size(), tasks, 0, 0))).show();
                     });
                 });
             });
@@ -444,10 +471,20 @@ public final class NotesBackupUi {
 
     /* Piezas comunes */
 
-    /** «12 notas» o «12 notas y 5 documentos (8.4 MB)». */
-    private static String describe(int notes, int scans, long scansSize) {
-        final String text = formatPluralString("TextGramNotesCount", notes);
-        return scans == 0 ? text : formatString(R.string.TextGramBackupWithScans, text, formatPluralString("TextGramScansCount", scans), AndroidUtilities.formatFileSize(scansSize));
+    /** «12 notas», «12 notas y 3 tareas» o «12 notas, 3 tareas y 5 documentos (8.4 MB)». */
+    public static String describe(int notes, int tasks, int scans, long scansSize) {
+        final ArrayList<String> parts = new ArrayList<>();
+        if (notes > 0 || tasks == 0) {
+            parts.add(formatPluralString("TextGramNotesCount", notes));
+        }
+        if (tasks > 0) {
+            parts.add(formatPluralString("TextGramTasksCount", tasks));
+        }
+        if (scans > 0) {
+            parts.add(formatPluralString("TextGramScansCount", scans) + (scansSize > 0 ? " (" + AndroidUtilities.formatFileSize(scansSize) + ")" : ""));
+        }
+        final String last = parts.remove(parts.size() - 1);
+        return parts.isEmpty() ? last : formatString(R.string.TextGramAnd, TextUtils.join(", ", parts), last);
     }
 
     /** Como los escaneos: en el espacio de la app en el almacenamiento compartido, para que Telegram acepte enviarlo. */
@@ -513,14 +550,14 @@ public final class NotesBackupUi {
         getPreferences().edit().putLong(KEY_LAST_BACKUP, System.currentTimeMillis()).apply();
     }
 
-    static AlertDialog showProgress(Activity activity) {
+    public static AlertDialog showProgress(Activity activity) {
         final AlertDialog progress = new AlertDialog(activity, AlertDialog.ALERT_TYPE_SPINNER);
         progress.setCanCancel(false);
         progress.showDelayed(300); // casi siempre termina antes y no hace falta mostrarlo
         return progress;
     }
 
-    static void showError(Activity activity, int title, int text) {
+    public static void showError(Activity activity, int title, int text) {
         if (activity.isFinishing()) {
             return;
         }

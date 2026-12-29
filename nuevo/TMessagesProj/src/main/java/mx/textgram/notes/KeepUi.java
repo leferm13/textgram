@@ -35,6 +35,8 @@ import java.util.Locale;
 import java.util.zip.ZipFile;
 
 import mx.textgram.OtherApps;
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.ScanFiles;
 
 /**
@@ -118,7 +120,7 @@ final class KeepUi {
     }
 
     static void onFileChosen(Activity activity, Uri uri) {
-        final String labels = getString(R.string.TextGramKeepLabels);
+        final String labels = FeatureGate.isOpen(PlanCatalog.Feature.LABELS) ? null : getString(R.string.TextGramLabels);
         final AlertDialog progress = NotesBackupUi.showProgress(activity);
         Utilities.globalQueue.postRunnable(() -> {
             // el archivo puede estar en Drive o en otra app: se trae una copia para poder leerlo por partes

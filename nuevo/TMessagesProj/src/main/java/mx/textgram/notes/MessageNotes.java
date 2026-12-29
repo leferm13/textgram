@@ -61,14 +61,15 @@ public final class MessageNotes {
 
     /* Qué se puede guardar */
 
+    public static boolean canSave(int chatMode, MessageObject message) {
+        return FeatureGate.isOpen(PlanCatalog.Feature.MESSAGE_TO_NOTE) && isAllowed(chatMode, message);
+    }
+
     /**
      * Lo mismo que Telegram deja copiar o reenviar. No se guarda lo que alguien protegió, lo que se borra al verse ni nada de un
      * chat secreto, que no debe dejar rastro.
      */
-    public static boolean canSave(int chatMode, MessageObject message) {
-        if (!FeatureGate.isOpen(PlanCatalog.Feature.MESSAGE_TO_NOTE)) {
-            return false;
-        }
+    public static boolean isAllowed(int chatMode, MessageObject message) {
         if (message == null || message.messageOwner == null || message.contentType != 0 || message.getId() <= 0) {
             return false; // un aviso del chat, o algo que todavía no termina de mandarse
         }
@@ -151,7 +152,8 @@ public final class MessageNotes {
         });
     }
 
-    private static Note.Origin createOrigin(MessageObject message) {
+    /** null si no se puede volver a él. */
+    public static Note.Origin createOrigin(MessageObject message) {
         final long chat = message.getDialogId();
         final long account = UserConfig.getInstance(message.currentAccount).getClientUserId();
         final TLRPC.Chat group = chat < 0 ? MessagesController.getInstance(message.currentAccount).getChat(-chat) : null;
@@ -160,16 +162,57 @@ public final class MessageNotes {
         return Note.Origin.of(account, chat, topic, message.getId(), message.messageOwner.date, name);
     }
 
-    private static Note create(List<MessageObject> messages, Note.Origin origin) throws IOException {
-        boolean severalAuthors = false;
-        for (MessageObject message : messages) {
-            severalAuthors |= message.getFromChatId() != messages.get(0).getFromChatId();
+    /** Junta lo que dicen varios mensajes. Si son de varias personas, dice de quién es cada uno. */
+    private static final class Body {
+        private final StringBuilder text = new StringBuilder();
+        private boolean severalAuthors;
+        private long author;
+
+        Body(List<MessageObject> messages) {
+            for (MessageObject message : messages) {
+                severalAuthors |= message.getFromChatId() != messages.get(0).getFromChatId();
+            }
         }
+
+        void add(MessageObject message, String messageText) {
+            if (messageText.isEmpty()) {
+                return;
+            }
+            if (text.length() > 0) {
+                text.append("\n\n");
+            }
+            if (severalAuthors && author != message.getFromChatId()) {
+                author = message.getFromChatId();
+                final String name = getName(message.currentAccount, author);
+                if (!name.isEmpty()) {
+                    text.append(name).append(":\n");
+                }
+            }
+            text.append(messageText);
+        }
+    }
+
+    /** Lo que dicen los mensajes, sin sus archivos: de una foto o un video solo dice qué era. */
+    public static String getText(List<MessageObject> messages) {
+        final Body body = new Body(messages);
+        for (MessageObject message : messages) {
+            body.add(message, withDescription(message, getText(message)));
+        }
+        return body.text.toString();
+    }
+
+    /** El texto del mensaje y, si traía algo más, qué era. */
+    private static String withDescription(MessageObject message, String text) {
+        final TLRPC.MessageMedia media = MessageObject.getMedia(message.messageOwner);
+        final String description = hasContent(media) ? describe(message, media) : "";
+        return description.isEmpty() || text.equals(description) ? text : description + (text.isEmpty() ? "" : "\n" + text);
+    }
+
+    private static Note create(List<MessageObject> messages, Note.Origin origin) throws IOException {
         final Note note = new Note();
-        final StringBuilder body = new StringBuilder();
+        final Body body = new Body(messages);
         final ArrayList<File> photos = new ArrayList<>();
         String fileTitle = "";
-        long author = 0;
         for (MessageObject message : messages) {
             String text = getText(message);
             final TLRPC.MessageMedia media = MessageObject.getMedia(message.messageOwner);
@@ -182,24 +225,10 @@ public final class MessageNotes {
                 } else if (file != null && isPhoto(media) && file.length() <= MAX_IMAGE) {
                     photos.add(file);
                 } else {
-                    final String description = describe(message, media);
-                    text = description + (text.isEmpty() || text.equals(description) ? "" : "\n" + text);
+                    text = withDescription(message, text);
                 }
             }
-            if (text.isEmpty()) {
-                continue;
-            }
-            if (body.length() > 0) {
-                body.append("\n\n");
-            }
-            if (severalAuthors && author != message.getFromChatId()) {
-                author = message.getFromChatId();
-                final String name = getName(message.currentAccount, author);
-                if (!name.isEmpty()) {
-                    body.append(name).append(":\n");
-                }
-            }
-            body.append(text);
+            body.add(message, text);
         }
         if (!photos.isEmpty()) {
             final String prefix = getString(R.string.TextGramNotePhotos);
@@ -209,14 +238,14 @@ public final class MessageNotes {
                 note.scans.add(new Note.Scan(pdf.getName(), pages));
             }
             if (pages < photos.size()) {
-                body.append(body.length() > 0 ? "\n\n" : "").append(getString(R.string.TextGramNotePhotoMissing));
+                body.text.append(body.text.length() > 0 ? "\n\n" : "").append(getString(R.string.TextGramNotePhotoMissing));
             }
             if (fileTitle.isEmpty()) {
                 fileTitle = prefix;
             }
         }
         // de una plática entre varios el título es el chat; de lo demás se ve la primera línea, o el nombre del archivo si no hay texto
-        note.setContent(severalAuthors && origin != null ? origin.name : body.length() == 0 ? fileTitle : "", body.toString());
+        note.setContent(body.severalAuthors && origin != null ? origin.name : body.text.length() == 0 ? fileTitle : "", body.text.toString());
         note.setOrigin(origin);
         return note;
     }
@@ -372,7 +401,7 @@ public final class MessageNotes {
 
     /* Volver al mensaje */
 
-    static void openOrigin(BaseFragment fragment, Note.Origin origin) {
+    public static void openOrigin(BaseFragment fragment, Note.Origin origin) {
         final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;

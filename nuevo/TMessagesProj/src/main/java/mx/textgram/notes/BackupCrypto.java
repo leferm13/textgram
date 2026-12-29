@@ -36,28 +36,30 @@ import javax.crypto.spec.SecretKeySpec;
  *
  * El nonce lleva el número del bloque y si es el último, así que no se puede quitar, repetir ni mover ninguno sin que se note.
  * Para abrirlo en una computadora, sin la app, está herramientas/abrir_respaldo.py.
+ *
+ * La copia de Google Drive usa los mismos bloques con otra clave: ver Vault.
  */
-final class BackupCrypto {
+public final class BackupCrypto {
 
     /** La contraseña no es la de ese archivo. */
-    static final class WrongPasswordException extends IOException {
+    public static final class WrongPasswordException extends IOException {
     }
 
     /** PBKDF2-HMAC-SHA512. Llena la clave y devuelve true si lo logró. */
-    interface KeyDerivation {
+    public interface KeyDerivation {
         boolean derive(byte[] password, byte[] salt, byte[] key, int iterations);
     }
 
-    static final int MIN_PASSWORD_LENGTH = 8;
+    public static final int MIN_PASSWORD_LENGTH = 8;
 
     private static final byte[] MARK = {'n', 'o', 't', 'e', 's', 'b', 'k', 1};
     /** Al dueño lo hacen esperar un momento. A quien quisiera adivinar la contraseña, lo mismo por cada intento. */
-    private static final int ITERATIONS = 600_000;
+    public static final int ITERATIONS = 600_000;
     /** Un archivo ajeno podría pedir tantas que la app no terminara nunca. */
     private static final int MAX_ITERATIONS = 5_000_000;
-    private static final int SALT = 16;
+    public static final int SALT = 16;
     private static final int HEADER = MARK.length + 4 + SALT;
-    private static final int KEY = 32;
+    public static final int KEY = 32;
     private static final int TAG = 16;
     private static final int BLOCK = 64 * 1024;
 
@@ -80,7 +82,7 @@ final class BackupCrypto {
     }
 
     /** La contraseña como se usa: unos teclados escriben «á» como una letra y otros como dos, y algunos agregan espacios al final. */
-    static String clean(CharSequence password) {
+    public static String clean(CharSequence password) {
         return Normalizer.normalize(password, Normalizer.Form.NFC).trim();
     }
 
@@ -89,13 +91,45 @@ final class BackupCrypto {
         final byte[] salt = new byte[SALT];
         new SecureRandom().nextBytes(salt);
         final byte[] header = ByteBuffer.allocate(HEADER).put(MARK).putInt(ITERATIONS).put(salt).array();
+        out.write(header);
+        final byte[] key = derive(password, salt, ITERATIONS, derivation);
         try {
-            final Box box = new Box(header, password, derivation);
-            out.write(header);
-            out.write(box.run(Cipher.ENCRYPT_MODE, 0, CHECK, header, new byte[0], 0));
+            return encrypt(out, key, header);
+        } finally {
+            Arrays.fill(key, (byte) 0);
+        }
+    }
+
+    /**
+     * Cifra con una clave que ya se tiene. Quien llama escribe antes su encabezado.
+     *
+     * @param key       distinta en cada archivo: el nonce es el mismo en todos
+     * @param alsoCheck lo que tiene que ser igual al abrirlo, aunque no vaya cifrado
+     */
+    public static OutputStream encrypt(OutputStream out, byte[] key, byte[] alsoCheck) throws IOException {
+        try {
+            final Box box = new Box(key);
+            out.write(box.run(Cipher.ENCRYPT_MODE, 0, CHECK, alsoCheck, new byte[0], 0));
             return new EncryptedStream(out, box);
         } catch (GeneralSecurityException e) {
             throw new IOException(e);
+        }
+    }
+
+    /** La clave que sale de una contraseña. */
+    public static byte[] derive(String password, byte[] salt, int iterations, KeyDerivation derivation) throws IOException {
+        if (iterations < 1 || iterations > MAX_ITERATIONS) {
+            throw new IOException("vueltas fuera de rango: " + iterations);
+        }
+        final byte[] bytes = clean(password).getBytes(StandardCharsets.UTF_8);
+        final byte[] key = new byte[KEY];
+        try {
+            if (!derivation.derive(bytes, salt, key, iterations)) {
+                throw new IOException("no se pudo calcular la clave");
+            }
+            return key;
+        } finally {
+            Arrays.fill(bytes, (byte) 0);
         }
     }
 
@@ -106,14 +140,27 @@ final class BackupCrypto {
     static void decrypt(InputStream source, OutputStream out, String password, KeyDerivation derivation) throws IOException {
         final InputStream in = new BufferedInputStream(source, BLOCK);
         final byte[] header = new byte[HEADER];
-        final byte[] check = new byte[TAG];
-        if (readFully(in, header, 0) < HEADER || readFully(in, check, 0) < TAG || !Arrays.equals(Arrays.copyOf(header, MARK.length), MARK)) {
+        if (readFully(in, header, 0) < HEADER || !Arrays.equals(Arrays.copyOf(header, MARK.length), MARK)) {
             throw new IOException("no es un respaldo con contraseña");
         }
+        final byte[] key = derive(password, Arrays.copyOfRange(header, HEADER - SALT, HEADER), ByteBuffer.wrap(header).getInt(MARK.length), derivation);
         try {
-            final Box box = new Box(header, password, derivation);
+            decrypt(in, out, key, header);
+        } finally {
+            Arrays.fill(key, (byte) 0);
+        }
+    }
+
+    /** Lo contrario de {@link #encrypt(OutputStream, byte[], byte[])}. Falla igual que el que usa contraseña. */
+    public static void decrypt(InputStream in, OutputStream out, byte[] key, byte[] alsoCheck) throws IOException {
+        final byte[] check = new byte[TAG];
+        if (readFully(in, check, 0) < TAG) {
+            throw new IOException("archivo incompleto");
+        }
+        try {
+            final Box box = new Box(key);
             try {
-                box.run(Cipher.DECRYPT_MODE, 0, CHECK, header, check, TAG);
+                box.run(Cipher.DECRYPT_MODE, 0, CHECK, alsoCheck, check, TAG);
             } catch (BadPaddingException e) {
                 throw new WrongPasswordException();
             }
@@ -136,27 +183,13 @@ final class BackupCrypto {
         }
     }
 
-    /** AES-256-GCM con la clave que sale de la contraseña y de lo que dice el encabezado. */
+    /** AES-256-GCM. */
     private static final class Box {
         private final Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         private final SecretKey key;
 
-        Box(byte[] header, String password, KeyDerivation derivation) throws GeneralSecurityException {
-            final int iterations = ByteBuffer.wrap(header).getInt(MARK.length);
-            if (iterations < 1 || iterations > MAX_ITERATIONS) {
-                throw new GeneralSecurityException("vueltas fuera de rango: " + iterations);
-            }
-            final byte[] bytes = clean(password).getBytes(StandardCharsets.UTF_8);
-            final byte[] raw = new byte[KEY];
-            try {
-                if (!derivation.derive(bytes, Arrays.copyOfRange(header, HEADER - SALT, HEADER), raw, iterations)) {
-                    throw new GeneralSecurityException("no se pudo calcular la clave");
-                }
-                key = new SecretKeySpec(raw, "AES");
-            } finally {
-                Arrays.fill(bytes, (byte) 0);
-                Arrays.fill(raw, (byte) 0);
-            }
+        Box(byte[] key) throws GeneralSecurityException {
+            this.key = new SecretKeySpec(key, "AES");
         }
 
         /** La clave es distinta en cada archivo y dentro de él ningún número se repite con el mismo tipo: el nonce es único. */
@@ -228,7 +261,7 @@ final class BackupCrypto {
     }
 
     /** Lee hasta llenar el arreglo o acabar el archivo. Devuelve cuántos bytes tiene al final. */
-    private static int readFully(InputStream in, byte[] target, int from) throws IOException {
+    public static int readFully(InputStream in, byte[] target, int from) throws IOException {
         int length = from;
         while (length < target.length) {
             final int read = in.read(target, length, target.length - length);

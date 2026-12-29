@@ -34,11 +34,12 @@ import mx.textgram.Analytics;
 import mx.textgram.PinnedChats;
 import mx.textgram.TextGram;
 
-/** Qué es gratis en FERAGA. Solo informa: aquí no se compra nada ni se anuncia lo que no está terminado (ver PlanCatalog). */
+/** Qué es gratis en FERAGA y qué lleva Premium. Solo informa: aquí no se compra nada, y no se anuncia lo que no está terminado (ver PlanCatalog). */
 public class PremiumActivity extends UniversalFragment {
 
     private View headerView;
     private View[] free;
+    private View[] premium;
 
     @Override
     public boolean onFragmentCreate() {
@@ -74,8 +75,15 @@ public class PremiumActivity extends UniversalFragment {
         free = new View[]{
             createRow(context, R.drawable.settings_chat, R.string.TextGramFreeMessages, getString(R.string.TextGramFreeMessagesInfo)),
             createRow(context, R.drawable.textgram_tab_notes_filled, R.string.TextGramFreeNotes, getString(R.string.TextGramFreeNotesInfo)),
-            createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
+            createRow(context, R.drawable.textgram_files_cloud, R.string.TextGramFreeFiles, getString(R.string.TextGramFreeFilesInfo)),
             createRow(context, R.drawable.msg_pin, R.string.TextGramFreeLimits, formatString(R.string.TextGramFreeLimitsInfo, Accounts.getLimit(), PinnedChats.getLimit(official), official)),
+        };
+        premium = new View[]{
+            createRow(context, R.drawable.textgram_tab_browser_filled, R.string.TextGramPremiumBrowser, getString(R.string.TextGramPremiumBrowserInfo)),
+            createRow(context, R.drawable.textgram_task, R.string.TextGramPremiumTasks, getString(R.string.TextGramPremiumTasksInfo)),
+            createRow(context, R.drawable.menu_tag_edit, R.string.TextGramPremiumLabels, getString(R.string.TextGramPremiumLabelsInfo)),
+            createRow(context, R.drawable.textgram_document, R.string.TextGramPremiumReader, getString(R.string.TextGramPremiumReaderInfo)),
+            createRow(context, R.drawable.textgram_cloud, R.string.TextGramPremiumCloud, getString(R.string.TextGramPremiumCloudInfo)),
         };
         fragmentView = super.createView(context);
         listView.setSections();
@@ -109,7 +117,8 @@ public class PremiumActivity extends UniversalFragment {
         return layout;
     }
 
-    private static ImageView createIcon(Context context, int icon, int padding, int radius) {
+    /** Un ícono blanco en un cuadro con los colores de FERAGA. */
+    public static ImageView createIcon(Context context, int icon, int padding, int radius) {
         final GradientDrawable background = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF9B51F5, TextGram.COLOR});
         background.setCornerRadius(dp(radius));
         final ImageView view = new ImageView(context);
@@ -151,6 +160,12 @@ public class PremiumActivity extends UniversalFragment {
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asCustomShadow(headerView));
+
+        items.add(UItem.asHeader(getString(R.string.TextGramPremiumList)));
+        for (View row : premium) {
+            items.add(UItem.asCustom(row));
+        }
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.TextGramFree)));
         for (View row : free) {

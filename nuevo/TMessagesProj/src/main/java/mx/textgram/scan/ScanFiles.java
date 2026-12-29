@@ -92,16 +92,25 @@ public final class ScanFiles {
         return folder == null ? null : newFile(folder, namePrefix, new Date());
     }
 
-    /** Copia a la carpeta un PDF que llegó por un chat, con su mismo nombre. Devuelve null si no es un PDF o no se pudo. */
-    public static File copyPdf(File source, String name) {
+    /** Un archivo que todavía no existe, con ese nombre o con un número al final si ya había otro; null si no hay almacenamiento. */
+    public static File createNamed(String name) {
         final File folder = getFolder();
-        if (folder == null || !isPdf(source)) {
+        if (folder == null) {
             return null;
         }
         final String base = safeName(name);
         File file = new File(folder, base + ".pdf");
         for (int n = 2; file.exists(); n++) {
             file = new File(folder, base + " (" + n + ").pdf");
+        }
+        return file;
+    }
+
+    /** Copia a la carpeta un PDF que llegó por un chat, con su mismo nombre. Devuelve null si no es un PDF o no se pudo. */
+    public static File copyPdf(File source, String name) {
+        final File file = isPdf(source) ? createNamed(name) : null;
+        if (file == null) {
+            return null;
         }
         try (InputStream in = new FileInputStream(source); OutputStream out = new FileOutputStream(file)) {
             final byte[] buffer = new byte[64 * 1024];

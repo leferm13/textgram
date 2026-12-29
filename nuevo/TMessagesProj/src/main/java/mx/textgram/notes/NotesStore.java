@@ -6,34 +6,36 @@ package mx.textgram.notes;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
-import org.telegram.messenger.DispatchQueue;
-import org.telegram.messenger.FileLog;
 import org.telegram.messenger.Utilities;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import mx.textgram.Analytics;
-import mx.textgram.scan.ScanFiles;
+import mx.textgram.cloud.Cloud;
+import mx.textgram.scan.TextReader;
 
 /**
- * Las notas del teléfono. Viven en una base de datos propia, aparte de la de los chats: no dependen de la cuenta con la
- * que se inició sesión ni se suben a ningún servidor.
+ * Las notas del teléfono. No dependen de la cuenta con la que se inició sesión ni se suben a ningún lado, a menos que la persona
+ * encienda la copia en su Google Drive (ver {@link Cloud}).
  *
- * La lista completa está en memoria y solo se toca desde el hilo principal; la base de datos solo desde {@link #queue}.
+ * La lista completa está en memoria y solo se toca desde el hilo principal; la base de datos, solo con {@link NotesDatabase#post}.
  */
 public class NotesStore {
 
     public interface Listener {
         void onNotesChanged();
     }
+
+    private static final String KEY_SORT = "notesSort";
 
     private static NotesStore instance;
 
@@ -44,15 +46,15 @@ public class NotesStore {
         return instance;
     }
 
-    private final DispatchQueue queue = new DispatchQueue("textgramNotes");
     private final ArrayList<Note> notes = new ArrayList<>();
     private final ArrayList<Listener> listeners = new ArrayList<>();
+    private final ArrayList<Runnable> editors = new ArrayList<>();
     private final ArrayList<Runnable> waiting = new ArrayList<>();
     private boolean loading;
     private boolean loaded;
     private long lastId;
-
-    private Database database;
+    private int quiet;
+    private boolean receiving;
 
     private NotesStore() {
     }
@@ -66,6 +68,21 @@ public class NotesStore {
 
     public void removeListener(Listener listener) {
         listeners.remove(listener);
+    }
+
+    /** Una nota abierta. La acción guarda lo que se esté escribiendo: se llama antes de poner algo que llegó de otro teléfono. */
+    void addEditor(Runnable save) {
+        editors.add(save);
+    }
+
+    void removeEditor(Runnable save) {
+        editors.remove(save);
+    }
+
+    public void saveEditors() {
+        for (Runnable save : new ArrayList<>(editors)) {
+            save.run();
+        }
     }
 
     public boolean isLoaded() {
@@ -91,19 +108,100 @@ public class NotesStore {
         return result;
     }
 
-    /** Las notas que contienen el texto buscado (todas si es vacío), en el orden de la lista. */
-    public ArrayList<Note> find(String query) {
-        final ArrayList<Note> result = new ArrayList<>();
+    /** null si no existe. */
+    public Note get(long id) {
         for (Note note : notes) {
+            if (note.id == id) {
+                return note;
+            }
+        }
+        return null;
+    }
+
+    /** La nota que lleva ese documento; null si ninguna. */
+    public Note getByScan(String fileName) {
+        for (Note note : notes) {
+            if (note.hasScan(fileName)) {
+                return note;
+            }
+        }
+        return null;
+    }
+
+    /** Todas, sin orden. No es una copia: solo para recorrerla. */
+    List<Note> all() {
+        return notes;
+    }
+
+    /**
+     * Las notas que se ven en la lista, en el orden que eligió la persona.
+     *
+     * @param label    solo las que llevan esa etiqueta; null si no importa
+     * @param archived las archivadas o las demás. Al buscar salen todas, y las archivadas van al final
+     */
+    public ArrayList<Note> find(String query, String label, boolean archived) {
+        final ArrayList<Note> result = new ArrayList<>();
+        for (Note note : getInOrder(Note.words(query).length > 0, label, archived)) {
             if (note.matches(query)) {
                 result.add(note);
             }
         }
-        Note.sort(result);
         return result;
     }
 
-    /** Guarda la nota, nueva o existente. */
+    /** Los documentos de esas mismas notas. Se buscan por su nombre, por lo que dicen y por el título de la nota. */
+    ArrayList<DocumentCell.Item> findDocuments(String query, String label, boolean archived) {
+        final ArrayList<DocumentCell.Item> result = new ArrayList<>();
+        for (Note note : getInOrder(Note.words(query).length > 0, label, archived)) {
+            for (Note.Scan scan : note.scans) {
+                final DocumentCell.Item item = new DocumentCell.Item(note, scan, query);
+                if (item.matches()) {
+                    result.add(item);
+                }
+            }
+        }
+        return result;
+    }
+
+    private ArrayList<Note> getInOrder(boolean searching, String label, boolean archived) {
+        final ArrayList<Note> result = new ArrayList<>();
+        final ArrayList<Note> last = new ArrayList<>();
+        for (Note note : notes) {
+            if ((label == null || Label.contains(note.labels, label)) && (searching || note.archived == archived)) {
+                (note.archived == archived ? result : last).add(note);
+            }
+        }
+        Note.sort(result, getSort());
+        Note.sort(last, getSort());
+        result.addAll(last);
+        return result;
+    }
+
+    public boolean hasArchived() {
+        for (Note note : notes) {
+            if (note.archived) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static Note.Sort getSort() {
+        final int index = getPreferences().getInt(KEY_SORT, 0);
+        final Note.Sort[] all = Note.Sort.values();
+        return index >= 0 && index < all.length ? all[index] : Note.Sort.UPDATED;
+    }
+
+    public void setSort(Note.Sort sort) {
+        getPreferences().edit().putInt(KEY_SORT, sort.ordinal()).apply();
+        notifyChanged();
+    }
+
+    private static SharedPreferences getPreferences() {
+        return ApplicationLoader.applicationContext.getSharedPreferences("textgram", Context.MODE_PRIVATE);
+    }
+
+    /** Guarda la nota, nueva o existente. Con touch pasa a ser la más reciente. */
     public void save(Note note, boolean touch) {
         final long now = System.currentTimeMillis();
         if (note.id == 0) {
@@ -115,18 +213,18 @@ public class NotesStore {
         if (touch || note.updated == 0) {
             note.updated = now;
         }
+        note.version = note.version.join(Gone.remove(ItemJson.NOTE, String.valueOf(note.id))).next(NotesDatabase.getDevice(), now);
         if (!notes.contains(note)) {
             notes.add(note);
         }
-        final ContentValues values = toValues(note);
-        queue.postRunnable(() -> {
-            try {
-                getDatabase().insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE);
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+        write(note);
         notifyChanged();
+        Cloud.onLocalChange();
+    }
+
+    private static void write(Note note) {
+        final ContentValues values = toValues(note);
+        NotesDatabase.post(db -> NotesDatabase.put(db, "notes", values));
     }
 
     private static ContentValues toValues(Note note) {
@@ -136,27 +234,39 @@ public class NotesStore {
         values.put("body", note.body);
         values.put("scans", note.encodeScans());
         values.put("origin", note.encodeOrigin());
+        values.put("labels", Label.encode(note.labels));
         values.put("pinned", note.pinned ? 1 : 0);
+        values.put("archived", note.archived ? 1 : 0);
         values.put("created", note.created);
         values.put("updated", note.updated);
+        values.put("version", note.version.toString());
+        values.put("base", note.base);
         return values;
     }
 
     /**
      * Agrega las notas de un respaldo o de Google Keep. Si alguna ya existe toma el contenido que llega, pero conserva
-     * también los documentos que solo están aquí: esto nunca quita nada.
+     * también los documentos y etiquetas que solo están aquí: esto nunca quita nada.
      */
     public void merge(List<Note> restored, Utilities.Callback<Boolean> onDone) {
+        final long now = System.currentTimeMillis();
         final ArrayList<ContentValues> rows = new ArrayList<>();
+        final ArrayList<String> labels = new ArrayList<>();
         for (Note note : restored) {
-            Note target = findById(note.id);
+            final Version gone = Gone.remove(ItemJson.NOTE, String.valueOf(note.id));
+            Note target = get(note.id);
             if (target == null) {
                 target = note;
+                target.base = "";
+                if (!gone.isNone() || target.version.isNone()) {
+                    target.version = target.version.join(gone).next(NotesDatabase.getDevice(), now);
+                }
                 notes.add(note);
                 countId(note);
             } else {
                 target.setContent(note.title, note.body);
                 target.pinned = note.pinned;
+                target.archived = note.archived;
                 target.updated = note.updated;
                 if (note.getOrigin() != null) {
                     target.setOrigin(note.getOrigin());
@@ -166,58 +276,125 @@ public class NotesStore {
                         target.scans.add(scan);
                     }
                 }
+                for (String label : note.labels) {
+                    target.setLabel(label, true);
+                }
+                target.version = target.version.join(note.version).next(NotesDatabase.getDevice(), now);
             }
+            labels.addAll(note.labels);
             rows.add(toValues(target));
         }
-        queue.postRunnable(() -> {
-            boolean ok = false;
-            try {
-                final SQLiteDatabase db = getDatabase();
-                db.beginTransaction();
-                try {
-                    for (ContentValues values : rows) {
-                        db.insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE);
-                    }
-                    db.setTransactionSuccessful();
-                } finally {
-                    db.endTransaction();
-                }
-                ok = true;
-            } catch (Exception e) {
-                FileLog.e(e);
+        LabelsStore.getInstance().ensure(labels);
+        NotesDatabase.post(db -> {
+            for (ContentValues values : rows) {
+                NotesDatabase.put(db, "notes", values);
             }
-            final boolean success = ok;
-            AndroidUtilities.runOnUIThread(() -> onDone.run(success));
-        });
+        }, onDone);
         notifyChanged();
+        Cloud.onLocalChange();
+    }
+
+    /**
+     * Pone lo que llegó de otro teléfono, tal como viene. Lo que cambió aquí mientras se bajaba no se toca: se junta en la siguiente
+     * vuelta.
+     *
+     * @param changed las que hay que poner
+     * @param removed las que se borraron allá, con la versión con la que se borraron
+     * @param seen    la versión que tenía cada una al empezar; las que no están no existían
+     * @return false si quedó alguna para la siguiente vuelta
+     */
+    public boolean receive(List<Note> changed, Map<Long, Version> removed, Map<Long, Version> seen) {
+        saveEditors();
+        boolean all = true;
+        boolean any = false;
+        for (Note note : changed) {
+            final Note local = get(note.id);
+            if (!isAsSeen(local, seen.get(note.id))) {
+                all = false;
+                continue;
+            }
+            Gone.remove(ItemJson.NOTE, String.valueOf(note.id));
+            if (local == null) {
+                notes.add(note);
+                countId(note);
+            } else {
+                final ArrayList<Note.Scan> before = new ArrayList<>(local.scans);
+                local.set(note);
+                for (Note.Scan scan : before) {
+                    if (!local.hasScan(scan.fileName)) {
+                        deleteScanFile(scan);
+                    }
+                }
+            }
+            write(local == null ? note : local);
+            any = true;
+        }
+        for (Map.Entry<Long, Version> entry : removed.entrySet()) {
+            final Note local = get(entry.getKey());
+            if (!isAsSeen(local, seen.get(entry.getKey()))) {
+                all = false;
+                continue;
+            }
+            Gone.put(ItemJson.NOTE, String.valueOf(entry.getKey()), entry.getValue());
+            if (local != null) {
+                remove(local);
+                any = true;
+            }
+        }
+        if (any) {
+            receiving = true;
+            notifyChanged();
+            receiving = false;
+        }
+        return all;
+    }
+
+    /** true mientras se avisa de un cambio que llegó de otro teléfono. */
+    boolean isReceiving() {
+        return receiving;
+    }
+
+    private static boolean isAsSeen(Note local, Version seen) {
+        return local == null ? seen == null : local.version.equals(seen);
+    }
+
+    /** Anota cómo las tienen ya los demás teléfonos, por su id. */
+    public void setBases(Map<Long, String> bases) {
+        for (Note note : notes) {
+            final String base = bases.get(note.id);
+            if (base != null) {
+                note.base = base;
+            }
+        }
+        NotesDatabase.post(db -> NotesDatabase.putBases(db, "notes", bases));
     }
 
     /** Borra la nota y sus documentos escaneados. */
     public void delete(Note note) {
+        if (note.id != 0) {
+            Gone.add(ItemJson.NOTE, String.valueOf(note.id), note.version);
+        }
+        remove(note);
+        notifyChanged();
+        Cloud.onLocalChange();
+    }
+
+    private void remove(Note note) {
         notes.remove(note);
         if (note.id != 0) {
-            final long id = note.id;
-            queue.postRunnable(() -> {
-                try {
-                    getDatabase().delete("notes", "id = ?", new String[]{String.valueOf(id)});
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            });
+            final String id = String.valueOf(note.id);
+            NotesDatabase.post(db -> db.delete("notes", "id = ?", new String[]{id}));
         }
         for (Note.Scan scan : note.scans) {
             deleteScanFile(scan);
         }
-        notifyChanged();
     }
 
+    /** Borra el archivo de un documento, si ya no lo lleva ninguna nota. */
     public void deleteScanFile(Note.Scan scan) {
-        queue.postRunnable(() -> {
-            final File file = ScanFiles.get(scan.fileName);
-            if (file != null && file.exists() && !file.delete()) {
-                FileLog.d("textgram: no se pudo borrar un escaneo");
-            }
-        });
+        if (getByScan(scan.fileName) == null) {
+            DocumentsStore.getInstance().delete(scan.fileName);
+        }
     }
 
     /** Crea una nota con un documento recién escaneado. */
@@ -233,10 +410,10 @@ public class NotesStore {
             return;
         }
         loading = true;
-        queue.postRunnable(() -> {
-            final ArrayList<Note> stored = new ArrayList<>();
-            boolean ok = false;
-            try (Cursor cursor = getDatabase().rawQuery("SELECT id, title, body, scans, pinned, created, updated, origin FROM notes", null)) {
+        final ArrayList<Note> stored = new ArrayList<>();
+        final HashMap<String, Version> gone = new HashMap<>();
+        NotesDatabase.post(db -> {
+            try (Cursor cursor = db.rawQuery("SELECT id, title, body, scans, pinned, created, updated, origin, labels, archived, version, base FROM notes", null)) {
                 while (cursor.moveToNext()) {
                     final Note note = new Note();
                     note.id = cursor.getLong(0);
@@ -246,95 +423,59 @@ public class NotesStore {
                     note.created = cursor.getLong(5);
                     note.updated = cursor.getLong(6);
                     note.decodeOrigin(cursor.getString(7));
+                    note.labels.addAll(Label.decode(cursor.getString(8)));
+                    note.archived = cursor.getInt(9) != 0;
+                    note.version = Version.parse(cursor.getString(10));
+                    note.base = cursor.getString(11);
                     stored.add(note);
                 }
-                ok = true;
-            } catch (Exception e) {
-                FileLog.e(e);
             }
-            final boolean success = ok;
-            AndroidUtilities.runOnUIThread(() -> {
-                loading = false;
-                loaded = success;
-                for (Note note : stored) {
-                    countId(note);
-                    if (findById(note.id) == null) {
-                        notes.add(note);
-                    }
+            Gone.load(db, ItemJson.NOTE, gone);
+        }, success -> {
+            loading = false;
+            loaded = success;
+            Gone.loaded(ItemJson.NOTE, gone);
+            for (Note note : stored) {
+                countId(note);
+                if (get(note.id) == null) {
+                    notes.add(note);
                 }
-                notifyChanged();
-                final ArrayList<Runnable> actions = new ArrayList<>(waiting);
-                waiting.clear();
-                for (Runnable action : actions) {
-                    action.run();
+                if (note.version.isNone()) { // es de cuando la app todavía no contaba los cambios
+                    note.version = note.version.next(NotesDatabase.getDevice(), note.updated);
+                    write(note);
                 }
-            });
+            }
+            notifyChanged();
+            final ArrayList<Runnable> actions = new ArrayList<>(waiting);
+            waiting.clear();
+            for (Runnable action : actions) {
+                action.run();
+            }
         });
     }
 
-    /** Para que la siguiente nota nueva no repita un id. Las importadas no cuentan: los suyos son de otra escala. */
+    /** Para que la siguiente nota nueva no repita un id. Los que no salieron del reloj no cuentan: son de otra escala. */
     private void countId(Note note) {
-        if (!note.isImported()) {
+        if (Note.isClockId(note.id)) {
             lastId = Math.max(lastId, note.id);
         }
     }
 
-    private Note findById(long id) {
-        for (Note note : notes) {
-            if (note.id == id) {
-                return note;
-            }
-        }
-        return null;
+    /** Hace varios cambios seguidos y avisa una sola vez, al final. */
+    void batch(Runnable changes) {
+        quiet++;
+        changes.run();
+        quiet--;
+        notifyChanged();
     }
 
-    private void notifyChanged() {
+    public void notifyChanged() {
+        if (quiet > 0) {
+            return;
+        }
         for (Listener listener : new ArrayList<>(listeners)) {
             listener.onNotesChanged();
         }
-    }
-
-    private SQLiteDatabase getDatabase() {
-        if (database == null) {
-            database = new Database(ApplicationLoader.applicationContext);
-        }
-        return database.getWritableDatabase();
-    }
-
-    private static class Database extends SQLiteOpenHelper {
-
-        Database(Context context) {
-            super(context, "textgram_notas.db", null, 1);
-        }
-
-        @Override
-        public void onCreate(SQLiteDatabase db) {
-            db.execSQL("CREATE TABLE notes(" +
-                "id INTEGER PRIMARY KEY, " +
-                "title TEXT NOT NULL, " +
-                "body TEXT NOT NULL, " +
-                "scans TEXT NOT NULL DEFAULT '', " +
-                "pinned INTEGER NOT NULL DEFAULT 0, " +
-                "created INTEGER NOT NULL, " +
-                "updated INTEGER NOT NULL)");
-        }
-
-        @Override
-        public void onOpen(SQLiteDatabase db) {
-            // La primera versión de la app no guardaba de qué mensaje salió la nota. La columna se agrega sin cambiar el número de
-            // versión: así, si alguien vuelve a instalar una app anterior, todavía puede abrir sus notas.
-            final boolean ready;
-            try (Cursor cursor = db.rawQuery("SELECT * FROM notes LIMIT 0", null)) {
-                ready = cursor.getColumnIndex("origin") >= 0;
-            }
-            if (!ready) {
-                db.execSQL("ALTER TABLE notes ADD COLUMN origin TEXT NOT NULL DEFAULT ''");
-            }
-        }
-
-        @Override
-        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-            // versión 1: todavía no hay formatos anteriores que convertir
-        }
+        TextReader.update(); // por si llegó un documento
     }
 }

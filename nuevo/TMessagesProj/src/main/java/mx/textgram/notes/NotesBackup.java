@@ -33,14 +33,16 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import mx.textgram.tasks.Task;
+
 /**
- * El respaldo de las notas: un .zip con las notas, los PDF escaneados y una copia en texto para leerlas sin la app, todo
- * cerrado con una contraseña por {@link BackupCrypto}. Las primeras versiones dejaban el .zip abierto y se siguen leyendo.
- * Sin dependencias de Android, para poder probarlo solo.
+ * El respaldo de las notas: un .zip con las notas, las tareas, los PDF escaneados y una copia en texto para leerlas sin la app, todo
+ * cerrado con una contraseña por {@link BackupCrypto}. Las primeras versiones dejaban el .zip abierto y no llevaban tareas ni
+ * etiquetas; se siguen leyendo. Sin dependencias de Android, para poder probarlo solo.
  *
  * Un respaldo puede llegar por un chat, así que nada de lo que trae se da por bueno: ver {@link #read}.
  */
-final class NotesBackup {
+public final class NotesBackup {
 
     /** Dónde está, o estaría, un documento escaneado del teléfono. */
     interface Scans {
@@ -51,14 +53,30 @@ final class NotesBackup {
     /** Lo que trae un respaldo. */
     static final class Content {
         final ArrayList<Note> notes = new ArrayList<>();
+        final ArrayList<Task> tasks = new ArrayList<>();
+        final ArrayList<Label> labels = new ArrayList<>();
         long created;
         int scans;
         long scansSize;
     }
 
+    /** Las palabras de la copia en texto, en el idioma de la persona. */
+    static final class Words {
+        String untitled;
+        String documents;
+        String origin;
+        String labels;
+        String due;
+        DateFormat dates;
+    }
+
     /** Un renglón con los datos del respaldo y otro por cada nota, para no tener que armar ni leer todo junto. */
     private static final String INDEX = "notas.jsonl";
+    /** Uno por renglón. Van aparte porque las versiones que no los conocen se los saltan. */
+    private static final String TASKS = "tareas.jsonl";
+    private static final String LABELS = "etiquetas.jsonl";
     private static final String TEXT = "Notas.txt";
+    private static final String TASKS_TEXT = "Tareas.txt";
     private static final String SCANS_FOLDER = "escaneos/";
     private static final String FORMAT = "notes-backup";
     private static final int VERSION = 1;
@@ -71,10 +89,8 @@ final class NotesBackup {
 
     /**
      * Escribe el respaldo, cifrado desde el primer byte. Si algo falla no deja un archivo a medias.
-     *
-     * @param dates, untitled, documents, origin para la copia en texto: ver {@link #writeText}
      */
-    static void write(File target, String password, BackupCrypto.KeyDerivation derivation, List<Note> notes, Scans scans, long now, DateFormat dates, String untitled, String documents, String origin) throws IOException {
+    static void write(File target, String password, BackupCrypto.KeyDerivation derivation, List<Note> notes, List<Task> tasks, List<Label> labels, Scans scans, long now, Words words) throws IOException {
         final File temp = new File(target.getPath() + ".tmp");
         boolean ok = false;
         try {
@@ -98,38 +114,39 @@ final class NotesBackup {
                         }
                         noteScans.put(new JSONObject().put("file", scan.fileName).put("pages", scan.pages));
                     }
-                    final JSONObject line = new JSONObject()
-                        .put("id", note.id)
-                        .put("title", note.title)
-                        .put("body", note.body)
-                        .put("pinned", note.pinned)
-                        .put("created", note.created)
-                        .put("updated", note.updated)
-                        .put("scans", noteScans);
-                    final Note.Origin from = note.getOrigin();
-                    if (from != null) {
-                        line.put("origin", new JSONObject().put("account", from.account).put("chat", from.chat).put("topic", from.topic).put("message", from.message).put("date", from.date).put("name", from.name));
-                    }
-                    lines.add(line);
+                    lines.add(ItemJson.write(note).put("scans", noteScans));
                 }
                 final Writer out = new OutputStreamWriter(zip, StandardCharsets.UTF_8);
                 zip.putNextEntry(new ZipEntry(TEXT));
-                writeText(out, notes, dates, untitled, documents, origin);
+                writeText(out, notes, words);
                 out.flush();
                 zip.closeEntry();
                 zip.putNextEntry(new ZipEntry(INDEX));
                 out.append(new JSONObject().put("format", FORMAT).put("version", VERSION).put("created", now).put("notes", lines.size()).toString()).append('\n');
-                int total = 0;
-                for (JSONObject line : lines) {
-                    final String text = line.toString();
-                    total += text.length();
-                    if (text.length() > MAX_LINE || total > MAX_TOTAL) {
-                        throw new IOException("demasiado texto para un respaldo");
-                    }
-                    out.append(text).append('\n');
-                }
-                out.flush();
+                writeLines(out, lines);
                 zip.closeEntry();
+                if (!tasks.isEmpty()) {
+                    zip.putNextEntry(new ZipEntry(TASKS_TEXT));
+                    writeTasksText(out, tasks, words);
+                    out.flush();
+                    zip.closeEntry();
+                    lines.clear();
+                    for (Task task : tasks) {
+                        lines.add(ItemJson.write(task));
+                    }
+                    zip.putNextEntry(new ZipEntry(TASKS));
+                    writeLines(out, lines);
+                    zip.closeEntry();
+                }
+                if (!labels.isEmpty()) {
+                    lines.clear();
+                    for (Label label : labels) {
+                        lines.add(ItemJson.write(label));
+                    }
+                    zip.putNextEntry(new ZipEntry(LABELS));
+                    writeLines(out, lines);
+                    zip.closeEntry();
+                }
             } catch (JSONException e) {
                 throw new IOException(e);
             }
@@ -143,6 +160,19 @@ final class NotesBackup {
                 temp.delete();
             }
         }
+    }
+
+    private static void writeLines(Writer out, List<JSONObject> lines) throws IOException {
+        int total = 0;
+        for (JSONObject line : lines) {
+            final String text = line.toString();
+            total += text.length();
+            if (text.length() > MAX_LINE || total > MAX_TOTAL) {
+                throw new IOException("demasiado texto para un respaldo");
+            }
+            out.append(text).append('\n');
+        }
+        out.flush();
     }
 
     /** true si el archivo es un respaldo de notas sin contraseña. Solo revisa la lista de lo que trae adentro: no tarda aunque sea grande. */
@@ -178,16 +208,7 @@ final class NotesBackup {
                 int count = 0;
                 for (String line; (line = lines.next()) != null; count++) {
                     final JSONObject item = new JSONObject(line);
-                    final Note note = new Note();
-                    note.id = item.optLong("id");
-                    note.setContent(item.optString("title"), item.optString("body"));
-                    note.pinned = item.optBoolean("pinned");
-                    note.created = item.optLong("created");
-                    note.updated = item.optLong("updated");
-                    final JSONObject from = item.optJSONObject("origin");
-                    if (from != null) {
-                        note.setOrigin(Note.Origin.of(from.optLong("account"), from.optLong("chat"), from.optLong("topic"), from.optInt("message"), from.optInt("date"), from.optString("name")));
-                    }
+                    final Note note = ItemJson.readNote(item);
                     final JSONArray noteScans = item.optJSONArray("scans");
                     for (int i = 0; noteScans != null && i < noteScans.length(); i++) {
                         final JSONObject scan = noteScans.getJSONObject(i);
@@ -210,10 +231,41 @@ final class NotesBackup {
                     throw new IOException("faltan notas");
                 }
             }
+            final HashSet<Long> tasks = new HashSet<>();
+            readLines(zip, TASKS, line -> {
+                final Task task = ItemJson.readTask(line);
+                if (task.id > 0 && !task.isEmpty() && tasks.add(task.id)) {
+                    content.tasks.add(task);
+                }
+            });
+            final HashSet<String> labels = new HashSet<>();
+            readLines(zip, LABELS, line -> {
+                final Label label = ItemJson.readLabel(line);
+                if (label != null && labels.add(label.getKey())) {
+                    content.labels.add(label);
+                }
+            });
         } catch (JSONException | RuntimeException e) {
             throw new IOException(e);
         }
         return content;
+    }
+
+    private interface OnLine {
+        void run(JSONObject line);
+    }
+
+    private static void readLines(ZipFile zip, String name, OnLine onLine) throws IOException, JSONException {
+        final ZipEntry entry = zip.getEntry(name);
+        if (entry == null) {
+            return; // el respaldo es de una versión que no los tenía, o no había ninguno
+        }
+        try (InputStream in = zip.getInputStream(entry)) {
+            final Lines lines = new Lines(new InputStreamReader(in, StandardCharsets.UTF_8));
+            for (String line; (line = lines.next()) != null; ) {
+                onLine.run(new JSONObject(line));
+            }
+        }
     }
 
     /**
@@ -284,7 +336,7 @@ final class NotesBackup {
     }
 
     /** Las notas en texto simple y en el orden de la lista, para leerlas en cualquier aparato sin la app. */
-    private static void writeText(Writer out, List<Note> notes, DateFormat dates, String untitled, String documents, String origin) throws IOException {
+    private static void writeText(Writer out, List<Note> notes, Words words) throws IOException {
         final ArrayList<Note> sorted = new ArrayList<>(notes);
         Note.sort(sorted);
         boolean first = true;
@@ -295,17 +347,14 @@ final class NotesBackup {
             first = false;
             final String title = note.title.trim();
             final String body = note.body.trim();
-            out.append(title.isEmpty() ? untitled : title).append('\n');
-            out.append(dates.format(new Date(note.updated))).append('\n');
-            final Note.Origin from = note.getOrigin();
-            if (from != null) {
-                out.append(origin).append(": ").append(from.name).append(" (").append(dates.format(new Date(from.date * 1000L))).append(")\n");
-            }
+            out.append(title.isEmpty() ? words.untitled : title).append('\n');
+            out.append(words.dates.format(new Date(note.updated))).append('\n');
+            writeCommon(out, note.labels, note.getOrigin(), words);
             if (!body.isEmpty()) {
                 out.append('\n').append(body).append('\n');
             }
             if (!note.scans.isEmpty()) {
-                out.append('\n').append(documents).append(":\n");
+                out.append('\n').append(words.documents).append(":\n");
             }
             for (Note.Scan scan : note.scans) {
                 out.append("- ").append(scan.fileName).append('\n');
@@ -313,8 +362,34 @@ final class NotesBackup {
         }
     }
 
+    private static void writeCommon(Writer out, List<String> labels, Note.Origin origin, Words words) throws IOException {
+        if (!labels.isEmpty()) {
+            out.append(words.labels).append(": ").append(Label.encode(labels).replace("\n", ", ")).append('\n');
+        }
+        if (origin != null) {
+            out.append(words.origin).append(": ").append(origin.name).append(" (").append(words.dates.format(new Date(origin.date * 1000L))).append(")\n");
+        }
+    }
+
+    /** Una por renglón, con su casilla marcada si ya se hizo, y sus detalles debajo. */
+    private static void writeTasksText(Writer out, List<Task> tasks, Words words) throws IOException {
+        final ArrayList<Task> sorted = new ArrayList<>(tasks);
+        Task.sort(sorted);
+        for (Task task : sorted) {
+            out.append(task.done > 0 ? "[x] " : "[ ] ").append(task.getListTitle()).append('\n');
+            if (task.due > 0) {
+                out.append(words.due).append(": ").append(words.dates.format(new Date(task.due))).append('\n');
+            }
+            writeCommon(out, task.labels, task.getOrigin(), words);
+            if (!task.title.trim().isEmpty() && !task.body.trim().isEmpty()) {
+                out.append(task.body.trim()).append('\n');
+            }
+            out.append('\n');
+        }
+    }
+
     /** Un PDF sin carpeta ni caracteres raros. Con otro nombre, un respaldo ajeno podría escribir fuera de la carpeta de escaneos. */
-    static boolean isSafeName(String name) {
+    public static boolean isSafeName(String name) {
         if (name == null || name.length() < 5 || name.length() > 200 || !name.toLowerCase(Locale.ROOT).endsWith(".pdf")) {
             return false;
         }

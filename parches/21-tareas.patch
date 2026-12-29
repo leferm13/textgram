@@ -1,0 +1,68 @@
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index f077390..1288845 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -64,6 +64,8 @@
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
++    <!-- [TEXTGRAM] Para avisar de una tarea a la hora exacta. Desde Android 14 la persona decide si lo permite -->
++    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+ 
+     <uses-permission android:name="com.sec.android.provider.badge.permission.READ"/>
+     <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE"/>
+@@ -530,6 +532,19 @@
+                 android:resource="@xml/contacts" />
+         </service>
+ 
++        <!-- [TEXTGRAM] Los avisos de las tareas: hay que volver a pedirlos si se enciende el teléfono o cambia el reloj -->
++        <receiver
++            android:name="mx.textgram.tasks.TaskReminders"
++            android:exported="false">
++            <intent-filter>
++                <action android:name="android.intent.action.BOOT_COMPLETED" />
++                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
++                <action android:name="android.intent.action.TIME_SET" />
++                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
++                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
++            </intent-filter>
++        </receiver>
++
+         <service
+             android:name=".KeepAliveJob"
+             android:exported="false"
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 2911636..801286b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1303,6 +1303,7 @@ public class ChatActivity extends BaseFragment implements
+     public final static int OPTION_STOP_LIVE_LOCATION = 118;
+     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
+     public final static int OPTION_SAVE_TO_NOTES = 7411; // [TEXTGRAM]
++    public final static int OPTION_CREATE_TASK = 7412; // [TEXTGRAM]
+ 
+     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
+             NotificationCenter.messagesRead,
+@@ -35125,6 +35126,10 @@ public class ChatActivity extends BaseFragment implements
+                 undoView.showWithAction(0, UndoView.ACTION_MESSAGE_COPIED, null);
+                 break;
+             }
++            case OPTION_CREATE_TASK: { // [TEXTGRAM]
++                mx.textgram.tasks.TaskActions.create(this, selectedObjectGroup != null ? selectedObjectGroup.messages : Collections.singletonList(selectedObject));
++                break;
++            }
+             case OPTION_SAVE_TO_NOTES: { // [TEXTGRAM]
+                 mx.textgram.notes.MessageNotes.save(this, selectedObjectGroup != null ? selectedObjectGroup.messages : Collections.singletonList(selectedObject));
+                 break;
+@@ -47484,6 +47489,11 @@ public class ChatActivity extends BaseFragment implements
+                     options.add(OPTION_SAVE_TO_NOTES);
+                     icons.add(R.drawable.textgram_tab_notes_outline);
+                 }
++                if (mx.textgram.tasks.TaskActions.canCreate(chatMode, selectedObject)) { // [TEXTGRAM]
++                    items.add(LocaleController.getString(R.string.TextGramTaskCreate));
++                    options.add(OPTION_CREATE_TASK);
++                    icons.add(R.drawable.textgram_task);
++                }
+                 if (!isThreadChat() && chatMode != MODE_SCHEDULED && currentChat != null && primaryMessage != null && (currentChat.has_link || primaryMessage.hasReplies()) && currentChat.megagroup && primaryMessage.canViewThread()) {
+                     if (primaryMessage.hasReplies()) {
+                         items.add(LocaleController.formatPluralString("ViewReplies", primaryMessage.getRepliesCount()));

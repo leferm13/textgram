@@ -2,9 +2,12 @@
 
 App de mensajería **no oficial** para Android, hecha sobre el [código abierto de Telegram](https://github.com/DrKLO/Telegram). Usa tu cuenta y tus chats de siempre, y añade:
 
-- **Notas.** Una pestaña propia para escribir, buscar, fijar y mandar notas a cualquier chat. Se guardan solo en tu teléfono.
+- **Notas.** Una pestaña propia para escribir, buscar, fijar y mandar notas a cualquier chat, con etiquetas de colores y un lugar aparte para las que ya no usas. Se guardan en tu teléfono.
+- **Tareas.** Con fecha, aviso a su hora y repetición. Se crean a mano o tocando un mensaje: la tarea recuerda de cuál salió.
 - **De un mensaje a una nota.** Toca un mensaje, o marca varios, y elige Guardar en Notas. La nota lleva el texto, las fotos y los PDF que ya hayas descargado, y un enlace que regresa a ese mensaje.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
+- **Buscar dentro de los documentos.** El teléfono lee el texto de los escaneos y de los PDF, sin internet, para encontrarlos por lo que dicen y copiarlo.
+- **Copia automática y sincronización.** Las notas, las tareas y los documentos se copian solos a tu Google Drive y aparecen en tus otros teléfonos, cerrados con una contraseña que solo tú sabes (ver [más abajo](#la-copia-en-google-drive)).
 - **Búsqueda y carpetas abajo.** En la lista de chats quedan al alcance del pulgar, sobre las pestañas principales.
 - **Google Drive.** En un chat, Adjuntar → Archivo → Google Drive manda archivos guardados en tu Drive.
 - **Google Keep.** Importa todas tus notas de Keep de una vez, manda una nota a Keep y guarda en Notas lo que compartas desde ahí o desde cualquier app.
@@ -78,15 +81,15 @@ La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions �
 
 **No sale sin la política de privacidad.** Google la pide, y la app la muestra en su propia pantalla. Cuando esté aprobada, guárdala como `politica_es.md` en la carpeta de [los demás textos](nuevo/TMessagesProj/src/main/assets/feraga); mientras no exista, la app dice que está en revisión.
 
-## Lo que es gratis
+## Los planes
 
-Hoy todo es gratis: no hay anuncios propios, compras ni límites que se quiten pagando. Usar Telegram nunca se va a cobrar. Lo dice la app en *Ajustes → FERAGA Premium*, donde no se vende ni se anuncia nada que no esté terminado.
+Hoy todo está abierto y no se vende nada. En *Ajustes → FERAGA Premium* la app dice qué será siempre gratis y qué lleva Premium; no anuncia nada que no esté terminado. Usar Telegram nunca se va a cobrar.
 
 Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java). Ahí mismo se puede apagar una función, como la pestaña del navegador, y dice qué hace falta para empezar a vender.
 
 ## Las estadísticas de uso
 
-Cuentan cuánta gente usa la app y qué funciones: abrirla, terminar la bienvenida, entrar a la cuenta, crear una nota, guardar un escaneo, adjuntar desde Google Drive y ver la pantalla de Premium. De cada cosa se manda solo su nombre, nunca su contenido. La lista está en [`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java); lo que se agregue ahí hay que decirlo también en la política de privacidad.
+Cuentan cuánta gente usa la app y qué funciones: abrirla, terminar la bienvenida, entrar a la cuenta, crear una nota o una tarea, guardar un escaneo, adjuntar desde Google Drive y ver la pantalla de Premium. De cada cosa se manda solo su nombre, nunca su contenido. La lista está en [`Analytics.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/Analytics.java); lo que se agregue ahí hay que decirlo también en la política de privacidad.
 
 Las guarda Firebase Analytics, de Google, con un número al azar de la instalación y el identificador de los avisos. Lo de publicidad está apagado. Cada persona puede apagarlas, o pedir que se borre lo que ya se mandó, en *Ajustes → Ayuda de FERAGA*. Sin `google-services.json` ([más abajo](#opcional)) no se mide nada y el interruptor no sale.
 
@@ -116,7 +119,7 @@ Para ver en tu teléfono cómo queda un borrador de la política sin publicarlo 
 
 ## Respaldar y recuperar tus notas
 
-Las notas viven solo en tu teléfono. Si lo pierdes, si desinstalas la app o si borras sus datos, se recuperan únicamente desde un respaldo.
+Las notas viven en tu teléfono. Si lo pierdes, si desinstalas la app o si borras sus datos, se recuperan de la [copia en Google Drive](#la-copia-en-google-drive), que se hace sola, o de un respaldo, que es un archivo hecho a mano.
 
 **Hacer uno.** Notas → ⋮ → Crear respaldo. Elige a dónde va (Mensajes guardados, el teléfono o Drive) y ponle una contraseña de 8 caracteres o más. El archivo termina en `.feraga` y nadie puede leerlo sin ella. **Si la olvidas no hay forma de abrirlo:** guárdala donde guardes las demás.
 
@@ -131,6 +134,23 @@ Las notas viven solo en tu teléfono. Si lo pierdes, si desinstalas la app o si 
 3. Revisa que estén todas tus notas. Entonces desinstala la anterior y borra del chat el respaldo sin contraseña.
 
 **Sin la app.** En una computadora, `python3 herramientas/abrir_respaldo.py "Notas 2026-12-27 10.15.00.feraga"` pide la contraseña y deja un `.zip` normal, con las notas en texto y los PDF. Cómo es el archivo por dentro está en [`BackupCrypto.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/notes/BackupCrypto.java).
+
+## La copia en Google Drive
+
+Viene apagada. En Notas → ⋮ → Copia y sincronización se elige la cuenta de Google y una contraseña. Desde entonces:
+
+- **Copia diaria.** Una por día si algo cambió; de cada teléfono se conservan las últimas 10. Al recuperar una, lo que falta regresa y lo que hoy es distinto llega aparte: nunca se borra ni se cambia lo que hay.
+- **Sincronización.** Cada teléfono sube cómo tiene todo y lee lo de los demás. Si se cambió lo mismo en dos sin que uno supiera del otro, se juntan los cambios; si los dos reescribieron el mismo texto, se guardan las dos versiones.
+- **Documentos.** Se suben una sola vez y, si no se dice otra cosa, solo con Wi-Fi.
+
+FERAGA no tiene servidores: todo pasa entre el teléfono y el Drive de cada persona. Usa la carpeta que Drive aparta para cada app, así que no puede ver nada más. Todo se cifra antes de subirlo, con AES-256 y una clave que solo se abre con la contraseña; **si se olvida, nadie puede abrir la copia**. Se puede cambiar desde cualquier teléfono conectado. Cómo son los archivos está en [`Vault.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Vault.java) y [`Sync.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Sync.java).
+
+**Para que Google lo permita** hay que registrar la app una sola vez, en el proyecto de Google que ya se usa para los avisos (ver [Opcional](#opcional)). No hace falta compilar otra vez.
+
+1. En [Google Cloud](https://console.cloud.google.com), elige ese proyecto y habilita **Google Drive API** (*APIs y servicios → Biblioteca*).
+2. En *Google Auth Platform*, llena los datos de la app y elige público *Externo*. En *Acceso a los datos*, agrega el permiso `.../auth/drive.appdata`.
+3. En *Clientes*, crea uno de tipo *Android* con el paquete `mx.feraga.app` y la huella SHA-1 de tu firma. La dice la compilación, al final; cuando la app esté en Google Play, agrega otro con la huella que da la tienda.
+4. En *Público*, publica la app. Ese permiso no necesita que Google la revise antes. Si se queda en modo de prueba, solo entran las cuentas que agregues ahí a mano, y Google les vuelve a pedir permiso cada siete días.
 
 ## Guardar mensajes en las notas
 
@@ -166,7 +186,9 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 
 ## Límites
 
-- El respaldo no es automático. Antes de cambiar de teléfono o desinstalar, haz uno desde el menú de la pestaña Notas.
+- Sin la copia en Google Drive, el respaldo no es automático. Antes de cambiar de teléfono o desinstalar, haz uno desde el menú de la pestaña Notas.
+- Android puede atrasar los avisos de las tareas unos minutos, o más si el teléfono está ahorrando batería. Desde Android 14, para que lleguen a la hora exacta la persona tiene que permitirlo; la app lo explica la primera vez.
+- La lectura de texto entiende los idiomas que usan nuestro alfabeto, con letra impresa. De un documento muy largo lee solo el principio.
 - La contraseña protege el respaldo, no las notas que están en el teléfono: a esas las cuidan el bloqueo de la pantalla y el código de acceso de la app.
 - En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.
@@ -185,7 +207,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 |---|---|
 | `compilar.sh` | hace todo, desde la descarga hasta el APK |
 | `preparar.sh` | descarga Telegram y lo convierte en FERAGA |
-| `nuevo/` | archivos propios: notas, respaldo, escáner, navegador, Drive, Keep, cuentas, chats fijados, planes, ayuda, íconos y los textos que se leen en la app |
+| `nuevo/` | archivos propios: notas, tareas, documentos, respaldo, copia en Drive, escáner, navegador, Keep, cuentas, chats fijados, planes, ayuda, íconos y los textos que se leen en la app |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
 | `datos.txt` | tu correo, para la ayuda y para Acerca de FERAGA |
@@ -209,9 +231,10 @@ De dónde sale cada parte:
 | Parte | Origen | Condiciones |
 |---|---|---|
 | Chats, llamadas y el resto de la app | [Telegram para Android](https://github.com/DrKLO/Telegram) | GNU GPL v2 o posterior |
-| Notas, respaldo, navegador, Drive, Keep y manejo de los PDF | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
+| Notas, tareas, respaldo, copia y sincronización, navegador, Drive, Keep y manejo de los PDF | escrito para este proyecto, en `nuevo/` | GNU GPL v2 o posterior |
 | Avisos en ColorOS 16 y posteriores (`parches/11-avisos-coloros.patch`) | adaptado del arreglo de Artur Terkazarian para Telegram, [DrKLO/Telegram#2251](https://github.com/DrKLO/Telegram/pull/2251) | GNU GPL v2 o posterior |
 | Cámara del escáner, recorte y creación del PDF | [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
+| Lectura del texto de los documentos | [ML Kit Text Recognition](https://developers.google.com/ml-kit/vision/text-recognition/v2), de Google | [condiciones de ML Kit](https://developers.google.com/ml-kit/terms) |
 | Nombre, monograma e íconos | del autor de la app, en `arte/` | |
 | Letra del logotipo | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 |
 

@@ -1,33 +1,19 @@
 Android 34, 1080x2400, 420 ppp
---- notas: 80 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-29 21.11.00.feraga
-respaldo: el respaldo pesa 2078 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 389 s
 tareas: la tarea lleva el texto y de qué mensaje salió
 tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
 tareas: la nueva se guardó con su fecha
 tareas: Android tiene anotada la hora del aviso
 tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1012235297|tarea|10192 groupAlertBehavior=0']
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1008599119|tarea|10192 groupAlertBehavior=0']
 tareas: al posponerlo se quita y queda para dentro de una hora
 tareas: avisa otra vez
 tareas: desde el aviso se marca como hecha
-FALTÓ tareas deshacer: LookupError: no encontré «('Deshacer', 'Undo')»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
-FALTÓ tareas: se borran solo las hechas. 
-FALTÓ tareas buscar: LookupError: no encontré «Gracias, me sirvió»; había: Chats, Clear, Contacts, Documentos, Navegador, No results, Notas, Profile, Settings, Tareas, Web tabs , sirvio
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
 tareas: de un mensaje protegido no se hace una tarea
-FALTÓ tareas tarea-oscura: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: Aún no hay tareas, Buscar tareas, Chats, Contacts, Crea una con el botón de más. También puedes tocar un mensaje en un chat y elegir «Crear tarea»., Documentos, More options, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
-FALTÓ tareas tarea-angosta: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: Aún no hay tareas, Buscar tareas, Chats, Contacts, Crea una con el botón de más. También puedes tocar un mensaje en un chat y elegir «Crear tarea»., Documentos, More options, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
---- tareas: 478 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 288 s
+--- tareas: 459 s
 lectura: leyó los tres: uno con texto, uno vacío y uno dañado
 lectura: leyó: 'Comisión Federal de Electricidad\nRecibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
 lectura: entendió los acentos y los números
@@ -35,8 +21,8 @@ lectura: los demás no salen
 lectura: el texto quedó en la nota
 lectura: cambió el archivo y la nota, y no lo volvió a leer
 lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
---- lectura: 206 s
-copia: en Drive quedó: llave, doc-48d8bd22236d9c64b5a6e3b86ea890a1fd8beab4, estado-c24f4cdd, copia-1798580034410-c24f4cdd
+--- lectura: 196 s
+copia: en Drive quedó: llave, doc-65ca17e5f602710703d33ed7af77b5209de4ccd8, estado-9a63676f, copia-1798583342574-9a63676f
 copia: subió la llave, el documento, cómo está este teléfono y la primera copia
 copia: nada de eso se puede leer sin la contraseña
 copia: con ella, otro programa lee las notas, la tarea y el documento
@@ -45,4 +31,15 @@ copia: se juntó lo que cambió el otro teléfono
 copia: y bajó su documento
 copia: si se escribió en los dos, quedan las dos versiones
 copia: lo de aquí sube aunque se cierre la app
-FALTÓ copia: LookupError: no encontré «('Notas', 'Notes')»; había: Escanear documento, Escrita en el teléfono, Go back, More options, Nota, Web tabs , texto secreto
+copia: la copia a mano se guarda aunque ya hubiera una de hoy
+copia: regresaron las notas, la tarea y los documentos
+copia: se borró
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a192/74131: 60173cb mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: Android puede hacer la copia con la app cerrada
+copia: no se volvió a subir nada
+copia: las notas siguen aquí
+--- copia: 616 s
+google: quedó delante ['com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity']; dice: 
+google: la app no se cerró
+--- google: 82 s

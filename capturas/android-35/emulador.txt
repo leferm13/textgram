@@ -1,0 +1,60 @@
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAGFzrhlfj9Cni70KNWV1nJkPJtuLXjLZ/yobb05ngxdd/H5ES/+tR/qkbKnxnDmxK/1aJiWkX9FBAcu7RTvdplxxz2K3CvMS8LCW74oQkzGvBYj5SdEhoI+ovym+wLgC9LZvJbAIW8MfRyxXkev3IdweEzkHU6Fv6GoX9d9MLqKjrowUmxuGrs0ihTNjmoNtE8j9iDygR+kWJYBssyi3yvKzWRP5x+TwQzJdcxTfSL6vPjuKMT/K8GjrrVRE5IdMfQQr0BAU5RRvYNad4ojTbt1nTv1qzBwOr98ysvATXgLhVpKo78JPyvMSdFocA3epJggVpQV6awjseYAtB9JyD4n9EEvjlOuUPqQ8fboNd6f5rQrzwGky7PMrQdCIa9EkBT9TQ3h54kekoutAury9gepwcQCKTQksewB1nNTOXcvk07oTozU2WTqfI4fR348sbUyIL4acV743FQnhTEbSk8fzTcTL2HZL69wEr2F3GdqEzlW8tzkETIcqJl717mzSB2GPLlZ7ObO4Zls+HHtpwWAVpfXdun0kFfqv8Ivfn94GzAg2dnh3S8pOrGfPkS/r8/uA9V9EENS96z7IKFEW0PwK+KzIFNHCO+vU+2fA58r5ocJHr9h3etRjkV6PBqundImeOok8HZeqj7pWkaU0T001LL9DMazvBJ5QhY6Z5Y4n0lxhwQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f5c91401000 as it is in the protected range from 0x7f5b91400000 to 0x7f5c91600000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2336/jwks/afaf8171-854b-4719-a979-5bca24c62229/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2336/jwks/afaf8171-854b-4719-a979-5bca24c62229 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2336.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27339 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Changing language, country or locale...
+INFO         | Changing locale to es-MX
+INFO         | Restarting framework.
+Performing Streamed Install
+Success
+INFO         | Created VkInstance:0x5583d2627000 for application:'Chromium' engine:''.
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+INFO         | Destroyed VkInstance:0x5583d2627000 for application:'Chromium' engine:''.

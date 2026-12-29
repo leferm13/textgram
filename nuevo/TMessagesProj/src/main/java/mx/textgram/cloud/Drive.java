@@ -14,6 +14,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.ConnectException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
@@ -252,7 +253,12 @@ final class Drive {
     }
 
     private static void check(HttpURLConnection connection) throws IOException {
-        final int code = connection.getResponseCode();
+        final int code;
+        try {
+            code = connection.getResponseCode();
+        } catch (IOException e) {
+            throw (IOException) new ConnectException("sin respuesta").initCause(e); // se cortó de la forma que haya sido: es la conexión
+        }
         if (code >= 200 && code < 300) {
             return;
         }

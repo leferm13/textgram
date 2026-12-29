@@ -65,6 +65,11 @@ def revivir():
     preparar_telefono()
 
 
+plazo = time.time() + 180
+while not re.search(r"\d+x\d+", sh("wm size")):  # los Android viejos se reinician al cambiarles el idioma
+    if time.time() > plazo:
+        raise SystemExit("el teléfono no contesta")
+    time.sleep(4)
 ANCHO, ALTO = map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 DPI = int(re.findall(r"(\d+)", sh("wm density"))[-1])
 API = int(sh("getprop ro.build.version.sdk").strip())
@@ -1675,9 +1680,15 @@ def parte_tareas():
     time.sleep(2.5)
     paso("abierta-desde-el-aviso", lambda: del_aviso(GRACIAS, "OPEN", "Gracias"), lambda: busca(AL_CHAT))
     atras(2)
-    paso("hechas", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=1), lambda: busca(("Deshacer", "Undo"), exacto=True))
-    paso("deshacer", lambda: toca(("Deshacer", "Undo"), exacto=True, pausa=1.5), lambda: comprobar("deshacer la regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0"))
-    paso("las-hechas", lambda: toca(("Mostrar las hechas", "Show done"), pausa=1.5), lambda: busca("Pagar la luz"))
+    paso("hecha", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=1))
+    comprobar("se marca desde la lista", base_de_notas("SELECT done > 0 FROM tasks WHERE title LIKE 'Gracias%'") == "1")
+    time.sleep(6)
+    toca(("Mostrar las hechas", "Show done"), pausa=1.5)
+    toca(("Regresar a pendientes: Gracias", "Mark as not done: Gracias"), pausa=1.5)
+    comprobar("y se regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
+    paso("deshacer", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=0.3), lambda: toca(("Deshacer", "Undo"), exacto=True, pausa=1.5))  # el letrero dura cinco segundos
+    comprobar("deshacer la regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
+    paso("las-hechas", lambda: busca("Pagar la luz"))
     paso("menu-de-la-tarea", lambda: toca(GRACIAS, exacto=True, largo=True, pausa=1.5), lambda: busca(("Cambiar fecha", "Change date")))
     atras(1.5)
     paso("borrar-las-hechas", lambda: toca(("Borrar las hechas", "Delete done tasks"), exacto=True, pausa=1.5), lambda: toca(("Eliminar", "Delete", "ELIMINAR", "DELETE"), exacto=True, abajo=True, pausa=2))
@@ -1785,7 +1796,8 @@ def nota_con_pdf(titulo, archivo, *paginas):
     ruta = pdf_con_texto("/tmp/documento.pdf", *paginas)
     sh(f"mkdir -p {ESCANEOS}")
     adb("push", ruta, f"{ESCANEOS}/{archivo}")
-    sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")  # 1078: ext_data_rw
+    if API >= 30:  # antes lo pone Android solo
+        sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")  # 1078: ext_data_rw
     ahora = round(time.time() * 1000)
     base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated) VALUES({ahora}, '{titulo}', '', '{len(paginas)}' || char(9) || '{archivo}', {ahora}, {ahora})")
     time.sleep(1)

@@ -16,9 +16,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 23, imagen: google_apis, idioma: -change-locale es-MX}
-          - {android: 26, imagen: google_apis, idioma: -change-locale es-MX}
-          - {android: 28, imagen: google_apis, idioma: -change-locale es-MX}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
+          - {android: "37.0", imagen: google_atd, grupo: 1, partes: claro carpetas busqueda marcar adjuntar mensajes compras ayuda documentos avisos medir gratis premium oscuro}
+          - {android: "37.0", imagen: google_atd, grupo: 2, partes: navegador sitios cuentas fijados iconos envio}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -27,7 +34,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52598634415
+          run-id: 52609860333
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual
@@ -50,13 +57,13 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas claro notas tareas etiquetas lectura
+          python3 pruebas/recorrido.py capturas ${{ matrix.partes }}
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: capturas-doble-${{ matrix.android }}
+          name: capturas-doble-${{ matrix.android }}-${{ matrix.grupo }}
           path: |
             capturas
             emulador.txt
@@ -68,28 +75,9 @@ jobs:
           pip install -q --break-system-packages pillow
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
           mkdir -p capturas
-          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/doble-${{ matrix.android }}"
-          tail -n 60 emulador.txt > "/tmp/rama/capturas/doble-${{ matrix.android }}/emulador.txt"
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/doble-${{ matrix.android }}-${{ matrix.grupo }}"
+          tail -n 60 emulador.txt > "/tmp/rama/capturas/doble-${{ matrix.android }}-${{ matrix.grupo }}/emulador.txt"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A capturas; git commit -q -m "Capturas (segunda fila) de Android ${{ matrix.android }}, corrida ${{ github.run_id }}"
-          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done
-
-  piezas:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: apk-de-prueba
-          run-id: 52598634415
-          github-token: ${{ github.token }}
-      - run: |
-          mkdir -p /tmp/apk salida && unzip -q prueba.apk 'lib/*' -d /tmp/apk
-          { ls -l prueba.apk; for f in $(find /tmp/apk/lib -name '*.so'); do echo "$(basename $f) $(stat -c %s $f) $(readelf -lW $f | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done; "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/zipalign" -c -P 16 -v 4 prueba.apk | grep '\.so' ; } > salida/piezas.txt 2>&1 || true
-          cat salida/piezas.txt
-          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          cp salida/piezas.txt /tmp/rama/capturas/piezas.txt; cd /tmp/rama
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "Piezas del APK"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

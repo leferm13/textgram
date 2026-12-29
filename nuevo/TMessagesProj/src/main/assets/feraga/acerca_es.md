@@ -1,6 +1,6 @@
 ## Qué es
 
-FERAGA es una app para usar tu cuenta de Telegram, con notas, un escáner de documentos y un navegador.
+FERAGA es una app para usar tu cuenta de Telegram, con notas, tareas, un escáner de documentos y un navegador.
 
 **No es una app oficial.** Telegram no la hace ni la respalda.
 
@@ -20,6 +20,6 @@ FERAGA está hecha sobre Telegram para Android, que es software libre, y se dist
 
 - **Telegram para Android:** © Nikolai Kudashov y los demás autores.
 - **Notas y demás cambios de FERAGA:** © 2026 FERAGA.
-- **Escáner de documentos:** ML Kit, de Google.
+- **Escáner y lectura de documentos:** ML Kit, de Google.
 - **Avisos en ColorOS:** Artur Terkazarian.
 - **Letra del logotipo:** Figtree, de Erik Kennedy.

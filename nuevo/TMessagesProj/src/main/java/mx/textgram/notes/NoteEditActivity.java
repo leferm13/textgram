@@ -7,46 +7,43 @@ package mx.textgram.notes;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getString;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.text.Editable;
 import android.text.InputType;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
-import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
-import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 
 import java.io.File;
 
+import mx.textgram.cloud.Cloud;
+import mx.textgram.cloud.CloudActivity;
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
 import mx.textgram.scan.ScanFiles;
 
 /** Una nota abierta. Se guarda sola mientras se escribe y al salir. */
-public class NoteEditActivity extends BaseFragment {
+public class NoteEditActivity extends BaseFragment implements NotesStore.Listener {
 
     private static final int MENU_SCAN = 1;
     private static final int MENU_SEND = 2;
@@ -54,6 +51,8 @@ public class NoteEditActivity extends BaseFragment {
     private static final int MENU_COPY = 4;
     private static final int MENU_DELETE = 5;
     private static final int MENU_KEEP = 6;
+    private static final int MENU_LABELS = 7;
+    private static final int MENU_ARCHIVE = 8;
 
     private static final long SAVE_DELAY = 1000;
 
@@ -64,8 +63,15 @@ public class NoteEditActivity extends BaseFragment {
 
     private EditTextBoldCursor titleField;
     private EditTextBoldCursor bodyField;
+    private View labelsLayout;
+    private LabelsLine labelsLine;
     private LinearLayout scansLayout;
     private ActionBarMenuSubItem pinItem;
+    private ActionBarMenuSubItem archiveItem;
+    /* Lo último que se puso en la pantalla o se guardó de ella: así se sabe si la nota cambió por otro lado */
+    private String shownTitle;
+    private String shownBody;
+    private String shownScans;
 
     private final Runnable saveRunnable = this::save;
 
@@ -73,6 +79,13 @@ public class NoteEditActivity extends BaseFragment {
         super();
         this.note = note;
         this.isNew = note.id == 0;
+    }
+
+    @Override
+    public boolean onFragmentCreate() {
+        store.addListener(this);
+        store.addEditor(saveRunnable);
+        return super.onFragmentCreate();
     }
 
     @Override
@@ -94,10 +107,16 @@ public class NoteEditActivity extends BaseFragment {
         otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
         otherItem.addSubItem(MENU_KEEP, R.drawable.msg_openin, getString(R.string.TextGramKeepSend));
         pinItem = otherItem.addSubItem(MENU_PIN, R.drawable.msg_pin, getString(R.string.PinToTop));
+        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
+            otherItem.addSubItem(MENU_LABELS, R.drawable.menu_tag_edit, getString(R.string.TextGramLabels));
+        }
+        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS) || note.archived) {
+            archiveItem = otherItem.addSubItem(MENU_ARCHIVE, R.drawable.msg_archive, getString(R.string.TextGramNoteArchive));
+        }
         otherItem.addSubItem(MENU_COPY, R.drawable.msg_copy, getString(R.string.Copy));
         otherItem.addSubItem(MENU_DELETE, R.drawable.msg_delete, getString(R.string.Delete))
             .setColors(getThemedColor(Theme.key_text_RedRegular), getThemedColor(Theme.key_text_RedRegular));
-        updatePinItem();
+        updateMenu();
 
         final FrameLayout contentView = new FrameLayout(context);
         ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundWhite, getResourceProvider());
@@ -125,6 +144,14 @@ public class NoteEditActivity extends BaseFragment {
         });
         layout.addView(titleField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20, 0, 20, 0));
 
+        labelsLine = new LabelsLine(context, getResourceProvider());
+        final FrameLayout labelsFrame = new FrameLayout(context);
+        labelsFrame.setPadding(dp(20), dp(8), dp(20), dp(8));
+        labelsFrame.addView(labelsLine, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        labelsFrame.setOnClickListener(v -> chooseLabels());
+        labelsLayout = labelsFrame;
+        layout.addView(labelsLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
         if (note.getOrigin() != null) {
             layout.addView(createOriginView(context, note.getOrigin()), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 16, 6, 16, 2));
         }
@@ -139,10 +166,7 @@ public class NoteEditActivity extends BaseFragment {
         bodyField.setLineSpacing(dp(3), 1f);
         layout.addView(bodyField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 0, 1f, 20, 0, 20, 0));
 
-        titleField.setText(note.title);
-        bodyField.setText(note.body);
-        bodyField.setSelection(bodyField.length());
-
+        fillFields();
         final TextWatcher watcher = new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -161,8 +185,18 @@ public class NoteEditActivity extends BaseFragment {
         titleField.addTextChangedListener(watcher);
         bodyField.addTextChangedListener(watcher);
 
+        shownScans = null;
+        updateLabels();
         updateScans();
         return fragmentView;
+    }
+
+    private void fillFields() {
+        shownTitle = note.title;
+        shownBody = note.body;
+        titleField.setText(shownTitle);
+        bodyField.setText(shownBody);
+        bodyField.setSelection(bodyField.length());
     }
 
     private EditTextBoldCursor createField(Context context, int textSize, int hint) {
@@ -199,7 +233,14 @@ public class NoteEditActivity extends BaseFragment {
             if (!note.isEmpty()) {
                 store.save(note, false);
             }
-            updatePinItem();
+            updateMenu();
+        } else if (id == MENU_LABELS) {
+            chooseLabels();
+        } else if (id == MENU_ARCHIVE) {
+            save();
+            if (note.id != 0) {
+                NotesActivity.archive(this, note);
+            }
         } else if (id == MENU_COPY) {
             save();
             NotesActivity.copy(this, note);
@@ -216,8 +257,28 @@ public class NoteEditActivity extends BaseFragment {
         }
     }
 
-    private void updatePinItem() {
+    private void updateMenu() {
         pinItem.setTextAndIcon(getString(note.pinned ? R.string.UnpinFromTop : R.string.PinToTop), note.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin);
+        if (archiveItem != null) {
+            archiveItem.setTextAndIcon(getString(note.archived ? R.string.TextGramNoteUnarchive : R.string.TextGramNoteArchive), note.archived ? R.drawable.msg_unarchive : R.drawable.msg_archive);
+        }
+    }
+
+    private void chooseLabels() {
+        save();
+        LabelsUi.choose(this, note.labels, (name, on) -> {
+            if (note.setLabel(name, on)) {
+                if (!note.isEmpty()) {
+                    store.save(note, false);
+                }
+                updateLabels();
+            }
+        });
+    }
+
+    private void updateLabels() {
+        labelsLine.setLabels(note.labels);
+        labelsLayout.setVisibility(labelsLine.getVisibility());
     }
 
     /* Guardado */
@@ -227,10 +288,49 @@ public class NoteEditActivity extends BaseFragment {
         if (deleted || titleField == null || bodyField == null) {
             return;
         }
-        final boolean changed = note.setContent(titleField.getText().toString(), bodyField.getText().toString());
-        if (changed && !note.isEmpty()) {
+        final String title = titleField.getText().toString(), body = bodyField.getText().toString();
+        if (title.equals(shownTitle) && body.equals(shownBody)) {
+            return;
+        }
+        shownTitle = title;
+        shownBody = body;
+        if (note.setContent(title, body) && !note.isEmpty()) {
             store.save(note, true);
         }
+    }
+
+    /** Algo cambió en la lista: puede ser esta nota, desde otra pantalla o desde otro teléfono. */
+    @Override
+    public void onNotesChanged() {
+        if (deleted || titleField == null) {
+            return;
+        }
+        if (note.id != 0 && store.isLoaded() && store.get(note.id) == null) {
+            deleted = true;
+            finishFragment();
+            return;
+        }
+        final boolean untouched = titleField.getText().toString().equals(shownTitle) && bodyField.getText().toString().equals(shownBody);
+        if (untouched && (!note.title.equals(shownTitle) || !note.body.equals(shownBody))) {
+            final String title = shownTitle, body = shownBody;
+            fillFields();
+            if (store.isReceiving()) {
+                showReceived(title, body);
+            }
+        }
+        updateMenu();
+        updateLabels();
+        updateScans();
+    }
+
+    private void showReceived(String title, String body) {
+        String other = null;
+        for (Note candidate : store.snapshot()) {
+            if (CloudActivity.isOtherVersion(candidate.title, candidate.body, title, body)) {
+                other = candidate.title;
+            }
+        }
+        CloudActivity.showChanged(this, other);
     }
 
     @Override
@@ -254,6 +354,8 @@ public class NoteEditActivity extends BaseFragment {
     @Override
     public void onFragmentDestroy() {
         save();
+        store.removeEditor(saveRunnable);
+        store.removeListener(this);
         if (!deleted && note.id != 0 && note.isEmpty()) {
             store.delete(note); // se borró todo su contenido
         }
@@ -283,9 +385,14 @@ public class NoteEditActivity extends BaseFragment {
     }
 
     private void updateScans() {
-        if (scansLayout == null) {
+        final StringBuilder all = new StringBuilder();
+        for (Note.Scan scan : note.scans) {
+            all.append(scan.fileName).append('\n').append(scan.pages).append(DocumentsStore.getInstance().isMissing(scan.fileName)).append('\n');
+        }
+        if (scansLayout == null || all.toString().equals(shownScans)) {
             return;
         }
+        shownScans = all.toString();
         scansLayout.removeAllViews();
         for (Note.Scan scan : note.scans) {
             scansLayout.addView(createScanView(scansLayout.getContext(), scan), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 2));
@@ -294,110 +401,35 @@ public class NoteEditActivity extends BaseFragment {
 
     private View createScanView(Context context, Note.Scan scan) {
         final File file = ScanFiles.get(scan.fileName);
-        String info = getString(R.string.TextGramScanMissing);
+        String info = getString(Cloud.has(scan.fileName) ? R.string.TextGramDocumentCloud : R.string.TextGramScanMissing);
         if (file != null && file.exists()) {
             // de un PDF que llegó por un chat no se sabe cuántas páginas tiene
             info = (scan.pages > 0 ? LocaleController.formatPluralString("TextGramPages", scan.pages) + " · " : "") + AndroidUtilities.formatFileSize(file.length());
         }
-        final LinearLayout row = createRow(context, R.drawable.textgram_document, scan.fileName, TextUtils.TruncateAt.MIDDLE, info);
-        row.setOnClickListener(v -> openScan(scan));
-
-        final ImageView removeView = new ImageView(context);
-        removeView.setScaleType(ImageView.ScaleType.CENTER);
-        removeView.setImageResource(R.drawable.msg_close);
-        removeView.setContentDescription(getString(R.string.Delete));
-        removeView.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
-        ThemeBind.colorFilter(removeView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        removeView.setOnClickListener(v -> confirmRemoveScan(scan));
-        row.addView(removeView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
+        final ItemRow row = new ItemRow(context, R.drawable.textgram_document, getResourceProvider()).setText(scan.fileName, info).cutInTheMiddle();
+        row.setOnClickListener(v -> DocumentUi.open(this, scan));
+        row.setOnLongClickListener(v -> {
+            save();
+            final ItemOptions options = ItemOptions.makeOptions(this, row);
+            DocumentUi.addOptions(this, options, note, scan, "", true);
+            options.show();
+            return true;
+        });
+        row.addButton(R.drawable.msg_close, getString(R.string.Delete), v -> {
+            save();
+            DocumentUi.confirmDelete(this, note, scan, true);
+        });
         return row;
     }
 
     /** De qué chat salió la nota. Al tocarlo se abre en ese mensaje. */
     private View createOriginView(Context context, Note.Origin origin) {
-        final LinearLayout row = createRow(context, R.drawable.msg_msgbubble3, origin.name, TextUtils.TruncateAt.END, LocaleController.formatDateTime(origin.date, true));
+        final ItemRow row = new ItemRow(context, R.drawable.msg_msgbubble3, getResourceProvider()).setText(origin.name, LocaleController.formatDateTime(origin.date, true)).addArrow();
         row.setContentDescription(LocaleController.formatString(R.string.TextGramNoteOrigin, origin.name));
         row.setOnClickListener(v -> {
             save();
             MessageNotes.openOrigin(this, origin);
         });
-
-        final ImageView arrowView = new ImageView(context);
-        arrowView.setScaleType(ImageView.ScaleType.CENTER);
-        arrowView.setImageResource(R.drawable.msg_arrowright);
-        arrowView.setScaleX(LocaleController.isRTL ? -1 : 1);
-        ThemeBind.colorFilter(arrowView, Theme.key_windowBackgroundWhiteGrayIcon, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        row.addView(arrowView, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL));
         return row;
-    }
-
-    /** Un renglón con ícono, nombre y una línea de datos. Quien lo pide agrega lo que va al final. */
-    private LinearLayout createRow(Context context, int icon, String name, TextUtils.TruncateAt ellipsize, String info) {
-        final LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(12), 0, dp(4), 0);
-        row.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(12), getThemedColor(Theme.key_windowBackgroundGray), getThemedColor(Theme.key_listSelector)));
-
-        final ImageView iconView = new ImageView(context);
-        iconView.setImageResource(icon);
-        ThemeBind.colorFilter(iconView, Theme.key_windowBackgroundWhiteBlueText2, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        row.addView(iconView, LayoutHelper.createLinear(28, 28, Gravity.CENTER_VERTICAL));
-
-        final LinearLayout textLayout = new LinearLayout(context);
-        textLayout.setOrientation(LinearLayout.VERTICAL);
-        row.addView(textLayout, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 12, 10, 0, 10));
-
-        final TextView nameView = new TextView(context);
-        nameView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
-        nameView.setSingleLine(true);
-        nameView.setEllipsize(ellipsize);
-        nameView.setText(name);
-        ThemeBind.textColor(nameView, Theme.key_windowBackgroundWhiteBlackText, getResourceProvider());
-        textLayout.addView(nameView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-
-        final TextView infoView = new TextView(context);
-        infoView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-        infoView.setSingleLine(true);
-        infoView.setText(info);
-        ThemeBind.textColor(infoView, Theme.key_windowBackgroundWhiteGrayText, getResourceProvider());
-        textLayout.addView(infoView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 1, 0, 0));
-        return row;
-    }
-
-    private void openScan(Note.Scan scan) {
-        final Activity activity = getParentActivity();
-        final File file = ScanFiles.get(scan.fileName);
-        if (activity == null) {
-            return;
-        }
-        if (file == null || !file.exists()) {
-            BulletinFactory.of(this).createErrorBulletin(getString(R.string.TextGramScanMissing)).show();
-            return;
-        }
-        try {
-            AndroidUtilities.openForView(file, file.getName(), "application/pdf", activity, getResourceProvider(), false);
-        } catch (Exception e) {
-            FileLog.e(e);
-            BulletinFactory.of(this).createErrorBulletin(getString(R.string.TextGramNoPdfApp)).show();
-        }
-    }
-
-    private void confirmRemoveScan(Note.Scan scan) {
-        if (getParentActivity() == null) {
-            return;
-        }
-        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
-            .setTitle(getString(R.string.TextGramScanDeleteTitle))
-            .setMessage(getString(R.string.TextGramScanDeleteText))
-            .setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
-                note.scans.remove(scan);
-                store.deleteScanFile(scan);
-                store.save(note, true);
-                updateScans();
-            })
-            .setNegativeButton(getString(R.string.Cancel), null)
-            .makeRed(AlertDialog.BUTTON_POSITIVE)
-            .create());
     }
 }

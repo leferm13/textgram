@@ -99,3 +99,66 @@ index 7e3b6ac..ab2b962 100644
              return;
          }
          String title = null;
+diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
+--- a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
++++ b/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java
+@@ -35,7 +35,7 @@
+ final class DriveAuth {
+ 
+     /** A quién se le pide la carpeta. */
+-    static final String SERVER = "https://www.googleapis.com";
++    static final String SERVER = "http://localhost:8099"; // en las pruebas: ver pruebas/drive.py
+ 
+     private static final String SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+     /** No debe coincidir con otros códigos de LaunchActivity.onActivityResult. */
+@@ -69,6 +69,10 @@
+ 
+     /** Lo pide desde una pantalla. Si hace falta, Google muestra la suya encima. */
+     static void ask(Activity activity, String email, OnReady onReady) {
++        if (!isReal()) { // en las pruebas
++            org.telegram.messenger.AndroidUtilities.runOnUIThread(() -> onReady.run(getAccount(), getAccount() == null ? new NeedsPersonException() : null), 300);
++            return;
++        }
+         Identity.getAuthorizationClient(activity).authorize(createRequest(email)).addOnSuccessListener(result -> {
+             if (!result.hasResolution()) {
+                 onReady.run(last = result.getAccessToken(), null);
+@@ -102,6 +106,10 @@
+ 
+     /** Lo pide sin pantalla, desde otro hilo. */
+     static String getToken(String email, boolean renew) throws IOException {
++        if (!isReal()) { // en las pruebas
++            if (getAccount() == null) throw new NeedsPersonException();
++            return getAccount();
++        }
+         try {
+             if (renew && last != null) {
+                 GoogleAuthUtil.clearToken(ApplicationLoader.applicationContext, last); // si no, entrega otra vez el mismo
+@@ -120,6 +128,17 @@
+         }
+     }
+ 
++    /** En las pruebas, la cuenta inventada; null si «quitó el permiso». */
++    private static String getAccount() {
++        final String name = org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.cuenta");
++        return "no".equals(name) ? null : "cuenta-" + (name == null || name.isEmpty() ? "ana" : name);
++    }
++
++    /** true para probar con Google de verdad hasta donde se puede sin una cuenta. */
++    private static boolean isReal() {
++        return "google".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.cuenta"));
++    }
++
+     /** true si Google no conoce la app: falta registrarla en Google Cloud, o su firma no es la que se registró. */
+     static boolean isSetup(Throwable error) {
+         final String message = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
+diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
+--- a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
++++ b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
+@@ -11,6 +11,7 @@
+     }
+ 
+     static boolean isEntitled(PlanCatalog.Feature feature) {
++        if ("gratis".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.plan"))) return feature.plan == PlanCatalog.Plan.FREE; // en las pruebas
+         return feature.plan == PlanCatalog.Plan.FREE || !PlanCatalog.PREMIUM_ON_SALE || hasPremium();
+     }
+ 

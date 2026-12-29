@@ -31,6 +31,7 @@ public final class Analytics {
         ONBOARDING_COMPLETED,
         TELEGRAM_LOGIN_COMPLETED,
         NOTE_CREATED,
+        TASK_CREATED,
         SCAN_EXPORTED,
         DRIVE_ATTACH_STARTED,
         PREMIUM_OFFER_VIEWED

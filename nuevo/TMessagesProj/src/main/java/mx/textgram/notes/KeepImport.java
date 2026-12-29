@@ -53,7 +53,7 @@ final class KeepImport {
      * Lee las notas sin guardar nada. Deja fuera las que están en la papelera y las vacías. Un .json que no sea de Keep se
      * ignora, porque el archivo de Google puede traer datos de otros productos.
      *
-     * @param labels la palabra que va antes de las etiquetas de la nota
+     * @param labels la palabra con la que se escriben las etiquetas al final de la nota, si en la app no se ven; null si sí se ven
      */
     static Content read(File file, String labels) throws IOException {
         final Content content = new Content();
@@ -144,6 +144,7 @@ final class KeepImport {
         note.created = created / 1000;
         note.updated = Math.max(1, updated / 1000);
         note.pinned = json.optBoolean("isPinned");
+        note.archived = json.optBoolean("isArchived");
 
         final StringBuilder body = new StringBuilder(json.optString("textContent"));
         final JSONArray list = json.optJSONArray("listContent");
@@ -162,20 +163,16 @@ final class KeepImport {
                 newLine(body).append(url);
             }
         }
-        final StringBuilder names = new StringBuilder();
         final JSONArray noteLabels = json.optJSONArray("labels");
         for (int i = 0; noteLabels != null && i < noteLabels.length(); i++) {
             final JSONObject label = noteLabels.optJSONObject(i);
-            final String name = label == null ? "" : label.optString("name").trim();
-            if (!name.isEmpty()) {
-                names.append(names.length() == 0 ? "" : ", ").append(name);
-            }
+            note.setLabel(label == null ? "" : label.optString("name"), true);
         }
-        if (names.length() > 0) {
+        if (labels != null && !note.labels.isEmpty()) {
             if (body.length() > 0) {
                 newLine(body).append('\n');
             }
-            body.append(labels).append(": ").append(names);
+            body.append(labels).append(": ").append(Label.encode(note.labels).replace("\n", ", "));
         }
         note.setContent(clean(json.optString("title")).replace('\n', ' '), clean(body.toString()));
         return note;

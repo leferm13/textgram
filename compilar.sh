@@ -207,4 +207,5 @@ echo
 echo "Listo: $AQUI/$apk"
 echo "Pásalo a tu teléfono Android y ábrelo para instalarlo."
 grep 'SHA-256 digest' <<< "$firma" || true
+echo "La huella SHA-1 de la firma, que pide Google Cloud para la copia en Drive (ver README): $(sed -nE 's/.*SHA-1 digest: //p' <<< "$firma" | head -n 1 | tr a-f A-F | sed -E 's/../&:/g; s/:$//')"
 if [ -n "${paquete:-}" ]; then echo "Para Google Play: $AQUI/$paquete"; fi

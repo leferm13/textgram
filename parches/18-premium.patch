@@ -1,12 +1,12 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
-index 15e1040..167f84d 100644
+index 15e1040..ae29a19 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ForegroundDetector.java
 @@ -91,6 +91,7 @@ public class ForegroundDetector implements Application.ActivityLifecycleCallback
              if (BuildVars.LOGS_ENABLED) {
                  FileLog.d("switch to foreground");
              }
-+            mx.textgram.Analytics.log(mx.textgram.Analytics.Event.APP_OPEN); // [TEXTGRAM]
++            mx.textgram.TextGram.onAppOpened(); // [TEXTGRAM]
              for (Listener listener : listeners) {
                  try {
                      listener.onBecameForeground();

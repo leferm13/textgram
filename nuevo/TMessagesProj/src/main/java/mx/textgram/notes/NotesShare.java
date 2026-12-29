@@ -11,6 +11,8 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.LaunchActivity;
 
+import mx.textgram.tasks.TaskReminders;
+
 /** Lo que otra app comparte con las notas: por ejemplo, una nota de Google Keep o el texto de una página. */
 public final class NotesShare {
 
@@ -22,9 +24,10 @@ public final class NotesShare {
 
     /**
      * La llama LaunchActivity con cada intent, ya pasado el bloqueo con código. Si es para las notas, lo guarda como una nota
-     * nueva, la abre y deja el intent como si solo se hubiera abierto la app.
+     * nueva, la abre y deja el intent como si solo se hubiera abierto la app. Si es del aviso de una tarea, la abre.
      */
     public static void receive(LaunchActivity activity, Intent intent, boolean restore) {
+        TaskReminders.open(activity, intent, restore);
         final ComponentName component = intent == null ? null : intent.getComponent();
         if (component == null || !ENTRY.equals(component.getClassName()) || !Intent.ACTION_SEND.equals(intent.getAction())) {
             return;

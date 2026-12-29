@@ -7,10 +7,10 @@ package mx.textgram.premium;
 /**
  * Los planes de FERAGA y lo que lleva cada uno. Es el único lugar donde se decide.
  *
- * Hoy todo lo que existe es gratis y no se vende nada. Para llegar a vender Premium:
+ * Hoy no se vende nada y todo está abierto para todos, también lo que será de Premium. Para llegar a venderlo:
  *
- * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate antes de abrirlo, y se agrega a la lista de abajo. Solo
- *    entonces se anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
+ * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate en cada lugar por donde se entra, y se agrega a la lista de
+ *    abajo. Solo entonces se anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
  * 2. Se conecta el cobro de Google Play en EntitlementManager. Quién pagó lo confirma un servidor, nunca un valor guardado en el
  *    teléfono, que cualquiera puede cambiar.
  * 3. Con la aprobación de la dirección, PREMIUM_ON_SALE pasa a true y se publica una versión nueva. Antes hay que poner al día la
@@ -30,8 +30,16 @@ public final class PlanCatalog {
     public enum Feature {
         MORE_ACCOUNTS(Plan.FREE, true),
         MORE_PINNED_CHATS(Plan.FREE, true),
-        BROWSER(Plan.FREE, true),
-        MESSAGE_TO_NOTE(Plan.FREE, true);
+        MESSAGE_TO_NOTE(Plan.FREE, true),
+        BROWSER(Plan.PREMIUM, true),
+        /** También crear una a partir de un mensaje. */
+        TASKS(Plan.PREMIUM, true),
+        /** Etiquetas, archivo y orden de las notas. */
+        LABELS(Plan.PREMIUM, true),
+        /** Leer el texto de los documentos, buscar en él y la lista de documentos. */
+        DOCUMENT_TEXT(Plan.PREMIUM, true),
+        AUTO_BACKUP(Plan.PREMIUM, true),
+        SYNC(Plan.PREMIUM, true);
 
         final Plan plan;
         /** false mientras se programa, o para apagarla. */

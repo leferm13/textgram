@@ -38,6 +38,8 @@ import org.telegram.ui.Components.UniversalFragment;
 
 import java.util.ArrayList;
 
+import mx.textgram.cloud.Cloud;
+import mx.textgram.cloud.CloudActivity;
 import mx.textgram.notes.NotesBackupUi;
 
 /**
@@ -62,6 +64,7 @@ public class HelpActivity extends UniversalFragment {
     private static final int ID_POLICY = 9;
     private static final int ID_STATS = 10;
     private static final int ID_STATS_ERASE = 11;
+    private static final int ID_CLOUD = 12;
 
     private View headerView;
 
@@ -147,6 +150,9 @@ public class HelpActivity extends UniversalFragment {
         items.add(UItem.asCustomShadow(headerView));
 
         items.add(UItem.asHeader(getString(R.string.TextGramHelpNotes)));
+        if (Cloud.isOpen()) {
+            items.add(UItem.asButton(ID_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramHelpCloud)));
+        }
         items.add(UItem.asButton(ID_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramHelpBackup)));
         items.add(UItem.asButton(ID_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramHelpRestore)));
         items.add(UItem.asButton(ID_MOVE, R.drawable.msg2_devices, getString(R.string.TextGramHelpMove)));
@@ -180,6 +186,9 @@ public class HelpActivity extends UniversalFragment {
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
         switch (item.id) {
+            case ID_CLOUD:
+                explain(R.string.TextGramHelpCloud, R.string.TextGramHelpCloudText, R.string.TextGramCloud, () -> presentFragment(new CloudActivity()));
+                break;
             case ID_BACKUP:
                 explain(R.string.TextGramHelpBackup, R.string.TextGramHelpBackupText, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));
                 break;

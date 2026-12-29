@@ -15,6 +15,9 @@ import org.telegram.messenger.R;
 
 import java.util.HashSet;
 
+import mx.textgram.cloud.Cloud;
+import mx.textgram.tasks.TaskReminders;
+
 /**
  * Lo que el resto de la app necesita saber de FERAGA. El código conserva el nombre con el que empezó el proyecto, TextGram.
  *
@@ -34,6 +37,13 @@ public final class TextGram {
     public static final String CONTACT = BuildConfig.TEXTGRAM_CONTACT;
 
     private TextGram() {
+    }
+
+    /** Cada vez que la app pasa al frente. */
+    public static void onAppOpened() {
+        Analytics.log(Analytics.Event.APP_OPEN);
+        TaskReminders.start();
+        Cloud.onAppOpened();
     }
 
     /**

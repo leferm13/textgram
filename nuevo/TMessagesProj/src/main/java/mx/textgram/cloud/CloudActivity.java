@@ -220,6 +220,19 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
         showMessage(R.string.TextGramCloudProblemTitle, getText(problem));
     }
 
+    /** Google no dio el permiso. El número ayuda a saber por qué. */
+    private void showRefusal(Exception error) {
+        final int code = DriveAuth.getCode(error);
+        final String text = getString(getText(Cloud.toProblem(error)));
+        if (getParentActivity() != null) {
+            showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                .setTitle(getString(R.string.TextGramCloudProblemTitle))
+                .setMessage(code == 0 ? text : formatString(R.string.TextGramCloudProblemCode, text, code))
+                .setPositiveButton(getString(R.string.OK), null)
+                .create());
+        }
+    }
+
     private void showDone(int text) {
         if (BulletinFactory.canShowBulletin(this)) {
             BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, getString(text)).show();
@@ -335,7 +348,7 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
         DriveAuth.ask(activity, email, (token, error) -> {
             if (token == null) {
                 if (error != null) {
-                    showProblem(Cloud.toProblem(error));
+                    showRefusal(error);
                 }
                 return;
             }
@@ -362,7 +375,7 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
             if (token != null) {
                 Cloud.onPermission();
             } else if (error != null) {
-                showProblem(Cloud.toProblem(error));
+                showRefusal(error);
             }
         });
     }

@@ -10,6 +10,8 @@ import static org.telegram.messenger.LocaleController.getString;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.android.gms.common.api.CommonStatusCodes;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.DispatchQueue;
@@ -397,6 +399,9 @@ public final class Cloud {
             if (e instanceof DriveAuth.NeedsPersonException) {
                 return Problem.PERMISSION;
             }
+            if (DriveAuth.isSetup(e)) {
+                return Problem.SETUP;
+            }
             if (e instanceof Sync.OtherKeyException) {
                 return Problem.PASSWORD;
             }
@@ -412,7 +417,7 @@ public final class Cloud {
             }
         }
         final int code = DriveAuth.getCode(error);
-        return code == 7 ? Problem.INTERNET : code == 10 ? Problem.SETUP : code == 4 || code == 5 ? Problem.PERMISSION : Problem.OTHER;
+        return code == CommonStatusCodes.NETWORK_ERROR ? Problem.INTERNET : code == CommonStatusCodes.SIGN_IN_REQUIRED || code == CommonStatusCodes.INVALID_ACCOUNT ? Problem.PERMISSION : Problem.OTHER;
     }
 
     private static CloudPhone createPhone(boolean anyNetwork) {

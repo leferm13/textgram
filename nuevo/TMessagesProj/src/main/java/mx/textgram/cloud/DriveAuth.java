@@ -13,6 +13,7 @@ import com.google.android.gms.auth.api.identity.AuthorizationRequest;
 import com.google.android.gms.auth.api.identity.AuthorizationResult;
 import com.google.android.gms.auth.api.identity.Identity;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.common.api.CommonStatusCodes;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.Tasks;
 
@@ -21,6 +22,7 @@ import org.telegram.messenger.FileLog;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
@@ -93,7 +95,8 @@ final class DriveAuth {
             onReady.run(last = result.getAccessToken(), null);
         } catch (Exception e) {
             FileLog.e(e);
-            onReady.run(null, resultCode == Activity.RESULT_OK ? e : null);
+            final boolean cancelled = data == null || resultCode != Activity.RESULT_OK && getCode(e) == CommonStatusCodes.CANCELED && !isSetup(e);
+            onReady.run(null, cancelled ? null : e);
         }
     }
 
@@ -115,6 +118,12 @@ final class DriveAuth {
         } catch (Exception e) {
             throw new IOException(e);
         }
+    }
+
+    /** true si Google no conoce la app: falta registrarla en Google Cloud, o su firma no es la que se registró. */
+    static boolean isSetup(Throwable error) {
+        final String message = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
+        return getCode(error) == CommonStatusCodes.DEVELOPER_ERROR || message.contains("developer console") || message.contains("28444");
     }
 
     /** El número con el que Google explica por qué no lo dio; 0 si no fue Google. */

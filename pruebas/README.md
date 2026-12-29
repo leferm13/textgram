@@ -15,7 +15,7 @@ python3 pruebas/recorrido.py capturas
 | | |
 |---|---|
 | `app/` y `gancho.patch` | la cuenta y los chats inventados; solo entran en la versión de prueba |
-| `recorrido.py` | los pasos que se recorren; con el nombre de una parte al final (`python3 pruebas/recorrido.py capturas notas`) solo hace esa. Dos partes usan internet y solo se recorren si se piden: `whatsapp` abre la página verdadera de WhatsApp Web, hasta la entrada, y `envio` anota en `firebase.txt` todo lo que mandan las estadísticas de uso, para compararlo con la política de privacidad |
+| `recorrido.py` | los pasos que se recorren; con el nombre de una parte al final (`python3 pruebas/recorrido.py capturas notas`) solo hace esa. Tres partes usan internet y solo se recorren si se piden: `whatsapp` abre la página verdadera de WhatsApp Web, hasta la entrada; `google` pide el permiso de Drive en la pantalla verdadera de Google, hasta donde se puede sin una cuenta; y `envio` anota en `firebase.txt` todo lo que mandan las estadísticas de uso, para compararlo con la política de privacidad |
 | `sitio.py` | un sitio inventado para probar el navegador sin salir a internet |
 | `drive.py` y `otro.py` | un Google Drive de mentira y otro teléfono que sincroniza con él, para la parte `copia`. Se recorre si se pide |
 | `telefono.sh` | enciende el teléfono virtual en GitHub |

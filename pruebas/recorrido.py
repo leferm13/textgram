@@ -199,7 +199,7 @@ def paso(nombre, *acciones):
         anotar(f"FALTÓ {parte} {nombre}: {type(e).__name__}: {e}")
         bien = False
     captura(nombre)
-    if not sh(f"pidof {APP}").strip():
+    if not any(sh(f"pidof {APP}").strip() or time.sleep(2) for _ in range(3)):  # en Android 8, a veces no contesta a la primera
         anotar(f"SE CERRÓ LA APP en {parte} {nombre}")
         abrir()
     return bien
@@ -1795,7 +1795,8 @@ def nota_con_pdf(titulo, archivo, *paginas):
     sh(f"am force-stop {APP}")
     ruta = pdf_con_texto("/tmp/documento.pdf", *paginas)
     sh(f"mkdir -p {ESCANEOS}")
-    adb("push", ruta, f"{ESCANEOS}/{archivo}")
+    adb("push", ruta, "/data/local/tmp/documento.pdf")
+    sh(f"cat /data/local/tmp/documento.pdf > '{ESCANEOS}/{archivo}'")  # lo que adb deja ahí directo, en Android 11 la app no lo ve
     if API > 30:  # antes lo pone Android solo
         sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")  # 1078: ext_data_rw
     ahora = round(time.time() * 1000)

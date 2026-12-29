@@ -1,0 +1,58 @@
+Android 28, 1080x2400, 420 ppp
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 1989, 227, 2084), 'Familia\n2 unread chats' (227, 1989, 449, 2084), 'Trabajo' (449, 1989, 635, 2084), 'Grupos\n1 unread chat' (635, 1989, 858, 2084), 'Canales\n1 unread chat' (858, 1989, 1069, 2084)
+--- claro: 44 s
+FALTÓ notas keep-listas: LookupError: no encontré «('Importar', 'Import')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ notas nota-abierta: LookupError: no encontré «Recibo de la luz»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., More options, Navegador, Nota nueva, Notas, Profile, Recuperar de Google Drive, Settings, Tareas, Web tabs 
+FALTÓ notas sin-keep: LookupError: no encontré «('Enviar a Google Keep', 'Send to Google Keep')»; había: Aún no hay notas, Buscar notas, Chats, Contacts, Copia y sincronización, Crear respaldo, Documentos, Escanear documento, Escribe con el lápiz o escanea un documento con la cámara. Las notas se guardan solo en este teléfono. Si tienes un respaldo, restáuralo desde el menú., Etiquetas, Importar de Google Keep, More options, Navegador, Nota nueva, Notas, Ordenar, Profile, Recuperar de Google Drive, Restaurar respaldo, Settings, Tareas, Web tabs 
+--- notas: 84 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1013827684|tarea|10086']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+FALTÓ tareas: deshacer la regresa a pendientes. 
+FALTÓ tareas las-hechas: LookupError: no encontré «('Mostrar las hechas', 'Show done')»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
+FALTÓ tareas menu-de-la-tarea: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
+FALTÓ tareas borrar-las-hechas: LookupError: no encontré «('Borrar las hechas', 'Delete done tasks')»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
+FALTÓ tareas: se borran solo las hechas. Gracias, me sirvió mucho 😊|1798577664056
+Pagar la luz|1798577623700
+FALTÓ tareas buscar: LookupError: no encontré «('Buscar notas', 'Search notes', 'Buscar tareas', 'Search tasks', 'Buscar en los documentos', 'Search in documents')»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
+tareas: de un mensaje protegido no se hace una tarea
+FALTÓ tareas tarea-oscura: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+FALTÓ tareas tarea-angosta: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
+--- tareas: 443 s
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+etiquetas: se busca también por etiqueta
+--- etiquetas: 299 s
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad\nRecibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+FALTÓ lectura nombre-cambiado: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · Hoja en blanco, 2 páginas · Luz, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura: cambió el archivo y la nota, y no lo volvió a leer. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Blanco.pdf|2
+Escaneo 2026-12-01.pdf|1
+Roto.pdf|3
+FALTÓ lectura ir-a-la-nota: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · Hoja en blanco, 2 páginas · Luz, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura menu-del-documento: LookupError: no encontré «Recibo de diciembre.pdf»; había: 1 página · Hoja en blanco, 2 páginas · Luz, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura borrar-documento: LookupError: no encontré «('Eliminar', 'Delete')»; había: 1 página · Hoja en blanco, 2 páginas · Luz, Archivo roto, Blanco.pdf, Buscar en los documentos, Chats, Contacts, Documentos, Escanear documento, Escaneo 2026-12-01.pdf, More options, Navegador, Notas, Profile, Roto.pdf, Settings, Tareas, Web tabs 
+FALTÓ lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto. Blanco.pdf
+Escaneo 2026-12-01.pdf
+Roto.pdf
+Archivo roto|0	Roto.pdf
+Luz|2	Escaneo 2026-12-01.pdf
+Hoja en blanco|1	Blanco.pdf
+--- lectura: 195 s

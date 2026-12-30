@@ -1,0 +1,218 @@
+12-30 02:41:10.216  8231  8339 I chatty  : uid=10167(mx.feraga.app) expire 72 lines
+12-30 02:41:10.418  8507  8507 W nativebridge: Application private directory isn't available.
+12-30 02:41:10.457  8507  8507 I chatty  : uid=10167 mx.feraga.app_zygote identical 6 lines
+12-30 02:41:10.758  3495  3522 I ActivityManager: Start proc 8518:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:10.895  3495  7340 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8518) has died: fg  BTOP
+12-30 02:41:10.896  3495  7340 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 64000ms for connection
+12-30 02:41:10.868  8518  8518 W rvice$Forked:w1: type=1326 audit(0.0:64): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:41:12.019  3495  4602 I ActivityManager: Force stopping mx.feraga.app appid=10167 user=0: from pid 8542
+12-30 02:41:12.019  3495  4602 I ActivityManager: Killing 8231:mx.feraga.app/u0a167 (adj 0): stop mx.feraga.app due to from pid 8542
+12-30 02:41:12.021  3495  4602 W ActivityTaskManager: Force removing ActivityRecord{5f5106 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon t6 f}}: app died, no saved state
+12-30 02:41:12.087  3438  3438 I Zygote  : Process 8507 exited due to signal 9 (Killed)
+12-30 02:41:12.100  3438  3438 I Zygote  : Process 8231 exited due to signal 9 (Killed)
+12-30 02:41:12.100  3495  4199 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ], android.os.BinderProxy@283e097)
+12-30 02:41:12.103  3495  3578 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ] (release request)
+12-30 02:41:12.124  3662  3662 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@a3e702 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-30 02:41:12.201  4778  5592 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-30 02:41:13.389  8556  8556 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-30 02:41:13.391  8556  8556 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 02:41:13.391  8556  8556 W Monkey  :  arg: "mx.feraga.app"
+12-30 02:41:13.391  8556  8556 W Monkey  : data="mx.feraga.app"
+12-30 02:41:13.402  3495  8539 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=mx.feraga.app/org.telegram.messenger.DefaultIcon} from uid 0
+12-30 02:41:13.433  3495  3522 I ActivityManager: Start proc 8577:mx.feraga.app/u0a167 for pre-top-activity {mx.feraga.app/org.telegram.messenger.DefaultIcon}
+12-30 02:41:13.437  8577  8577 I chatty  : uid=10167(mx.feraga.app) expire 42 lines
+12-30 02:41:13.704  8577  8602 I chatty  : uid=10167(mx.feraga.app) GoogleApiHandle expire 2 lines
+12-30 02:41:13.706  8577  8608 I chatty  : uid=10167(mx.feraga.app) TAG expire 1 line
+12-30 02:41:13.713  8577  8601 I chatty  : uid=10167(mx.feraga.app) expire 2 lines
+12-30 02:41:13.746  8577  8616 I chatty  : uid=10167(mx.feraga.app) ProcessStablePh expire 2 lines
+12-30 02:41:13.755  8577  8614 I chatty  : uid=10167(mx.feraga.app) expire 3 lines
+12-30 02:41:13.882  8577  8623 I chatty  : uid=10167(mx.feraga.app) expire 3 lines
+12-30 02:41:14.094  8577  8633 I chatty  : uid=10167(mx.feraga.app) pool-11-thread- expire 8 lines
+12-30 02:41:14.209  3495  8539 D ConnectivityService: requestNetwork for uid/pid:10167/8577 NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ]
+12-30 02:41:14.209  3495  3578 D ConnectivityService: NetReassign [no changes]
+12-30 02:41:14.209  3495  3574 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ] with score 0 and providerId 0
+12-30 02:41:14.209  3495  3574 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ] with score 0 and providerId 0
+12-30 02:41:14.210  3971  3971 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: mx.feraga.app] ] with score 0 and providerId 0
+12-30 02:41:14.213  3662  3662 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@485f449 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-30 02:41:14.217  4434  4732 I MediaProvider: Deleted 1 items on external_primary due to mx.feraga.app
+12-30 02:41:14.230  4434  7210 I MediaProvider: Deleted 1 items on external_primary due to mx.feraga.app
+12-30 02:41:14.459  8577  8637 I chatty  : uid=10167(mx.feraga.app) globalQueue expire 1 line
+12-30 02:41:15.601  8577  8621 I chatty  : uid=10167(mx.feraga.app) RenderThread expire 12 lines
+12-30 02:41:15.994  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 80 lines
+12-30 02:41:16.183  4778  5019 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:116)
+12-30 02:41:16.183  4778  5019 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:472)
+12-30 02:41:16.247  8750  8750 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PartnerSetupPrebuilt/lib/x86_64:/product/lib64:/system/product/lib64
+12-30 02:41:16.324  4778  5802 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-30 02:41:16.324  4778  5802 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-30 02:41:16.357  4778  5643 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-30 02:41:16.357  4778  5643 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-30 02:41:16.366  4778  5696 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-30 02:41:16.366  4778  5696 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-30 02:41:16.379  4778  5802 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-30 02:41:16.379  4778  5802 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-30 02:41:16.953  3495  3520 W system_server: Failed to determine oat file name for dex location /data/app/~~OPYQVgyoe5C_g9KXkjjEaw==/mx.feraga.app-Z-jBfgRaJCpDpjPrNzxPkw==/base.apk: Dalvik cache directory does not exist
+12-30 02:41:16.953  3495  3520 D ArtManagerInternalImpl: /data/misc/iorapd/mx.feraga.app/74210018/org.telegram.messenger.DefaultIcon/compiled_traces/compiled_trace.pb doesn't exist
+12-30 02:41:16.953  3495  3520 I ActivityTaskManager: Displayed mx.feraga.app/org.telegram.messenger.DefaultIcon: +3s549ms
+12-30 02:41:18.266  8799  8799 W nativebridge: Application private directory isn't available.
+12-30 02:41:18.358  8799  8799 I chatty  : uid=10167 mx.feraga.app_zygote expire 6 lines
+12-30 02:41:18.410   455  8572 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/mx.feraga.app/74210018/org.telegram.messenger.DefaultIcon/raw_traces/1798598478409755889.perfetto_trace.pb
+12-30 02:41:18.841  3495  3522 I ActivityManager: Start proc 8810:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:18.901  8577  8603 I chatty  : uid=10167(mx.feraga.app) Firebase-Messag expire 1 line
+12-30 02:41:18.985  3495  8174 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8810) has died: fg  BTOP
+12-30 02:41:18.985  3495  8174 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 1000ms for connection
+12-30 02:41:18.968  8810  8810 W rvice$Forked:w1: type=1326 audit(0.0:85): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:41:19.450  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 249 lines
+12-30 02:41:19.676  4293  8757 I Vision  : Requesting optional module download of ocr.
+12-30 02:41:19.676  4293  8757 I Vision  : Checking for download completion for 138136 -- face,barcode,ocr
+12-30 02:41:19.992  8799  8799 I chatty  : uid=10167 mx.feraga.app_zygote expire 4 lines
+12-30 02:41:19.995  3495  3522 I ActivityManager: Start proc 8865:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai1 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:20.142  3495  4491 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8865) has died: fg  BTOP
+12-30 02:41:20.142  3495  4491 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 4000ms for connection
+12-30 02:41:20.080  8865  8865 W rvice$Forked:w1: type=1326 audit(0.0:86): auid=4294967295 uid=90001 gid=90001 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:41:20.699  8577  8890 I chatty  : uid=10167(mx.feraga.app) expire 1 line
+12-30 02:41:23.464  3495  4602 I ActivityTaskManager: START u0 {act=android.intent.action.SEND typ=text/plain flg=0x10000000 cmp=mx.feraga.app/mx.textgram.SaveToNotes (has extras)} from uid 0
+12-30 02:41:23.748  8577  8602 I chatty  : uid=10167(mx.feraga.app) GoogleApiHandle expire 1 line
+12-30 02:41:24.158  3495  3522 I ActivityManager: Start proc 8900:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai2 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:24.292  8900  8900 W rvice$Forked:w1: type=1326 audit(0.0:87): auid=4294967295 uid=90002 gid=90002 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:41:24.325  3495  5305 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8900) has died: fg  BTOP
+12-30 02:41:24.326  3495  5305 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 16000ms for connection
+12-30 02:41:24.913  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 614 lines
+12-30 02:41:29.363  3438  3438 I Zygote  : Process 8799 exited due to signal 9 (Killed)
+12-30 02:41:29.684  4293  8924 I Vision  : Requesting optional module download of ocr.
+12-30 02:41:29.684  4293  8924 I Vision  : Checking for download completion for 148145 -- face,barcode,ocr
+12-30 02:41:31.299  3438  3438 I Zygote  : Process 7144 exited due to signal 9 (Killed)
+12-30 02:41:37.528  3438  3438 I Zygote  : Process 7559 exited due to signal 9 (Killed)
+12-30 02:41:37.538  3438  3438 I Zygote  : Process 6003 exited due to signal 9 (Killed)
+12-30 02:41:37.540  3438  3438 I Zygote  : Process 6789 exited due to signal 9 (Killed)
+12-30 02:41:37.573  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 148 lines
+12-30 02:41:39.690  4293  8929 I Vision  : Requesting optional module download of ocr.
+12-30 02:41:39.691  4293  8929 I Vision  : Checking for download completion for 158151 -- face,barcode,ocr
+12-30 02:41:40.359  8930  8930 W nativebridge: Application private directory isn't available.
+12-30 02:41:40.441  8930  8930 I chatty  : uid=10167 mx.feraga.app_zygote expire 6 lines
+12-30 02:41:40.801  3495  3522 I ActivityManager: Start proc 8941:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:40.820  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 522 lines
+12-30 02:41:40.932  8941  8941 W rvice$Forked:w1: type=1326 audit(0.0:94): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:41:41.024  3495  3892 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8941) has died: fg  BTOP
+12-30 02:41:41.025  3495  3892 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 64000ms for connection
+12-30 02:41:46.049  3438  3438 I Zygote  : Process 8930 exited due to signal 9 (Killed)
+12-30 02:41:49.787  4293  8971 I Vision  : Requesting optional module download of ocr.
+12-30 02:41:49.787  4293  8971 I Vision  : Checking for download completion for 168248 -- face,barcode,ocr
+12-30 02:41:51.454  3438  3438 I Zygote  : Process 7699 exited due to signal 9 (Killed)
+12-30 02:41:51.545  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 584 lines
+12-30 02:41:59.883  4293  8974 I Vision  : Requesting optional module download of ocr.
+12-30 02:41:59.883  4293  8974 I Vision  : Checking for download completion for 178344 -- face,barcode,ocr
+12-30 02:42:00.997  5138  5138 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:00.998  5138  5138 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:04.044  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 634 lines
+12-30 02:42:11.072  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:11.073  5138  5138 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:13.342  5138  5138 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:17.121  4293  8986 I Vision  : Requesting optional module download of ocr.
+12-30 02:42:17.121  4293  8986 I Vision  : Checking for download completion for 195582 -- face,barcode,ocr
+12-30 02:42:17.174  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 604 lines
+12-30 02:42:27.152  4293  8995 I Vision  : Requesting optional module download of ocr.
+12-30 02:42:27.152  4293  8995 I Vision  : Checking for download completion for 205612 -- face,barcode,ocr
+12-30 02:42:30.485  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 512 lines
+12-30 02:42:37.160  4293  8999 I Vision  : Requesting optional module download of ocr.
+12-30 02:42:37.160  4293  8999 I Vision  : Checking for download completion for 215621 -- face,barcode,ocr
+12-30 02:42:40.891  5138  5138 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:42:40.922  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 450 lines
+12-30 02:42:44.223  3438  3438 I Zygote  : Process 7816 exited due to signal 9 (Killed)
+12-30 02:42:45.043  9000  9000 W nativebridge: Application private directory isn't available.
+12-30 02:42:45.097  9000  9000 I chatty  : uid=10167 mx.feraga.app_zygote expire 6 lines
+12-30 02:42:45.387  3495  3522 I ActivityManager: Start proc 9018:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:42:45.544  9018  9018 W rvice$Forked:w1: type=1326 audit(0.0:99): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:42:45.644  3495  8167 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 9018) has died: fg  BTOP
+12-30 02:42:45.653  3495  8167 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 256000ms for connection
+12-30 02:42:47.182  4293  9041 I Vision  : Requesting optional module download of ocr.
+12-30 02:42:47.182  4293  9041 I Vision  : Checking for download completion for 225643 -- face,barcode,ocr
+12-30 02:42:50.500  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 756 lines
+12-30 02:42:50.677  3438  3438 I Zygote  : Process 9000 exited due to signal 9 (Killed)
+12-30 02:42:57.030  3438  3438 I Zygote  : Process 7188 exited due to signal 9 (Killed)
+12-30 02:42:57.199  4293  9043 I Vision  : Requesting optional module download of ocr.
+12-30 02:42:57.200  4293  9043 I Vision  : Checking for download completion for 235660 -- face,barcode,ocr
+12-30 02:43:05.740  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 492 lines
+12-30 02:43:07.217  4293  9052 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:07.217  4293  9052 I Vision  : Checking for download completion for 245678 -- face,barcode,ocr
+12-30 02:43:16.173  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 492 lines
+12-30 02:43:17.227  4293  9054 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:17.227  4293  9054 I Vision  : Checking for download completion for 255688 -- face,barcode,ocr
+12-30 02:43:26.202  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 506 lines
+12-30 02:43:27.236  4293  9064 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:27.236  4293  9064 I Vision  : Checking for download completion for 265697 -- face,barcode,ocr
+12-30 02:43:37.259  4293  9066 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:37.259  4293  9066 I Vision  : Checking for download completion for 275720 -- face,barcode,ocr
+12-30 02:43:37.261  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 484 lines
+12-30 02:43:47.270  4293  9075 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:47.270  4293  9075 I Vision  : Checking for download completion for 285730 -- face,barcode,ocr
+12-30 02:43:47.290  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 614 lines
+12-30 02:43:57.280  4293  9079 I Vision  : Requesting optional module download of ocr.
+12-30 02:43:57.280  4293  9079 I Vision  : Checking for download completion for 295741 -- face,barcode,ocr
+12-30 02:44:00.031  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 808 lines
+12-30 02:44:07.308  4293  9088 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:07.308  4293  9088 I Vision  : Checking for download completion for 305768 -- face,barcode,ocr
+12-30 02:44:17.316  4293  9090 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:17.316  4293  9090 I Vision  : Checking for download completion for 315776 -- face,barcode,ocr
+12-30 02:44:17.393  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 510 lines
+12-30 02:44:27.328  4293  9092 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:27.328  4293  9092 I Vision  : Checking for download completion for 325788 -- face,barcode,ocr
+12-30 02:44:27.754  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 918 lines
+12-30 02:44:37.336  4293  9101 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:37.336  4293  9101 I Vision  : Checking for download completion for 335797 -- face,barcode,ocr
+12-30 02:44:47.344  4293  9103 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:47.344  4293  9103 I Vision  : Checking for download completion for 345805 -- face,barcode,ocr
+12-30 02:44:47.388  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 596 lines
+12-30 02:44:57.350  4293  9116 I Vision  : Requesting optional module download of ocr.
+12-30 02:44:57.350  4293  9116 I Vision  : Checking for download completion for 355810 -- face,barcode,ocr
+12-30 02:45:00.022  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 554 lines
+12-30 02:45:07.359  4293  9120 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:07.359  4293  9120 I Vision  : Checking for download completion for 365819 -- face,barcode,ocr
+12-30 02:45:11.794  4293  5456 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dd198: I/O error during system call, Software caused connection abort
+12-30 02:45:11.830  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 728 lines
+12-30 02:45:13.579  4293  5456 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dc418: I/O error during system call, Software caused connection abort
+12-30 02:45:14.877  4168  5746 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dc718: I/O error during system call, Software caused connection abort
+12-30 02:45:16.150  4293  5456 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727df418: I/O error during system call, Software caused connection abort
+12-30 02:45:17.372  4293  9129 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:17.372  4293  9129 I Vision  : Checking for download completion for 375832 -- face,barcode,ocr
+12-30 02:45:17.524  4293  5456 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727e15d8: I/O error during system call, Software caused connection abort
+12-30 02:45:19.342  4293  5456 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727de998: I/O error during system call, Software caused connection abort
+12-30 02:45:20.438  4168  5746 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dd258: I/O error during system call, Software caused connection abort
+12-30 02:45:27.392  4293  9131 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:27.393  4293  9131 I Vision  : Checking for download completion for 385853 -- face,barcode,ocr
+12-30 02:45:27.486  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 580 lines
+12-30 02:45:29.431  4168  5746 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727d7258: I/O error during system call, Software caused connection abort
+12-30 02:45:37.402  4293  9140 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:37.402  4293  9140 I Vision  : Checking for download completion for 395863 -- face,barcode,ocr
+12-30 02:45:39.695  7947  8094 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dca18: I/O error during system call, Software caused connection abort
+12-30 02:45:39.695  7947  8094 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dda98: I/O error during system call, Software caused connection abort
+12-30 02:45:39.745  7947  8094 V NativeCrypto: SSL shutdown failed: ssl=0x71c7727dd558: I/O error during system call, Software caused connection abort
+12-30 02:45:39.850  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 862 lines
+12-30 02:45:47.417  4293  9142 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:47.417  4293  9142 I Vision  : Checking for download completion for 405878 -- face,barcode,ocr
+12-30 02:45:57.430  4293  9153 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:57.446  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 636 lines
+12-30 02:46:10.351  8577  8722 I chatty  : uid=10167(mx.feraga.app) EGLThread expire 409 lines
+12-30 02:47:01.678  9176  9176 W nativebridge: Application private directory isn't available.
+12-30 02:47:01.766  9176  9176 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.2
+12-30 02:47:01.927  9176  9176 I AppZygoteInit: Beginning application preload for mx.feraga.app
+12-30 02:47:02.059  3495  3522 I ActivityManager: Start proc 9187:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:47:02.200  9187  9187 W rvice$Forked:w1: type=1326 audit(0.0:104): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=9 compat=0 ip=0x71c9771fa5da code=0x80000000
+12-30 02:47:02.232  9176  9176 I Zygote  : Process 9187 exited due to signal 31 (Bad system call)
+12-30 02:47:02.232  3495  8167 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 9187) has died: fg  BTOP
+12-30 02:47:02.232  3495  8167 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 1024000ms for connection
+12-30 02:47:07.282  3438  3438 I Zygote  : Process 9176 exited due to signal 9 (Killed)
+12-30 02:49:54.162  9272  9272 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/AndroidAutoFullPrebuilt/lib/x86_64:/product/priv-app/AndroidAutoFullPrebuilt/AndroidAutoFullPrebuilt.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-30 02:49:54.290  9272  9272 W GH.CarClientManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:49:55.419  3438  3438 I Zygote  : Process 7947 exited due to signal 9 (Killed)
+12-30 02:49:55.447  3662  3662 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@dfdc737 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-30 02:50:21.404  4778  5662 I Process : Sending signal. PID: 4778 SIG: 9
+12-30 02:50:21.434  3439  3439 I Zygote  : Process 4778 exited due to signal 9 (Killed)
+12-30 02:50:21.444  3662  3662 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@dab2a35 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}

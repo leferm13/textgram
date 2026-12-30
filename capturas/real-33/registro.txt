@@ -1,0 +1,33 @@
+12-30 03:11:34.129 10520 10520 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:11:34.129 10520 10520 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:11:34.129 10520 10520 W Monkey  : data="mx.feraga.app"
+12-30 03:12:02.871 10645 10645 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:12:02.871 10645 10645 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:12:02.871 10645 10645 W Monkey  : data="mx.feraga.app"
+12-30 03:13:49.212  9605 10771 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1, vision.barcode:-1, vision.face:-1
+12-30 03:13:49.229  9605 10771 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr, vision.barcode, vision.face]. Pending module sets: container:2318189190800+mlkit.ocr.common+vision.barcode+vision.face,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 03:13:49.238  9605 10771 W ZappDownloader: No successful module downloads for requested features [vision.ocr, vision.barcode, vision.face].
+12-30 03:13:49.239  9605 10771 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[VisionFace.optional:231818100800],[MlkitOcrCommon.optional:231818100800]
+12-30 03:13:49.241  9605 10771 I GmsDebugLogger: [83] 1 [vision.barcode, vision.face, vision.ocr]
+12-30 03:13:49.243  9605 10766 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 03:13:49.243  9605 10766 I Vision  : Schedule retrying download face,barcode,ocr at 357563 with backoff 160 seconds
+12-30 03:16:35.791  9605 10986 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1, vision.barcode:-1, vision.face:-1
+12-30 03:16:35.799  9605 10986 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr, vision.barcode, vision.face]. Pending module sets: container:2318189190800+mlkit.ocr.common+vision.barcode+vision.face,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 03:16:35.804  9605 10986 W ZappDownloader: No successful module downloads for requested features [vision.ocr, vision.barcode, vision.face].
+12-30 03:16:35.804  9605 10986 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[VisionFace.optional:231818100800],[MlkitOcrCommon.optional:231818100800]
+12-30 03:16:35.806  9605 10986 I GmsDebugLogger: [83] 1 [vision.barcode, vision.face, vision.ocr]
+12-30 03:16:35.807  9605 10984 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 03:16:35.807  9605 10984 I Vision  : Schedule retrying download face,barcode,ocr at 524127 with backoff 320 seconds
+12-30 03:19:16.543 11166 11166 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:19:16.543 11166 11166 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:19:16.543 11166 11166 W Monkey  : data="mx.feraga.app"
+12-30 03:19:37.548 11290 11290 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:19:37.549 11290 11290 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:19:37.549 11290 11290 W Monkey  : data="mx.feraga.app"
+12-30 03:19:43.592  4191  5634 W ActivityManager: Invalid packageName: mx.feraga.app
+12-30 03:19:43.711 11321 11321 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:19:43.711 11321 11321 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:19:43.711 11321 11321 W Monkey  : data="mx.feraga.app"
+12-30 03:20:11.846 11442 11442 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 03:20:11.846 11442 11442 W Monkey  :  arg: "mx.feraga.app"
+12-30 03:20:11.846 11442 11442 W Monkey  : data="mx.feraga.app"

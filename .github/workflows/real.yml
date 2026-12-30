@@ -1,11 +1,11 @@
-name: "[temporal] La versión nueva sobre la anterior"
+name: "[temporal] La versión 18 lee un documento"
 on:
   push:
     branches: [pruebas-doble]
 permissions:
   contents: write
 concurrency:
-  group: encima
+  group: real
   cancel-in-progress: true
 jobs:
   telefono:
@@ -14,14 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [30, 35, 36]
+        android: [30, 34, 35]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - run: |
-          gh release download v13.4.6-17 -p '*.apk' -O anterior.apk
+          true
           gh release download v13.4.6-18 -p '*.apk' -O nueva.apk
           sha256sum *.apk
       - name: Encender
@@ -38,13 +38,13 @@ jobs:
           bash pruebas/telefono.sh -change-locale es-MX
           sleep 40
       - name: Actualizar y revisar
-        run: python3 pruebas/encima.py
+        run: python3 pruebas/real.py
       - name: Dejar el resultado en esta rama
         if: ${{ !cancelled() }}
         run: |
           pip install -q --break-system-packages pillow
           git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
-          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/encima-${{ matrix.android }}"
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/real-${{ matrix.android }}"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A capturas; git commit -q -m "La versión nueva sobre la anterior en Android ${{ matrix.android }}"

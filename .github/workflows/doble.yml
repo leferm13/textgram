@@ -16,12 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: teclado}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: teclado}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: teclado}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: teclado}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

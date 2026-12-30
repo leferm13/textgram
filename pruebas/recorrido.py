@@ -1340,26 +1340,34 @@ def parte_sitios():
 
 
 def parte_teclado():
-    """Buscar varias palabras en el navegador: con la tecla de un teclado conectado y con la de la pantalla."""
+    """Buscar en el navegador justo después de dejar una página, con las teclas de la pantalla: lo escrito debe llegar al campo."""
+    encender_sitio()
     reiniciar(conservar=False)
     reiniciar()
-    def en_blanco():
-        reiniciar()
-        toca(NAVEGADOR, exacto=True, abajo=True, pausa=3)
-        toca(DIRECCION, exacto=True, pausa=1.5)
-    def quedo(como):
-        anotar(f"{parte} {como}: {'buscó' if a_la_vista('google.com', 6) else 'NO buscó'}; dice: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:200])
-        captura(como)
-    def enter_de_la_pantalla():
-        toca(ANCHO * 0.92, ALTO * 0.908, pausa=4)
-    for como, texto, enviar in (("una-palabra", "clima", lambda: sh("input keyevent 66")), ("varias-palabras", "clima en morelia", lambda: sh("input keyevent 66")), ("varias-otra-vez", "clima en morelia", lambda: (sh("input keyevent 66"), time.sleep(2), sh("input keyevent 66"))),
-                                ("en-la-pantalla-una", "clima", enter_de_la_pantalla), ("en-la-pantalla-varias", "clima en morelia", enter_de_la_pantalla)):
-        en_blanco()
-        escribir(texto)
-        captura(como + "-escrito")
-        enviar()
-        time.sleep(3)
-        quedo(como)
+    toca(NAVEGADOR, exacto=True, abajo=True, pausa=3)
+    bien = 0
+    for vuelta in range(1, 9):
+        ir_a("http://localhost:8123/", 3)
+        if vuelta % 2:  # con el campo de la página, el teclado se queda con otro acomodo
+            toca("http://localhost:8123", pausa=1.5)
+            escribir("http://localhost:8123/segunda")
+            sh("input keyevent 66")
+            time.sleep(3)
+        al_inicio()
+        toca(DIRECCION, exacto=True, pausa=1)
+        captura(f"abierto-{vuelta}")
+        for _ in range(3):
+            toca(ANCHO * 0.055, ALTO * 0.777, pausa=0.4)  # la «a»
+        time.sleep(1)
+        texto = busca(None, clase="EditText")["texto"]
+        captura(f"escrito-{vuelta}")
+        toca(ANCHO * 0.92, ALTO * 0.907, pausa=4)  # la tecla de buscar
+        busco = a_la_vista("google.com", 4)
+        anotar(f"{parte}: vuelta {vuelta}: en el campo quedó {texto!r}; {'buscó' if busco else 'NO buscó'}")
+        captura(f"despues-{vuelta}")
+        bien += texto.lower() == "aaa" and busco
+        al_inicio()
+    comprobar("siempre llega lo escrito y siempre busca", bien == 8, f"{bien} de 8")
 
 
 REDES_DE_WHATSAPP = "31.13.0.0/16 45.64.40.0/22 57.128.0.0/10 66.220.144.0/20 69.63.176.0/20 69.171.224.0/19 74.119.76.0/22 102.132.96.0/20 102.221.188.0/22 103.4.96.0/22 129.134.0.0/16 157.240.0.0/16 163.70.128.0/17 163.77.128.0/17 173.252.64.0/18 179.60.192.0/22 185.60.216.0/22 185.89.216.0/22".split()

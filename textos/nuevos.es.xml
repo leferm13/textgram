@@ -167,7 +167,7 @@
     <string name="TextGramBrowserPages">Páginas abiertas</string>
     <string name="TextGramBrowserPagesInfo">Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram.</string>
     <string name="TextGramBrowserShortcuts">Accesos</string>
-    <string name="TextGramBrowserShortcutsInfo">Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.</string>
+    <string name="TextGramBrowserShortcutsInfo">Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.\n\nPara abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador».</string>
     <string name="TextGramBrowserShortcutAdd">Agregar a accesos</string>
     <string name="TextGramBrowserShortcutRemove">Quitar de accesos</string>
     <string name="TextGramBrowserShortcutAdded">Ya está en tus accesos</string>
@@ -368,7 +368,7 @@
     <string name="TextGramHelpCloudText">FERAGA puede copiar tus notas, tareas y documentos a tu Google Drive cada día, y mantenerlos iguales en todos tus teléfonos.\n\n1. Abre Notas y toca ⋮, arriba a la derecha.\n2. Elige «Copia y sincronización» y toca «Conectar mi Google Drive».\n3. Elige una contraseña y guárdala bien: sin ella nadie puede abrir la copia.\n\nEn otro teléfono haz lo mismo, con la misma cuenta y la misma contraseña.</string>
     <string name="TextGramPremiumList">Lo que lleva Premium</string>
     <string name="TextGramPremiumBrowser">Navegador</string>
-    <string name="TextGramPremiumBrowserInfo">Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano.</string>
+    <string name="TextGramPremiumBrowserInfo">Páginas y enlaces de tus chats sin salir de la app, con WhatsApp Web siempre a la mano.</string>
     <string name="TextGramPremiumTasks">Tareas</string>
     <string name="TextGramPremiumTasksInfo">Convertir un mensaje en una tarea, con fecha, aviso y repetición.</string>
     <string name="TextGramPremiumLabels">Etiquetas y archivo</string>
@@ -425,4 +425,26 @@
     <string name="TextGramSaveFailedText">Revisa que haya espacio libre en el teléfono. Lo último que escribiste sigue aquí mientras no cierres la app.</string>
     <string name="TextGramPrivacyInfo">Última vez, dispositivos, código de acceso</string>
     <string name="TextGramCodeInTelegram">El código llega en un mensaje de **Telegram** para %1$s. Búscalo en la app oficial, en este teléfono o en otro.</string>
+    <string name="TextGramLinks">Al tocar un enlace</string>
+    <string name="TextGramLinksOver">Encima del chat</string>
+    <string name="TextGramLinksOverInfo">Con el navegador de tu teléfono. Al cerrarlo, regresas al chat.</string>
+    <string name="TextGramLinksOwn">En el Navegador de FERAGA</string>
+    <string name="TextGramLinksOwnInfo">Se queda abierto en su pestaña. En pantallas grandes, junto al chat.</string>
+    <string name="TextGramLinksOutside">En la app de tu navegador</string>
+    <string name="TextGramLinksOutsideInfo">Te saca de FERAGA.</string>
+    <string name="TextGramLinkOwn">Abrir en el Navegador</string>
+    <string name="TextGramLinkOutside">Abrir en la app de tu navegador</string>
+    <string name="TextGramHelpClosed">FERAGA se cierra sola</string>
+    <string name="TextGramHelpClosedText">Para ahorrar memoria o batería, el teléfono puede cerrar las apps que no estás viendo. Al volver, FERAGA te regresa a donde estabas.\n\nPara que la cierre menos, toca «Abrir ajustes», entra al uso de batería de la app y permite la actividad en segundo plano.</string>
+    <string name="TextGramHelpClosedLast">Las últimas veces</string>
+    <string name="TextGramHelpClosedButton">Abrir ajustes</string>
+    <string name="TextGramHelpClosedSend">Enviar detalle</string>
+    <string name="TextGramExitMemory">el teléfono liberó memoria</string>
+    <string name="TextGramExitSystem">la detuvo el teléfono</string>
+    <string name="TextGramExitRemoved">la quitaste de las apps recientes</string>
+    <string name="TextGramExitCrash">falló</string>
+    <string name="TextGramExitStuck">dejó de responder</string>
+    <string name="TextGramExitPermission">cambiaste un permiso</string>
+    <string name="TextGramExitUpdate">se instaló otra versión</string>
+    <string name="TextGramExitSelf">se cerró por su cuenta</string>
 </resources>

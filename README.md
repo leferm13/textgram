@@ -16,7 +16,8 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Respaldo con contraseña.** Junta tus notas y sus PDF en un archivo cifrado. Lo mandas a Mensajes guardados o lo guardas donde quieras, y se restaura al tocarlo en el chat o desde el menú de Notas.
 - **Ayuda propia.** En Ajustes → Ayuda de FERAGA: cómo respaldar y recuperar las notas, cómo eliminar la cuenta, a quién escribirle y el interruptor de las estadísticas de uso. También están Acerca de FERAGA, la licencia y la política de privacidad, que se leen dentro de la app.
 - **Sin las compras de Telegram.** Las estrellas, los regalos, Telegram Premium y la cartera de Telegram no aparecen.
-- **Navegador.** Una pestaña para abrir páginas que siguen ahí mientras estás en tus chats, con la sesión iniciada. Sirve para WhatsApp Web, que ya viene entre los accesos (ver [más abajo](#el-navegador)).
+- **Navegador.** Una pestaña para abrir páginas y los enlaces de tus chats, que siguen ahí mientras escribes. En una pantalla grande, la página queda de un lado y el chat del otro. Sirve para WhatsApp Web, que ya viene entre los accesos (ver [más abajo](#el-navegador)).
+- **Regresar a donde ibas.** Si el teléfono cierra la app mientras usas otra, al volver sale el mismo chat, la misma nota o la misma página, y no la lista de chats.
 - **Más cuentas y más chats fijados.** Hasta 10 cuentas y 20 chats fijados en la lista principal.
 - **Íconos.** El ícono cambia de claro a oscuro con el modo oscuro del teléfono. En Ajustes → Chats se puede elegir otro: claro, oscuro, azul, marino o morado.
 
@@ -101,7 +102,8 @@ Para borrar las de alguien que lo pidió, en Google Analytics abre *Explorar →
 
 ## El navegador
 
-- **Las páginas no se cierran solas.** Siguen abiertas al ir a los chats, al cambiar de cuenta de Telegram o de tema. Se quedan cargadas las tres últimas; las demás, y todas si Android cierra la app, se cargan otra vez al mirarlas, con la sesión iniciada.
+- **Los enlaces de los chats.** Al tocarlos se abren con el navegador del teléfono, encima del chat. Al dejarlos presionados también se ofrece *Abrir en el Navegador*, o sea, en esta pestaña. Lo primero se cambia en *Ajustes → Chats → Al tocar un enlace*. El navegador que trae la app de Telegram ya solo abre los sitios `.ton`.
+- **Las páginas no se cierran solas.** Siguen abiertas al ir a los chats, al cambiar de cuenta de Telegram o de tema. Se quedan cargadas tres, de preferencia las de los accesos; las demás, y todas si Android cierra la app, se cargan otra vez al mirarlas, con la sesión iniciada.
 - **Lo que está sin leer.** Si un sitio lo dice en su título, como WhatsApp Web, el número sale en la pestaña. El navegador no manda avisos.
 - **WhatsApp Web en el mismo teléfono.** No se puede escanear el código con la cámara. En la página elige entrar con tu número de teléfono y escribe en WhatsApp el código que te da. Se abre en la vista de computadora, la única en la que funciona; con dos dedos se acerca y con *⋮ → Pantalla completa* ocupa todo.
 - **Descargas.** Van a la carpeta Descargas.

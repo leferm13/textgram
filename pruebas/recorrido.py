@@ -134,6 +134,7 @@ GRACIAS = "Gracias, me sirvió mucho 😊"
 TAREAS, DOCUMENTOS, CREAR_TAREA, TAREA_NUEVA, HECHA = ("Tareas", "Tasks"), ("Documentos", "Documents"), ("Crear tarea", "Create task"), ("Tarea nueva", "New task"), ("Hecha", "Done")
 ETIQUETAS, ETIQUETA_NUEVA, CREAR, ARCHIVAR, ARCHIVADAS, TODAS, LISTO = ("Etiquetas", "Labels"), ("Etiqueta nueva", "New label"), ("Crear", "Create"), ("Archivar", "Archive"), ("Archivadas", "Archived"), ("Todas", "All"), ("Listo", "OK", "Done")
 COPIA, CONECTAR, AL_DIA, RECUPERAR_DE_DRIVE = ("Copia y sincronización", "Backup and sync"), ("Conectar mi Google Drive", "Connect my Google Drive"), ("Al día", "Up to date"), ("Recuperar de Google Drive", "Recover from Google Drive")
+ATRAS_ = ("Go back", "Atrás", "Volver", "Regresar")
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
@@ -233,6 +234,8 @@ def en_espanol():
 
 
 def reiniciar(historias=False, clase="", conservar=True):
+    if conservar and APP not in al_frente():
+        abrir(2.5)  # si estaba en otra app, al empezar de nuevo regresaría a donde se quedó
     sh(f"am force-stop {APP}")
     if not conservar:
         sh(f"pm clear {APP}")
@@ -242,6 +245,11 @@ def reiniciar(historias=False, clase="", conservar=True):
     sh(f"setprop debug.feraga.historias {'si' if historias else 'no'}")
     sh(f"setprop debug.feraga.clase {clase or 'normal'}")
     abrir(9)
+    if not conservar and sh("getprop debug.feraga.vacia").strip() != "si":  # que acabe de escribir los datos inventados
+        for _ in range(15):
+            if any(n["texto"].startswith("Trabajo") or n["desc"].startswith("Trabajo") for n in nodos()):  # una de las carpetas
+                break
+            time.sleep(3)
 
 
 def video(nombre, *acciones, segundos=4):
@@ -2209,6 +2217,335 @@ def parte_formato():
     comprobar("se quitó el formato y se quedó el texto", any(n["texto"].startswith("Av") for n in nodos()) and not a_la_vista("Remove Formatting"))
 
 
+def con_chrome():
+    """Que el navegador del teléfono virtual abra las páginas sin su bienvenida."""
+    sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; am force-stop com.android.chrome")
+
+
+def de_chrome():
+    """Atrás, hasta la app. La primera vez, Chrome enseña una ayuda y el primer «atrás» la quita."""
+    for _ in range(3):
+        atras(2.5)
+        if APP in al_frente():
+            return
+    raise LookupError(f"no se regresó a la app: {al_frente()}")
+
+
+def charla(quien=9006, pausa=4):
+    enlace(f"tg:openmessage?user_id={quien}", pausa)
+
+
+def en_el_enlace(que, largo=False, pausa=3, mas=0):
+    """Toca un enlace de la charla, por su lugar en el renglón: aparte del mensaje no todos los teléfonos lo dicen."""
+    n = [x for x in nodos() if que in x["texto"] and x["caja"][2] - x["caja"][0] > dp(200)]
+    if not n:
+        raise LookupError(f"no está el mensaje con «{que}»: " + " | ".join(x["texto"] for x in nodos() if x["texto"])[:300])
+    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que] + mas), centro(n[-1])[1], largo=largo, pausa=pausa)
+
+
+def escoger_como_se_abren(como):
+    """En Ajustes → Chats, qué pasa al tocar un enlace."""
+    enlace("tg://settings/chat/browser", 3)
+    toca(*hasta(AL_TOCAR), pausa=1.5)
+    captura("escoger")
+    toca(como, exacto=True, abajo=True, pausa=1.5)
+    busca(como, exacto=True)
+
+
+def en_chrome(pestana=True):
+    """Lo que está delante es el navegador del teléfono, encima de la app o aparte."""
+    delante = al_frente()
+    comprobar("se abrió con el navegador del teléfono" + (", encima del chat" if pestana else ", como otra app"), "chrome" in delante and ("CustomTab" in delante) == pestana or API >= 37 and "Resolver" in delante, delante)  # el de pruebas automáticas no trae navegador
+
+
+def esconder_teclado():
+    for _ in range(3):
+        fuera = sh("dumpsys input_method | grep -m1 -o 'mInputShown=true'").strip()
+        anotar(f"{parte}: teclado {'fuera' if fuera else 'escondido'}")
+        if not fuera:
+            return
+        atras(2)
+
+
+PLAIN, AQUI_, CORREO_ = "http://localhost:8123/segunda", "aquí", "carlos@ejemplo.mx"
+AL_TOCAR = ("Al tocar un enlace", "When you tap a link")
+ENCIMA_, EN_EL_NUESTRO, APARTE = ("Encima del chat", "Over the chat"), ("En el Navegador de FERAGA", "In FERAGA’s Browser"), ("En la app de tu navegador", "In your browser app")
+ABRIR_EN_EL_NUESTRO, ABRIR_APARTE = ("Abrir en el Navegador", "Open in the Browser tab"), ("Abrir en la app de tu navegador", "Open in your browser app")
+
+
+def parte_enlaces():
+    """Los enlaces de los mensajes: con qué se abren al tocarlos y al dejarlos presionados, con Premium y sin él."""
+    global DPI
+    encender_sitio()
+    con_chrome()
+    reiniciar(conservar=False)
+    reiniciar()
+    en_la_charla = lambda: (busca("Carlos Méndez", exacto=True), busca(None, clase="EditText"))
+    paso("charla", charla, en_la_charla)
+    paso("al-tocar", lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
+    paso("de-regreso-al-chat", de_chrome, en_la_charla)
+
+    paso("al-dejarlo-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(ABRIR_EN_EL_NUESTRO, exacto=True))
+    comprobar("ya no se ofrece el navegador de Telegram", not a_la_vista(("Open In-App", "Abrir en la app", "Open in Browser")), str([n["texto"] for n in nodos()]))
+    paso("encima-del-chat", lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("Es la segunda"))
+    comprobar("ocupa el lugar de la barra de pestañas", not a_la_vista(CHATS), "")
+    paso("menu-encima", lambda: toca(MAS, exacto=True, pausa=1.5), lambda: busca(("Agregar a accesos", "Add to shortcuts")))
+    atras(1.2)
+    paso("completa-encima", lambda: menu_de_la_pagina(("Pantalla completa", "Full screen"), 3))
+    paso("ya-no-completa", lambda: atras(2), lambda: busca(MAS, exacto=True))
+    paso("otra-direccion", lambda: toca("localhost:8123", pausa=1.5), lambda: escribir("http://localhost:8123/"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Ver datos", exacto=True))
+    pie = lambda: next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
+    paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
+    comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
+    esconder_teclado()
+    paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Es la segunda"))
+    paso("atras-al-chat", lambda: atras(2.5), en_la_charla)
+    paso("escondido", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("llegó con ?de=aqui"))
+    paso("con-la-flecha", lambda: toca(ATRAS_, exacto=True, pausa=2.5), en_la_charla)
+    paso("correo", lambda: en_el_enlace(CORREO_, largo=True, pausa=1.5), lambda: busca(ABRIR, exacto=True))
+    comprobar("un correo no se abre en el navegador", not a_la_vista(ABRIR_EN_EL_NUESTRO))
+    atras(1.5)
+    atras(2.5)
+    paso("se-quedan-en-la-pestana", lambda: al_navegador(5), lambda: busca("llegó con ?de=aqui"))
+    paso("las-dos-abiertas", al_inicio, lambda: busca(PAGINAS, exacto=True), lambda: busca("localhost:8123"), lambda: busca("127.0.0.1:8123"))
+    paso("tambien-se-escoge-aqui", lambda: menu_de_la_pagina(AL_TOCAR, 1.5), lambda: busca(EN_EL_NUESTRO, exacto=True))
+    atras(1.5)
+
+    # una página de los accesos no se suelta por abrir enlaces de otros sitios
+    ir_a("http://localhost:8123/", 5)
+    menu_de_la_pagina(("Agregar a accesos", "Add to shortcuts"))
+    nacio = time.time() - edad(datos())
+    for vez in range(4):
+        charla()
+        en_el_enlace(AQUI_, largo=True, pausa=1.5)
+        toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4)
+        toca("127.0.0.1:8123", pausa=1.5)
+        escribir(f"http://127.0.0.1:8123/segunda?vez={vez}")
+        sh("input keyevent 66")
+        time.sleep(3)
+    reabrir = lambda: [atras(1.5) for _ in range(6) if not a_la_vista(CHATS)]
+    paso("de-los-accesos", reabrir, al_navegador, al_inicio, lambda: toca(*centro([n for n in nodos() if n["texto"] == "Sitio de prueba"][0]), pausa=3), lambda: busca("Ver datos", exacto=True))
+    d = datos()
+    comprobar("la página de los accesos siguió cargada", abs(time.time() - edad(d) - nacio) < 20, d)
+
+    # siempre en el nuestro
+    paso("escoger-el-nuestro", lambda: escoger_como_se_abren(EN_EL_NUESTRO))
+    paso("tocar-abre-el-nuestro", charla, lambda: en_el_enlace(PLAIN, pausa=5), lambda: busca("Es la segunda"), lambda: comprobar("sin salir de la app", APP in al_frente(), al_frente()))
+    atras(2.5)
+    paso("la-otra-forma", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_APARTE, exacto=True, pausa=6), lambda: en_chrome(False))
+    abrir(3)
+    if API < 37:  # el de pruebas automáticas no gira
+        paso("acostado", lambda: en_el_enlace(PLAIN, pausa=4), lambda: girar(1), lambda: busca("Es la segunda"))
+        girar(0)
+        atras(2)
+    # con el plan gratis
+    sh("setprop debug.feraga.plan gratis")
+    reiniciar()
+    paso("gratis-al-tocar", charla, lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
+    paso("gratis-de-regreso", de_chrome, en_la_charla)
+    paso("gratis-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
+    comprobar("sin Premium no se ofrece nuestro navegador", not a_la_vista(ABRIR_EN_EL_NUESTRO) and not a_la_vista(ABRIR_APARTE))
+    atras(1.5)
+    paso("gratis-ajuste", lambda: enlace("tg://settings/chat/browser", 3), lambda: toca(*hasta(AL_TOCAR), pausa=1.5), lambda: busca(APARTE, exacto=True))
+    comprobar("ni se puede escoger", not a_la_vista(EN_EL_NUESTRO))
+    paso("gratis-aparte", lambda: toca(APARTE, exacto=True, pausa=1.5), charla, lambda: en_el_enlace(PLAIN, pausa=6), lambda: en_chrome(False))
+    sh("setprop debug.feraga.plan todo")
+
+    # en una pantalla grande, la página a la izquierda y el chat a la derecha
+    reiniciar()
+    escoger_como_se_abren(ENCIMA_)
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    en_su_lado = lambda que, izquierda: busca(que) and [n for n in nodos() if que in n["texto"] and (centro(n)[0] < ANCHO * 0.42) == izquierda] or anotar(f"FALTÓ {parte}: «{que}» no está del lado que debe")
+    try:
+        paso("encima-antes-de-desdoblar", charla, lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: busca("Es la segunda"))
+        sh(f"wm density {DPI}")
+        time.sleep(7)
+        paso("al-desdoblar", lambda: en_su_lado("Es la segunda", True), lambda: en_su_lado("Carlos Méndez", False))
+        paso("a-los-chats", lambda: a_la_vista(CHATS) or time.sleep(3), lambda: toca(CHATS, exacto=True, abajo=True, pausa=2))
+        paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5, mas=10), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
+        paso("desde-un-perfil", lambda: enlace("tg://settings/chat/browser", 3), lambda: comprobar("los ajustes salen encima", a_la_vista(AL_TOCAR)))
+        paso("tocar-en-grande", lambda: atras(2), lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
+        paso("de-regreso-en-grande", de_chrome, lambda: en_su_lado("Carlos Méndez", False))
+    finally:
+        sh("wm density reset")
+        DPI = de_antes
+    time.sleep(6)
+    paso("al-doblar", en_la_charla)
+
+
+def cerrada_por_el_telefono(como, pausa=7):
+    """La persona se va a otra app, el teléfono cierra FERAGA de esa manera, y ella regresa."""
+    sh("input keyevent 3")
+    time.sleep(6)
+    antes = sh(f"pidof {APP}").strip()
+    if como == "memoria":
+        for _ in range(5):  # mientras Android no acaba de esconderla, no la cierra
+            sh(f"am kill {APP}")
+            time.sleep(2)
+            if sh(f"pidof {APP}").strip() != antes:
+                break
+    elif como == "detenida":
+        sh(f"am force-stop {APP}")
+    elif como == "quitada":  # de la lista de apps recientes
+        tarea = re.search(r"taskId=(\d+): " + re.escape(APP), sh("am stack list"))
+        sh(f"am stack remove {tarea[1]}")
+    elif como == "tamaño":
+        sh(f"wm density {DPI + 24}")
+    time.sleep(3)
+    ahora = sh(f"pidof {APP}").strip()
+    anotar(f"{parte}: cerrada ({como}): el proceso era {antes or '-'} y quedó {ahora or '-'}")
+    abrir(pausa)
+
+
+def memoria(cuando):
+    """Lo que ocupa la app con todos sus procesos, y las páginas que dibuja por ella Android System WebView."""
+    r = re.findall(r"^\s+([\d,]+)K: (\S*(?:feraga|sandboxed)\S*)", sh("dumpsys meminfo", limite=120).split("Total PSS by OOM adjustment")[0], re.M)
+    anotar(f"{parte}: memoria {cuando}: " + ", ".join(f"{q.split('.')[-1][:40] if 'feraga' in q else 'páginas'} {int(m.replace(',', '')) // 1024} MB" for m, q in r))
+
+
+def parte_regreso():
+    """El teléfono cierra la app mientras la persona usa otra. Al volver, todo debe estar donde lo dejó."""
+    global DPI
+    encender_sitio()
+    con_permisos_de_raiz()
+    adb("reverse", "tcp:8123", "tcp:8123")
+    reiniciar(conservar=False)
+    reiniciar()
+    time.sleep(5)
+    memoria("en los chats")
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True, espera=15), busca(None, clase="EditText"))
+    maneras = ("memoria", "detenida", "tamaño")
+    for como in maneras:
+        reiniciar()
+        paso(f"chat-antes-{como}", lambda: abrir_chat(0), en_el_chat)
+        paso(f"chat-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: comprobar("y sin sacar el teclado", busca(None, clase="EditText")["caja"][1] > ALTO * 0.75))
+        sh("wm density reset")
+    paso("se-puede-salir", reiniciar, lambda: abrir_chat(0), lambda: cerrada_por_el_telefono("detenida"), en_el_chat, lambda: atras(2), lambda: busca(CHATS, exacto=True))
+    for como in maneras:
+        reiniciar()
+        paso(f"navegador-antes-{como}", al_navegador, al_inicio, lambda: ir_a("http://localhost:8123/"), lambda: busca("Ver datos", exacto=True))
+        if como == "memoria":
+            memoria("con una página")
+        paso(f"navegador-{como}", lambda: cerrada_por_el_telefono(como), lambda: busca("Ver datos", exacto=True))
+        sh("wm density reset")
+    reiniciar()
+    paso("nota-antes", a_las_notas, lambda: nota_nueva("Lista del súper"), lambda: time.sleep(2))
+    for como in ("memoria", "detenida"):
+        reiniciar()
+        paso(f"nota-{como}", a_las_notas, lambda: toca("Lista del súper", exacto=True, pausa=2), lambda: cerrada_por_el_telefono(como), lambda: busca("Lista del súper", clase="EditText"))
+        paso(f"de-la-nota-a-la-lista-{como}", lambda: atras(1), lambda: a_la_vista(NOTA_NUEVA, 2) or atras(1.5), lambda: busca(NOTA_NUEVA, exacto=True))
+    reiniciar()
+    paso("pagina-encima-antes", charla, lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: busca("Es la segunda"))
+    paso("pagina-encima", lambda: cerrada_por_el_telefono("detenida"), lambda: busca("Es la segunda"))
+    paso("debajo-esta-el-chat", lambda: atras(2.5), lambda: busca("Carlos Méndez", exacto=True))
+
+    # si cambia el modo oscuro, y con él el ícono automático, la app ni se entera
+    reiniciar()
+    abrir_chat(0)
+    era = sh(f"pidof {APP}").strip()
+    sh("input keyevent 3")
+    time.sleep(3)
+    sh("cmd uimode night yes")
+    time.sleep(8)
+    paso("se-hizo-de-noche", lambda: abrir(4), en_el_chat, lambda: comprobar("no se cerró por cambiar el ícono", sh(f"pidof {APP}").strip() == era, era))
+    sh("cmd uimode night no")
+    time.sleep(3)
+
+    # cuando no hay que regresar
+    reiniciar()
+    abrir_chat(0)
+    if API >= 30:  # antes, Android no dice por qué se cerró
+        paso("quitada", lambda: cerrada_por_el_telefono("quitada"), lambda: busca(None, clase="EditText"), lambda: comprobar("si la persona la quitó de las recientes, empieza en los chats", not a_la_vista(("Ana Torres",))))
+    reiniciar()
+    abrir_chat(0)
+    sh("input keyevent 3")
+    time.sleep(3)
+    sh(f"am force-stop {APP}")
+    guardado = f"/data/data/{APP}/shared_prefs/textgram.xml"
+    comprobar("queda anotado el chat", "lastPlace" in sh(f"cat {guardado}"), sh(f"cat {guardado}"))
+    sh(f"sed 's/&quot;time&quot;:[0-9]*/\\&quot;time\\&quot;:1766600000000/' {guardado} > /data/local/tmp/lugar; cat /data/local/tmp/lugar > {guardado}")  # así el archivo sigue siendo de la app
+    anotar(f"{parte}: " + " ".join(re.findall(r'name="lastPlace">[^<]*', sh(f"cat {guardado}"))))
+    paso("al-dia-siguiente", lambda: abrir(8), lambda: comprobar("horas después empieza en los chats", not a_la_vista(("Ana Torres",)) and a_la_vista(CHATS)))
+    comprobar("se usa una sola vez", "lastPlace" not in sh(f"cat {guardado}"), sh(f"cat {guardado}"))
+    abrir_chat(0)
+    sh("input keyevent 3")
+    time.sleep(3)
+    sh(f"am force-stop {APP}")
+    paso("por-un-enlace", charla, lambda: time.sleep(4), lambda: busca("Carlos Méndez", exacto=True), lambda: atras(2), lambda: a_la_vista(CHATS) or atras(2), lambda: comprobar("no quedó debajo el otro chat", a_la_vista(CHATS)))  # el primero puede esconder el teclado
+
+    # en una pantalla grande, los dos lados
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    sh(f"wm density {DPI}")
+    try:
+        for como in maneras:
+            reiniciar()
+            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Es la segunda"))
+            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Es la segunda"))
+            sh(f"wm density {DPI}")
+    finally:
+        DPI = de_antes
+        sh("wm density reset")
+    time.sleep(6)
+
+    # mientras no se ve ocupa menos, y las páginas son lo primero que Android puede cerrar
+    reiniciar()
+    al_navegador(6)
+    toca(CHATS, exacto=True, abajo=True, pausa=2)
+    sh("input keyevent 3")
+    time.sleep(6)
+    memoria("recién salida, con una página")
+    dibuja = [(x.split()[0], x.split()[1]) for x in sh("ps -A -o PID,NAME").splitlines() if "sandboxed_process" in x]
+    anotar(f"{parte}: prioridad para no cerrarse (más es peor): la app {sh(f'cat /proc/$(pidof {APP})/oom_score_adj').strip()}, las páginas " + ", ".join(sh(f"cat /proc/{p}/oom_score_adj").strip() for p, _ in dibuja))
+    for p, _ in dibuja:
+        sh(f"kill -9 {p}")
+    time.sleep(2)
+    comprobar("si se cierran las páginas, la app sigue", bool(sh(f"pidof {APP}").strip()))
+    sh(f"am send-trim-memory {APP} BACKGROUND")
+    time.sleep(3)
+    memoria("después de soltar lo que puede")
+    paso("vuelve-a-cargar-la-pagina", lambda: abrir(4), lambda: al_navegador(6), lambda: busca("Es la segunda"))
+
+    # la ayuda dice por qué se cerró
+    enlace("tg://settings/ask-question")
+    paso("se-cierra-sola", lambda: toca(*hasta(("FERAGA se cierra sola", "FERAGA closes by itself")), pausa=2), lambda: busca(("Abrir ajustes", "Open settings"), exacto=True))
+    if API >= 30:
+        dice = " ".join(n["texto"] for n in nodos())
+        comprobar("dice las últimas veces y por qué", re.search("la detuvo el teléfono|the phone stopped it|el teléfono liberó memoria|the phone freed up memory", dice), dice)
+        anotar(f"{parte}: Android lo anotó así:\n    " + "\n    ".join(re.findall(r"timestamp=.*|.*reason=.*", sh(f"dumpsys activity exit-info {APP}"))[:16]))
+    paso("abre-los-ajustes", lambda: toca(("Abrir ajustes", "Open settings"), exacto=True, pausa=3), lambda: comprobar("abre la información de la app en Android", "settings" in al_frente() or API >= 37, al_frente()))
+
+
+def parte_desdoblar():
+    """Un teléfono que se desdobla con un chat abierto: cambia el tamaño y también la densidad, y Android vuelve a crear la pantalla."""
+    global DPI
+    reiniciar(conservar=False)
+    reiniciar()
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True), busca(None, clase="EditText"))
+    chico, grande = DPI, ANCHO * 160 // 800
+    a_la_derecha = lambda: comprobar("el chat quedó a la derecha", [n for n in nodos() if n["clase"] == "EditText" and n["caja"][0] > ANCHO * 0.4], str([(n["texto"][:20], n["caja"]) for n in nodos()])[:300])
+    try:
+        paso("doblado", lambda: abrir_chat(0), en_el_chat)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado", lambda: time.sleep(7), en_el_chat, a_la_derecha)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-otra-vez", lambda: time.sleep(7), en_el_chat)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat, a_la_derecha)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat)
+    finally:
+        DPI = chico
+        sh("wm density reset")
+
+
 def parte_guardado():
     """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
     con_permisos_de_raiz()
@@ -2685,11 +3022,25 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
+def con_su_carpeta():
+    """A veces, el Android 16 virtual instala la app sin crearle su carpeta. Entonces no puede guardar nada y la lista de chats nunca carga."""
+    con_permisos_de_raiz()
+    for _ in range(3):
+        if "No such file" not in sh(f"ls -d /data/data/{APP} 2>&1"):
+            return
+        anotar("Android no le hizo su carpeta a la app: se instala otra vez")
+        adb("uninstall", APP)
+        time.sleep(5)
+        subprocess.run(["adb", "install", "-g", "prueba.apk"], capture_output=True, timeout=300)
+        time.sleep(5)
+
+
 def preparar_telefono():
+    con_su_carpeta()
     sin_conexion()
     sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()

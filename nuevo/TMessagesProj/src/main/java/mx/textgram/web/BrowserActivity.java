@@ -54,6 +54,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LineProgressView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.MainTabsActivity;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
@@ -65,7 +66,8 @@ import mx.textgram.notes.NotesStore;
 
 /**
  * El navegador: una de las pestañas principales de la app. Muestra la página abierta o, si no hay, el inicio con las que están
- * abiertas y los accesos. Las páginas no son suyas: viven en WebPages.
+ * abiertas y los accesos. También sale encima de un chat, solo con la página, cuando se abre ahí uno de sus enlaces. Las páginas no
+ * son suyas: viven en WebPages.
  */
 public class BrowserActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, WebPages.Screen {
 
@@ -81,12 +83,15 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     private static final int MENU_OPEN_OUTSIDE = 10;
     private static final int MENU_CLOSE = 11;
     private static final int MENU_WHATSAPP = 12;
+    private static final int MENU_LINKS = 13;
 
     private static final int[] PAGE_MENU = {MENU_WHATSAPP, MENU_EXPAND, MENU_DESKTOP, MENU_SHORTCUT, MENU_NOTE, MENU_SHARE, MENU_OPEN_OUTSIDE, MENU_CLOSE};
 
     private static final String KEY_WHATSAPP_HELP = "whatsappHelpShown";
 
     private final WebPages pages = WebPages.getInstance();
+    /** Está encima de otra pantalla y no en su pestaña: no tiene inicio, y al salir de la página se regresa a lo que había. */
+    private final boolean over;
 
     private RecyclerListView listView;
     private HomeAdapter adapter;
@@ -108,6 +113,15 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     private int keyboardHeight;
     @Nullable private View videoView;
     @Nullable private WebChromeClient.CustomViewCallback videoCallback;
+
+    public BrowserActivity() {
+        this(false);
+    }
+
+    public BrowserActivity(boolean over) {
+        super();
+        this.over = over;
+    }
 
     @Override
     public boolean onFragmentCreate() {
@@ -159,6 +173,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         reloadItem.setContentDescription(getString(R.string.TextGramBrowserReload));
         otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        otherItem.addSubItem(MENU_LINKS, R.drawable.msg_link, getString(R.string.TextGramLinks));
         otherItem.addSubItem(MENU_CLEAR, R.drawable.msg_clearcache, getString(R.string.TextGramBrowserClear));
         otherItem.addSubItem(MENU_WHATSAPP, R.drawable.msg_help, getString(R.string.TextGramWhatsAppHow));
         otherItem.addSubItem(MENU_EXPAND, R.drawable.textgram_browser_expand, getString(R.string.TextGramBrowserExpand));
@@ -196,7 +211,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         Bulletin.addDelegate(this, new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {
-                return Math.max(keyboardHeight, mSystemInsets.bottom + (expanded ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN)));
+                return Math.max(keyboardHeight, mSystemInsets.bottom + (expanded || over ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN)));
             }
         });
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, (view, insets) -> {
@@ -267,7 +282,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         } else if (view != null) {
             page.setActivity(getParentActivity());
         }
-        if (shownView != view) {
+        if (shownView != view || view != null && view.getParent() != pageLayout) { // otra pantalla se la pudo llevar
             removePage();
             if (view != null) {
                 AndroidUtilities.removeFromParent(view);
@@ -296,8 +311,8 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     private void updateHeader() {
         final WebPage page = pages.getCurrent();
         if (page == null || simpleActionBar.getBackButtonDrawable() == null) {
-            simpleActionBar.setBackButtonDrawable(page != null ? new BackDrawable(false) : null);
-            simpleActionBar.setBackButtonContentDescription(getString(R.string.TextGramBrowserPages));
+            simpleActionBar.setBackButtonDrawable(page != null || over ? new BackDrawable(false) : null);
+            simpleActionBar.setBackButtonContentDescription(getString(over ? R.string.AccDescrGoBack : R.string.TextGramBrowserPages));
         }
         final String title = page != null ? page.getTitle() : getString(R.string.TextGramBrowser);
         final String address = page != null ? WebSites.getLabel(page.url) : "";
@@ -306,6 +321,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         simpleActionBar.setTitleClickListener(page != null ? this::editAddress : null, false);
         addressItem.setVisibility(page == null ? View.VISIBLE : View.GONE);
         reloadItem.setVisibility(page != null ? View.VISIBLE : View.GONE);
+        otherItem.setSubItemShown(MENU_LINKS, page == null);
         otherItem.setSubItemShown(MENU_CLEAR, page == null);
         for (int id : PAGE_MENU) {
             otherItem.setSubItemShown(id, page != null);
@@ -364,7 +380,11 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     @Override
     public void onPagesChanged() {
-        update();
+        if (over && pages.getCurrent() == null) {
+            finishFragment(); // se cerró la página
+        } else {
+            update();
+        }
     }
 
     @Override
@@ -401,6 +421,15 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     private void onMenuClick(int id) {
         if (id == MENU_CLEAR) {
             confirmClear();
+            return;
+        }
+        if (id == MENU_LINKS) {
+            WebLinks.choose(this, () -> {
+            });
+            return;
+        }
+        if (id == -1 && over) {
+            finishFragment();
             return;
         }
         final WebPage page = pages.getCurrent();
@@ -541,7 +570,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         if (simpleActionBar != null) {
             simpleActionBar.setVisibility(value ? View.GONE : View.VISIBLE);
         }
-        if (getParentLayout() != null) {
+        if (getParentLayout() != null && !over) {
             for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
                 if (fragment instanceof MainTabsActivity) {
                     ((MainTabsActivity) fragment).setTabsVisibleByTab(!value);
@@ -603,7 +632,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     @Override
     public boolean drawEdgeNavigationBar() {
-        return false; // debajo está la barra de pestañas, que pinta su propio fondo
+        return false; // en su pestaña, debajo está la barra de pestañas, que pinta su propio fondo. Y con true no se sabría la altura del teclado
     }
 
     @Override
@@ -617,7 +646,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         }
         TextGram.setListMargins(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
         final int top = mSystemInsets.top + (expanded ? 0 : ActionBar.getCurrentActionBarHeight() + dp(6));
-        final int bottom = mSystemInsets.bottom + (expanded ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
+        final int bottom = mSystemInsets.bottom + (expanded || over ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
         AndroidUtilities.setViewLayoutMargins(pageLayout, 0, top, 0, Math.max(bottom, keyboardHeight));
     }
 
@@ -630,6 +659,16 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
         if (fragmentView != null) {
             update();
+        }
+        if (over && getParentActivity() instanceof LaunchActivity && ((LaunchActivity) getParentActivity()).isSplit()) {
+            AndroidUtilities.runOnUIThread(this::moveToTab); // se desdobló o se giró, y ya cabe junto al chat
+        }
+    }
+
+    private void moveToTab() {
+        final Activity activity = getParentActivity();
+        if (activity != null && !isFinishing() && MainTabsActivity.showBrowser((LaunchActivity) activity)) {
+            finishFragment(false);
         }
     }
 
@@ -675,7 +714,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         }
     }
 
-    /** Atrás regresa por la página; si ya no hay a dónde, al inicio del navegador. */
+    /** Atrás regresa por la página; si ya no hay a dónde, al inicio del navegador o a la pantalla que está debajo. */
     @Override
     public boolean onBackPressed(boolean invoked) {
         final WebPage page = pages.getCurrent();
@@ -683,7 +722,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
             if (invoked) hideVideo();
         } else if (expanded) {
             if (invoked) setExpanded(false);
-        } else if (page != null) {
+        } else if (page != null && !(over && !page.canGoBack() && page.opener == null)) {
             if (invoked && !page.goBack()) {
                 if (page.opener != null) {
                     pages.close(page);
@@ -700,6 +739,11 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
     @Override
     public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
         return pages.getCurrent() == null; // dentro de una página, deslizar es de la página
+    }
+
+    @Override
+    public boolean isSwipeBackEnabled(MotionEvent event) {
+        return !over; // por lo mismo
     }
 
     /** Tocar otra vez la pestaña lleva al inicio del navegador, y ahí, hasta arriba. */

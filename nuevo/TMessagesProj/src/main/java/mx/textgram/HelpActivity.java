@@ -8,9 +8,11 @@ import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -38,6 +40,7 @@ import org.telegram.ui.Components.UniversalFragment;
 import org.telegram.ui.MainTabsActivity;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
@@ -72,6 +75,7 @@ public class HelpActivity extends UniversalFragment {
     private static final int ID_CLOUD = 12;
     private static final int ID_SCAN = 13;
     private static final int ID_CHAT = 14;
+    private static final int ID_CLOSED = 15;
 
     private View headerView;
 
@@ -189,6 +193,7 @@ public class HelpActivity extends UniversalFragment {
         }
 
         items.add(UItem.asHeader(getString(R.string.TextGramHelpMore)));
+        items.add(UItem.asButton(ID_CLOSED, R.drawable.msg_retry, getString(R.string.TextGramHelpClosed)));
         items.add(UItem.asButton(ID_CONTACT, R.drawable.msg2_email, getString(R.string.TextGramHelpContact)));
         items.add(UItem.asButton(ID_ABOUT, R.drawable.msg_info, getString(R.string.TextGramAbout)));
         items.add(UItem.asButton(ID_POLICY, R.drawable.msg2_policy, getString(R.string.PrivacyPolicy)));
@@ -233,6 +238,9 @@ public class HelpActivity extends UniversalFragment {
             case ID_STATS_ERASE:
                 askEraseStats();
                 break;
+            case ID_CLOSED:
+                explainClosed();
+                break;
             case ID_CONTACT:
                 writeToUs(this);
                 break;
@@ -262,6 +270,36 @@ public class HelpActivity extends UniversalFragment {
             .setTitle(getString(title))
             .setMessage(getString(text))
             .setPositiveButton(getString(button), (dialog, which) -> action.run())
+            .setNegativeButton(getString(R.string.Close), null)
+            .create());
+    }
+
+    /** Por qué al regresar de otra app parece que se reinició: qué hacer, y qué pasó las últimas veces según Android. */
+    private void explainClosed() {
+        final Activity activity = getParentActivity();
+        if (activity == null) {
+            return;
+        }
+        String text = getString(R.string.TextGramHelpClosedText);
+        final List<String> last = ExitReasons.getLast();
+        final AlertDialog.Builder builder = new AlertDialog.Builder(activity, getResourceProvider());
+        if (!last.isEmpty()) {
+            text += "\n\n**" + getString(R.string.TextGramHelpClosedLast) + "**\n" + TextUtils.join("\n", last);
+            builder.setNeutralButton(getString(R.string.TextGramHelpClosedSend), (dialog, which) -> {
+                if (!write(this, getString(R.string.TextGramHelpClosed), ExitReasons.getDetail())) {
+                    copyContact(this);
+                }
+            });
+        }
+        showDialog(builder.setTitle(getString(R.string.TextGramHelpClosed))
+            .setMessage(AndroidUtilities.replaceTags(text))
+            .setPositiveButton(getString(R.string.TextGramHelpClosedButton), (dialog, which) -> {
+                try {
+                    activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", activity.getPackageName(), null)));
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            })
             .setNegativeButton(getString(R.string.Close), null)
             .create());
     }

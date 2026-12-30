@@ -1,0 +1,16 @@
+Android 34, 1080x2400, 420 ppp
+sitios: WebView com.google.android.webview, 113.0.5672.136
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+sitios: una ventana nueva se presenta igual que las demás
+sitios: un teléfono se abre en la app de llamadas
+sitios: en grande ocupa toda la pantalla
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
+sitios: abre el selector de archivos
+sitios: nada de esto se anota
+--- sitios: 400 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (57)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 244 s

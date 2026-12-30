@@ -2271,6 +2271,11 @@ def parte_enlaces():
     paso("completa-encima", lambda: menu_de_la_pagina(("Pantalla completa", "Full screen"), 3))
     paso("ya-no-completa", lambda: atras(2), lambda: busca(MAS, exacto=True))
     paso("otra-direccion", lambda: toca("localhost:8123", pausa=1.5), lambda: escribir("http://localhost:8123/"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Ver datos", exacto=True))
+    pie = lambda: next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
+    paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
+    comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
+    sh("input keyevent 111")  # esconde el teclado
+    time.sleep(1.5)
     paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Es la segunda"))
     paso("atras-al-chat", lambda: atras(2.5), en_la_charla)
     paso("escondido", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("llegó con ?de=aqui"))

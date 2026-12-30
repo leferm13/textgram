@@ -632,7 +632,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     @Override
     public boolean drawEdgeNavigationBar() {
-        return over; // en su pestaña, debajo está la barra de pestañas, que pinta su propio fondo
+        return false; // en su pestaña, debajo está la barra de pestañas, que pinta su propio fondo. Y con true no se sabría la altura del teclado
     }
 
     @Override

@@ -43,7 +43,7 @@ index 801286b..bd1b9dd 100644
                  RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
                  headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
-index b8a4f24..2043584 100644
+index b8a4f24..cec331f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
 @@ -449,6 +449,9 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
@@ -52,7 +52,7 @@ index b8a4f24..2043584 100644
                          scanText();
 +                    } else if (item.icon == R.drawable.textgram_files_notes) {
 +                        parentAlert.dismiss(true);
-+                        mx.textgram.notes.NotesChat.open((ChatActivity) parentAlert.baseFragment);
++                        mx.textgram.notes.NotesChat.openAfter(parentAlert, (ChatActivity) parentAlert.baseFragment);
                      } else if (item.icon == R.drawable.textgram_files_cloud) {
                          if (parentAlert.checkEditingCaptionLimit()) {
                              mx.textgram.DriveFiles.choose(parentAlert.baseFragment, 21);

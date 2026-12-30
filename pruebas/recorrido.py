@@ -190,6 +190,15 @@ def arrastra(x0, y0, x1, y1, ms=250, pausa=1.2):
     time.sleep(pausa)
 
 
+def pagina(x0, x1, y):
+    """Pasa de página con el dedo. Con «input swipe», en un teléfono lento el último movimiento queda a la mitad y la página se regresa."""
+    if API < 31:
+        return arrastra(x0, y, x1, y, 400, 1.5)
+    xs = [round(x0 + (x1 - x0) * i / 5) for i in range(6)]
+    sh("; ".join(f"input motionevent {que} {x} {round(y)}" for que, x in [("DOWN", xs[0]), *(("MOVE", x) for x in xs[1:]), ("UP", xs[-1])]))
+    time.sleep(1.5)
+
+
 def atras(pausa=1.3):
     sh("input keyevent 4")
     time.sleep(pausa)
@@ -2043,13 +2052,21 @@ def parte_enchat():
 
     # donde no se puede escribir
     reiniciar()
-    paso("canal", lambda: toca(*fila(4), pausa=3), notas_del_chat, lambda: busca("Chat: Noticias de Morelia", exacto=True),  # con lo que se le mandó, Sofía ya pasó arriba de él
+    def abrir_canal():
+        """Según cuáles se movieron con lo que se mandó, está un lugar más arriba o más abajo."""
+        for i in (4, 3, 5):
+            toca(*fila(i), pausa=3)
+            if any("Noticias de Morelia" in x for n in nodos() for x in (n["texto"], n["desc"])):
+                return
+            atras(2)
+        raise LookupError("no se encontró el canal")
+    paso("canal", abrir_canal, notas_del_chat, lambda: busca("Chat: Noticias de Morelia", exacto=True),  # con lo que se le mandó, Sofía ya pasó arriba de él
           lambda: toca("Lista del súper", exacto=True, pausa=2.5), lambda: busca("Leche y pan", clase="EditText"))
     comprobar("se abre la nota sin ofrecer lo que no se puede", not a_la_vista(EN_EL_MENSAJE))
 
     # desde Adjuntar, y una nota nueva
     reiniciar()
-    paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents"), espera=12))
+    paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5, espera=12), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents"), espera=12))
     paso("notas-desde-adjuntar", lambda: toca(("El texto de una nota o sus documentos", "The text of a note or its documents"), pausa=3), lambda: busca("Chat: Familia Torres", exacto=True))
     comprobar("la barra no tapa lo primero de la lista", altura(TAREAS) == arriba, f"{altura(TAREAS)} en vez de {arriba}")
     paso("nota-nueva", lambda: toca(NOTA_NUEVA, exacto=True, pausa=2.5), lambda: escribir("Traer hielo", 1), lambda: atras(1), lambda: a_la_vista("Chat: Familia Torres") or atras(1.5), lambda: busca("Traer hielo"))
@@ -2143,6 +2160,21 @@ def parte_ubicacion():
     sin_conexion()
 
 
+def parte_formato():
+    """Los títulos y las tablas en un mensaje piden el Premium de Telegram: se ofrece quitarlos, pero no comprarlo."""
+    reiniciar(conservar=False)
+    reiniciar()
+    paso("campo", lambda: abrir_chat(1), lambda: toca(None, clase="EditText"), lambda: sh("input text Aviso"), lambda: [sh("input keyevent 66") for _ in range(3)], lambda: sh("input text renglon"), lambda: time.sleep(2))
+    paso("editor", lambda: toca("Rich Editor", exacto=True, pausa=3))
+    anotar(f"{parte}: en el editor: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:600])
+    paso("tipos-de-texto", lambda: toca("Text style", exacto=True, pausa=2))
+    paso("titulo", lambda: toca("Heading", exacto=True, pausa=1.5), lambda: toca("Heading 1", exacto=True, pausa=2))
+    paso("no-se-manda-asi", lambda: toca(("Enviar", "Send"), exacto=True, abajo=True, pausa=2.5), lambda: busca("Remove Formatting", exacto=True))
+    comprobar("no ofrece comprar nada", not a_la_vista(("Subscribe to Premium",)))
+    paso("sin-formato", lambda: toca("Remove Formatting", exacto=True, abajo=True, pausa=2.5))
+    comprobar("se quitó el formato y se quedó el texto", bool(a_la_vista("Aviso")) and not a_la_vista("Remove Formatting"))
+
+
 def parte_guardado():
     """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
     con_permisos_de_raiz()
@@ -2210,13 +2242,12 @@ def parte_bienvenida():
     sh("setprop debug.feraga.vacia si")
     reiniciar(conservar=False)
     titulos = [("FERAGA",), ("Tus chats de siempre", "Your usual chats"), ("Tus notas", "Your notes"), ("Escáner", "Scanner"), ("Respaldo", "Backup")]
-    # en un teléfono lento, un recorrido corto no alcanza la velocidad para pasar de página; más cerca de la orilla sería «atrás»
-    siguiente = lambda: arrastra(ANCHO * 0.9, ALTO * 0.6, ANCHO * 0.1, ALTO * 0.6, 400, 1.5)
+    siguiente = lambda: pagina(ANCHO * 0.9, ANCHO * 0.1, ALTO * 0.6)  # más cerca de la orilla sería «atrás»
     for i, titulo in enumerate(titulos, 1):
         paso(f"pagina-{i}", lambda t=titulo: busca(t, exacto=True))
         siguiente()
     comprobar("después de la última no hay más", a_la_vista(titulos[-1]))
-    arrastra(ANCHO * 0.1, ALTO * 0.6, ANCHO * 0.9, ALTO * 0.6, 400, 1.5)
+    pagina(ANCHO * 0.1, ANCHO * 0.9, ALTO * 0.6)
     comprobar("también se puede regresar", a_la_vista(titulos[-2]))
     arrastra(ANCHO * 0.55, ALTO * 0.5, ANCHO * 0.75, ALTO * 0.5, 1500, 0)
     captura("entre-dos")
@@ -2620,7 +2651,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion}  # solo si se pide por su nombre
 
 

@@ -8,6 +8,7 @@ import static org.telegram.messenger.LocaleController.formatPluralString;
 import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
+import android.app.Dialog;
 import android.text.TextUtils;
 import android.view.View;
 
@@ -63,6 +64,19 @@ public final class NotesChat {
 
     public static void open(ChatActivity chat) {
         chat.presentFragment(new NotesActivity(new NotesChat(chat)));
+    }
+
+    /** Desde «Adjuntar». Con ese panel todavía a la vista, las notas saldrían dentro de una hoja: espera a que termine de cerrarse. */
+    public static void openAfter(Dialog panel, ChatActivity chat) {
+        openAfter(panel, chat, 20);
+    }
+
+    private static void openAfter(Dialog panel, ChatActivity chat, int tries) {
+        if (panel.isShowing() && tries > 0) {
+            AndroidUtilities.runOnUIThread(() -> openAfter(panel, chat, tries - 1), 50);
+        } else if (chat.getParentLayout() != null) { // pudo cerrarse mientras tanto
+            open(chat);
+        }
     }
 
     /**

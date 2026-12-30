@@ -2546,26 +2546,6 @@ def parte_desdoblar():
         sh("wm density reset")
 
 
-def parte_barra():
-    """[temporal] Con la página encima del chat se desdobla el teléfono: que las pestañas de abajo respondan."""
-    global DPI
-    encender_sitio()
-    reiniciar(conservar=False)
-    reiniciar()
-    chico = DPI
-    dichos = lambda que: anotar(f"{parte} {que}: " + ", ".join(sorted({x.replace("\n", " ")[:30] for n in nodos() for x in (n["texto"], n["desc"]) if x})))
-    paso("antes", charla, lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: busca("Es la segunda"))
-    DPI = ANCHO * 160 // 800
-    sh(f"wm density {DPI}")
-    time.sleep(8)
-    paso("desdoblado", lambda: dichos("desdoblado"))
-    y = ALTO - dp(48) - (dp(48) if API < 33 else dp(24)) + dp(18)
-    for i, cual in enumerate(("chats", "contactos", "notas", "navegador", "ajustes", "perfil")):
-        paso(f"toca-{cual}", lambda: toca(ANCHO * (0.04 + 0.0628 * i), y, pausa=3), lambda: dichos(cual))
-    DPI = chico
-    sh("wm density reset")
-
-
 def parte_guardado():
     """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
     con_permisos_de_raiz()
@@ -3042,7 +3022,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "barra": parte_barra, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 

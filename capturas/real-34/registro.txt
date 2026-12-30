@@ -1,0 +1,185 @@
+12-30 02:40:59.797  3771  8269 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-30 02:40:59.910  8267  8267 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 02:40:59.983  8267  8267 W Monkey  : args: [-p, mx.feraga.app, -c, android.intent.category.LAUNCHER, 1]
+12-30 02:40:59.983  8267  8267 W Monkey  :  arg: "mx.feraga.app"
+12-30 02:40:59.983  8267  8267 W Monkey  : data="mx.feraga.app"
+12-30 02:41:00.038  3445  3474 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=mx.feraga.app/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 02:41:00.049  3378  3378 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 02:41:00.067  3445  3478 I ActivityManager: Start proc 8285:mx.feraga.app/u0a192 for next-top-activity {mx.feraga.app/org.telegram.messenger.DefaultIcon}
+12-30 02:41:00.073  3643  3688 V WindowManagerShell: Transition requested: android.os.BinderProxy@2c66741 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=mx.feraga.app/org.telegram.messenger.DefaultIcon } baseActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} topActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} origActivity=ComponentInfo{mx.feraga.app/org.telegram.messenger.DefaultIcon} realActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} numActivities=1 lastActiveTime=121799 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f35f4e6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{a7b8a27 org.telegram.messenger.DefaultIcon} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 02:41:00.109  8285  8285 I mx.feraga.app: Using CollectorTypeCC GC.
+12-30 02:41:00.111  8285  8285 W mx.feraga.app: Unexpected CPU variant for x86: x86_64.
+12-30 02:41:00.111  8285  8285 W mx.feraga.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 02:41:00.186  8285  8285 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-30 02:41:00.284  8285  8285 E mx.feraga.app: Not starting debugger since process cannot load the jdwp agent.
+12-30 02:41:00.449  8285  8285 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/mx.feraga.app
+12-30 02:41:00.468  8285  8285 D nativeloader: Configuring clns-7 for other apk /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/mx.feraga.app
+12-30 02:41:00.485  8285  8285 V GraphicsEnvironment: ANGLE GameManagerService for mx.feraga.app: false
+12-30 02:41:00.485  8285  8285 V GraphicsEnvironment: mx.feraga.app is not listed in per-application setting
+12-30 02:41:00.501  8285  8318 W GooglePlayServicesUtil: Google Play services out of date for mx.feraga.app.  Requires 261200000 but found 231818047
+12-30 02:41:00.736  8285  8337 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#mx.feraga.app, using defaults.
+12-30 02:41:00.737  8285  8334 I FA      :   adb shell setprop debug.firebase.analytics.app mx.feraga.app
+12-30 02:41:00.998  3445  3967 D ConnectivityService: requestNetwork for uid/pid:10192/8285 activeRequest: null callbackRequest: 116 [NetworkRequest [ REQUEST id=117, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: mx.feraga.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-30 02:41:01.001  3445  3578 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-30 02:41:01.001  3445  3571 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=117, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: mx.feraga.app UnderlyingNetworks: Null] ]
+12-30 02:41:01.001  3445  3571 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=117, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: mx.feraga.app UnderlyingNetworks: Null] ]
+12-30 02:41:01.001  3445  3571 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=117, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: mx.feraga.app UnderlyingNetworks: Null] ]
+12-30 02:41:01.001  3445  3571 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=117, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: mx.feraga.app UnderlyingNetworks: Null] ]
+12-30 02:41:01.062  3445  3462 V WindowManager: Sent Transition #8 createdAt=12-30 02:41:00.017 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=mx.feraga.app/org.telegram.messenger.DefaultIcon } baseActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} topActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} origActivity=ComponentInfo{mx.feraga.app/org.telegram.messenger.DefaultIcon} realActivity=ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity} numActivities=1 lastActiveTime=121799 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{103eb98 Task{75973d5 #9 type=standard A=10192:mx.feraga.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{3cff1 org.telegram.messenger.DefaultIcon} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 02:41:01.063  3445  3462 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{103eb98 Task{75973d5 #9 type=standard A=10192:mx.feraga.app}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x4c3c50a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{bafbb76 Task{a50c25c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x87c9531 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-30 02:41:01.307  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Images/000000000_999999.f
+12-30 02:41:01.568  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Video/000000000_999999.f
+12-30 02:41:01.589  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Audio/000000000_999999.f
+12-30 02:41:01.597  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Documents/000000000_999999.f
+12-30 02:41:01.601  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Files/000000000_999999.f
+12-30 02:41:01.658  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/data/mx.feraga.app/files/Telegram/Telegram Stories/000000000_999999.f
+12-30 02:41:01.686  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Images/000000000_999999.f
+12-30 02:41:01.733  4408  4821 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to mx.feraga.app
+12-30 02:41:01.736  8285  8367 V ActivityThread: Recovering failed rename /storage/emulated/0/Android/data/mx.feraga.app/cache/000000000_999999_temp.f to /storage/emulated/0/Android/media/mx.feraga.app/Telegram/Telegram Video/000000000_999999.f
+12-30 02:41:01.746  4408  4817 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to mx.feraga.app
+12-30 02:41:01.829  3445  5303 D CoreBackPreview: Window{6b14936 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6c0c2c2, mPriority=-1, mIsAnimationCallback=false}
+12-30 02:41:01.829  3445  5303 D CoreBackPreview: Window{6b14936 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f7638d3, mPriority=0, mIsAnimationCallback=true}
+12-30 02:41:02.855  3445  3462 W system_server: Failed to determine oat file name for dex location /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk: Dalvik cache directory does not exist
+12-30 02:41:02.855  3445  3462 W ziparchive: Unable to open '/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.dm': No such file or directory
+12-30 02:41:02.856  3445  3462 I ActivityTaskManager: Displayed mx.feraga.app/org.telegram.messenger.DefaultIcon for user 0: +2s845ms
+12-30 02:41:03.664  3445  5303 W InputManager-JNI: Input channel object 'c8684bc Splash Screen mx.feraga.app (client)' was disposed without first being removed with the input manager!
+12-30 02:41:04.033  3445  5303 I ImeTracker: mx.feraga.app:5c090163: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 02:41:04.033  3445  5303 I ImeTracker: mx.feraga.app:5c090163: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 02:41:04.038  4323  4323 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=mx.feraga.app fieldId=0 fieldName=null extras=null}, false)
+12-30 02:41:04.745  3378  3378 D Zygote  : mbuffer starts with 15, nice name is mx.feraga.app_zygote, mEnd = 412, mNext = 193, mLinesLeft = 6, mFd = 56
+12-30 02:41:04.833  8443  8443 W nativebridge: Application private directory isn't available.
+12-30 02:41:04.881  8443  8443 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-30 02:41:04.981  8443  8443 I AppZygoteInit: Beginning application preload for mx.feraga.app
+12-30 02:41:04.986  8443  8443 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:41:04.996  8443  8443 D nativeloader: Configuring clns-7 for other apk /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:41:05.127  8443  8443 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 02:41:05.162  3445  5303 I ActivityManager: Start proc 8457:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:05.317  8457  8457 W rvice$Forked:w1: type=1326 audit(0.0:39): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:41:05.369  3445  3677 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8457) has died: fg  BTOP
+12-30 02:41:05.370  3445  3677 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 1000ms for connection
+12-30 02:41:05.372  8443  8443 I Zygote  : Process 8457 exited due to signal 31 (Bad system call)
+12-30 02:41:06.407  3445  3478 I ActivityManager: Start proc 8474:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai1 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:06.525  8474  8474 W rvice$Forked:w1: type=1326 audit(0.0:40): auid=4294967295 uid=90001 gid=90001 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:41:06.574  8443  8443 I Zygote  : Process 8474 exited due to signal 31 (Bad system call)
+12-30 02:41:06.574  3445  3677 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8474) has died: fg  BTOP
+12-30 02:41:06.574  3445  3677 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 4000ms for connection
+12-30 02:41:06.881  7336  8494 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:41:06.955  7336  8494 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 02:41:06.971  7336  8494 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 02:41:06.971  7336  8494 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 02:41:06.974  7336  8494 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-30 02:41:06.976  7336  8302 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 02:41:06.977  7336  8302 I Vision  : Schedule retrying download ocr at 128746 with backoff 40 seconds
+12-30 02:41:07.035  8285  8500 D ProfileInstaller: Skipping profile installation for mx.feraga.app
+12-30 02:41:10.154  3445  5303 I ActivityTaskManager: START u0 {act=android.intent.action.SEND typ=text/plain flg=0x10000000 cmp=mx.feraga.app/mx.textgram.SaveToNotes (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-30 02:41:10.156  3643  3688 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{mx.feraga.app/org.telegram.ui.LaunchActivity}
+12-30 02:41:10.540  8285  8296 W mx.feraga.app: Cleared Reference was only reachable from finalizer (only reported once)
+12-30 02:41:10.551  8285  8296 I mx.feraga.app: Background concurrent copying GC freed 106134(5103KB) AllocSpace objects, 47(1676KB) LOS objects, 49% free, 5948KB/11MB, paused 526us,24us total 264.949ms
+12-30 02:41:10.617  3445  3478 I ActivityManager: Start proc 8512:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai2 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:10.777  8512  8512 W rvice$Forked:w1: type=1326 audit(0.0:41): auid=4294967295 uid=90002 gid=90002 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:41:10.802  8443  8443 I Zygote  : Process 8512 exited due to signal 31 (Bad system call)
+12-30 02:41:10.805  3445  5300 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8512) has died: fg  BTOP
+12-30 02:41:10.805  3445  5300 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 16000ms for connection
+12-30 02:41:15.817  3378  3378 I Zygote  : Process 8443 exited due to signal 9 (Killed)
+12-30 02:41:26.846  8534  8534 W nativebridge: Application private directory isn't available.
+12-30 02:41:26.896  8534  8534 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-30 02:41:27.015  8534  8534 I AppZygoteInit: Beginning application preload for mx.feraga.app
+12-30 02:41:27.016  8534  8534 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:41:27.027  8534  8534 D nativeloader: Configuring clns-7 for other apk /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:41:27.137  8534  8534 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 02:41:27.167  3445  3478 I ActivityManager: Start proc 8545:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:41:27.269  8545  8545 W rvice$Forked:w1: type=1326 audit(0.0:42): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:41:27.283  3445  3631 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8545) has died: fg  BTOP
+12-30 02:41:27.283  8534  8534 I Zygote  : Process 8545 exited due to signal 31 (Bad system call)
+12-30 02:41:27.283  3445  3631 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 64000ms for connection
+12-30 02:41:32.317  3378  3378 I Zygote  : Process 8534 exited due to signal 9 (Killed)
+12-30 02:41:56.317  7336  8582 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:41:56.377  7336  8582 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 02:41:56.416  7336  8582 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 02:41:56.416  7336  8582 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 02:41:56.423  7336  8582 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-30 02:41:56.423  7336  8580 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 02:41:56.423  7336  8580 I Vision  : Schedule retrying download ocr at 178193 with backoff 80 seconds
+12-30 02:42:08.135  8285  8317 W mx.feraga.app: Clearing bad or obsolete profile data from file /data/misc/profiles/cur/0/mx.feraga.app/primary.prof: Methods data did not end at expected position.
+12-30 02:42:31.337  8598  8598 W nativebridge: Application private directory isn't available.
+12-30 02:42:31.402  8598  8598 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-30 02:42:31.481  8598  8598 I AppZygoteInit: Beginning application preload for mx.feraga.app
+12-30 02:42:31.483  8598  8598 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:42:31.493  8598  8598 D nativeloader: Configuring clns-7 for other apk /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:42:31.668  8598  8598 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 02:42:31.695  3445  3967 I ActivityManager: Start proc 8609:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:42:31.785  8609  8609 W rvice$Forked:w1: type=1326 audit(0.0:43): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:42:31.825  3445  3631 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8609) has died: fg  BTOP
+12-30 02:42:31.825  3445  3631 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 256000ms for connection
+12-30 02:42:31.827  8598  8598 I Zygote  : Process 8609 exited due to signal 31 (Bad system call)
+12-30 02:42:36.848  3378  3378 I Zygote  : Process 8598 exited due to signal 9 (Killed)
+12-30 02:44:16.469  7336  8676 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:44:16.481  3445  3530 I RescueParty: Starting to observe: [com.google.android.ext.services, com.google.android.providers.media.module, android], updated namespace: storage_native_boot
+12-30 02:44:16.495  7336  8676 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 02:44:16.508  7336  8676 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 02:44:16.508  7336  8676 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 02:44:16.509  7336  8676 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-30 02:44:16.511  7336  8672 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 02:44:16.511  7336  8672 I Vision  : Schedule retrying download ocr at 318280 with backoff 160 seconds
+12-30 02:44:16.522  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: surface_flinger_native_boot
+12-30 02:44:16.526  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: activity_manager_native_boot
+12-30 02:44:16.559  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: runtime_native_boot
+12-30 02:44:16.670  3445  3684 E SettingsToPropertiesMapper: key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+12-30 02:44:16.678  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: netd_native
+12-30 02:44:17.143  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: edgetpu_native
+12-30 02:44:17.219  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: runtime_native
+12-30 02:44:17.344  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-30 02:44:17.550     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-30 02:44:17.689     0     0 I init    : Sending signal 9 to service 'exec 28 (/system/bin/lmkd --reinit)' (pid 8684) process group...
+12-30 02:44:17.590  4380  4840 E AmbientMusicServiceMana: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:44:17.735  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: remote_key_provisioning_native
+12-30 02:44:18.640  3445  3530 I RescueParty: Starting to observe: [android], updated namespace: nnapi_native
+12-30 02:45:08.122  7336  7505 V NativeCrypto: SSL shutdown failed: ssl=0x7ef97d01dad8: I/O error during system call, Software caused connection abort
+12-30 02:45:08.735  7286  7528 V NativeCrypto: SSL shutdown failed: ssl=0x7ef97d019bd8: I/O error during system call, Software caused connection abort
+12-30 02:45:11.597  7336  7505 V NativeCrypto: SSL shutdown failed: ssl=0x7ef97d01b798: I/O error during system call, Software caused connection abort
+12-30 02:45:11.681  7336  7505 V NativeCrypto: SSL shutdown failed: ssl=0x7ef97d019b18: I/O error during system call, Software caused connection abort
+12-30 02:46:47.881  8767  8767 W nativebridge: Application private directory isn't available.
+12-30 02:46:47.930  8767  8767 I ndk_translation: Initialized NDK translation (aarch64), version 0.2.3
+12-30 02:46:48.023  8767  8767 I AppZygoteInit: Beginning application preload for mx.feraga.app
+12-30 02:46:48.025  8767  8767 D nativeloader: Configuring clns-6 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:46:48.037  8767  8767 D nativeloader: Configuring clns-7 for other apk /data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/lib/arm64:/data/app/~~cQRmbD8BfOGm_u1QWvGy4w==/mx.feraga.app-xh90DZHW_2fbXFGRj0qD4w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 02:46:48.143  8767  8767 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 02:46:48.177  3445  3478 I ActivityManager: Start proc 8778:mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1/u0ai0 for  {mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1}
+12-30 02:46:48.261  8778  8778 W rvice$Forked:w1: type=1326 audit(0.0:44): auid=4294967295 uid=90000 gid=90000 ses=4294967295 subj=u:r:isolated_app:s0:c512,c768 exe="/system/bin/app_process64" sig=31 arch=c000003e syscall=16 compat=0 ip=0x7efb23343517 code=0x80000000
+12-30 02:46:48.293  3445  3677 I ActivityManager: Process mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 8778) has died: fg  BTOP
+12-30 02:46:48.294  3445  3677 W ActivityManager: Scheduling restart of crashed service mx.feraga.app/org.telegram.utils.twidget.WidgetEngineService$Forked:w1 in 1024000ms for connection
+12-30 02:46:48.295  8767  8767 I Zygote  : Process 8778 exited due to signal 31 (Bad system call)
+12-30 02:46:53.319  3378  3378 I Zygote  : Process 8767 exited due to signal 9 (Killed)
+12-30 02:48:56.631  7336  8843 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:48:56.713  7336  8843 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 02:48:56.718  7336  8843 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 02:48:56.718  7336  8843 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 02:48:56.722  7336  8843 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-30 02:48:56.723  7336  8840 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 02:48:56.723  7336  8840 I Vision  : Schedule retrying download ocr at 598492 with backoff 320 seconds
+12-30 02:49:40.296  3378  3378 I Zygote  : Process 5359 exited due to signal 9 (Killed)
+12-30 02:49:40.306  3378  3378 I Zygote  : Process 6066 exited due to signal 9 (Killed)
+12-30 02:49:40.307  3378  3378 I Zygote  : Process 4706 exited due to signal 9 (Killed)
+12-30 02:49:40.312  3378  3378 I Zygote  : Process 5431 exited due to signal 9 (Killed)
+12-30 02:49:40.317  3378  3378 I Zygote  : Process 4264 exited due to signal 9 (Killed)
+12-30 02:49:40.321  3378  3378 I Zygote  : Process 6100 exited due to signal 9 (Killed)
+12-30 02:49:40.324  3378  3378 I Zygote  : Process 4763 exited due to signal 9 (Killed)
+12-30 02:49:40.326  3378  3378 I Zygote  : Process 6330 exited due to signal 9 (Killed)
+12-30 02:49:40.339  3378  3378 I Zygote  : Process 4538 exited due to signal 9 (Killed)
+12-30 02:49:40.361  3378  3378 I Zygote  : Process 5683 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 4403 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 4509 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 4510 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 4518 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 5082 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 5205 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 5272 exited due to signal 9 (Killed)
+12-30 02:49:40.383  3378  3378 I Zygote  : Process 5307 exited due to signal 9 (Killed)
+12-30 02:49:40.384  3378  3378 I Zygote  : Process 5876 exited due to signal 9 (Killed)
+12-30 02:49:40.384  3378  3378 I Zygote  : Process 5879 exited due to signal 9 (Killed)
+12-30 02:49:40.384  3378  3378 I Zygote  : Process 5960 exited due to signal 9 (Killed)
+12-30 02:49:40.384  3378  3378 I Zygote  : Process 6026 exited due to signal 9 (Killed)
+12-30 02:49:40.384  3378  3378 I Zygote  : Process 6116 exited due to signal 9 (Killed)
+12-30 02:49:40.388  3378  3378 I Zygote  : Process 6216 exited due to signal 9 (Killed)
+12-30 02:49:40.388  3378  3378 I Zygote  : Process 6255 exited due to signal 9 (Killed)
+12-30 02:49:40.388  3378  3378 I Zygote  : Process 6386 exited due to signal 9 (Killed)

@@ -1,3 +1,13 @@
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAAC2dfwtbRR4dBRK8cChW6VaxZ+RtH4onPWvb5Ng+PAsiSTAraN7Po3CYrKkXlIfHvRuf2f65jgZ0qYpYGsLOYikan2Y1KKNGbN5d1ovy0ZUN3XDn9vtjt0AeOLk+H+ODN9acKlSOFk5+4qoUT4W1T3Sxy/pofcTnFPFTsK4b9KSl/6yMtcadWeFTRnEgPoOKuupDIiN7el70f64kpgeTqT45L4u9hGus0lIdXgNxBctpntmPvOSv11X7Kj/8VzjdCN5FMG0a+XvTP7BdgYLr8wABzQSZoKz7MvblThr6JT6oWvaql0OsoY8XDY112Q+0VxTfeRjsIEZyAjzn1gH0ZPQi5tPBy4Wr9/F57bzqUwM4jZaRrbgh/TF95Rg5ld0FzXlPkUsuP7iM+iR7JVZeOIKkpD16cP4mGxGGiBxnPKatLd+LCiFIUnET22Rmk/zUT5O+hFGO2Lloq4U5l2/BxkspMAUbjYvio3w++b+SYO3VrecenSO9/Tsupz1O2eAH+84bZExBSVx/o4kDHx3B0Yq0FPiO28dfPlQcBQLXEEAiCEjtNFgc8e5k+ohE5acE7uH60Tl5FGUiVn1ZIBZSupej5DZCsqnaGbrxVf4x9Rna7ynX4gBEPAfytufC5vKNyb9xQS7Efm+y97GLh+tArhEKIhup8612OYHtRfr7qgiMoqhxLwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
 INFO         |   androidboot.debug.sf.nobootanimation=1
 INFO         |   androidboot.hardware=ranchu
 INFO         |   androidboot.hardware.gltransport=pipe
@@ -5,7 +15,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAInADOdHSpeT0RPWeqLWL7h9FJAJmrv2zYD3P7jiAEbEo9XWleHbK+bb6iOE/OZY6jW/GHYn+/kLTJ5Cq0Fzbu6n46PZWol6bGiCEaRkp499M+or8alqvFdv94nJsCy18iDzIDOEeKvMaCRS9+ZerkmODWrLQaUhzOL67yEV2I/Zd50t1uYGj3wyskarn4HidWckGmlTKAmNYb//ub5xhyikH0uIRm02YAmI3MiIl51vfwpcDajoheCVsACUL5jPGlk2XuBF3jqQ7BXt3nwkv+fBGC5dhi4SqPfqiyP3AWBnOnSrSOGe6ARQBk9lo6jH17M7LLBmoOHMppKiVpwFE+Grco7BZs8vggQPfTvm4p8WLNT3+O4RddBXyCNC4YSBoUrHkoj9NqDQ2S1QkSOBXoj1llCmC+tk3ubwQl+gDKC6JdoTcGY9wg6zwa7Yqm7xRWbdZSiv1rzBEjXGEwj8Gp9zFwYUYZt7NVLZVuH5YiU0kdxf8OnyJTs6e4963BlAwLE0Uyfgi9h9z9EAXvNCW0RDJVocTc9RBRQAgz1PpiFl2qKy77AX0XSxt7y5Jy+E/oghlkAKxk3pJXb2dtz36Q4txEldv2UoGTCHx2XATtqKWqvZ+AM38R/Syo351OpZpayNg7ADrCRIZ/GFGAVxRljxIy9afRDrMtZ53FqCcEyLzW+hXgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAC2dfwtbRR4dBRK8cChW6VaxZ+RtH4onPWvb5Ng+PAsiSTAraN7Po3CYrKkXlIfHvRuf2f65jgZ0qYpYGsLOYikan2Y1KKNGbN5d1ovy0ZUN3XDn9vtjt0AeOLk+H+ODN9acKlSOFk5+4qoUT4W1T3Sxy/pofcTnFPFTsK4b9KSl/6yMtcadWeFTRnEgPoOKuupDIiN7el70f64kpgeTqT45L4u9hGus0lIdXgNxBctpntmPvOSv11X7Kj/8VzjdCN5FMG0a+XvTP7BdgYLr8wABzQSZoKz7MvblThr6JT6oWvaql0OsoY8XDY112Q+0VxTfeRjsIEZyAjzn1gH0ZPQi5tPBy4Wr9/F57bzqUwM4jZaRrbgh/TF95Rg5ld0FzXlPkUsuP7iM+iR7JVZeOIKkpD16cP4mGxGGiBxnPKatLd+LCiFIUnET22Rmk/zUT5O+hFGO2Lloq4U5l2/BxkspMAUbjYvio3w++b+SYO3VrecenSO9/Tsupz1O2eAH+84bZExBSVx/o4kDHx3B0Yq0FPiO28dfPlQcBQLXEEAiCEjtNFgc8e5k+ohE5acE7uH60Tl5FGUiVn1ZIBZSupej5DZCsqnaGbrxVf4x9Rna7ynX4gBEPAfytufC5vKNyb9xQS7Efm+y97GLh+tArhEKIhup8612OYHtRfr7qgiMoqhxLwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=prueba
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -24,37 +34,27 @@ INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e0
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fe43ae01000 as it is in the protected range from 0x7fe33ae00000 to 0x7fe43b000000
+WARNING: cannnot unmap ptr 0x7fb089001000 as it is in the protected range from 0x7faf89000000 to 0x7fb089200000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2960/jwks/9fdef945-54fa-4bd1-b83c-d138aa03f88d/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2960/jwks/9fdef945-54fa-4bd1-b83c-d138aa03f88d for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2521/jwks/7f78f694-bcd4-47c4-a0dc-6d8045db5abb/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2521/jwks/7f78f694-bcd4-47c4-a0dc-6d8045db5abb for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2960.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2521.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 30970 ms
+INFO         | Boot completed in 30455 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-INFO         | Created VkInstance:0x55b154786000 for application:'Chromium' engine:''.
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
-../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Destroyed VkInstance:0x55b154786000 for application:'Chromium' engine:''.

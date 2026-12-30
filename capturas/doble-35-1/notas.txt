@@ -1,44 +1,10 @@
-Android 35, 1080x2400, 420 ppp
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798588350|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798584870|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-30 00.37.07.pdf|9000|9002|0|56|1798587330|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a209 ext_data_rw  4096 2026-12-30 00:37 .
-    drwxrws--- 6 u0_a209 ext_data_rw  4096 2026-12-30 00:37 ..
-    -rw-rw---- 1 u0_a209 ext_data_rw   512 2026-12-30 00:37 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a209 ext_data_rw 17606 2026-12-30 00:37 Fotos 2026-12-30 00.37.07.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 306 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (47)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 246 s
---- notas: 69 s
-copia: en Drive quedó: llave, doc-81471b2921bd12c1a6b665f7d0895f5b7dc36c60, estado-f4a79872, copia-1798591556015-f4a79872
-copia: subió la llave, el documento, cómo está este teléfono y la primera copia
-copia: nada de eso se puede leer sin la contraseña
-copia: con ella, otro programa lee las notas, la tarea y el documento
-copia: este teléfono se llama «sdk_gphone64_x86_64»
-copia: se juntó lo que cambió el otro teléfono
-copia: y bajó su documento
-copia: si se escribió en los dos, quedan las dos versiones
-copia: lo de aquí sube aunque se cierre la app
-copia: la copia a mano se guarda aunque ya hubiera una de hoy
-copia: regresaron las notas, la tarea y los documentos
-copia: se borró
-copia: regresó con su documento
-copia: trabajos pendientes: JOB #u0a209/74131: a8a1c0 mx.feraga.app/mx.textgram.cloud.CloudJob
-copia: Android puede hacer la copia con la app cerrada
-copia: no se volvió a subir nada
-copia: las notas siguen aquí
---- copia: 659 s
+Android 35
+ancho 1000: todas; ms por hoja: [3898, 1457, 2046, 1917, 1682, 1711, 1268, 1140, 3508, 3286, 2127, 2199, 2612, 2300, 1476, 1509]
+ancho 1200: todas; ms por hoja: [2528, 1506, 1874, 1891, 1764, 1714, 1163, 1126, 3542, 2883, 2120, 2109, 2617, 2408, 1462, 1342]
+ancho 1400: todas; ms por hoja: [2608, 1609, 2040, 1907, 1811, 1688, 1164, 1167, 3615, 2966, 2219, 2124, 2707, 2450, 1465, 1531]
+ancho 1550: todas; ms por hoja: [2625, 1516, 2017, 1929, 1807, 1839, 1210, 1206, 3620, 2894, 2242, 2140, 2796, 2354, 1549, 1420]
+ancho 1700: todas; ms por hoja: [2506, 1565, 1957, 1925, 1872, 1751, 1220, 1203, 3523, 2893, 2206, 2142, 2780, 2451, 1551, 1396]
+ancho 1850: todas; ms por hoja: [2513, 1529, 1953, 1923, 1813, 1714, 1277, 1208, 3627, 2925, 2151, 2145, 2786, 2507, 1519, 1438]
+ancho 2000: todas; ms por hoja: [2811, 1535, 1871, 1984, 1846, 1759, 1201, 1222, 3657, 2932, 2251, 2081, 2733, 2504, 1511, 1430]
+ancho 2300: todas; ms por hoja: [2562, 1630, 1967, 1987, 1854, 1807, 1279, 1257, 3685, 2929, 2330, 2175, 2808, 2519, 1563, 1548]
+ancho 2600: todas; ms por hoja: [2624, 1679, 1988, 1969, 1900, 1804, 1245, 1293, 3701, 2976, 2347, 2244, 2892, 2546, 1571, 1567]

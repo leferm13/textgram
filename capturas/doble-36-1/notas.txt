@@ -1,13 +1,28 @@
 Android 36, 1080x2400, 420 ppp
 enlaces: WebView com.google.android.webview, 133.0.6943.137
 enlaces: se abrió con el navegador del teléfono, encima del chat
-FALTÓ enlaces de-regreso-al-chat: LookupError: no encontré «Carlos Méndez»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
-FALTÓ enlaces al-dejarlo-presionado: LookupError: no está el mensaje con «http://localhost:8123/segunda»: Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Segunda página | localhost:8123
 enlaces: ya no se ofrece el navegador de Telegram
-FALTÓ enlaces encima-del-chat: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
 enlaces: ocupa el lugar de la barra de pestañas
-FALTÓ enlaces menu-encima: LookupError: no encontré «('Más opciones', 'More options')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
-FALTÓ enlaces completa-encima: LookupError: no encontré «('Pantalla completa', 'Full screen')»; había: 30 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Checa http://localhost:8123/segunda Received at 3:38 PM , Clear history, Delete Chat, Emoji, stickers, and GIFs, Escribe a carlos@ejemplo.mx Received at 3:42 PM , Go back, La otra parte está aquí Received at 3:40 PM , Llego en 10 minutos Received at 3:53 PM , Message, More options, Mute, Notas, Record voice message, Search, Set Wallpaper, Waiting for network..., Web tabs 
-FALTÓ enlaces otra-direccion: IndexError: list index out of range
-FALTÓ enlaces escribir-abajo: StopIteration: 
-FALTÓ enlaces: StopIteration: 
+enlaces: el teclado no tapa el renglón de abajo
+FALTÓ enlaces atras-en-la-pagina: LookupError: no encontré «Es la segunda»; había: Abrir su app, Armado aparte, Armado con calma, Avisar, Confirmar, Descargar armado, Descargar del servidor, Descargar del worker, Descargar suelto, Dónde estoy, Escoger archivos, Go back, Iniciar sesión, Llamar, More options, Otra ventana, Preguntar, Recibo aparte, Segunda página, Sitio de prueba, Tres sin leer, Usar micrófono, Ventana hija, Ventana sin permiso, Ver datos, Verlo en grande, Volver a cargar, Web tabs , ancho 412 · teléfono · claro · cookie no · local no · base no · abierta hace 1 
+FALTÓ enlaces atras-al-chat: LookupError: no encontré «Carlos Méndez»; había: Cerrarme, Es la segunda, Go back, More options, Segunda página, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ enlaces escondido: LookupError: no está el mensaje con «aquí»: Segunda página | http://localhost:8123 | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme
+enlaces: un correo no se abre en el navegador
+FALTÓ enlaces se-quedan-en-la-pestana: LookupError: no encontré «llegó con ?de=aqui»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ enlaces las-dos-abiertas: LookupError: no encontré «127.0.0.1:8123»; había: Accesos, Busca o escribe una dirección, Cerrar Segunda página, Chats, Contacts, More options, Navegador, Notas, Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.  Para abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador»., Profile, Páginas abiertas, Segunda página, Settings, Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram., Web tabs , WhatsApp Web, http://localhost:8123, web.whatsapp.com
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+FALTÓ enlaces al-desdoblar: LookupError: no encontré «Carlos Méndez»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ enlaces a-un-lado: LookupError: no está el mensaje con «aquí»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
+enlaces: los ajustes salen encima
+FALTÓ enlaces tocar-en-grande: LookupError: no está el mensaje con «http://localhost:8123/segunda»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
+FALTÓ enlaces de-regreso-en-grande: LookupError: no se regresó a la app: com.google.android.apps.nexuslauncher/.NexusLauncherActivity com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+FALTÓ enlaces al-doblar: LookupError: no encontré «Carlos Méndez»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+--- enlaces: 1211 s

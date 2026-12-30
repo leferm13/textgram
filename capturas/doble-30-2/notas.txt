@@ -1,4 +1,30 @@
 Android 30, 1080x2400, 420 ppp
-ubicacion: dice: Google Maps · More options · My location · Send my current location · Accurate to 3 meters · Share My Live Location for... · Updated in real time as you move · Gallery · File · Location · Article · Poll · Contacto · Music
-ubicacion: Google Maps: Google Maps Android API: 	API Key: sin_clave | Google Maps Android API: 	Android Application (<cert_fingerprint>;<package_name>): 28:CA:A6:59:03:23:F1:B9:B9:3A:45:14:8D:3B:48:CE:67:09:B1:5D;mx.feraga.app | Google Maps Android API: Authorization failure.  Please see https://developers.google.com/maps/documentation/android-api/start for how to correctly set up the map. | Google Maps Android API: Ensure that the "Google Maps Android API v2" is enabled. | Google Maps Android API: Ensure that the following Android Key exists: | Google Maps Android API: Google Play services client version: 12451000
---- ubicacion: 73 s
+copia: en Drive quedó: llave, doc-d35f802d0f0d57d2285f6b6a1e83e15598e25bc3, estado-e9d91474, copia-1798618434779-e9d91474
+copia: subió la llave, el documento, cómo está este teléfono y la primera copia
+copia: nada de eso se puede leer sin la contraseña
+copia: con ella, otro programa lee las notas, la tarea y el documento
+copia: este teléfono se llama «sdk_gphone_x86_64»
+copia: se juntó lo que cambió el otro teléfono
+copia: y bajó su documento
+copia: si se escribió en los dos, quedan las dos versiones
+copia: lo de aquí sube aunque se cierre la app
+copia: la copia a mano se guarda aunque ya hubiera una de hoy
+copia: el documento no se subió
+copia: al aceptar, sí se subió
+copia: regresaron las notas, la tarea y los documentos
+copia: se borró
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a167/74131: 4706a64 mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: Android puede hacer la copia con la app cerrada
+copia: no se volvió a subir nada
+copia: las notas siguen aquí
+--- copia: 648 s
+bienvenida: después de la última no hay más
+bienvenida: también se puede regresar
+bienvenida: no quedó nada de la presentación de Telegram
+--- bienvenida: 116 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · FERAGA Premium · Go back · Web tabs  · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
+--- premium: 327 s

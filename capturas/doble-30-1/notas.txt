@@ -1,21 +1,9 @@
 Android 30, 1080x2400, 420 ppp
-formato: en el editor: Av · ren · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
-FALTÓ formato titulo: LookupError: no encontré «Heading»; había: AI Editor, Attach media, Av, Emoji, stickers, and GIFs, Enviar, Formula, Go back, List style, Redo, Table, Text style, Undo, Web tabs , ren
-FALTÓ formato no-se-manda-asi: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+formato: en el editor: Avi · reng · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
 formato: no ofrece comprar nada
-FALTÓ formato sin-formato: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
 FALTÓ formato: se quitó el formato y se quedó el texto. 
---- formato: 147 s
---- notas: 79 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 08.48.36.feraga
-respaldo: el respaldo pesa 2080 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 394 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 262 s
+--- formato: 106 s
+teclado una-palabra: buscó; dice: google.com · Páginas abiertas · Volver a cargar · More options · No se pudo abrir la página · Revisa la dirección y tu conexión a internet.
+
+net::ERR_INTERNET_DISCONNECTED · Reintentar · Chats · Conta
+FALTÓ teclado: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había: Chats, Contacts, More options, Navegador, No se pudo abrir la página, Notas, Profile, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_INTERNET_DISCONNECTED, Settings, Volver a cargar, Web tabs , google.com

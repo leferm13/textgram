@@ -1,15 +1,24 @@
+INFO         |   qemu.gles=1
+INFO         |   qemu.gltransport=pipe
+INFO         |   qemu.gltransport.drawFlushInterval=800
+INFO         |   qemu.hwcodec.avcdec=2
+INFO         |   qemu.hwcodec.hevcdec=2
+INFO         |   qemu.hwcodec.vpxdec=2
+INFO         |   qemu.opengles.version=196609
+INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f9f81601000 as it is in the protected range from 0x7f9e81600000 to 0x7f9f81800000
+WARNING: cannnot unmap ptr 0x7fc663401000 as it is in the protected range from 0x7fc563400000 to 0x7fc663600000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2304/jwks/0c644eee-3517-4c2b-845d-939d43912373/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2304/jwks/0c644eee-3517-4c2b-845d-939d43912373 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2359/jwks/658384c2-7d9f-4abc-8de5-1c7515cf7c5b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2359/jwks/658384c2-7d9f-4abc-8de5-1c7515cf7c5b for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2304.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2359.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -17,7 +26,7 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 27438 ms
+INFO         | Boot completed in 29055 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
@@ -25,25 +34,16 @@ INFO         | Restarting framework.
 Performing Streamed Install
 adb: failed to install prueba.apk: 
 Exception occurred while executing 'install':
-java.lang.IllegalStateException: Cannot access system provider: 'settings' before system providers are installed!
-	at com.android.server.am.ActivityManagerService.getContentProviderImpl(ActivityManagerService.java:7276)
-	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:7595)
-	at android.app.ActivityThread.acquireProvider(ActivityThread.java:6813)
-	at android.app.ContextImpl$ApplicationContentResolver.acquireProvider(ContextImpl.java:2916)
-	at android.content.ContentResolver.acquireProvider(ContentResolver.java:2465)
-	at android.provider.Settings$ContentProviderHolder.getProvider(Settings.java:2595)
-	at android.provider.Settings$NameValueCache.getStringForUser(Settings.java:2724)
-	at android.provider.Settings$Global.getStringForUser(Settings.java:13427)
-	at android.provider.Settings$Global.getString(Settings.java:13415)
-	at android.provider.Settings$Global.getInt(Settings.java:13620)
-	at com.android.internal.content.PackageHelper$1.getForceAllowOnExternalSetting(PackageHelper.java:111)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:190)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:150)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:165)
-	at com.android.server.pm.PackageInstallerService.createSessionInternal(PackageInstallerService.java:651)
-	at com.android.server.pm.PackageInstallerService.createSession(PackageInstallerService.java:489)
-	at com.android.server.pm.PackageManagerShellCommand.doCreateSession(PackageManagerShellCommand.java:3087)
-	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1286)
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference
+	at com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:3901)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2278)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2335)
+	at com.android.server.pm.PackageInstallerSession.doWriteInternal(PackageInstallerSession.java:987)
+	at com.android.server.pm.PackageInstallerSession.write(PackageInstallerSession.java:940)
+	at android.content.pm.PackageInstaller$Session.write(PackageInstaller.java:1041)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplit(PackageManagerShellCommand.java:3269)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplits(PackageManagerShellCommand.java:3231)
+	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1296)
 	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1248)
 	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:184)
 	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)

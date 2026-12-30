@@ -1,32 +1,27 @@
 Android 30, 1080x2400, 420 ppp
-regreso: WebView com.google.android.webview, 83.0.4103.106
-regreso: cerrada (memoria): el proceso era 9052 y quedó 9406
-regreso: cerrada (detenida): el proceso era 9778 y quedó -
-FALTÓ regreso chat-detenida: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 10599 y quedó 10599
-regreso: cerrada (memoria): el proceso era 11052 y quedó -
-FALTÓ regreso navegador-memoria: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (detenida): el proceso era 12039 y quedó -
-FALTÓ regreso navegador-detenida: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 13015 y quedó 13015
-FALTÓ regreso navegador-tamaño: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
-regreso: cerrada (memoria): el proceso era 13889 y quedó 14306
-FALTÓ regreso dos-memoria: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 16:29 , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 17:17 , Terminé. ¿Quieres café? Sent at 17:05, Seen , Todavía no, me falta cerrar un reporte Sent at 16:41, Seen , Todo 5 
-regreso: cerrada (detenida): el proceso era 14715 y quedó -
-FALTÓ regreso dos-detenida: LookupError: no encontré «Ana Torres»; había: Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 15545 y quedó 15545
-FALTÓ regreso dos-tamaño: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 16:29 , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 17:17 , Terminé. ¿Quieres café? Sent at 17:05, Seen , Todavía no, me falta cerrar un reporte Sent at 16:41, Seen , Todo 5 
-regreso: memoria:
-        312,468K: mx.feraga.app (pid 15545 / activities)
-        148,140K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 15843)
-        135,800K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 15670)
-        102,344K: com.google.android.webview:webview_service (pid 11496)
-         83,480K: mx.feraga.app_zygote (pid 15269)
-         66,388K: webview_zygote (pid 4206)
-             83,480K: mx.feraga.app_zygote (pid 15269)
-             66,388K: webview_zygote (pid 4206)
-            312,468K: mx.feraga.app (pid 15545 / activities)
-            148,140K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 15843)
-            135,800K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 15670)
-            102,344K: com.google.android.webview:webview_service (pid 11496)
---- regreso: 554 s
+navegador: WebView com.google.android.webview, 83.0.4103.106
+navegador: la barra dice ['Web tabs ', 'Chats', 'Contacts', 'Notas', 'Navegador', 'Settings', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- navegador: 632 s

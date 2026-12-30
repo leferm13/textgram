@@ -1,29 +1,17 @@
 Android 30, 1080x2400, 420 ppp
-foco: mCurrentFocus=Window{798623e u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}
-  mFocusedApp=ActivityRecord{a758436 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon t6}
-vistas: android.widget.ScrollView{347af36 VFED.V... .......D 0,0-1080,2274} // android.widget.ScrollView{347af36 VFED.V... .......D 0,0-1080,2274}
-y=0.15 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.15 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.15 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.3 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.3 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.3 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.45 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.45 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.45 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.5 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.5 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.5 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.6 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.6 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.6 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.7 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.7 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.7 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.93 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.93 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-y=0.93 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
-registro: 12-30 05:42:25.813  9754  9754 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e1d9; boundsInParent: Rect(0, 0 - 1080, 2274); boundsInScreen: 
-    12-30 05:42:25.815  9754  9754 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b4cd; boundsInParent: Rect(0, 0 - 0, 79); boundsInScreen: Rect(
-    12-30 05:42:26.539  9777  9777 D AndroidRuntime: Calling main entry com.android.commands.input.Input
---- diagnostico: 109 s
+en el chat: dp1{8f64a5 VFED..... ........ 19,0-1061,134 #3e8}
+adjuntar: Escanear documento | Convierte una hoja en PDF con la cámara | Escanear texto (OCR) | Saca el texto de una hoja con la cámara | Notas | El texto de una nota o sus documentos | Google Drive | Manda archivos guardados en tu Drive | Internal Storage | Browse your file system | Telegram | Browse the app's folder | Gallery | To send images without compression | Gallery | File | Location | Article | Contacto | Music | Checklist
+con el menu: dp1{8f64a5 VFED..... ........ 19,0-1061,134 #3e8}
+en las notas: 
+largo: Pin to top | Etiquetas | Archivar | Enviar a un chat | Enviar a Google Keep | Copiar | Eliminar
+de regreso en el chat: dp1{8f64a5 VFED..... ........ 19,0-1061,134 #3e8}
+0.8-0.2 ms=100: FERAGA | App no oficial para la red de Telegram, con notas y
+0.8-0.2 ms=300: FERAGA | App no oficial para la red de Telegram, con notas y
+0.8-0.2 ms=600: FERAGA | App no oficial para la red de Telegram, con notas y
+0.95-0.05 ms=100: Tus chats de siempre | Entra con tu número y aquí están tus 
+0.95-0.05 ms=300: Tus notas | Escribe lo que no quieres olvidar y guarda los m
+0.95-0.05 ms=600: Escáner | Convierte una hoja en PDF con la cámara y mándala 
+0.95-0.3 ms=100: Escáner | Convierte una hoja en PDF con la cámara y mándala 
+0.95-0.3 ms=300: Escáner | Convierte una hoja en PDF con la cámara y mándala 
+0.95-0.3 ms=600: Escáner | Convierte una hoja en PDF con la cámara y mándala 
+--- diagnostico: 152 s

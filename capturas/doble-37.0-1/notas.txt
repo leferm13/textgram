@@ -1,0 +1,27 @@
+Android 37, 1080x2400, 420 ppp
+foco: mCurrentFocus=Window{5644472 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}
+  mFocusedApp=ActivityRecord{154587398 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon t5}
+vistas: android.widget.ScrollView{2ba8166 VFED.V... .......D 0,0-1080,2400} // android.widget.ScrollView{2ba8166 VFED.V... .......D 0,0-1080,2400}
+y=0.15 ms=120: Tus chats de siempre | Entra con tu número y aquí están tus chats de Telegram, como los dejaste. | Empezar a c
+y=0.15 ms=250: Tus notas | Escribe lo que no quieres olvidar y guarda los mensajes que te importan. | Empezar a chatear
+y=0.15 ms=700: Tus notas | Escribe lo que no quieres olvidar y guarda los mensajes que te importan. | Empezar a chatear
+y=0.3 ms=120: Escáner | Convierte una hoja en PDF con la cámara y mándala por un chat. | Empezar a chatear
+y=0.3 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.3 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.45 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.45 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.45 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.5 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.5 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.5 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.6 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.6 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.6 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.7 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.7 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.7 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.93 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.93 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+y=0.93 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
+registro: 12-30 05:41:51.198  2910  2910 I adbd    : adbd service requested 'shell,v2,raw:input swipe 864 1200 216 1200 300'
+--- diagnostico: 94 s

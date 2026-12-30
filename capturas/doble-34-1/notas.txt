@@ -1,21 +1,12 @@
 Android 34, 1080x2400, 420 ppp
-formato: en el editor: Aviso · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
-FALTÓ formato titulo: LookupError: no encontré «Heading»; había: AI Editor, Attach media, Aviso, Emoji, stickers, and GIFs, Enviar, Formula, Go back, List style, Redo, Table, Text style, Undo, Web tabs , renglon
-FALTÓ formato no-se-manda-asi: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
-formato: no ofrece comprar nada
-FALTÓ formato sin-formato: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
-FALTÓ formato: se quitó el formato y se quedó el texto. 
---- formato: 129 s
---- notas: 76 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 08.47.38.feraga
-respaldo: el respaldo pesa 2079 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 360 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 269 s
+teclado: WebView com.google.android.webview, 113.0.5672.136
+teclado: vuelta 1: en el campo quedó 'aaa'; buscó
+teclado: vuelta 2: en el campo quedó 'aaa'; buscó
+teclado: vuelta 3: en el campo quedó 'aaa'; buscó
+teclado: vuelta 4: en el campo quedó 'aaa'; buscó
+teclado: vuelta 5: en el campo quedó 'aaa'; buscó
+teclado: vuelta 6: en el campo quedó 'aaa'; buscó
+teclado: vuelta 7: en el campo quedó 'aaa'; buscó
+teclado: vuelta 8: en el campo quedó 'aaa'; buscó
+teclado: siempre llega lo escrito y siempre busca
+--- teclado: 550 s

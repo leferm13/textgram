@@ -1,44 +1,27 @@
 Android 30, 1080x2400, 420 ppp
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798588348|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798584868|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-30 00.36.31.pdf|9000|9002|0|56|1798587328|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-30 00:36 .
-    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-30 00:36 ..
-    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-30 00:36 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-30 00:36 Fotos 2026-12-30 00.36.31.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 258 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (47)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 213 s
---- notas: 69 s
-copia: en Drive quedó: llave, doc-9f5475317d0de23cb26fb85a9945e4b2d78bb008, estado-d17c3606, copia-1798591464006-d17c3606
-copia: subió la llave, el documento, cómo está este teléfono y la primera copia
-copia: nada de eso se puede leer sin la contraseña
-copia: con ella, otro programa lee las notas, la tarea y el documento
-copia: este teléfono se llama «sdk_gphone_x86_64»
-copia: se juntó lo que cambió el otro teléfono
-copia: y bajó su documento
-copia: si se escribió en los dos, quedan las dos versiones
-copia: lo de aquí sube aunque se cierre la app
-copia: la copia a mano se guarda aunque ya hubiera una de hoy
-copia: regresaron las notas, la tarea y los documentos
-copia: se borró
-copia: regresó con su documento
-copia: trabajos pendientes: JOB #u0a167/74131: adfb1a0 mx.feraga.app/mx.textgram.cloud.CloudJob
-copia: Android puede hacer la copia con la app cerrada
-copia: no se volvió a subir nada
-copia: las notas siguen aquí
---- copia: 565 s
+texto: el texto quedó escrito, para corregirlo
+texto: y se guardó junto con el PDF
+texto: no se ofrece otra vez lo que ya está escrito
+texto: se agregó después de lo que había
+texto: la nota lleva los dos documentos
+texto: no escribió nada en la nota
+texto: tardó en leer cada hoja, en milisegundos: [950, 225, 1934, 178]
+texto: cada hoja se leyó una sola vez
+texto: está en el campo, listo para corregirlo
+texto: no dejó el PDF ni una nota
+--- texto: 314 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-994065155|tarea|10167 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 430 s

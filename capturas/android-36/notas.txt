@@ -9,30 +9,45 @@ enchat: salió una sola vez
 enchat: la nota conserva su documento
 enchat: es el del documento
 enchat: no se perdió lo que ya estaba escrito
-FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 1 página, 24.12.25, 6:40 AM, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Sofía Ruiz, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
 enchat: se abre la nota sin ofrecer lo que no se puede
-FALTÓ enchat desde-adjuntar: LookupError: no encontré «('El texto de una nota o sus documentos', 'The text of a note or its documents')»; había: Article, Browse the app's folder, Browse your file system, Contacto, Convierte una hoja en PDF con la cámara, El texto de una nota o sus documentos, Escanear documento, Escanear texto (OCR), File, Gallery, Google Drive, Internal Storage, Location, Manda archivos guardados en tu Drive, Music, Notas, Poll, Saca el texto de una hoja con la cámara, Telegram, To send images without compression
+enchat: la barra no tapa lo primero de la lista
 enchat: las demás no salen
---- enchat: 896 s
-guardado: todavía no está guardada
-FALTÓ guardado: al haber espacio se guarda sola. 'Llamar'
-guardado: se leyó y se volvió a guardar completa
-FALTÓ guardado se-abre-otra: LookupError: no encontré «Llamar a»; había: Escanear documento, Go back, Llamar, More options, Nota, Pendientes, Web tabs 
---- guardado: 116 s
-FALTÓ bienvenida pagina-3: LookupError: no encontré «('Tus notas', 'Your notes')»; había: Empezar a chatear, Entra con tu número y aquí están tus chats de Telegram, como los dejaste., Switch to night theme, Tus chats de siempre, Web tabs 
-FALTÓ bienvenida pagina-4: LookupError: no encontré «('Escáner', 'Scanner')»; había: Empezar a chatear, Entra con tu número y aquí están tus chats de Telegram, como los dejaste., Switch to night theme, Tus chats de siempre, Web tabs 
-FALTÓ bienvenida pagina-5: LookupError: no encontré «('Respaldo', 'Backup')»; había: Empezar a chatear, Escribe lo que no quieres olvidar y guarda los mensajes que te importan., Switch to night theme, Tus notas, Web tabs 
-FALTÓ bienvenida: después de la última no hay más. 
-FALTÓ bienvenida: también se puede regresar. 
+--- enchat: 766 s
+formato: en el editor: Aviso · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+FALTÓ formato titulo: LookupError: no encontré «Heading»; había: AI Editor, Attach media, Aviso, Emoji, stickers, and GIFs, Enviar, Formula, Go back, List style, Redo, Table, Text style, Undo, Web tabs , renglon
+FALTÓ formato no-se-manda-asi: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+formato: no ofrece comprar nada
+FALTÓ formato sin-formato: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ formato: se quitó el formato y se quedó el texto. 
+--- formato: 131 s
+bienvenida: después de la última no hay más
+bienvenida: también se puede regresar
 bienvenida: no quedó nada de la presentación de Telegram
---- bienvenida: 158 s
-FALTÓ caida: la app se cerró 0 veces y ya no más. 
-FALTÓ caida: el dañado quedó sin leer y el otro se leyó. 
+--- bienvenida: 126 s
+--- tableta: 645 s
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 103 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
 caida: no quedó nada anotado
-FALTÓ caida documentos: LookupError: no encontré «('Documentos', 'Documents')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
-FALTÓ caida: al abrirla otra vez no se cierra. 
---- caida: 136 s
-copia: en Drive quedó: llave, doc-ca9015950f21830146fe6c07885ee1179ad3671a, estado-018f4e13, copia-1798614233530-018f4e13
+caida: al abrirla otra vez no se cierra
+--- caida: 108 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 110 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · Todo abierto mientras se prueba · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Última vez, dispositivos, código de acceso · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (55) / App no oficial basada en Telegram
+compras: en los Ajustes no hay nada para comprar
+compras: el mensaje sigue en el cuadro, sin mandarse
+compras: en el perfil de un contacto no se ofrece regalar
+--- compras: 305 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · FERAGA Premium · Go back · Web tabs  · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
+--- premium: 368 s
+copia: en Drive quedó: llave, doc-5c5f777d2fb026297602c3e960f076b75fa663f5, estado-ee645140, copia-1798624814690-ee645140
 copia: subió la llave, el documento, cómo está este teléfono y la primera copia
 copia: nada de eso se puede leer sin la contraseña
 copia: con ella, otro programa lee las notas, la tarea y el documento
@@ -47,27 +62,10 @@ copia: al aceptar, sí se subió
 copia: regresaron las notas, la tarea y los documentos
 copia: se borró
 copia: regresó con su documento
-copia: trabajos pendientes: JOB #u0a216/74131: e55ee0d mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: trabajos pendientes: JOB #u0a216/74131: 3093f68 mx.feraga.app/mx.textgram.cloud.CloudJob
 copia: Android puede hacer la copia con la app cerrada
 copia: no se volvió a subir nada
 copia: las notas siguen aquí
---- copia: 724 s
-premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · FERAGA Premium · Go back · Web tabs  · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
-premium: no hay precios ni con qué comprar
-premium: dice qué será siempre gratis
-premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
---- premium: 377 s
-gratis: no está la pestaña del navegador
-gratis: no están las tareas, los documentos ni las etiquetas
-gratis: el menú solo ofrece lo gratis
-gratis: no ofrece etiquetar ni archivar
-gratis: se puede guardar en Notas, pero no crear una tarea
-gratis: se escanea a PDF, pero no a texto ni ofrece las notas
-gratis: el chat no ofrece las notas
-gratis: no lee el documento ni ofrece su texto
---- gratis: 261 s
---- notas: 69 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 07.27.39.feraga
-respaldo: el respaldo pesa 2089 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 402 s
+FALTÓ copia con-fallas: LookupError: no encontré «('Al día', 'Up to date', 'Copiar ahora', 'Copy now')»; había: Cancelar, Con ella se cierran tus datos antes de subirlos. Guárdala bien: si se te olvida, nadie puede abrir tu copia, ni siquiera nosotros., Contraseña, Elige una contraseña, Empezar, Mostrar contraseña, Repite la contraseña, •••••••••••••, ••••••••••••••
+FALTÓ copia sin-drive: LookupError: no encontré «('Hacer una copia ahora', 'Back up now')»; había: Cancelar, Con ella se cierran tus datos antes de subirlos. Guárdala bien: si se te olvida, nadie puede abrir tu copia, ni siquiera nosotros., Contraseña, Elige una contraseña, Empezar, Mostrar contraseña, Repite la contraseña, •••••••••••••, ••••••••••••••
+--- copia: 703 s

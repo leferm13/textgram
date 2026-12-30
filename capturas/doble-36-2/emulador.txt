@@ -1,0 +1,60 @@
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAACnBVK7nlEp8h8+eV0/vJQEDMU7diZ7YKm4IaUJQy2y7716evVI18BFuzl+ar3L7/gp31gsjyIfBxQN/b5ht8qYEStkVGihFeGPLk2XWQVH33QLM6wrQ0EongX1hD1C5Va3BMip665XMrBhwHm1G7Tz4Yd/ApXQXsWu42Tv0zXlO7pwBAYvc4kulyryZTVQCo7nqgpSTKfYlVmrU3lwnyfPgncg1TB9rJnpCqt7nMeW4JLklip2WmeLeLm8Ls7LY5PrAjU27QwZ8R1V9ZHjMuIITmZ3FXWvJ4K9Dnr9jtpOEbYHqo8Mr2BEnYIYvjZ3Sgs4pU+pCgb9OVJlrPh2DUPKkudjYPLAVwIz/Bm+fsAncvIefxFHeyqWezjh22Y9S256SwEBIqEid6qz7xtV4jJUJJd+OyRUkdhsWR1OW1AW66dKHgVkBa+A4lsRL6jgf93fbSrgBlEAh5P11hVggsRJ+bD1diGDNgJe4c+OfZXLWNyt0/7GbL8O2IoYtjYUS14D9UxBaI/bvYF4iM0hBz687ZlrLWI7mIJ6ZPA5ZVPXDyXa6VGmWl+tizMTiYunuVjwurn2l6b/evSXtSHfsGNjfS/loNHWrnlGg1iXb7f3/214vkdZwyf6jVKOAPedegLAwDEGmK5Ec7JVL++/bOnPLqdPalWB92SzC4u6NvPtA62E+awEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAACnBVK7nlEp8h8+eV0/vJQEDMU7diZ7YKm4IaUJQy2y7716evVI18BFuzl+ar3L7/gp31gsjyIfBxQN/b5ht8qYEStkVGihFeGPLk2XWQVH33QLM6wrQ0EongX1hD1C5Va3BMip665XMrBhwHm1G7Tz4Yd/ApXQXsWu42Tv0zXlO7pwBAYvc4kulyryZTVQCo7nqgpSTKfYlVmrU3lwnyfPgncg1TB9rJnpCqt7nMeW4JLklip2WmeLeLm8Ls7LY5PrAjU27QwZ8R1V9ZHjMuIITmZ3FXWvJ4K9Dnr9jtpOEbYHqo8Mr2BEnYIYvjZ3Sgs4pU+pCgb9OVJlrPh2DUPKkudjYPLAVwIz/Bm+fsAncvIefxFHeyqWezjh22Y9S256SwEBIqEid6qz7xtV4jJUJJd+OyRUkdhsWR1OW1AW66dKHgVkBa+A4lsRL6jgf93fbSrgBlEAh5P11hVggsRJ+bD1diGDNgJe4c+OfZXLWNyt0/7GbL8O2IoYtjYUS14D9UxBaI/bvYF4iM0hBz687ZlrLWI7mIJ6ZPA5ZVPXDyXa6VGmWl+tizMTiYunuVjwurn2l6b/evSXtSHfsGNjfS/loNHWrnlGg1iXb7f3/214vkdZwyf6jVKOAPedegLAwDEGmK5Ec7JVL++/bOnPLqdPalWB92SzC4u6NvPtA62E+awEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c7066294bde838d4d5243cce5d37992bd5
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6848
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f53a1e01000 as it is in the protected range from 0x7f52a1e00000 to 0x7f53a2000000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2307/jwks/b75a97b4-4353-4a2d-ba49-437ee5a90e06/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2307/jwks/b75a97b4-4353-4a2d-ba49-437ee5a90e06 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2307.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 36074 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Changing language, country or locale...
+INFO         | Changing locale to es-MX
+INFO         | Restarting framework.
+Performing Streamed Install
+Success
+INFO         | Created VkInstance:0x55eac6a00000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x55eac6a00000 for application:'' engine:''.

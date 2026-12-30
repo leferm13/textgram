@@ -199,8 +199,8 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 - En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.
 - Valen las mismas reglas que en cualquier app de Telegram: el spam o las automatizaciones pueden hacer que bloqueen la cuenta.
-- No incluye lo que solo funciona con la firma oficial: llaves de acceso y verificación automática por SMS.
-- No se puede comprar, regalar ni usar estrellas, ni escribir en chats que cobran por mensaje: FERAGA avisa que no está disponible. Quien ya tiene Premium lo conserva. Pagarle con tarjeta a un bot algo que no es de Telegram sigue como en la app oficial.
+- No incluye lo que solo funciona con la firma oficial: llaves de acceso, entrar con Google y verificación automática por SMS.
+- No se puede comprar, regalar ni usar estrellas, ni escribir en chats que cobran por mensaje: FERAGA avisa que no está disponible. Quien ya tiene Premium lo conserva; a los demás no les salen, al adjuntar, los artículos ni las listas de tareas de Telegram, que lo piden. Pagarle con tarjeta a un bot algo que no es de Telegram sigue como en la app oficial.
 - En algunos países Telegram cobra por mandar el código de entrada. Ahí hay que crear la cuenta con la app oficial; después, el código para entrar a FERAGA llega en esa app.
 - La cuenta es de Telegram, así que se elimina en [su página](https://telegram.org/deactivate). FERAGA lleva ahí desde la ayuda y desde Ajustes → Privacidad y seguridad.
 - Tampoco pide permiso para leer el registro de llamadas, que Google Play ya no acepta para entrar a una cuenta. Si Telegram confirma tu número con una llamada, escribe tú los dígitos que pide.

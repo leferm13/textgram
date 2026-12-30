@@ -2049,7 +2049,7 @@ def parte_enchat():
 
     # desde Adjuntar, y una nota nueva
     reiniciar()
-    paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents")))
+    paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents"), espera=12))
     paso("notas-desde-adjuntar", lambda: toca(("El texto de una nota o sus documentos", "The text of a note or its documents"), pausa=3), lambda: busca("Chat: Familia Torres", exacto=True))
     comprobar("la barra no tapa lo primero de la lista", altura(TAREAS) == arriba, f"{altura(TAREAS)} en vez de {arriba}")
     paso("nota-nueva", lambda: toca(NOTA_NUEVA, exacto=True, pausa=2.5), lambda: escribir("Traer hielo", 1), lambda: atras(1), lambda: a_la_vista("Chat: Familia Torres") or atras(1.5), lambda: busca("Traer hielo"))
@@ -2066,6 +2066,81 @@ def parte_enchat():
     reiniciar()
     paso("angostas", lambda: abrir_chat(0), notas_del_chat, lambda: busca("Chat: Ana Torres"))
     sh("wm density reset")
+
+
+def parte_tableta():
+    """En una tableta la app se parte en dos: los chats a la izquierda, y lo que se abre a la derecha."""
+    global DPI, ANCHO, ALTO
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    nota_con_pdf("Cotización", "Cotización 118.pdf", ["Cotización 118", "Vigencia: 15 días"])
+    nota_nueva("Lista del súper")
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    sh(f"wm density {DPI}")
+    def chat(i):
+        toca(ANCHO * 0.15, fila(i)[1], pausa=3)
+    def a_la_derecha(que, pausa=2.5):
+        n = [x for x in nodos() if (x["texto"] in que or x["desc"] in que) and centro(x)[0] > ANCHO * 0.42]
+        if not n:
+            raise LookupError(f"no está a la derecha {que}")
+        toca(*centro(n[0]), pausa=pausa)
+    def en_ajustes(que, *senal):
+        reiniciar()
+        toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+        toca(*hasta(que), pausa=2.5)
+        busca(senal, exacto=True)
+    def en_notas(seccion=None):
+        reiniciar()
+        a_las_notas(seccion)
+    try:
+        for cual in ("", "-acostada"):
+            if cual:
+                ANCHO, ALTO = ALTO, ANCHO
+                sh(f"wm size {ANCHO}x{ALTO}")
+                time.sleep(4)
+            paso("chats" + cual, reiniciar)
+            paso("notas" + cual, en_notas, lambda: busca("Cotización", exacto=True))
+            paso("nota" + cual, lambda: toca("Cotización", exacto=True, pausa=2.5), lambda: busca(None, clase="EditText"))
+            paso("documento" + cual, lambda: toca("Cotización 118.pdf", pausa=4))
+            paso("tareas" + cual, lambda: en_notas(TAREAS), lambda: toca(TAREA_NUEVA, exacto=True, pausa=2.5))
+            paso("documentos" + cual, lambda: en_notas(DOCUMENTOS), lambda: busca("Cotización 118.pdf"))
+            paso("navegador" + cual, reiniciar, lambda: toca(NAVEGADOR, exacto=True, abajo=True, pausa=3), lambda: busca(DIRECCION))
+            paso("premium" + cual, lambda: en_ajustes((PREMIUM,), "Lo que lleva Premium", "What Premium includes"))
+            paso("chat" + cual, reiniciar, lambda: chat(0), lambda: busca(None, clase="EditText"))
+            paso("adjuntar" + cual, lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=3))
+            reiniciar()
+            paso("notas-en-el-chat" + cual, lambda: chat(0), lambda: a_la_derecha(MAS, 1.5), lambda: a_la_derecha(NOTAS), lambda: busca("Chat: Ana Torres", exacto=True))
+            paso("opciones" + cual, lambda: toca("Lista del súper", exacto=True, abajo=True, pausa=1.5), lambda: busca(EN_EL_MENSAJE, exacto=True))
+            paso("en-el-mensaje" + cual, lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("texto secreto", clase="EditText"))
+        sh("wm size reset")
+        ANCHO, ALTO = min(ANCHO, ALTO), max(ANCHO, ALTO)
+        time.sleep(4)
+        paso("ayuda", lambda: en_ajustes(AYUDA, *AYUDA))
+        paso("copia", en_notas, a_la_copia, lambda: busca(CONECTAR))
+        reiniciar()
+        paso("sin-cuenta", lambda: sh(f"pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
+        sh("setprop debug.feraga.vacia no")
+    finally:
+        sh("wm size reset; wm density reset")
+        DPI, ANCHO, ALTO = de_antes, min(ANCHO, ALTO), max(ANCHO, ALTO)
+
+
+def parte_ubicacion():
+    """Mandar dónde está uno. Sin la clave de Google Maps, el mapa sale en blanco."""
+    con_permisos_de_raiz()
+    con_conexion()
+    sh("cmd location set-location-enabled true; settings put secure location_mode 3")
+    subprocess.run(["adb", "emu", "geo", "fix", "-101.1949", "19.7026"], capture_output=True, timeout=30)
+    time.sleep(6)
+    reiniciar(conservar=False)
+    reiniciar()
+    adb("logcat", "-c")
+    paso("mapa", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(("Ubicación", "Location"), exacto=True, abajo=True, pausa=15))
+    anotar(f"{parte}: dice: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:600])
+    anotar(f"{parte}: Google Maps: " + " | ".join(sorted(set(x[:200] for x in re.findall(r"Google (?:Android )?Maps[^\n]*|Authorization failure[^\n]*|API_KEY[^\n]*", adb("logcat", "-d", limite=60))))[:6]))
+    sin_conexion()
 
 
 def parte_guardado():
@@ -2545,8 +2620,8 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion}  # solo si se pide por su nombre
 
 
 def preparar_telefono():
@@ -2566,7 +2641,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm size reset; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

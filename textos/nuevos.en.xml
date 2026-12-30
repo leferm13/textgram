@@ -424,4 +424,5 @@
     <string name="TextGramSaveFailedTitle">Couldn’t save</string>
     <string name="TextGramSaveFailedText">Check that the phone has free space. The last thing you wrote stays here as long as you don’t close the app.</string>
     <string name="TextGramPrivacyInfo">Last Seen, Devices, Passcode</string>
+    <string name="TextGramCodeInTelegram">The code arrives in a **Telegram** message for %1$s. Look for it in the official app, on this phone or another one.</string>
 </resources>

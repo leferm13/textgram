@@ -424,4 +424,5 @@
     <string name="TextGramSaveFailedTitle">No se pudo guardar</string>
     <string name="TextGramSaveFailedText">Revisa que haya espacio libre en el teléfono. Lo último que escribiste sigue aquí mientras no cierres la app.</string>
     <string name="TextGramPrivacyInfo">Última vez, dispositivos, código de acceso</string>
+    <string name="TextGramCodeInTelegram">El código llega en un mensaje de **Telegram** para %1$s. Búscalo en la app oficial, en este teléfono o en otro.</string>
 </resources>

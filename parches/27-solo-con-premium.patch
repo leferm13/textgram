@@ -20,3 +20,22 @@ index 464ba91..8072f9d 100644
                      todoButton = buttonsCount++;
                  }
                  if (baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == 0 && user != null && !paidUser && !user.bot && QuickRepliesController.getInstance(currentAccount).hasReplies()) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java b/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
+index 0c2bf58..60090be 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/iv/RichEditor.java
+@@ -2621,11 +2621,12 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
+ 
+         final ButtonWithCounterView button1 = new ButtonWithCounterView(context, resourcesProvider).setRound();
+         button1.setText(getString(R.string.ArticleConversionSubscribe));
++        button1.setVisibility(View.GONE); // [TEXTGRAM] aquí no se vende: queda el otro
+         layout.addView(button1, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 14, 31, 14, 0));
+ 
+-        final ButtonWithCounterView button2 = new ButtonWithCounterView(context, false, resourcesProvider).setRound();
++        final ButtonWithCounterView button2 = new ButtonWithCounterView(context, resourcesProvider).setRound();
+         button2.setText(getString(R.string.ArticleConversionConvert));
+-        layout.addView(button2, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 14, 2, 14, 6));
++        layout.addView(button2, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 14, 31, 14, 14));
+ 
+         final BottomSheet sheet = b.show();
+ 

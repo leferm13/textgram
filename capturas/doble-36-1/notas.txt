@@ -1,7 +1,43 @@
 Android 36, 1080x2400, 420 ppp
-FALTÓ desdoblar doblado: LookupError: no encontré «¿Nos vemos a las 6»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
-FALTÓ desdoblar desdoblado: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
-FALTÓ desdoblar doblado-otra-vez: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
-FALTÓ desdoblar desdoblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
-FALTÓ desdoblar doblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
---- desdoblar: 159 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+gratis: se escanea a PDF, pero no a texto ni ofrece las notas
+gratis: el chat no ofrece las notas
+gratis: no lee el documento ni ofrece su texto
+--- gratis: 250 s
+enchat: las de este chat van primero, y las demás después
+enchat: no están los respaldos, que van en la pestaña
+enchat: sin documentos, no ofrece enviarlos
+enchat: el texto quedó en el mensaje, sin enviarse
+enchat: se agregó después de lo que había
+enchat: se cerraron la nota y la lista
+enchat: salió una sola vez
+enchat: la nota conserva su documento
+enchat: es el del documento
+enchat: no se perdió lo que ya estaba escrito
+enchat: se abre la nota sin ofrecer lo que no se puede
+enchat: la barra no tapa lo primero de la lista
+enchat: las demás no salen
+--- enchat: 770 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798661319|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798657839|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-30 20.53.10.pdf|9000|9002|0|56|1798660299|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a216 ext_data_rw  4096 2026-12-30 20:53 .
+    drwxrws--- 6 u0_a216 ext_data_rw  4096 2026-12-30 20:53 ..
+    -rw-rw---- 1 u0_a216 ext_data_rw   512 2026-12-30 20:53 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a216 ext_data_rw 17606 2026-12-30 20:53 Fotos 2026-12-30 20.53.10.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 299 s

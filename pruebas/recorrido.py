@@ -2168,8 +2168,7 @@ def parte_tableta():
         time.sleep(4)
         paso("ayuda", lambda: en_ajustes(AYUDA, *AYUDA))
         paso("copia", en_notas, a_la_copia, lambda: busca(CONECTAR))
-        reiniciar()
-        paso("sin-cuenta", lambda: sh(f"pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
+        paso("sin-cuenta", lambda: sh(f"am force-stop {APP}; pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
         sh("setprop debug.feraga.vacia no")
     finally:
         sh("wm size reset; wm density reset")

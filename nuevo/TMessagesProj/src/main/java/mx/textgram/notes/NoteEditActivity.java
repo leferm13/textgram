@@ -105,7 +105,6 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
     @Override
     public View createView(Context context) {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setAllowOverlayTitle(true);
         actionBar.setTitle(getString(R.string.TextGramNote));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override

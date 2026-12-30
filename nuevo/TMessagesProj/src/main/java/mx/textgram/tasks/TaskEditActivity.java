@@ -86,7 +86,6 @@ public final class TaskEditActivity extends BaseFragment implements TasksStore.L
     @Override
     public View createView(Context context) {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setAllowOverlayTitle(true);
         actionBar.setTitle(getString(R.string.TextGramTask));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override

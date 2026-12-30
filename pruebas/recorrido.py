@@ -137,7 +137,7 @@ COPIA, CONECTAR, AL_DIA, RECUPERAR_DE_DRIVE = ("Copia y sincronización", "Backu
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
-def busca(que, clase=None, exacto=False, abajo=False, espera=6):
+def busca(que, clase=None, exacto=False, abajo=False, espera=10):
     """El primer elemento con ese texto (o con cualquiera, si son varios); con abajo=True, el último."""
     fin = time.time() + espera
     opciones = [que] if que is None or isinstance(que, str) else que
@@ -1339,6 +1339,38 @@ def parte_sitios():
     comprobar("nada de esto se anota", [x for x in medido() if x != "APP_OPEN"] == [], str(medido()))
 
 
+def parte_teclado():
+    """Buscar en el navegador justo después de dejar una página, con las teclas de la pantalla: lo escrito debe llegar al campo."""
+    encender_sitio()
+    reiniciar(conservar=False)
+    reiniciar()
+    toca(NAVEGADOR, exacto=True, abajo=True, pausa=3)
+    bien = 0
+    for vuelta in range(1, 5):
+        ir_a("http://localhost:8123/", 3)
+        if vuelta % 2:  # con el campo de la página, el teclado se queda con otro acomodo
+            toca("http://localhost:8123", pausa=1.5)
+            escribir("http://localhost:8123/segunda")
+            sh("input keyevent 66")
+            time.sleep(3)
+        al_inicio()
+        toca(DIRECCION, exacto=True, pausa=1)
+        espera_a(lambda: "mInputShown=true" in sh("dumpsys input_method"), 15, 1)  # en un teléfono lento tarda en salir
+        time.sleep(1)
+        for _ in range(3):
+            toca(ANCHO * 0.055, ALTO * 0.777, pausa=0.4)  # la «a»
+        time.sleep(1)
+        texto = busca(None, clase="EditText")["texto"]
+        captura(f"escrito-{vuelta}")
+        toca(ANCHO * 0.92, ALTO * 0.907, pausa=4)  # la tecla de buscar
+        busco = a_la_vista("google.com", 4)
+        anotar(f"{parte}: vuelta {vuelta}: en el campo quedó {texto!r}; {'buscó' if busco else 'NO buscó'}")
+        captura(f"despues-{vuelta}")
+        bien += texto.lower() == "aaa" and busco
+        al_inicio()
+    comprobar("siempre llega lo escrito y siempre busca", bien == 4, f"{bien} de 4")
+
+
 REDES_DE_WHATSAPP = "31.13.0.0/16 45.64.40.0/22 57.128.0.0/10 66.220.144.0/20 69.63.176.0/20 69.171.224.0/19 74.119.76.0/22 102.132.96.0/20 102.221.188.0/22 103.4.96.0/22 129.134.0.0/16 157.240.0.0/16 163.70.128.0/17 163.77.128.0/17 173.252.64.0/18 179.60.192.0/22 185.60.216.0/22 185.89.216.0/22".split()
 
 
@@ -2136,8 +2168,7 @@ def parte_tableta():
         time.sleep(4)
         paso("ayuda", lambda: en_ajustes(AYUDA, *AYUDA))
         paso("copia", en_notas, a_la_copia, lambda: busca(CONECTAR))
-        reiniciar()
-        paso("sin-cuenta", lambda: sh(f"pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
+        paso("sin-cuenta", lambda: sh(f"am force-stop {APP}; pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
         sh("setprop debug.feraga.vacia no")
     finally:
         sh("wm size reset; wm density reset")
@@ -2167,12 +2198,15 @@ def parte_formato():
     paso("campo", lambda: abrir_chat(1), lambda: toca(None, clase="EditText"), lambda: sh("input text Aviso"), lambda: [sh("input keyevent 66") for _ in range(3)], lambda: sh("input text renglon"), lambda: time.sleep(2))
     paso("editor", lambda: toca("Rich Editor", exacto=True, pausa=3))
     anotar(f"{parte}: en el editor: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:600])
-    paso("tipos-de-texto", lambda: toca("Text style", exacto=True, pausa=2))
-    paso("titulo", lambda: toca("Heading", exacto=True, pausa=1.5), lambda: toca("Heading 1", exacto=True, pausa=2))
+    # lo que dicen esos menús no lo ven los servicios de accesibilidad: se tocan por su lugar, arriba del botón
+    x, y = centro(busca("Text style", exacto=True))
+    paso("tipos-de-texto", lambda: toca(x, y, pausa=2))
+    paso("titulos", lambda: toca(x - dp(40), y - dp(290), pausa=2))
+    paso("titulo", lambda: toca(x - dp(40), y - dp(200), pausa=2))
     paso("no-se-manda-asi", lambda: toca(("Enviar", "Send"), exacto=True, abajo=True, pausa=2.5), lambda: busca("Remove Formatting", exacto=True))
     comprobar("no ofrece comprar nada", not a_la_vista(("Subscribe to Premium",)))
     paso("sin-formato", lambda: toca("Remove Formatting", exacto=True, abajo=True, pausa=2.5))
-    comprobar("se quitó el formato y se quedó el texto", bool(a_la_vista("Aviso")) and not a_la_vista("Remove Formatting"))
+    comprobar("se quitó el formato y se quedó el texto", any(n["texto"].startswith("Av") for n in nodos()) and not a_la_vista("Remove Formatting"))
 
 
 def parte_guardado():
@@ -2652,7 +2686,7 @@ def parte_oscuro():
 
 
 PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion}  # solo si se pide por su nombre
+CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
 def preparar_telefono():

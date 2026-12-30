@@ -1,0 +1,17 @@
+Android 36, 1080x2400, 420 ppp
+en el chat: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
+adjuntar: Escanear documento | Convierte una hoja en PDF con la cámara | Escanear texto (OCR) | Saca el texto de una hoja con la cámara | Notas | El texto de una nota o sus documentos | Google Drive | Manda archivos guardados en tu Drive | Internal Storage | Browse your file system | Telegram | Browse the app's folder | Gallery | To send images without compression | Gallery | File | Location | Article | Contacto | Music | Checklist
+con el menu: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
+en las notas: 
+largo: Pin to top | Etiquetas | Archivar | Enviar a un chat | Enviar a Google Keep | Copiar | Eliminar
+de regreso en el chat: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
+0.8-0.2 ms=100: FERAGA | App no oficial para la red de Telegram, con notas y
+0.8-0.2 ms=300: FERAGA | App no oficial para la red de Telegram, con notas y
+0.8-0.2 ms=600: FERAGA | App no oficial para la red de Telegram, con notas y
+0.95-0.05 ms=100: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+0.95-0.05 ms=300: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+0.95-0.05 ms=600: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+0.95-0.3 ms=100: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+0.95-0.3 ms=300: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+0.95-0.3 ms=600: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
+--- diagnostico: 175 s

@@ -1,31 +1,9 @@
 Android 34
-instalar: Performing Streamed Install
-Success
-21 s: documentos='' · hilos: 
-41 s: documentos='' · hilos: 
-62 s: documentos='' · hilos: 
-82 s: documentos='' · hilos: 
-103 s: documentos='' · hilos: 
-124 s: documentos='' · hilos: 
-144 s: documentos='' · hilos: 
-165 s: documentos='' · hilos: 
-185 s: documentos='' · hilos: 
-206 s: documentos='' · hilos: 
-226 s: documentos='' · hilos: 
-247 s: documentos='' · hilos: 
-268 s: documentos='' · hilos: 
-288 s: documentos='' · hilos: 
-309 s: documentos='' · hilos: 
-329 s: documentos='' · hilos: 
-350 s: documentos='' · hilos: 
-370 s: documentos='' · hilos: 
-391 s: documentos='' · hilos: 
-412 s: documentos='' · hilos: 
-432 s: documentos='' · hilos: 
-453 s: documentos='' · hilos: 
-473 s: documentos='' · hilos: 
-494 s: documentos='' · hilos: 
-515 s: documentos='' · hilos: 
-535 s: documentos='' · hilos: 
-556 s: documentos='' · hilos: 
-576 s: documentos='' · hilos: 
+la de pruebas: bien
+quitar la de pruebas: Success
+la 18: bien
+real: leyó el documento en 0 s o menos: Escaneo 2026-12-01.pdf:1:2
+real: entendió los acentos y los números
+leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimoS meses\nNoviembre 310 kWh'
+la nota dice: Waiting for network... | Luz | Escaneo 2026-12-01.pdf | 2 páginas · 1010 B | Ver el texto | Comisión Federal de Electricidad Recibo de energía eléctrica Total a pagar: 1,250.00 pesos Fecha límite: 15 de enero Consumo de los últimoS meses Noviembre 310 | Escribe aquí tu nota
+cierres: ninguno

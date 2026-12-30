@@ -1,31 +1,14 @@
 Android 30
-instalar: Performing Streamed Install
-Success
-20 s: documentos='' · hilos: 
-41 s: documentos='' · hilos: 
-62 s: documentos='' · hilos: 
-82 s: documentos='' · hilos: 
-103 s: documentos='' · hilos: 
-123 s: documentos='' · hilos: 
-144 s: documentos='' · hilos: 
-164 s: documentos='' · hilos: 
-185 s: documentos='' · hilos: 
-205 s: documentos='' · hilos: 
-226 s: documentos='' · hilos: 
-246 s: documentos='' · hilos: 
-267 s: documentos='' · hilos: 
-287 s: documentos='' · hilos: 
-308 s: documentos='' · hilos: 
-328 s: documentos='' · hilos: 
-349 s: documentos='' · hilos: 
-369 s: documentos='' · hilos: 
-390 s: documentos='' · hilos: 
-410 s: documentos='' · hilos: 
-431 s: documentos='' · hilos: 
-451 s: documentos='' · hilos: 
-472 s: documentos='' · hilos: 
-492 s: documentos='' · hilos: 
-513 s: documentos='' · hilos: 
-533 s: documentos='' · hilos: 
-554 s: documentos='' · hilos: 
-574 s: documentos='' · hilos: 
+la de pruebas: bien
+quitar la de pruebas: Success
+la 18: bien
+FALTÓ real documentos: LookupError: no encontré «('Documentos', 'Documents')»; había: Buscar, Búsqueda por voz, Chrome, Lista de apps, Mensajes, Miércoles 30 de dic.
+FALTÓ real: leyó el documento en 422 s o menos: . 
+FALTÓ real: entendió los acentos y los números. ''
+leyó: ''
+SE CERRÓ LA APP en real documentos-leidos
+FALTÓ real el-texto: LookupError: no encontré «Escaneo 2026-12-01.pdf»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
+FALTÓ real la-nota: LookupError: no encontré «('Notas', 'Notes')»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
+la nota dice: FERAGA | App no oficial para la red de Telegram,
+con notas y escáner de documentos. | Empezar a chatear
+cierres: 12-30 02:57:05.836  9469  9751 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9751 (vkp-mediapipe-0), pid 9469 (mx.feraga.app)

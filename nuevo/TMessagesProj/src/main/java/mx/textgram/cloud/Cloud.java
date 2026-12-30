@@ -98,6 +98,7 @@ public final class Cloud {
     private static final String KEY_PROBLEM = "problem";
     private static final String KEY_ERASED = "erased";
     private static final String KEY_WAITING = "waitingDocuments";
+    private static final String KEY_WAITING_BYTES = "waitingBytes";
 
     /** Se espera a que la persona deje de escribir. */
     private static final long AFTER_CHANGE = 10_000;
@@ -179,6 +180,10 @@ public final class Cloud {
     /** Cuántos documentos no se subieron o no se bajaron en la última vuelta porque no había Wi-Fi. */
     static int getWaitingDocuments() {
         return getPreferences().getInt(KEY_WAITING, 0);
+    }
+
+    static long getWaitingBytes() {
+        return getPreferences().getLong(KEY_WAITING_BYTES, 0);
     }
 
     static long getCopyTime() {
@@ -346,7 +351,7 @@ public final class Cloud {
         running = false;
         final SharedPreferences.Editor editor = getPreferences().edit();
         if (problem == Problem.NONE) {
-            editor.putLong(KEY_TIME, System.currentTimeMillis()).putInt(KEY_WAITING, result.waiting);
+            editor.putLong(KEY_TIME, System.currentTimeMillis()).putInt(KEY_WAITING, result.waiting).putLong(KEY_WAITING_BYTES, result.waitingBytes);
         }
         editor.putString(KEY_PROBLEM, (problem == Problem.NONE && result.unreadable > 0 ? Problem.NEWER : problem).name()).apply();
         if (problem == Problem.INTERNET || problem == Problem.OTHER) {

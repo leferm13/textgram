@@ -52,7 +52,7 @@ public final class Gone {
         values.put("kind", kind);
         values.put("id", id);
         values.put("version", version.toString());
-        NotesDatabase.post(db -> NotesDatabase.put(db, "gone", values));
+        NotesDatabase.save("gone " + kind + " " + id, db -> NotesDatabase.put(db, "gone", values));
     }
 
     /** Volvió a existir. Devuelve la versión con la que se había borrado, o NONE si no se había borrado. */
@@ -61,7 +61,7 @@ public final class Gone {
         if (version == null) {
             return Version.NONE;
         }
-        NotesDatabase.post(db -> db.delete("gone", "kind = ? AND id = ?", new String[]{kind, id}));
+        NotesDatabase.save("gone " + kind + " " + id, db -> db.delete("gone", "kind = ? AND id = ?", new String[]{kind, id}));
         return version;
     }
 }

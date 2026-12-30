@@ -194,7 +194,7 @@ public final class LabelsStore {
         final String key = label.getKey();
         labels.remove(label);
         Gone.add(ItemJson.LABEL, key, label.version);
-        NotesDatabase.post(db -> db.delete("labels", "id = ?", new String[]{key}));
+        NotesDatabase.save("labels", key, null);
     }
 
     private void replace(String before, String after) {
@@ -236,7 +236,7 @@ public final class LabelsStore {
         values.put("color", label.color);
         values.put("place", label.place);
         values.put("version", label.version.toString());
-        NotesDatabase.post(db -> NotesDatabase.put(db, "labels", values));
+        NotesDatabase.save("labels", label.getKey(), values);
     }
 
     /** Pone las que llegaron de otro teléfono. Ver {@link NotesStore#receive}. */
@@ -264,8 +264,7 @@ public final class LabelsStore {
             Gone.put(ItemJson.LABEL, entry.getKey(), entry.getValue());
             if (local != null) {
                 labels.remove(local);
-                final String key = entry.getKey();
-                NotesDatabase.post(db -> db.delete("labels", "id = ?", new String[]{key}));
+                NotesDatabase.save("labels", entry.getKey(), null);
             }
         }
         sort();

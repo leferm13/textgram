@@ -283,8 +283,8 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
                 Cloud.setBackupOn(!Cloud.isBackupOn());
                 break;
             case COPY_NOW:
-                Cloud.run(true, true, () -> {
-                    if (Cloud.getProblem() == Cloud.Problem.NONE) {
+                Cloud.run(true, false, () -> {
+                    if (Cloud.getProblem() == Cloud.Problem.NONE && !askToUseData()) {
                         showDone(R.string.TextGramCloudCopied);
                     }
                 });
@@ -339,6 +339,28 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
             .setNegativeButton(getString(R.string.Cancel), null)
             .makeRed(AlertDialog.BUTTON_POSITIVE)
             .create());
+    }
+
+    /**
+     * Si algún documento espera al Wi-Fi, pregunta si se copia con los datos del teléfono: aunque la persona haya pedido la copia, no se
+     * gastan sin decirle cuánto. Devuelve false si no hacía falta.
+     */
+    private boolean askToUseData() {
+        final int waiting = Cloud.getWaitingDocuments();
+        if (waiting == 0 || getParentActivity() == null) {
+            return false;
+        }
+        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+            .setTitle(getString(R.string.TextGramCloudDataTitle))
+            .setMessage(formatPluralString("TextGramCloudDataText", waiting, AndroidUtilities.formatFileSize(Cloud.getWaitingBytes())))
+            .setPositiveButton(getString(R.string.TextGramCloudDataNow), (dialog, which) -> Cloud.run(false, true, () -> {
+                if (Cloud.getProblem() == Cloud.Problem.NONE && Cloud.getWaitingDocuments() == 0) {
+                    showDone(R.string.TextGramCloudCopied);
+                }
+            }))
+            .setNegativeButton(getString(R.string.TextGramCloudDataWait), null)
+            .create());
+        return true;
     }
 
     private void confirmRemove(Sync.Device device) {
@@ -484,13 +506,19 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
 
     /** Primero se junta lo de otros teléfonos que sincronicen. Si no hay ninguno, puede haber una copia de uno anterior. */
     private void onConnected() {
-        Cloud.run(false, true, () -> {
-            if (Cloud.getProblem() != Cloud.Problem.NONE || !Cloud.getDevices().isEmpty()) {
+        Cloud.run(false, false, () -> {
+            if (Cloud.getProblem() != Cloud.Problem.NONE) {
+                return;
+            }
+            if (!Cloud.getDevices().isEmpty()) {
+                askToUseData();
                 return;
             }
             Cloud.getNewest((copy, problem) -> {
                 if (copy != null && !copy.device.equals(NotesDatabase.getDevice())) {
                     confirmRestore(copy);
+                } else {
+                    askToUseData();
                 }
             });
         });

@@ -151,7 +151,7 @@ final class CloudPhone implements Sync.Phone, Sync.Memory {
     /** Espera a que lo anterior quede guardado: hasta entonces no se puede decir que ya se juntó. */
     static void flush(int failures) throws IOException {
         final FutureTask<Boolean> saved = new FutureTask<>(() -> NotesDatabase.getFailures() == failures);
-        NotesDatabase.post(db -> saved.run());
+        NotesDatabase.afterAll(saved);
         try {
             if (!saved.get()) {
                 throw new IOException("no se pudo guardar lo que llegó");

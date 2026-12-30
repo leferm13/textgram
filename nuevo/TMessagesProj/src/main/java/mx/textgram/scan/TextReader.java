@@ -4,6 +4,9 @@
  */
 package mx.textgram.scan;
 
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -19,11 +22,13 @@ import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.Utilities;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -87,7 +92,9 @@ public final class TextReader {
             final long size = file.length();
             final long modified = file.lastModified();
             QUEUE.postRunnable(() -> {
-                final Result result = read(file);
+                final Place place = new Place(name);
+                final Result result = read(file, place);
+                place.leave();
                 AndroidUtilities.runOnUIThread(() -> {
                     reading = false;
                     if (NotesStore.getInstance().getByScan(name) != null) { // pudo borrarse mientras se leía
@@ -110,7 +117,7 @@ public final class TextReader {
         final long modified = file.lastModified();
         urgent = name;
         new Thread(() -> {
-            final Result result = read(file);
+            final Result result = read(file, null);
             AndroidUtilities.runOnUIThread(() -> {
                 urgent = null;
                 DocumentsStore.getInstance().setText(name, size, modified, result.pages, result.state, result.text); // así no se lee otra vez
@@ -133,9 +140,60 @@ public final class TextReader {
         return null;
     }
 
-    private static Result read(File file) {
+    /**
+     * En qué hoja va. Un archivo dañado puede cerrar la app entera sin que haya cómo evitarlo, y como los documentos se leen solos, la
+     * cerraría cada vez que se abre: si ya se cerró dos veces en la misma hoja, ese documento se queda sin leer.
+     */
+    private static final class Place {
+        private static final String KEY = "documentPlace";
+        private static final String KEY_TIMES = "documentPlaceTimes";
+        private static final int MAX_TIMES = 2;
+
+        private final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("textgram", Context.MODE_PRIVATE);
+        private final String name;
+        /** Lo que quedó anotado porque la app se cerró a la mitad, y cuántas veces ha pasado ahí. */
+        private final String closed = preferences.getString(KEY, null);
+        private final int times = preferences.getInt(KEY_TIMES, 0);
+
+        Place(String name) {
+            this.name = name;
+        }
+
+        /** Antes de cada hoja; la 0 es abrir el archivo. */
+        @SuppressLint("ApplySharedPref")
+        void enter(int page) throws IOException {
+            final String place = name + '/' + page;
+            final int before = place.equals(closed) ? times : 0;
+            if (before >= MAX_TIMES) {
+                throw new IOException("la app ya se cerró " + before + " veces en la hoja " + page);
+            }
+            preferences.edit().putString(KEY, place).putInt(KEY_TIMES, before + 1).commit(); // tiene que estar escrito antes de seguir
+        }
+
+        void leave() {
+            preferences.edit().remove(KEY).remove(KEY_TIMES).apply();
+        }
+    }
+
+    /** @param place null si la persona lo pidió: entonces no se repite solo */
+    private static Result read(File file, Place place) {
         final long start = SystemClock.elapsedRealtime();
         final Result result = new Result();
+        try {
+            readPages(file, place, result);
+        } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
+            result.state = DocumentsStore.FAILED;
+            result.text = "";
+            FileLog.e(e);
+        }
+        FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
+        return result;
+    }
+
+    private static void readPages(File file, Place place, Result result) throws Exception {
+        if (place != null) {
+            place.enter(0);
+        }
         final StringBuilder all = new StringBuilder();
         try (ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
              PdfRenderer renderer = new PdfRenderer(descriptor);
@@ -143,6 +201,9 @@ public final class TextReader {
             result.pages = renderer.getPageCount();
             boolean any = false;
             for (int i = 0; i < Math.min(result.pages, MAX_PAGES) && all.length() < MAX_TEXT; i++) {
+                if (place != null) {
+                    place.enter(i + 1);
+                }
                 final Bitmap bitmap;
                 try (PdfRenderer.Page page = renderer.openPage(i)) {
                     bitmap = render(page);
@@ -159,11 +220,7 @@ public final class TextReader {
             }
             result.state = any ? DocumentsStore.READ : DocumentsStore.EMPTY;
             result.text = any ? all.toString() : "";
-        } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
-            FileLog.e(e);
         }
-        FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
-        return result;
     }
 
     /** Los renglones que encontró, con su lugar en la hoja. */

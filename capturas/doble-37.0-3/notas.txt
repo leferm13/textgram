@@ -1,9 +1,0 @@
-Android 37, 1080x2400, 420 ppp
-Drive y Keep en el teléfono: no están
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
---- adjuntar: 62 s
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · Todo abierto mientras se prueba · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Última vez, dispositivos, código de acceso · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · Ayuda de FERAGA · Notas, respaldo y cuenta · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (53) / App no oficial basada en Telegram
-compras: en los Ajustes no hay nada para comprar
-compras: el mensaje sigue en el cuadro, sin mandarse
-compras: en el perfil de un contacto no se ofrece regalar
---- compras: 257 s

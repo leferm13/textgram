@@ -49,6 +49,9 @@ public final class DatosDePrueba {
             if ("alta".equals(leer("debug.feraga.clase"))) {
                 SharedConfig.overrideDevicePerformanceClass(SharedConfig.PERFORMANCE_CLASS_HIGH);
             }
+            if ("si".equals(leer("debug.feraga.vacia"))) { // como recién instalada
+                return;
+            }
             final UserConfig config = UserConfig.getInstance(0);
             config.loadConfig();
             if (config.getCurrentUser() == null) {

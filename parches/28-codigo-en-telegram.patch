@@ -1,0 +1,13 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index d0a3110..32be26d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -4657,7 +4657,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+                 str = spanned;
+             } else {
+                 if (currentType == AUTH_TYPE_MESSAGE) {
+-                    str = AndroidUtilities.replaceTags(LocaleController.formatString("SentAppCodeWithPhone", R.string.SentAppCodeWithPhone, LocaleController.addNbsp(number)));
++                    str = AndroidUtilities.replaceTags(LocaleController.formatString(R.string.TextGramCodeInTelegram, LocaleController.addNbsp(number))); // [TEXTGRAM] llega a la app oficial, que puede estar en este mismo teléfono
+                 } else if (currentType == AUTH_TYPE_SMS) {
+                     str = AndroidUtilities.replaceTags(LocaleController.formatString("SentSmsCode", R.string.SentSmsCode, LocaleController.addNbsp(number)));
+                 } else if (currentType == AUTH_TYPE_FLASH_CALL) {

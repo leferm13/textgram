@@ -1,8 +1,0 @@
-Android 36, 1080x2400, 420 ppp
-teclado: WebView com.google.android.webview, 133.0.6943.137
-teclado: vuelta 1: en el campo quedó 'qaa'; buscó
-teclado: vuelta 2: en el campo quedó 'aa'; buscó
-teclado: vuelta 3: en el campo quedó 'aaa'; buscó
-teclado: vuelta 4: en el campo quedó 'aaa'; buscó
-teclado: vuelta 5: en el campo quedó 'aaa'; buscó
-FALTÓ teclado: LookupError: no encontré «EditText»; había: Chats, Contacts, More options, Navegador, No se pudo abrir la página, Notas, Profile, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_INTERNET_DISCONNECTED, Settings, Volver a cargar, Web tabs , google.com

@@ -179,8 +179,7 @@ public final class TasksStore {
     private void remove(Task task) {
         tasks.remove(task);
         if (task.id != 0) {
-            final String id = String.valueOf(task.id);
-            NotesDatabase.post(db -> db.delete("tasks", "id = ?", new String[]{id}));
+            NotesDatabase.save("tasks", String.valueOf(task.id), null);
         }
     }
 
@@ -192,8 +191,7 @@ public final class TasksStore {
     }
 
     private static void write(Task task) {
-        final ContentValues values = toValues(task);
-        NotesDatabase.post(db -> NotesDatabase.put(db, "tasks", values));
+        NotesDatabase.save("tasks", String.valueOf(task.id), toValues(task));
     }
 
     private static ContentValues toValues(Task task) {
@@ -319,11 +317,11 @@ public final class TasksStore {
         final ArrayList<Task> stored = new ArrayList<>();
         final HashMap<String, Version> gone = new HashMap<>();
         NotesDatabase.post(db -> {
-            try (Cursor cursor = db.rawQuery("SELECT id, title, body, due, repeat, done, labels, origin, created, updated, noticed, later, version, base FROM tasks", null)) {
+            try (Cursor cursor = db.rawQuery("SELECT id, " + NotesDatabase.text("title") + ", " + NotesDatabase.text("body") + ", due, repeat, done, labels, origin, created, updated, noticed, later, version, base FROM tasks", null)) {
                 while (cursor.moveToNext()) {
                     final Task task = new Task();
                     task.id = cursor.getLong(0);
-                    task.setContent(cursor.getString(1), cursor.getString(2));
+                    task.setContent(NotesDatabase.getText(db, cursor, 1, "tasks", "title"), NotesDatabase.getText(db, cursor, 2, "tasks", "body"));
                     task.due = cursor.getLong(3);
                     task.setRepeatCode(cursor.getInt(4));
                     task.done = cursor.getLong(5);

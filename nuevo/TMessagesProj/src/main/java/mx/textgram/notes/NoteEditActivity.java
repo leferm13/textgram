@@ -57,12 +57,16 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
     private static final int MENU_KEEP = 6;
     private static final int MENU_LABELS = 7;
     private static final int MENU_ARCHIVE = 8;
+    private static final int MENU_CHAT = 9;
 
     private static final long SAVE_DELAY = 1000;
 
     private final NotesStore store = NotesStore.getInstance();
     private final Note note;
     private final boolean isNew;
+    /** El chat desde el que se llegó a ella; null si ninguno. */
+    @Nullable
+    private final NotesChat chat;
     private boolean deleted;
 
     private EditTextBoldCursor titleField;
@@ -81,9 +85,14 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
     private final Runnable saveRunnable = this::save;
 
     public NoteEditActivity(Note note) {
+        this(note, null);
+    }
+
+    NoteEditActivity(Note note, @Nullable NotesChat chat) {
         super();
         this.note = note;
         this.isNew = note.id == 0;
+        this.chat = chat;
     }
 
     @Override
@@ -96,7 +105,6 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
     @Override
     public View createView(Context context) {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        actionBar.setAllowOverlayTitle(true);
         actionBar.setTitle(getString(R.string.TextGramNote));
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
@@ -110,6 +118,9 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         scanItem.setContentDescription(getString(R.string.TextGramScanDocument));
         final ActionBarMenuItem otherItem = menu.addItem(0, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
+        if (chat != null && chat.canWrite()) {
+            otherItem.addSubItem(MENU_CHAT, R.drawable.msg_edit, getString(R.string.TextGramChatWrite));
+        }
         otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
         otherItem.addSubItem(MENU_KEEP, R.drawable.msg_openin, getString(R.string.TextGramKeepSend));
         pinItem = otherItem.addSubItem(MENU_PIN, R.drawable.msg_pin, getString(R.string.PinToTop));
@@ -229,6 +240,9 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
             ScanText.choose(this, scanItem,
                 () -> DocScanner.start(getParentActivity(), (pdf, pages) -> addScan(pdf, pages, null)),
                 () -> ScanText.start(getParentActivity(), this::addScan));
+        } else if (id == MENU_CHAT) {
+            save();
+            chat.write(this, note);
         } else if (id == MENU_SEND) {
             save();
             NoteSender.send(this, note);
@@ -455,7 +469,7 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         row.setOnLongClickListener(v -> {
             save();
             final ItemOptions options = ItemOptions.makeOptions(this, row);
-            DocumentUi.addOptions(this, options, note, scan, "", true);
+            DocumentUi.addOptions(this, options, note, scan, "", true, chat);
             options.show();
             return true;
         });

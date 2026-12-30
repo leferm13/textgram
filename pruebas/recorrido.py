@@ -245,6 +245,11 @@ def reiniciar(historias=False, clase="", conservar=True):
     sh(f"setprop debug.feraga.historias {'si' if historias else 'no'}")
     sh(f"setprop debug.feraga.clase {clase or 'normal'}")
     abrir(9)
+    if not conservar and sh("getprop debug.feraga.vacia").strip() != "si":  # que acabe de escribir los datos inventados
+        for _ in range(15):
+            if any("Ana Torres" in n["texto"] for n in nodos()):
+                break
+            time.sleep(3)
 
 
 def video(nombre, *acciones, segundos=4):
@@ -2433,6 +2438,18 @@ def parte_regreso():
     paso("pagina-encima-antes", charla, lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: busca("Es la segunda"))
     paso("pagina-encima", lambda: cerrada_por_el_telefono("detenida"), lambda: busca("Es la segunda"))
     paso("debajo-esta-el-chat", lambda: atras(2.5), lambda: busca("Carlos Méndez", exacto=True))
+
+    # si cambia el modo oscuro, y con él el ícono automático, la app ni se entera
+    reiniciar()
+    abrir_chat(0)
+    era = sh(f"pidof {APP}").strip()
+    sh("input keyevent 3")
+    time.sleep(3)
+    sh("cmd uimode night yes")
+    time.sleep(8)
+    paso("se-hizo-de-noche", lambda: abrir(4), en_el_chat, lambda: comprobar("no se cerró por cambiar el ícono", sh(f"pidof {APP}").strip() == era, era))
+    sh("cmd uimode night no")
+    time.sleep(3)
 
     # cuando no hay que regresar
     reiniciar()

@@ -23,9 +23,13 @@ import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.web.WebMetadataCache;
 
 import java.util.ArrayList;
+
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 
 /**
  * Las páginas abiertas en la pestaña del navegador y los accesos guardados.
@@ -113,6 +117,7 @@ public final class WebPages {
                     save();
                     WebData.flush();
                 }
+                setImportant(activity, false);
             }
 
             @Override
@@ -121,6 +126,15 @@ public final class WebPages {
 
             @Override
             public void onActivityStarted(@NonNull Activity activity) {
+                setImportant(activity, true);
+            }
+
+            private void setImportant(Activity activity, boolean value) {
+                if (activity instanceof LaunchActivity) {
+                    for (WebPage page : pages) {
+                        page.setImportant(value);
+                    }
+                }
             }
 
             @Override
@@ -171,6 +185,11 @@ public final class WebPages {
         return current;
     }
 
+    /** Si hay una página para enseñarla encima de otra pantalla. */
+    public static boolean canShowPage() {
+        return FeatureGate.isOpen(PlanCatalog.Feature.BROWSER) && getInstance().current != null;
+    }
+
     void open(String url) {
         add(new WebPage(this, url));
     }
@@ -186,6 +205,20 @@ public final class WebPages {
         open(shortcut.url);
     }
 
+    /** Un enlace regresa a su página si ya estaba abierta. */
+    void openLink(String url) {
+        for (WebPage page : pages) {
+            if (url.equals(page.url)) {
+                show(page);
+                if (page.error != null) {
+                    page.load(url);
+                }
+                return;
+            }
+        }
+        open(url);
+    }
+
     /** Una ventana que pidió otra página: ella misma dirá a dónde va. */
     WebPage openWindow(WebPage opener) {
         final WebPage page = new WebPage(this, null);
@@ -196,10 +229,10 @@ public final class WebPages {
 
     private void add(WebPage page) {
         pages.add(0, page);
-        if (pages.size() > MAX_OPEN) { // se cierra la que lleva más tiempo sin mirarse, aunque se haya abierto después que otras
+        if (pages.size() > MAX_OPEN) {
             WebPage oldest = null;
             for (WebPage other : pages) {
-                if (other != page && other != page.opener && (oldest == null || other.seen <= oldest.seen)) {
+                if (other != page && other != page.opener && (oldest == null || goesFirst(other, oldest))) {
                     oldest = other;
                 }
             }
@@ -237,6 +270,21 @@ public final class WebPages {
         checkCounter();
     }
 
+    /** Primero se va la que lleva más tiempo sin mirarse. Las de los accesos, como WhatsApp Web, al final: se espera que sigan ahí. */
+    private boolean goesFirst(WebPage page, WebPage other) {
+        final boolean kept = hasShortcut(page);
+        return kept != hasShortcut(other) ? !kept : page.seen <= other.seen;
+    }
+
+    private boolean hasShortcut(WebPage page) {
+        for (Shortcut shortcut : shortcuts) {
+            if (WebSites.getHost(shortcut.url).equals(WebSites.getHost(page.url))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void releaseOldest() {
         while (true) {
             int loaded = current != null && current.view == null ? 1 : 0; // la que está por cargarse
@@ -244,7 +292,7 @@ public final class WebPages {
             for (WebPage page : pages) {
                 if (page.view != null) {
                     loaded++;
-                    if (page != current && page.downloads == 0 && (oldest == null || page.seen < oldest.seen)) {
+                    if (page != current && page.downloads == 0 && (oldest == null || goesFirst(page, oldest))) {
                         oldest = page;
                     }
                 }

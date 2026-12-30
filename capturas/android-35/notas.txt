@@ -9,26 +9,45 @@ enchat: salió una sola vez
 enchat: la nota conserva su documento
 enchat: es el del documento
 enchat: no se perdió lo que ya estaba escrito
-FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 1 página, 24.12.25, 6:39 AM, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Sofía Ruiz, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
 enchat: se abre la nota sin ofrecer lo que no se puede
+enchat: la barra no tapa lo primero de la lista
 enchat: las demás no salen
---- enchat: 739 s
-guardado: todavía no está guardada
-FALTÓ guardado: al haber espacio se guarda sola. 'Llamar'
-guardado: se leyó y se volvió a guardar completa
-FALTÓ guardado se-abre-otra: LookupError: no encontré «Llamar a»; había: Escanear documento, Go back, Llamar, More options, Nota, Pendientes, Web tabs 
---- guardado: 111 s
+--- enchat: 688 s
+formato: en el editor: Aviso · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+FALTÓ formato titulo: LookupError: no encontré «Heading»; había: AI Editor, Attach media, Aviso, Emoji, stickers, and GIFs, Enviar, Formula, Go back, List style, Redo, Table, Text style, Undo, Web tabs , renglon
+FALTÓ formato no-se-manda-asi: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+formato: no ofrece comprar nada
+FALTÓ formato sin-formato: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ formato: se quitó el formato y se quedó el texto. 
+--- formato: 122 s
 bienvenida: después de la última no hay más
 bienvenida: también se puede regresar
 bienvenida: no quedó nada de la presentación de Telegram
---- bienvenida: 111 s
-FALTÓ caida: la app se cerró 0 veces y ya no más. 
-FALTÓ caida: el dañado quedó sin leer y el otro se leyó. 
+--- bienvenida: 107 s
+--- tableta: 602 s
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 101 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
 caida: no quedó nada anotado
-FALTÓ caida documentos: LookupError: no encontré «('Documentos', 'Documents')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
-FALTÓ caida: al abrirla otra vez no se cierra. 
---- caida: 132 s
-copia: en Drive quedó: llave, estado-076881e3, copia-1798613976055-076881e3, doc-3e8f21b61d73f3f86e20cf4b4eb7cc94c042dbc5
+caida: al abrirla otra vez no se cierra
+--- caida: 106 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 89 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · Todo abierto mientras se prueba · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Última vez, dispositivos, código de acceso · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (55) / App no oficial basada en Telegram
+compras: en los Ajustes no hay nada para comprar
+compras: el mensaje sigue en el cuadro, sin mandarse
+compras: en el perfil de un contacto no se ofrece regalar
+--- compras: 286 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · FERAGA Premium · Go back · Web tabs  · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
+--- premium: 357 s
+copia: en Drive quedó: llave, estado-7a7854d9, copia-1798624573167-7a7854d9, doc-2d1073a5890d2f23bf90f04a57182de093225800
 copia: subió la llave, el documento, cómo está este teléfono y la primera copia
 copia: nada de eso se puede leer sin la contraseña
 copia: con ella, otro programa lee las notas, la tarea y el documento
@@ -38,45 +57,13 @@ copia: y bajó su documento
 copia: si se escribió en los dos, quedan las dos versiones
 copia: lo de aquí sube aunque se cierre la app
 copia: la copia a mano se guarda aunque ya hubiera una de hoy
-FALTÓ copia pregunta-por-los-datos: LookupError: no encontré «('Copiar ahora', 'Copy now')»; había: Al día. Última vez: today at 7:03 AM, Borrar lo que hay en Drive, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Las notas y las tareas pesan muy poco: se copian con cualquier conexión., Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, 
-FALTÓ copia espera: LookupError: no encontré «('Esperar al Wi-Fi', 'Wait for Wi-Fi')»; había: Al día. Última vez: today at 7:03 AM, Borrar lo que hay en Drive, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Las notas y las tareas pesan muy poco: se copian con cualquier conexión., Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, 
-FALTÓ copia: el documento no se subió. ['doc-3e8f21b61d73f3f86e20cf4b4eb7cc94c042dbc5', 'doc-7be68d4cc850c7edd808c63f93ab23656d093586', 'doc-53685ee21481a28ef3fe0aae3630863272fcbfef']
-FALTÓ copia con-los-datos: LookupError: no encontré «('Copiar ahora', 'Copy now')»; había: Al día. Última vez: today at 7:04 AM, Borrar lo que hay en Drive, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Las notas y las tareas pesan muy poco: se copian con cualquier conexión., Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, 
+copia: el documento no se subió
 copia: al aceptar, sí se subió
-FALTÓ copia todo-de-vuelta: LookupError: no encontré «('Al día', 'Up to date')»; había: Copiar ahora, Documentos en espera, Esperar al Wi-Fi, Las notas ya se copiaron, pero faltan 3 documentos (1,9 KB), que esperan a que haya Wi-Fi. ¿Copiarlos ahora con tus datos?
-FALTÓ copia: regresaron las notas, la tarea y los documentos. Mi secreto,Recibo,Desde la tablet,Escrita en el teléfono,Pesada,Mi secreto · otra versión 
-FALTÓ copia borrar-una: LookupError: no encontré «Recibo»; había: 3 documentos esperan a que haya Wi-Fi., Al día. Última vez: today at 7:06 AM, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, y se conservan las últimas 10 de este teléfono. La última: tod
+copia: regresaron las notas, la tarea y los documentos
 copia: se borró
-FALTÓ copia copias: LookupError: no encontré «('Más opciones', 'More options')»; había: 3 documentos esperan a que haya Wi-Fi., Al día. Última vez: today at 7:06 AM, Cambiar contraseña, Copia diaria, Copia y sincronización, Desconectar este teléfono, Documentos solo con Wi-Fi, Go back, Hacer una copia ahora, Lo que cambies en un teléfono aparece en los demás que tengan conectada esta cuenta. Si se cambia lo mismo en dos a la vez, se guardan las dos versiones., Recuperar de una copia, Se guarda una al día si algo cambió, y se conservan las últimas 10 de este teléfono. La última: tod
-FALTÓ copia que-trae: LookupError: no encontré «('Recuperar', 'Restore')»; había: Cancelar, Quitar, Quitar teléfono, ¿Quitar «Tablet de Ana» de la lista? Es para teléfonos que ya no usas: si sigue sincronizando, vuelve a aparecer.
-FALTÓ copia recuperada: LookupError: no encontré «('Recuperar', 'Restore')»; había: Cancelar, Quitar, Quitar teléfono, ¿Quitar «Tablet de Ana» de la lista? Es para teléfonos que ya no usas: si sigue sincronizando, vuelve a aparecer.
-FALTÓ copia: regresó con su documento. Mi secreto|
-Recibo|1	Recibo de luz.pdf
-Desde la tablet|1	Contrato.pdf
-Escrita en el teléfono|
-Pesada|1	Pesada.pdf
-Mi secreto · otra versión|
-copia: trabajos pendientes: JOB #u0a209/74131: 2f3ed68 mx.feraga.app/mx.textgram.cloud.CloudJob · JOB #u0a209/74133: 9fa2d77 mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a209/74131: 18caff3 mx.feraga.app/mx.textgram.cloud.CloudJob
 copia: Android puede hacer la copia con la app cerrada
 copia: no se volvió a subir nada
 copia: las notas siguen aquí
---- copia: 894 s
-premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · FERAGA Premium · Go back · Web tabs  · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
-premium: no hay precios ni con qué comprar
-premium: dice qué será siempre gratis
-premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
---- premium: 361 s
-gratis: no está la pestaña del navegador
-gratis: no están las tareas, los documentos ni las etiquetas
-gratis: el menú solo ofrece lo gratis
-gratis: no ofrece etiquetar ni archivar
-gratis: se puede guardar en Notas, pero no crear una tarea
-gratis: se escanea a PDF, pero no a texto ni ofrece las notas
-gratis: el chat no ofrece las notas
-gratis: no lee el documento ni ofrece su texto
---- gratis: 241 s
---- notas: 64 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 07.25.34.feraga
-respaldo: el respaldo pesa 2078 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 352 s
+--- copia: 736 s

@@ -1,16 +1,14 @@
 Android 35, 1080x2400, 420 ppp
-sitios: WebView com.google.android.webview, 124.0.6367.219
-sitios: micrófono sí
-sitios: ya con permiso no vuelve a preguntar
-sitios: una ventana nueva se presenta igual que las demás
-sitios: un teléfono se abre en la app de llamadas
-sitios: en grande ocupa toda la pantalla
-sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
-sitios: abre el selector de archivos
-sitios: nada de esto se anota
---- sitios: 382 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (57)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 246 s
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 40 s
+--- carpetas: 45 s
+--- busqueda: 27 s
+--- marcar: 33 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 85 s
+formato: en el editor: Aviso · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+formato: no ofrece comprar nada
+formato: se quitó el formato y se quedó el texto
+--- formato: 88 s

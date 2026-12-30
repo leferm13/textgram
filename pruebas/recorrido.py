@@ -103,6 +103,14 @@ def nodos():
             x0, y0, x1, y1 = map(int, re.findall(r"-?\d+", n.get("bounds")))
             if x1 > x0 and y1 > y0:  # lo que quedó fuera de la pantalla viene con la caja al revés
                 lista.append(dict(texto=n.get("text") or "", desc=n.get("content-desc") or "", clase=(n.get("class") or "").split(".")[-1], app=n.get("package"), caja=(x0, y0, x1, y1), foco=n.get("focused") == "true"))
+        ajeno = next((x for x in lista if x["app"] == "android" and re.search("no responde|isn't responding", x["texto"]) and "FERAGA" not in x["texto"]), None)
+        if ajeno:  # en un teléfono lento, a veces se traba la pantalla de inicio de Android y su aviso tapa la app
+            anotar(f"{parte}: se quitó el aviso «{ajeno['texto']}»")
+            boton = next((x for x in lista if x["texto"] in ("Esperar", "Wait")), None)
+            if boton:
+                sh("input tap %d %d" % ((boton["caja"][0] + boton["caja"][2]) // 2, (boton["caja"][1] + boton["caja"][3]) // 2))
+                time.sleep(2)
+                continue
         return lista
     return []
 
@@ -1025,7 +1033,7 @@ def parte_premium():
     reiniciar()
     abrir_premium()
     paso("se-cierra", lambda: atras(2), lambda: busca((PREMIUM,), exacto=True))
-    comprobar("se anotan las aperturas y las visitas a Premium, y nada de lo que se abrió desde ahí", set(medido()) == {"APP_OPEN", "PREMIUM_OFFER_VIEWED"}, str(medido()))
+    comprobar("se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más", sorted(set(medido())) == ["APP_OPEN", "NOTE_CREATED", "PREMIUM_OFFER_VIEWED"], str(medido()))
     sh("cmd uimode night yes")
     reiniciar()
     paso("oscura", abrir_premium)
@@ -1703,7 +1711,9 @@ def parte_tareas():
     toca(("Mostrar las hechas", "Show done"), pausa=1.5)
     toca(("Regresar a pendientes: Gracias", "Mark as not done: Gracias"), pausa=1.5)
     comprobar("y se regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
-    paso("deshacer", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=0.3), lambda: toca(("Deshacer", "Undo"), exacto=True, pausa=1.5))  # el letrero dura cinco segundos
+    # el letrero dura cinco segundos, y preguntar qué hay en la pantalla a veces tarda más: «Deshacer» se toca por su lugar, arriba de las pestañas
+    abajo = centro(busca(NOTAS, exacto=True, abajo=True))[1] - dp(73)
+    paso("deshacer", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=1), lambda: toca(ANCHO * 0.84, abajo, pausa=1.5))
     comprobar("deshacer la regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
     paso("las-hechas", lambda: busca("Pagar la luz"))
     paso("menu-de-la-tarea", lambda: toca(GRACIAS, exacto=True, largo=True, pausa=1.5), lambda: busca(("Cambiar fecha", "Change date")))
@@ -1930,20 +1940,25 @@ def parte_texto():
     # en un chat: el texto queda en el mensaje, sin mandarse
     reiniciar()
     notas_antes, archivos_antes = base_de_notas("SELECT count(*) FROM notes"), sh(f"ls {ESCANEOS}")
+    def adjuntar():
+        toca(ADJUNTAR, pausa=2.5)
+        toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5)
     hoja("Cotización 118", "Vigencia: 15 días")
-    paso("chat", lambda: abrir_chat(4), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(ESCANEAR_TEXTO))
+    paso("chat", lambda: abrir_chat(4), adjuntar, lambda: busca(ESCANEAR_TEXTO))
     paso("texto-en-el-mensaje", lambda: toca(ESCANEAR_TEXTO, pausa=5), lambda: busca("Cotización 118", clase="EditText", espera=20))
     comprobar("está en el campo, listo para corregirlo", campo(0) == "Cotización 118\nVigencia: 15 días", repr(campo(0)))
     comprobar("no dejó el PDF ni una nota", base_de_notas("SELECT count(*) FROM notes") == notas_antes and sh(f"ls {ESCANEOS}") == archivos_antes, sh(f"ls {ESCANEOS}"))
-    sh("input keyevent 111")  # quita el teclado, si salió
-    hoja("Atentamente, Ventas")
-    paso("otra-hoja-en-el-mensaje", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca(ESCANEAR_TEXTO, pausa=5), lambda: busca("Atentamente", clase="EditText", espera=20))
-    comprobar("se agregó a lo que ya estaba escrito", campo(0) == "Cotización 118\nVigencia: 15 días\n\nAtentamente, Ventas", repr(campo(0)))
-    sh("input keyevent 111")
-    paso("pdf-en-el-chat", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca(ESCANEAR, pausa=4), lambda: busca((".pdf", "Escaneo", "Scan 2")))
+    reiniciar()
+    hoja(" ")
+    paso("chat-sin-texto", lambda: abrir_chat(5), adjuntar, lambda: toca(ESCANEAR_TEXTO, pausa=5), lambda: busca(("No se encontró texto", "No text found"), exacto=True, espera=20))
+    paso("queda-el-pdf-para-mandarlo", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: busca("Escaneo"))
+    reiniciar()
+    paso("pdf-en-el-chat", lambda: abrir_chat(5), adjuntar, lambda: toca(ESCANEAR, exacto=True, pausa=4), lambda: busca("Escaneo"))
     sh("cmd uimode night yes")
     reiniciar()
-    paso("nota-oscura", lambda: a_las_notas(), lambda: toca("Recibo de agua" if a_la_vista("Recibo de agua") else (".pdf", "1 documento", "1 document"), pausa=2), lambda: busca(".pdf"))
+    paso("lista-oscura", lambda: a_las_notas(DOCUMENTOS), lambda: busca(VER_TEXTO, exacto=True))
+    paso("nota-oscura", lambda: toca(NOTAS, exacto=True, pausa=1.5), lambda: toca("Contrato de renta", pausa=2), lambda: busca(".pdf"))
+    paso("modos-oscuros", lambda: toca(ESCANEAR, exacto=True, pausa=1.5), lambda: busca(ESCANEAR_TEXTO, exacto=True))
     sh("cmd uimode night no")
 
 

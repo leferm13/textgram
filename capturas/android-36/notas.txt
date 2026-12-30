@@ -1,0 +1,24 @@
+Android 36, 1080x2400, 420 ppp
+FALTÓ texto: LookupError: no encontré «('Notas', 'Notes')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium en-ajustes: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium pantalla: LookupError: no apareció ('FERAGA Premium',)
+premium: la pantalla dice: Pixel Launcher no responde · Cerrar app · Esperar
+premium: no hay precios ni con qué comprar
+FALTÓ premium: dice qué será siempre gratis. ['Pixel Launcher no responde', 'Cerrar app', 'Esperar']
+FALTÓ premium abre-el-navegador: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium abre-las-tareas: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium abre-las-etiquetas: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium abre-los-documentos: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium y-regresa-a-los-chats: LookupError: no encontré «('Chats',)»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium abre-la-copia: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium abre-el-ocr: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ premium: LookupError: no encontré «('Ajustes', 'Settings')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ gratis: LookupError: no encontré «('Notas', 'Notes')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ lectura: LookupError: no encontré «('Notas', 'Notes')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ adjuntar chat: LookupError: no encontré «('Más opciones', 'More options')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ adjuntar adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ adjuntar archivo: LookupError: no encontré «('Archivo', 'File')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+FALTÓ adjuntar drive: LookupError: no encontré «Google Drive»; había: Cerrar app, Esperar, Pixel Launcher no responde
+FALTÓ adjuntar sin-drive: LookupError: no encontré «('Más opciones', 'More options')»; había: Cerrar app, Esperar, Pixel Launcher no responde
+--- adjuntar: 71 s

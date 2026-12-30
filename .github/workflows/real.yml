@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [30, 34, 36]
+        android: [30, 31, 33]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       GH_TOKEN: ${{ github.token }}
@@ -48,5 +48,5 @@ jobs:
           python3 pruebas/reducir.py capturas "/tmp/rama/capturas/real-${{ matrix.android }}"
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A capturas; git commit -q -m "La versión nueva sobre la anterior en Android ${{ matrix.android }}"
+          git add -A capturas; git commit -q -m "Por qué se cerró en Android ${{ matrix.android }}"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

@@ -16,10 +16,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: gratis enchat mensajes}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: claro carpetas busqueda marcar adjuntar formato}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: notas respaldo tareas etiquetas guardado}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: lectura texto documentos compras bienvenida caida}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 5, partes: premium ayuda sitios cuentas fijados avisos iconos oscuro}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: gratis enchat mensajes}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: claro carpetas busqueda marcar adjuntar formato}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: notas respaldo tareas etiquetas guardado}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: lectura texto documentos compras bienvenida caida}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 5, partes: premium ayuda sitios cuentas fijados avisos iconos oscuro}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: gratis enchat mensajes}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: claro carpetas busqueda marcar adjuntar formato}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: notas respaldo tareas etiquetas guardado}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: lectura texto documentos compras bienvenida caida}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 5, partes: premium ayuda sitios cuentas fijados avisos iconos oscuro}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: gratis enchat mensajes}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: claro carpetas busqueda marcar adjuntar formato}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: notas respaldo tareas etiquetas guardado}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: lectura texto documentos compras bienvenida caida}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 5, partes: premium ayuda sitios cuentas fijados avisos iconos oscuro}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -28,7 +44,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52713684057
+          run-id: 52823299408
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual
@@ -74,4 +90,22 @@ jobs:
           cd /tmp/rama
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A capturas; git commit -q -m "Capturas (segunda fila) de Android ${{ matrix.android }}, corrida ${{ github.run_id }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done
+
+  niveles:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk-de-prueba
+          run-id: 52823299408
+          github-token: ${{ github.token }}
+      - run: |
+          x="$(ls $ANDROID_HOME/platforms/android-*/data/api-versions.xml | sort -V | tail -1)"; d="$(ls $ANDROID_HOME/build-tools/*/dexdump | sort -V | tail -1)"; echo "$x $d"
+          python3 pruebas/niveles.py prueba.apk "$x" "$d" 23 | tee niveles.txt
+          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          cp niveles.txt /tmp/rama/capturas/niveles.txt; cd /tmp/rama
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturas; git commit -q -m "Qué usa el código que no existe en Android 6"
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

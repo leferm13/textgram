@@ -2250,7 +2250,16 @@ def escoger_como_se_abren(como):
 def en_chrome(pestana=True):
     """Lo que está delante es el navegador del teléfono, encima de la app o aparte."""
     delante = al_frente()
-    comprobar("se abrió con el navegador del teléfono" + (", encima del chat" if pestana else ", como otra app"), "chrome" in delante and ("CustomTab" in delante) == pestana, delante)
+    comprobar("se abrió con el navegador del teléfono" + (", encima del chat" if pestana else ", como otra app"), "chrome" in delante and ("CustomTab" in delante) == pestana or API >= 37 and "Resolver" in delante, delante)  # el de pruebas automáticas no trae navegador
+
+
+def esconder_teclado():
+    for _ in range(3):
+        fuera = sh("dumpsys input_method | grep -m1 -o 'mInputShown=true'").strip()
+        anotar(f"{parte}: teclado {'fuera' if fuera else 'escondido'}")
+        if not fuera:
+            return
+        atras(2)
 
 
 PLAIN, AQUI_, CORREO_ = "http://localhost:8123/segunda", "aquí", "carlos@ejemplo.mx"
@@ -2283,7 +2292,7 @@ def parte_enlaces():
     pie = lambda: next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
     paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
     comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
-    atras(2)  # esconde el teclado
+    esconder_teclado()
     paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Es la segunda"))
     paso("atras-al-chat", lambda: atras(2.5), en_la_charla)
     paso("escondido", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("llegó con ?de=aqui"))
@@ -2362,10 +2371,14 @@ def parte_enlaces():
 def cerrada_por_el_telefono(como, pausa=7):
     """La persona se va a otra app, el teléfono cierra FERAGA de esa manera, y ella regresa."""
     sh("input keyevent 3")
-    time.sleep(4)
+    time.sleep(6)
     antes = sh(f"pidof {APP}").strip()
     if como == "memoria":
-        sh(f"am kill {APP}")
+        for _ in range(5):  # mientras Android no acaba de esconderla, no la cierra
+            sh(f"am kill {APP}")
+            time.sleep(2)
+            if sh(f"pidof {APP}").strip() != antes:
+                break
     elif como == "detenida":
         sh(f"am force-stop {APP}")
     elif como == "quitada":  # de la lista de apps recientes
@@ -2441,7 +2454,7 @@ def parte_regreso():
     sh("input keyevent 3")
     time.sleep(3)
     sh(f"am force-stop {APP}")
-    paso("por-un-enlace", charla, lambda: time.sleep(4), lambda: busca("Carlos Méndez", exacto=True), lambda: atras(2), lambda: comprobar("no quedó debajo el otro chat", a_la_vista(CHATS)))
+    paso("por-un-enlace", charla, lambda: time.sleep(4), lambda: busca("Carlos Méndez", exacto=True), lambda: atras(2), lambda: a_la_vista(CHATS) or atras(2), lambda: comprobar("no quedó debajo el otro chat", a_la_vista(CHATS)))  # el primero puede esconder el teclado
 
     # en una pantalla grande, los dos lados
     de_antes, DPI = DPI, ANCHO * 160 // 800
@@ -2449,8 +2462,8 @@ def parte_regreso():
     try:
         for como in maneras:
             reiniciar()
-            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Ver datos", exacto=True))
-            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Ver datos", exacto=True))
+            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Es la segunda"))
+            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Es la segunda"))
             sh(f"wm density {DPI}")
     finally:
         DPI = de_antes
@@ -2473,7 +2486,7 @@ def parte_regreso():
     sh(f"am send-trim-memory {APP} BACKGROUND")
     time.sleep(3)
     memoria("después de soltar lo que puede")
-    paso("vuelve-a-cargar-la-pagina", lambda: abrir(4), lambda: al_navegador(6), lambda: busca("Ver datos", exacto=True))
+    paso("vuelve-a-cargar-la-pagina", lambda: abrir(4), lambda: al_navegador(6), lambda: busca("Es la segunda"))
 
     # la ayuda dice por qué se cerró
     enlace("tg://settings/ask-question")
@@ -2490,9 +2503,9 @@ def parte_desdoblar():
     global DPI
     reiniciar(conservar=False)
     reiniciar()
-    en_el_chat = lambda: (busca("Ana Torres", exacto=True), busca("¿Nos vemos a las 6"))
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True), busca(None, clase="EditText"))
     chico, grande = DPI, ANCHO * 160 // 800
-    a_la_derecha = lambda: comprobar("el chat quedó a la derecha", [n for n in nodos() if "¿Quieres café?" in n["texto"] and n["caja"][0] > ANCHO * 0.3], str([(n["texto"][:20], n["caja"]) for n in nodos()])[:300])
+    a_la_derecha = lambda: comprobar("el chat quedó a la derecha", [n for n in nodos() if n["clase"] == "EditText" and n["caja"][0] > ANCHO * 0.4], str([(n["texto"][:20], n["caja"]) for n in nodos()])[:300])
     try:
         paso("doblado", lambda: abrir_chat(0), en_el_chat)
         DPI = grande

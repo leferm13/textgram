@@ -3026,7 +3026,21 @@ PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_bu
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
+def con_su_carpeta():
+    """A veces, el Android 16 virtual instala la app sin crearle su carpeta. Entonces no puede guardar nada y la lista de chats nunca carga."""
+    con_permisos_de_raiz()
+    for _ in range(3):
+        if "No such file" not in sh(f"ls -d /data/data/{APP} 2>&1"):
+            return
+        anotar("Android no le hizo su carpeta a la app: se instala otra vez")
+        adb("uninstall", APP)
+        time.sleep(5)
+        subprocess.run(["adb", "install", "-g", "prueba.apk"], capture_output=True, timeout=300)
+        time.sleep(5)
+
+
 def preparar_telefono():
+    con_su_carpeta()
     sin_conexion()
     sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()

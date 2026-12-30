@@ -1,3 +1,28 @@
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc. (Google))
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Userspace boot properties:
+INFO         |   android.bootanim=0
+INFO         |   android.qemud=1
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6144
+INFO         |   qemu=1
+INFO         |   qemu.avd_name=prueba
+INFO         |   qemu.camera_hq_edge_processing=0
+INFO         |   qemu.camera_protocol_ver=1
+INFO         |   qemu.dalvik.vm.heapsize=576m
+INFO         |   qemu.encrypt=1
 INFO         |   qemu.gles=1
 INFO         |   qemu.gltransport=pipe
 INFO         |   qemu.gltransport.drawFlushInterval=800
@@ -10,15 +35,15 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7f6748201000 as it is in the protected range from 0x7f6648200000 to 0x7f6748400000
+WARNING: cannnot unmap ptr 0x7fdf12c01000 as it is in the protected range from 0x7fde12c00000 to 0x7fdf12e00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2999/jwks/3fb07242-990d-41ea-aadf-7763a33c3d9e/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2999/jwks/3fb07242-990d-41ea-aadf-7763a33c3d9e for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2286/jwks/be63bcd5-3e84-4c07-89e3-3997533d5232/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2286/jwks/be63bcd5-3e84-4c07-89e3-3997533d5232 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2999.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2286.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -26,35 +51,10 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32882 ms
+INFO         | Boot completed in 26961 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
-Performing Streamed Install
-adb: failed to install prueba.apk: 
-Exception occurred while executing 'install':
-java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference
-	at com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:3901)
-	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2278)
-	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2335)
-	at com.android.server.pm.PackageInstallerSession.doWriteInternal(PackageInstallerSession.java:987)
-	at com.android.server.pm.PackageInstallerSession.write(PackageInstallerSession.java:940)
-	at android.content.pm.PackageInstaller$Session.write(PackageInstaller.java:1041)
-	at com.android.server.pm.PackageManagerShellCommand.doWriteSplit(PackageManagerShellCommand.java:3269)
-	at com.android.server.pm.PackageManagerShellCommand.doWriteSplits(PackageManagerShellCommand.java:3231)
-	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1296)
-	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1248)
-	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:184)
-	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
-	at android.os.ShellCommand.exec(ShellCommand.java:44)
-	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
-	at android.os.Binder.shellCommand(Binder.java:929)
-	at android.os.Binder.onTransact(Binder.java:813)
-	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
-	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
-	at android.os.Binder.execTransactInternal(Binder.java:1159)
-	at android.os.Binder.execTransact(Binder.java:1123)
-
 Performing Streamed Install
 Success

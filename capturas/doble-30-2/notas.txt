@@ -1,19 +1,23 @@
 Android 30, 1080x2400, 420 ppp
-tareas: la tarea lleva el texto y de qué mensaje salió
-tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
-tareas: la nueva se guardó con su fecha
-tareas: Android tiene anotada la hora del aviso
-tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-1000349255|tarea|10167 groupAlertBehavior=0']
-tareas: al posponerlo se quita y queda para dentro de una hora
-tareas: avisa otra vez
-tareas: desde el aviso se marca como hecha
-tareas: se marca desde la lista
-tareas: y se regresa a pendientes
-tareas: deshacer la regresa a pendientes
-tareas: se borran solo las hechas
-tareas: de un mensaje protegido no se hace una tarea
---- tareas: 444 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+gratis: se escanea a PDF, pero no a texto
+gratis: no lee el documento ni ofrece su texto
+--- gratis: 184 s
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+lectura: cambió el archivo y la nota, y no lo volvió a leer
+lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
+--- lectura: 170 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 76 s
 etiquetas: cada nota tiene las suyas
 etiquetas: al elegir una etiqueta se ven solo sus notas
 etiquetas: la archivada sale de la lista
@@ -21,34 +25,4 @@ etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
 etiquetas: ordena por título
 etiquetas: cambiar y borrar una etiqueta cambia sus notas
 etiquetas: se busca también por etiqueta
---- etiquetas: 255 s
-navegador: WebView com.google.android.webview, 83.0.4103.106
-navegador: la barra dice ['Web tabs ', 'Chats', 'Contacts', 'Notas', 'Navegador', 'Settings', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
---- navegador: 644 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 00.58.06.feraga
-respaldo: el respaldo pesa 2079 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 364 s
+--- etiquetas: 239 s

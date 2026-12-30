@@ -1,0 +1,32 @@
+Android 35, 1080x2400, 420 ppp
+regreso: WebView com.google.android.webview, 124.0.6367.219
+regreso: cerrada (memoria): el proceso era 5915 y quedó 6149
+regreso: cerrada (detenida): el proceso era 6418 y quedó -
+FALTÓ regreso chat-detenida: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
+regreso: cerrada (tamaño): el proceso era 6995 y quedó 6995
+regreso: cerrada (memoria): el proceso era 7350 y quedó 7781
+FALTÓ regreso navegador-memoria: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
+regreso: cerrada (detenida): el proceso era 8075 y quedó -
+FALTÓ regreso navegador-detenida: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
+regreso: cerrada (tamaño): el proceso era 8812 y quedó 8812
+FALTÓ regreso navegador-tamaño: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+regreso: cerrada (memoria): el proceso era 9447 y quedó 9817
+FALTÓ regreso dos-memoria: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 4:29 PM , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 5:17 PM , Terminé. ¿Quieres café? Sent at 5:05 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 4:41 PM, Seen ,
+regreso: cerrada (detenida): el proceso era 10136 y quedó -
+FALTÓ regreso dos-detenida: LookupError: no encontré «Ana Torres»; había: Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
+regreso: cerrada (tamaño): el proceso era 10797 y quedó 10797
+FALTÓ regreso dos-tamaño: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 4:29 PM , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 5:17 PM , Terminé. ¿Quieres café? Sent at 5:05 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 4:41 PM, Seen ,
+regreso: memoria:
+        355,508K: mx.feraga.app (pid 10797 / activities)
+        172,776K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 11020)
+        136,240K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 10887)
+        116,268K: com.google.android.webview:webview_service (pid 4117)
+        105,732K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4166)
+         96,348K: mx.feraga.app_zygote (pid 10598)
+         92,048K: webview_zygote (pid 2820)
+             96,348K: mx.feraga.app_zygote (pid 10598)
+             92,048K: webview_zygote (pid 2820)
+            355,508K: mx.feraga.app (pid 10797 / activities)
+            172,776K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 11020)
+            136,240K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 10887)
+--- regreso: 581 s

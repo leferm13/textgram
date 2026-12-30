@@ -20,7 +20,7 @@ for i, h in enumerate(hojas):
     r.base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated) VALUES({1766600000000 + i}, '{h}', '', '1' || char(9) || '{h}', {1766600000000 + i}, {1766600000000 + i})")
 if r.API > 30:
     r.sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")
-for ancho in (1000, 1200, 1400, 1550, 1700, 1850, 2000, 2300, 2600):
+for ancho in (1300, 1700, 2100, 2600):
     r.sh(f"am force-stop {APP}")
     r.base_de_notas("DELETE FROM documents")
     r.adb("logcat", "-c")

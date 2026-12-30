@@ -1,0 +1,28 @@
+Android 34, 1080x2400, 420 ppp
+foco: mCurrentFocus=Window{e9ff6 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}
+  mFocusedApp=ActivityRecord{bb290c2 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon t7}
+vistas: android.widget.ScrollView{b34e303 VFED.V... .......D 0,0-1080,2337} // com.google.android.systemui.smartspace.InterceptingViewPager{a9a5a7d VFED...L. ........ 0,0-927,273 #7f0a0307 app:id/smartspace_card_pager aid=1073741834} // android.widget.ScrollView{b34e303 VFED.V... .......D 0,0-1080,2337}
+y=0.15 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.15 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.15 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.3 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.3 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.3 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.45 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.45 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.45 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.5 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.5 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.5 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.6 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.6 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.6 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.7 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.7 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.7 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.93 ms=120: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.93 ms=250: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+y=0.93 ms=700: FERAGA | App no oficial para la red de Telegram, con notas y escáner de documentos. | Empezar a chatear
+registro: 12-30 05:42:41.101  3493  3493 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=864.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGE
+    12-30 05:42:41.487  3493  3493 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=216.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER,
+--- diagnostico: 127 s

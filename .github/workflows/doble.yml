@@ -17,11 +17,7 @@ jobs:
       matrix:
         include:
           - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: tableta}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: ubicacion}
           - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: tableta}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: ubicacion}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: tableta}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: ubicacion}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

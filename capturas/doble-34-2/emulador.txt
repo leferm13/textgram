@@ -1,3 +1,30 @@
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAALlSRQt37KS8Lp5+v1Q+AW+hT6d0vVGuUVvdqkPlsUWLzpLX9UZp5kzsyPz86IE172iX6nMlnHgDNF+a9STxu3VN4m6+jl9NIbMs80LHDx6wURK6TSDonrMXxsVd4bsSRgo/vSiy0P4j1n5q0Tl5KTO1ahFRyk9yGNkt56HJjMizQbExLA3HrORWu/yk51p1iFnq/HsA/82F6u0d8oWtMxf+YGmBKCq3oHR94lY/REM5qN1nl0xNrSGkOOO2ahed1T2Hu/Fk5LyTOTWiVpiFcpxPUGWxte2VW0+fhA8xa2QpII/3U1nrB66LmkIlYMp75GEzqurIOe8gjlrhiNIhZgPgeOahti7nyCMid1FWDPgBF3tu1LhP7/q6ngrIKVxjTmFnKyTzrl4NX2h9cQqIYu4BoU8ZnhetrMlxnvASTOsSoBw0KyDsDh1NkLIAZcKCSTHJSh3qZ342CYgxDEERkdNjVKceQ4xg0ZPrzbjEZjtjx0oCHES82fWglad1yYevsaqwwt1Kk+nVS0G+a6Cvo4dmMo2IEURWXg9BdutHZ/82IXHrH/lJP1tXl6ala0TJ/iN382bUndoTMTOsSL2AdZ8247Dnr0QxdLt90359LTpaV47UHBzl/n2ocZ5GiMumUQlFagD9MI6Se84cNDALdbNBziwD1RL51iva/ewXFfJzodZTngEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAALlSRQt37KS8Lp5+v1Q+AW+hT6d0vVGuUVvdqkPlsUWLzpLX9UZp5kzsyPz86IE172iX6nMlnHgDNF+a9STxu3VN4m6+jl9NIbMs80LHDx6wURK6TSDonrMXxsVd4bsSRgo/vSiy0P4j1n5q0Tl5KTO1ahFRyk9yGNkt56HJjMizQbExLA3HrORWu/yk51p1iFnq/HsA/82F6u0d8oWtMxf+YGmBKCq3oHR94lY/REM5qN1nl0xNrSGkOOO2ahed1T2Hu/Fk5LyTOTWiVpiFcpxPUGWxte2VW0+fhA8xa2QpII/3U1nrB66LmkIlYMp75GEzqurIOe8gjlrhiNIhZgPgeOahti7nyCMid1FWDPgBF3tu1LhP7/q6ngrIKVxjTmFnKyTzrl4NX2h9cQqIYu4BoU8ZnhetrMlxnvASTOsSoBw0KyDsDh1NkLIAZcKCSTHJSh3qZ342CYgxDEERkdNjVKceQ4xg0ZPrzbjEZjtjx0oCHES82fWglad1yYevsaqwwt1Kk+nVS0G+a6Cvo4dmMo2IEURWXg9BdutHZ/82IXHrH/lJP1tXl6ala0TJ/iN382bUndoTMTOsSL2AdZ8247Dnr0QxdLt90359LTpaV47UHBzl/n2ocZ5GiMumUQlFagD9MI6Se84cNDALdbNBziwD1RL51iva/ewXFfJzodZTngEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
 INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
 INFO         |   androidboot.qemu.skin=1080x2400
 INFO         |   androidboot.qemu.virtiowifi=1
@@ -7,15 +34,15 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fbfac801000 as it is in the protected range from 0x7fbeac800000 to 0x7fbfaca00000
+WARNING: cannnot unmap ptr 0x7ff74cc01000 as it is in the protected range from 0x7ff64cc00000 to 0x7ff74ce00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2358/jwks/87cd7353-b340-416a-992b-33f4d6f2c684/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2358/jwks/87cd7353-b340-416a-992b-33f4d6f2c684 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2683/jwks/bf0cf50a-2c7d-4250-9894-6c55f9fb6db7/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2683/jwks/bf0cf50a-2c7d-4250-9894-6c55f9fb6db7 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2358.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2683.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -24,37 +51,10 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 30251 ms
+INFO         | Boot completed in 34555 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288

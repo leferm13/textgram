@@ -2319,6 +2319,7 @@ CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_
 
 def preparar_telefono():
     sin_conexion()
+    sh("setprop debug.feraga.ancho 2300")
     sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()
     time.sleep(2)

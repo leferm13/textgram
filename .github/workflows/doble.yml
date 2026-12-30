@@ -16,7 +16,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: calidad}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: texto tareas}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: gratis lectura adjuntar etiquetas}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: texto tareas}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: gratis lectura adjuntar etiquetas}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: texto tareas}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: gratis lectura adjuntar etiquetas}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -25,7 +30,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52649181706
+          run-id: 52656011872
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual
@@ -48,7 +53,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/calidad.py
+          python3 pruebas/recorrido.py capturas ${{ matrix.partes }}
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}

@@ -1,12 +1,25 @@
 Android 30, 1080x2400, 420 ppp
-FALTÓ tableta notas-en-el-chat: LookupError: no está a la derecha ('Notas', 'Notes')
-FALTÓ tableta opciones: LookupError: no está a la derecha ('Lista del súper',)
-FALTÓ tableta en-el-mensaje: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-FALTÓ tableta adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-FALTÓ tableta opciones-acostada: LookupError: no está a la derecha ('Lista del súper',)
-FALTÓ tableta en-el-mensaje-acostada: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: 07:40, 1 página, Ana Torres, Ana Torres Waiting for network..., Attach media, Buscar notas, Chat: Ana Torres, Chats, Contacts, Cotización, Documentos, Emoji, stickers, and GIFs, Escanear documento, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper, Message, More options, Navegador, New Message, Nota nueva, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Tareas, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs , texto secreto
-FALTÓ tableta adjuntar-acostada: LookupError: no encontré «('Archivo', 'File')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
---- tableta: 524 s
+enchat: las de este chat van primero, y las demás después
+enchat: no están los respaldos, que van en la pestaña
+enchat: sin documentos, no ofrece enviarlos
+enchat: el texto quedó en el mensaje, sin enviarse
+enchat: se agregó después de lo que había
+enchat: se cerraron la nota y la lista
+enchat: salió una sola vez
+enchat: la nota conserva su documento
+enchat: es el del documento
+enchat: no se perdió lo que ya estaba escrito
+FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 08:12, 1 página, 24.12.25, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Luis Herrera, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
+enchat: se abre la nota sin ofrecer lo que no se puede
+FALTÓ enchat: la barra no tapa lo primero de la lista. 166 en vez de 229
+enchat: las demás no salen
+--- enchat: 828 s
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 97 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
+caida: no quedó nada anotado
+caida: al abrirla otra vez no se cierra
+--- caida: 105 s

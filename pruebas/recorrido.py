@@ -2217,6 +2217,15 @@ def con_chrome():
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; am force-stop com.android.chrome")
 
 
+def de_chrome():
+    """Atrás, hasta la app. La primera vez, Chrome enseña una ayuda y el primer «atrás» la quita."""
+    for _ in range(3):
+        atras(2.5)
+        if APP in al_frente():
+            return
+    raise LookupError(f"no se regresó a la app: {al_frente()}")
+
+
 def charla(quien=9006, pausa=4):
     enlace(f"tg:openmessage?user_id={quien}", pausa)
 
@@ -2260,7 +2269,7 @@ def parte_enlaces():
     en_la_charla = lambda: (busca("Carlos Méndez", exacto=True), busca(None, clase="EditText"))
     paso("charla", charla, en_la_charla)
     paso("al-tocar", lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-    paso("de-regreso-al-chat", lambda: atras(2.5), en_la_charla)
+    paso("de-regreso-al-chat", de_chrome, en_la_charla)
 
     paso("al-dejarlo-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(ABRIR_EN_EL_NUESTRO, exacto=True))
     comprobar("ya no se ofrece el navegador de Telegram", not a_la_vista(("Open In-App", "Abrir en la app", "Open in Browser")), str([n["texto"] for n in nodos()]))
@@ -2320,7 +2329,7 @@ def parte_enlaces():
     sh("setprop debug.feraga.plan gratis")
     reiniciar()
     paso("gratis-al-tocar", charla, lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-    paso("gratis-de-regreso", lambda: atras(2.5), en_la_charla)
+    paso("gratis-de-regreso", de_chrome, en_la_charla)
     paso("gratis-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
     comprobar("sin Premium no se ofrece nuestro navegador", not a_la_vista(ABRIR_EN_EL_NUESTRO) and not a_la_vista(ABRIR_APARTE))
     atras(1.5)
@@ -2343,7 +2352,7 @@ def parte_enlaces():
         paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
         paso("desde-un-perfil", lambda: enlace("tg://settings/chat/browser", 3), lambda: comprobar("los ajustes salen encima", a_la_vista(AL_TOCAR)))
         paso("tocar-en-grande", lambda: atras(2), lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-        paso("de-regreso-en-grande", lambda: atras(2.5), lambda: en_su_lado("Carlos Méndez", False))
+        paso("de-regreso-en-grande", de_chrome, lambda: en_su_lado("Carlos Méndez", False))
     finally:
         sh("wm density reset")
         DPI = de_antes

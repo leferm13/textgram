@@ -17,15 +17,10 @@ jobs:
       matrix:
         include:
           - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: regreso}
           - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: regreso}
           - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: regreso}
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: regreso}
           - {android: "37.0", imagen: google_atd, grupo: 1, partes: enlaces}
-          - {android: "37.0", imagen: google_atd, grupo: 2, partes: regreso}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

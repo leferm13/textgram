@@ -1,30 +1,63 @@
-"""[temporal] La versión 18 de verdad (arm64, traducida en este teléfono virtual) lee un documento. Sin internet y con las estadísticas apagadas."""
-import os, re, sys, time
+"""[temporal] La versión 18 de verdad (arm64, traducida en este teléfono virtual), con la cuenta inventada que arma la app de pruebas: lee un documento y lo enseña.
+
+Nunca hay internet: a nadie se le manda nada."""
+import os, re, subprocess, sys, time
 sys.argv = ["recorrido.py", "capturas"]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recorrido as r
 r.parte = "real"
 APP = r.APP
+DATOS = f"/data/data/{APP}"
+
+
+def instalar(apk):
+    for _ in range(5):
+        x = subprocess.run(["adb", "install", "-r", "-g", apk], capture_output=True, text=True, timeout=600)
+        if "Success" in x.stdout:
+            return "bien"
+        time.sleep(15)
+    return (x.stdout + x.stderr)[-200:]
+
+
 r.anotar(f"Android {r.API}")
 r.con_permisos_de_raiz()
 r.sin_conexion()
-import subprocess
-r.anotar("instalar: " + subprocess.run(["adb", "install", "-r", "-g", "nueva.apk"], capture_output=True, text=True, timeout=400).stdout.strip()[-60:])
-r.abrir(20)
-r.sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Una nota' --es android.intent.extra.TEXT 'hola' -n {APP}/mx.textgram.SaveToNotes")
-time.sleep(8)
-r.nota_con_pdf("Recibo", "Recibo.pdf", ["Recibo de energía eléctrica", "Total a pagar: 1,250.00 pesos"])
+r.anotar("la de pruebas: " + instalar("prueba.apk"))
+r.reiniciar(conservar=False)
+r.reiniciar()
+r.paso("con-la-de-pruebas", lambda: r.a_las_notas())
+r.sh(f"am force-stop {APP}")
+time.sleep(2)
+r.sh(f"rm -f {DATOS}/files/tgnet.dat*; cd {DATOS} && tar -cf /data/local/tmp/datos.tar shared_prefs databases files")
+r.anotar("quitar la de pruebas: " + r.adb("uninstall", APP).strip()[-40:])
+r.anotar("la 18: " + instalar("nueva.apk"))
+r.en_espanol()
+r.abrir(15)
+r.captura("sin-cuenta")
+r.sh(f"am force-stop {APP}")
+time.sleep(2)
+r.sh(f"cd {DATOS} && rm -rf shared_prefs databases files && tar -xf /data/local/tmp/datos.tar && rm -f files/tgnet.dat* && chown -R $(stat -c %u:%g {DATOS}) shared_prefs databases files && restorecon -R {DATOS}")
+r.nota_con_pdf("Luz", "Escaneo 2026-12-01.pdf", ["Comisión Federal de Electricidad", "Recibo de energía eléctrica", "Total a pagar: 1,250.00 pesos", "Fecha límite: 15 de enero"], ["Consumo de los últimos meses", "Noviembre 310 kWh"])
+r.sh(f"rm -f {DATOS}/files/tgnet.dat*")
 r.adb("logcat", "-c")
-r.abrir(10)
-r.sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.SUBJECT 'Otra' --es android.intent.extra.TEXT 'hola' -n {APP}/mx.textgram.SaveToNotes")
+r.abrir(12)
+r.captura("con-la-cuenta-inventada")
+r.paso("documentos", lambda: r.a_las_notas(r.DOCUMENTOS), lambda: r.busca("Escaneo 2026-12-01.pdf"))
 inicio = time.time()
-for i in range(28):
-    time.sleep(20)
-    x = r.base_de_notas("SELECT state || ':' || text FROM documents")
-    hilos = r.sh("top -H -b -n 1 -m 12 -o TID,%CPU,CMD,NAME | tail -13")
-    r.anotar(f"{time.time() - inicio:.0f} s: documentos={x!r} · hilos: " + " / ".join(" ".join(l.split()) for l in hilos.splitlines() if "feraga" in l.lower())[:300])
-    if x:
-        break
+estado = r.espera_a(lambda: r.base_de_notas("SELECT name || ':' || state || ':' || pages FROM documents"), 420)
+texto = r.base_de_notas("SELECT text FROM documents")
+r.comprobar(f"leyó el documento en {time.time() - inicio:.0f} s o menos: {estado}", ":1:2" in estado, estado)
+r.comprobar("entendió los acentos y los números", all(x in texto for x in ("Comisión Federal de Electricidad", "energía eléctrica", "1,250.00 pesos", "límite", "Noviembre 310 kWh")), repr(texto))
+r.anotar("leyó: " + repr(texto))
+r.paso("documentos-leidos")
+r.paso("el-texto", lambda: r.toca("Escaneo 2026-12-01.pdf", largo=True, pausa=2))
+r.atras(1)
+r.sh(f"am force-stop {APP}")
+r.sh(f"rm -f {DATOS}/files/tgnet.dat*")
+r.abrir(12)
+r.paso("la-nota", lambda: r.a_las_notas(), lambda: r.toca("Luz", exacto=True, pausa=3))
+r.anotar("la nota dice: " + " | ".join(n["texto"] for n in r.nodos() if n["texto"])[:600])
 l = r.adb("logcat", "-d", limite=120)
-open("capturas/registro.txt", "w").write("\n".join(z for z in l.splitlines() if re.search(r"mlkit|tflite|ocr|native|berberis|ndk_translation|feraga|textgram|FATAL|SIG", z, re.I))[-200000:])
+open("capturas/registro.txt", "w").write("\n".join(z for z in l.splitlines() if re.search(r"mlkit|tflite|ocr|feraga|textgram|FATAL|SIGSEGV|SIGILL|tombstone|libc  ", z, re.I))[-200000:])
+r.anotar("cierres: " + (" / ".join(z for z in l.splitlines() if re.search(r"FATAL EXCEPTION|Fatal signal", z))[:600] or "ninguno"))
 open("capturas/notas.txt", "w", encoding="utf-8").write("\n".join(r.notas) + "\n")

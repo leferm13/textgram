@@ -4,6 +4,7 @@ on:
     branches: [pruebas-doble]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: real
   cancel-in-progress: true
@@ -14,14 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        android: [30, 34, 35]
+        android: [30, 34, 36]
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - run: |
-          true
+          gh run download 52656011872 -n apk-de-prueba -D prueba && mv "$(find prueba -name '*.apk' | head -1)" prueba.apk
           gh release download v13.4.6-18 -p '*.apk' -O nueva.apk
           sha256sum *.apk
       - name: Encender

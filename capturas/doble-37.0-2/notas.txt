@@ -1,0 +1,53 @@
+Android 37, 1080x2400, 420 ppp
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-1000383286|tarea|10113 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 418 s
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+etiquetas: se busca también por etiqueta
+--- etiquetas: 236 s
+navegador: WebView com.android.webview, 145.0.7632.218
+navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: de noche el sitio se ve oscuro
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+--- navegador: 601 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-30 00.55.44.feraga
+respaldo: el respaldo pesa 2092 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+respaldo: no quedó ninguna copia abierta del respaldo
+--- respaldo: 305 s

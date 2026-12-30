@@ -2209,6 +2209,58 @@ def parte_formato():
     comprobar("se quitó el formato y se quedó el texto", any(n["texto"].startswith("Av") for n in nodos()) and not a_la_vista("Remove Formatting"))
 
 
+def cerrada_por_el_telefono(como, pausa=7):
+    """La persona se va a otra app, el teléfono cierra FERAGA de esa manera, y ella regresa."""
+    sh("input keyevent 3")
+    time.sleep(4)
+    antes = sh(f"pidof {APP}").strip()
+    if como == "memoria":
+        sh(f"am kill {APP}")
+    elif como == "detenida":
+        sh(f"am force-stop {APP}")
+    elif como == "quitada":  # de la lista de apps recientes
+        tarea = re.search(r"(?:taskId|id)=(\d+)[^\n]*" + re.escape(APP), sh("am stack list")) or re.search(r"Task\{\S+ #(\d+)[^\n]*" + re.escape(APP), sh("dumpsys activity recents"))
+        sh(f"am stack remove {tarea[1]}")
+    elif como == "tamaño":
+        sh(f"wm density {DPI + 24}")
+    time.sleep(3)
+    ahora = sh(f"pidof {APP}").strip()
+    anotar(f"{parte}: cerrada ({como}): el proceso era {antes or '-'} y quedó {ahora or '-'}")
+    abrir(pausa)
+
+
+def parte_regreso():
+    """El teléfono cierra la app mientras la persona usa otra. Al volver, todo debe estar donde lo dejó."""
+    global DPI
+    encender_sitio()
+    reiniciar(conservar=False)
+    reiniciar()
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True, espera=15), busca(None, clase="EditText"))
+    maneras = ("memoria", "detenida", "tamaño")
+    for como in maneras:
+        reiniciar()
+        paso(f"chat-antes-{como}", lambda: abrir_chat(0), en_el_chat)
+        paso(f"chat-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat)
+        sh("wm density reset")
+    for como in maneras:
+        reiniciar()
+        paso(f"navegador-antes-{como}", al_navegador, al_inicio, lambda: ir_a("http://localhost:8123/"), lambda: busca("Ver datos", exacto=True))
+        paso(f"navegador-{como}", lambda: cerrada_por_el_telefono(como), lambda: busca("Ver datos", exacto=True))
+        sh("wm density reset")
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    sh(f"wm density {DPI}")
+    try:
+        for como in maneras:
+            reiniciar()
+            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Ver datos", exacto=True))
+            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Ver datos", exacto=True))
+            sh(f"wm density {DPI}")
+    finally:
+        DPI = de_antes
+        sh("wm density reset")
+    anotar(f"{parte}: memoria:\n    " + "\n    ".join(re.findall(r"^\s+\d[\d,]*K: \S*(?:feraga|webview|sandboxed)\S*.*$", sh("dumpsys meminfo", limite=120), re.M)[:12]))
+
+
 def parte_guardado():
     """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
     con_permisos_de_raiz()
@@ -2685,7 +2737,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 

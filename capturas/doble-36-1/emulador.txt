@@ -2,7 +2,7 @@ INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
 ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
 INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
-INFO         | Sending adb public key [QAAAAInY07ZH4uYjH8kmnr6UDGG9NpUzvqD5cLcSalTo3yFrPKmmolIiIjEZKMgKaJ4ADDaivFT+Wj0nT71xkiFc+zmUk4i/A4EbpJCOvrbgEGFy3EAdijYX8ugtlCPVGu/xGEYsKyuF17zri/Aw8UEaiSQ4Ec8/bL1EoI+G+GnvdTW4IyuMpbWoyCA6krVjvyEfQ+gQMTqX1IdY7uAKdqKEbf5h1+07t28188OGFSV+rzEBYS9IQ0a1Ct5dZzpyK7dU/b2w5S5LzDDjwzZ/MWSqPnRfSDhInu04I2ufWxG8CzLo2U9y8ebC9/7jWGnU64COgbPs0hqKRtDSGwPoHzKHGjs8MXG1TQhv/20N0i3OrBV5gdmdRbUosX8OgBcR1DnjTf5iujhFSgYEri5ldREXzdNeS8ZMqbhro8F1scr2fXjFnQ8PZou/KYE88K8Po0reNiAyyW9vgyF2UVsXdhrcy9t+DCjVPYx5d7M1bI85wDk7sx/FZ3g2zALQRVfKi+EL3XuxYlM+8xFfAGvjog/X5tkXVSe3MiNfXrgL6hPpwAZF6Ty1oAcIMWuGxBasAvRsjkIc8CjRj1lf+f2tHBOh443B7pi7KglrVJMwI2/cHLBeRVRn7lnlQ4glG/PJ5DDKMeLypIrHrS3Kz31q4Wnmg0HTbZDYAeUjIPcdQTVssewdQJcNagEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAAHd4mOO5HqUcnrsLMKgMJFpM8LwiIslkSOuYkaq4aZcNzTVothgRjXr3gl8Pd7xNQThnKWeB7i5Ibi/DBm2pRV22mpS0ga2Qx/Zr1rWxBL0ym4EfOywF1UxFh9ztSqOoF3aDYqaTlW2UsL04UUaByC5aP1bfj//PNF3WK+D5uJ+2WXQ0xYuzarDtuiP5MBQsZo/dsI+FoFua68lA0pidulES6PE5HKQfiUyzANaiYBvHkWcQhobMb0ZnustCNpUMbjwdfZ6pziqS2Jb4zAXGYPvq3NxmIDDM/KKtonop5fzdouSpKS1qBFUDkkz1UfXVy58KFqgiV34au/pHSS+e1KilHvavfYyTICTB2nukezJsEOIJpIHVyQI8hbiiPATxXeTZJ5Zjdq0l5XglQHpGoOXECSe2S7y+C360mQKCY5WLNywDx/9dfsKTt0Xy05/iTwyFr9+TWbrD9UVFne0xKVAgx3zoXeDevxiJGuidBU0QImNNrVuMmo/IwXABrVX1NHf9ToN0RDe/FGIDrNgjcrmo5/fbQxYCTT+ZM0s1eiAQjza9VjBr5zWYP/ZuIYDU6z6+hnOqBrpOedzMvmivhGTLhGqDbyjTWxxj8XIPC5Xd5TC5NVqj7G3yHn/Q/INr8bLSFBkKaey/DVbTQX/M5Ss3teHNNRQz2vpNHYoHwcflR+I+kwEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -14,7 +14,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAInY07ZH4uYjH8kmnr6UDGG9NpUzvqD5cLcSalTo3yFrPKmmolIiIjEZKMgKaJ4ADDaivFT+Wj0nT71xkiFc+zmUk4i/A4EbpJCOvrbgEGFy3EAdijYX8ugtlCPVGu/xGEYsKyuF17zri/Aw8UEaiSQ4Ec8/bL1EoI+G+GnvdTW4IyuMpbWoyCA6krVjvyEfQ+gQMTqX1IdY7uAKdqKEbf5h1+07t28188OGFSV+rzEBYS9IQ0a1Ct5dZzpyK7dU/b2w5S5LzDDjwzZ/MWSqPnRfSDhInu04I2ufWxG8CzLo2U9y8ebC9/7jWGnU64COgbPs0hqKRtDSGwPoHzKHGjs8MXG1TQhv/20N0i3OrBV5gdmdRbUosX8OgBcR1DnjTf5iujhFSgYEri5ldREXzdNeS8ZMqbhro8F1scr2fXjFnQ8PZou/KYE88K8Po0reNiAyyW9vgyF2UVsXdhrcy9t+DCjVPYx5d7M1bI85wDk7sx/FZ3g2zALQRVfKi+EL3XuxYlM+8xFfAGvjog/X5tkXVSe3MiNfXrgL6hPpwAZF6Ty1oAcIMWuGxBasAvRsjkIc8CjRj1lf+f2tHBOh443B7pi7KglrVJMwI2/cHLBeRVRn7lnlQ4glG/PJ5DDKMeLypIrHrS3Kz31q4Wnmg0HTbZDYAeUjIPcdQTVssewdQJcNagEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAHd4mOO5HqUcnrsLMKgMJFpM8LwiIslkSOuYkaq4aZcNzTVothgRjXr3gl8Pd7xNQThnKWeB7i5Ibi/DBm2pRV22mpS0ga2Qx/Zr1rWxBL0ym4EfOywF1UxFh9ztSqOoF3aDYqaTlW2UsL04UUaByC5aP1bfj//PNF3WK+D5uJ+2WXQ0xYuzarDtuiP5MBQsZo/dsI+FoFua68lA0pidulES6PE5HKQfiUyzANaiYBvHkWcQhobMb0ZnustCNpUMbjwdfZ6pziqS2Jb4zAXGYPvq3NxmIDDM/KKtonop5fzdouSpKS1qBFUDkkz1UfXVy58KFqgiV34au/pHSS+e1KilHvavfYyTICTB2nukezJsEOIJpIHVyQI8hbiiPATxXeTZJ5Zjdq0l5XglQHpGoOXECSe2S7y+C360mQKCY5WLNywDx/9dfsKTt0Xy05/iTwyFr9+TWbrD9UVFne0xKVAgx3zoXeDevxiJGuidBU0QImNNrVuMmo/IwXABrVX1NHf9ToN0RDe/FGIDrNgjcrmo5/fbQxYCTT+ZM0s1eiAQjza9VjBr5zWYP/ZuIYDU6z6+hnOqBrpOedzMvmivhGTLhGqDbyjTWxxj8XIPC5Xd5TC5NVqj7G3yHn/Q/INr8bLSFBkKaey/DVbTQX/M5Ss3teHNNRQz2vpNHYoHwcflR+I+kwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=prueba
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -33,25 +33,25 @@ INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c706629
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6848
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f1f28201000 as it is in the protected range from 0x7f1e28200000 to 0x7f1f28400000
+WARNING: cannnot unmap ptr 0x7f4addc01000 as it is in the protected range from 0x7f49ddc00000 to 0x7f4adde00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2327/jwks/638716f3-a4cc-497f-b010-39aefa299498/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2327/jwks/638716f3-a4cc-497f-b010-39aefa299498 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2559/jwks/b0d9fbce-56b6-4414-a9e1-172f2d3d2df1/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2559/jwks/b0d9fbce-56b6-4414-a9e1-172f2d3d2df1 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2327.ini
-INFO         | Successfully initialized netsim WiFi
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2559.ini
 INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 35803 ms
+INFO         | Boot completed in 45045 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX

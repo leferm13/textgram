@@ -1,17 +1,44 @@
 Android 36, 1080x2400, 420 ppp
-en el chat: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
-adjuntar: Escanear documento | Convierte una hoja en PDF con la cámara | Escanear texto (OCR) | Saca el texto de una hoja con la cámara | Notas | El texto de una nota o sus documentos | Google Drive | Manda archivos guardados en tu Drive | Internal Storage | Browse your file system | Telegram | Browse the app's folder | Gallery | To send images without compression | Gallery | File | Location | Article | Contacto | Music | Checklist
-con el menu: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
-en las notas: 
-largo: Pin to top | Etiquetas | Archivar | Enviar a un chat | Enviar a Google Keep | Copiar | Eliminar
-de regreso en el chat: dp1{60b8cb VFED..... ........ 19,0-1061,134 #3e8}
-0.8-0.2 ms=100: FERAGA | App no oficial para la red de Telegram, con notas y
-0.8-0.2 ms=300: FERAGA | App no oficial para la red de Telegram, con notas y
-0.8-0.2 ms=600: FERAGA | App no oficial para la red de Telegram, con notas y
-0.95-0.05 ms=100: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
-0.95-0.05 ms=300: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
-0.95-0.05 ms=600: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
-0.95-0.3 ms=100: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
-0.95-0.3 ms=300: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
-0.95-0.3 ms=600: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensaje
---- diagnostico: 175 s
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 51 s
+--- carpetas: 49 s
+--- busqueda: 31 s
+--- marcar: 36 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 131 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798610681|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798607201|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-30 06.49.30.pdf|9000|9002|0|56|1798609661|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a216 ext_data_rw  4096 2026-12-30 06:49 .
+    drwxrws--- 6 u0_a216 ext_data_rw  4096 2026-12-30 06:49 ..
+    -rw-rw---- 1 u0_a216 ext_data_rw   512 2026-12-30 06:49 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a216 ext_data_rw 17606 2026-12-30 06:49 Fotos 2026-12-30 06.49.30.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 322 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-977697403|tarea|10216 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 471 s

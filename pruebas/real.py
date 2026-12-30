@@ -93,8 +93,7 @@ r.paso("de-regreso-al-chat", r.de_chrome, en_la_charla)
 r.paso("enlace-presionado", lambda: r.en_el_enlace(r.PLAIN, largo=True, pausa=2), lambda: r.toca(r.ABRIR_EN_EL_NUESTRO, exacto=True, pausa=7), lambda: r.busca("Es la segunda"))
 r.paso("detenida-con-la-pagina", lambda: r.cerrada_por_el_telefono("detenida", 15), lambda: r.busca("Es la segunda", espera=15))
 r.paso("debajo-esta-el-chat", lambda: r.atras(3), en_la_charla)
-for como in ("detenida", "memoria"):
-    r.paso(f"{como}-en-el-chat", lambda: r.cerrada_por_el_telefono(como, 15), en_la_charla)
+r.paso("detenida-en-el-chat", lambda: r.cerrada_por_el_telefono("detenida", 15), en_la_charla)
 chico, r.DPI = r.DPI, r.ANCHO * 160 // 800
 r.sh(f"wm density {r.DPI}")
 r.paso("desdoblado", lambda: time.sleep(12), en_la_charla, lambda: r.comprobar("el chat quedó a la derecha", [n for n in r.nodos() if n["clase"] == "EditText" and n["caja"][0] > r.ANCHO * 0.4]))
@@ -104,6 +103,26 @@ r.sh("wm density reset")
 r.paso("doblado-otra-vez", lambda: time.sleep(10), en_la_charla)
 r.enlace("tg://settings/ask-question", 6)
 r.paso("se-cierra-sola", lambda: r.toca(*r.hasta(("FERAGA se cierra sola", "FERAGA closes by itself")), pausa=3), lambda: r.busca(("Abrir ajustes", "Open settings"), exacto=True), lambda: r.busca(("la detuvo el teléfono", "the phone stopped it")))
+r.atras(2)
+
+
+def para_liberar_memoria():
+    """Android la vuelve a encender enseguida por su cuenta, así que las llaves se quitan en ese mismo momento."""
+    r.sh("input keyevent 3")
+    time.sleep(6)
+    antes = r.sh(f"pidof {APP}").strip()
+    for _ in range(5):
+        r.sh(f"rm -f {DATOS}/files/tgnet.dat*; am kill {APP}")
+        time.sleep(2)
+        if r.sh(f"pidof {APP}").strip() != antes:
+            break
+    time.sleep(3)
+    r.anotar(f"real: cerrada (memoria): el proceso era {antes} y quedó {r.sh(f'pidof {APP}').strip() or '-'}")
+    abrir_de_siempre(15)
+
+
+r.paso("otra-vez-el-chat", r.charla, en_la_charla)
+r.paso("memoria-en-el-chat", para_liberar_memoria, en_la_charla)
 r.sh(f"am force-stop {APP}")
 r.sh(f"cd {DATOS} && rm -rf shared_prefs databases files")
 r.abrir(15)

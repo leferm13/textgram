@@ -1,0 +1,72 @@
+Android 30, 1080x2400, 420 ppp
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Páginas y enlaces de tus chats sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · FERAGA Premium · Go back · Web tabs  · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
+--- premium: 320 s
+ayuda: dice qué versión es: ['Versión 13.4.6 (58)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 219 s
+sitios: WebView com.google.android.webview, 83.0.4103.106
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+sitios: una ventana nueva se presenta igual que las demás
+sitios: un teléfono se abre en la app de llamadas
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
+sitios: abre el selector de archivos
+sitios: nada de esto se anota
+--- sitios: 362 s
+cuentas: con una sola cuenta no se abren los lugares de más
+cuentas: con una cuenta, abre en 1112 ms, ocupa 96 MB, 68 hilos
+cuentas: al agregar la quinta se abre su lugar, y ningún otro
+cuentas: con diez cuentas, abre en 1139 ms, ocupa 100 MB, 77 hilos
+cuentas: caben diez
+cuentas: con diez cuentas ya no ofrece agregar otra
+cuentas: se puede pasar a la última
+cuentas: y al volver a abrir la app sigue ahí
+cuentas: los avisos de cinco cuentas están a la vez
+cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
+--- cuentas: 243 s
+fijados: al empezar hay dos
+fijados: los primeros cinco se fijan en Telegram, como siempre
+fijados: el sexto se queda en el teléfono
+fijados: caben veinte
+fijados: al volver a abrir la app siguen los veinte, en el mismo orden
+fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
+fijados: el orden nuevo se conserva
+fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
+fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
+fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
+fijados: cuando llega la lista de Telegram, los del teléfono siguen
+fijados: uno que se borra deja de estar fijado
+fijados: uno archivado no sale entre los fijados
+fijados: y al sacarlo del archivo vuelve a su lugar
+fijados: se fija uno muy viejo
+fijados: al volver a abrir la app sigue en su lugar
+fijados: desde el principio, cuando solo se han leído 100 de 178 chats
+fijados: al bajar hasta el final siguen igual
+fijados: y no falta ningún chat
+fijados: con Telegram Premium caben diez en Telegram
+fijados: el once se queda en el teléfono
+--- fijados: 401 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_1973449207608950707 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_7158277446436947107 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_7158277446436947107 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_7088840041426299913 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_7158277446436947107 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 130 s
+cajon-claro: ícono en (237, 588, 439, 924)
+cajon-oscuro: ícono en (237, 588, 439, 924)
+cajon-morado: ícono en (237, 588, 439, 924)
+cajon-de-dia-otra-vez: ícono en (237, 588, 439, 924)
+--- iconos: 186 s
+oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+oscuro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo' (409, 1989, 596, 2084), 'Grupos\n1 unread chat' (596, 1989, 819, 2084), 'Canales\n1 unread chat' (819, 1989, 1055, 2084), 'No leídos\n6 unread chats' (1055, 1989, 1069, 2084)
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- oscuro: 98 s

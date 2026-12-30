@@ -1,0 +1,86 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+index e4ddb7b..67b4045 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java
+@@ -283,7 +283,8 @@ public class ApplicationLoader extends Application {
+         // HTML widgets: the isolated engine's process up front, after the app's own start, so that a widget's first
+         // frame does not wait for it.
+         AndroidUtilities.runOnUIThread(() -> Utilities.globalQueue.postRunnable(() -> {
+-            org.telegram.utils.twidget.WidgetSandboxSession.prewarmEngine(applicationContext);
++            // [TEXTGRAM] sin WidgetSandboxSession.prewarmEngine: tener listo ese motor cuesta más de 200 MB y casi no se usa. Arranca con el
++            // primer widget de un bot, como ya lo hace en los teléfonos con poca memoria
+             org.telegram.ui.Dictation.DictationLid.ensureOnStartup(applicationContext);
+         }), 3000);
+     }
+@@ -382,6 +383,7 @@ public class ApplicationLoader extends Application {
+ 
+         LauncherIconController.tryFixLauncherIconIfNeeded();
+         mx.textgram.AppIcon.followSystem(applicationContext); // [TEXTGRAM]
++        mx.textgram.LastPlace.watch(this); // [TEXTGRAM]
+         ProxyRotationController.init();
+ 
+         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index fec581b..fd4a5f7 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -652,6 +652,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+             } catch (Exception e) {
+                 FileLog.e(e);
+             }
++            mx.textgram.LastPlace.restore(this, savedInstanceState != null); // [TEXTGRAM] lo que Android no guarda
+         }
+         checkLayout();
+         checkSystemBarColors();
+@@ -1358,6 +1359,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         return AndroidUtilities.isTablet() && !tabletFullSize;
+     }
+ 
++    /** [TEXTGRAM] Las pantallas abiertas, de la de más abajo a la de más arriba. */
++    public ArrayList<BaseFragment> getOpenFragments() {
++        final ArrayList<BaseFragment> fragments = new ArrayList<>(mainFragmentsStack);
++        fragments.addAll(rightFragmentsStack);
++        fragments.addAll(layerFragmentsStack);
++        return fragments;
++    }
++
+     private boolean isTabletSplitMode() {
+         return !AndroidUtilities.isInMultiwindow && (!AndroidUtilities.isSmallTablet() || getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
+     }
+@@ -8653,6 +8662,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         return true;
+     }
+ 
++    /** [TEXTGRAM] Mientras no se ve, suelta las imágenes que puede volver a leer: así el teléfono tiene menos motivos para cerrarla. */
++    @Override
++    public void onTrimMemory(int level) {
++        super.onTrimMemory(level);
++        if (level >= TRIM_MEMORY_BACKGROUND) {
++            org.telegram.messenger.ImageLoader.getInstance().clearMemory();
++        }
++    }
++
+     @Override
+     public void onLowMemory() {
+         super.onLowMemory();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index 9e89304..3163f16 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -1026,6 +1026,16 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         }
+     }
+ 
++    /** [TEXTGRAM] La pestaña que se ve, para volver a ella con showTab. */
++    public int getShownTab() {
++        for (int index : TABS_ORDER) {
++            if (viewPager != null && indexToPosition(index) == viewPager.getCurrentPosition()) {
++                return index;
++            }
++        }
++        return INDEX_CHATS;
++    }
++
+     /** [TEXTGRAM] */
+     public void showTab(int index) {
+         final int position = indexToPosition(index);

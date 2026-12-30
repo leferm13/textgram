@@ -95,6 +95,11 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         this.chat = chat;
     }
 
+    /** 0 mientras no tenga nada escrito. */
+    public long getNoteId() {
+        return note.id;
+    }
+
     @Override
     public boolean onFragmentCreate() {
         store.addListener(this);

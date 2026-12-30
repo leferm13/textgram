@@ -1,0 +1,351 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 8455ae3..47d73f4 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -23634,16 +23634,17 @@ public class MessagesController extends BaseController implements NotificationCe
+     }
+ 
+ 
++    // [TEXTGRAM] Manda lo que se escogió en este teléfono (ver WebLinks) y no el ajuste de la cuenta, que también cambia la app oficial
+     public boolean isWebBrowserUseCustomTabs() {
+-        return !isWebBrowserInAppEnabled() && (webBrowserSettings == null || webBrowserSettings.display_close_button);
++        return mx.textgram.web.WebLinks.isOver();
+     }
+ 
+     public boolean isWebBrowserInAppEnabled() {
+-        return webBrowserSettings != null && !webBrowserSettings.open_external_browser;
++        return false;
+     }
+ 
+     public boolean isWebBrowserOpenInApp(String url) {
+-        return webBrowserSettings != null && url != null && !isWebBrowserOpenInExternal(webBrowserSettings, url);
++        return url != null && Browser.isTonsite(url); // los demás navegadores no los abren
+     }
+ 
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java b/TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java
+index 8270208..aaaf13c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java
+@@ -514,6 +514,7 @@ public class Browser {
+                         openInTelegramBrowser(context, uri.toString(), inCaseLoading);
+                     }
+                 } else {
++                    if (allowInAppBrowser && TextUtils.isEmpty(browserPackage) && mx.textgram.web.WebLinks.openOnTap(context, uri.toString(), allowIntent)) return; // [TEXTGRAM]
+                     openInExternalBrowser(context, uri.toString(), allowIntent, browserPackage);
+                 }
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index bd1b9dd..f831b92 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -46030,40 +46030,13 @@ public class ChatActivity extends BaseFragment implements
+             });
+         }
+ 
+-        if (customTabs && !isHashtag || isMail) {
+-            options.add(R.drawable.msg_openin, getString(R.string.OpenInSystemBrowser2), () -> {
+-                if (MessagesController.getInstance(currentAccount).isWebBrowserExceptionsLimitReached(true)) {
+-                    feed.run();
+-                    Browser.openInExternalBrowser(getParentActivity(), str, false);
+-                } else {
+-                    AlertsCreator.showOpenExternalBrowserAlert(getParentActivity(), themeDelegate, str, true, true, (confirmed, checked) -> {
+-                        if (confirmed) {
+-                            if (checked) {
+-                                getMessagesController().addWebBrowserException(str, true);
+-                            }
+-                            feed.run();
+-                            Browser.openInExternalBrowser(getParentActivity(), str, false);
+-                        }
+-                    });
+-                }
+-            });
+-        } else if (!isMail && !isHashtag && !customTabs && allowCustomTabs && !inAppBrowser) {
+-            options.add(R.drawable.menu_website, getString(R.string.OpenInTelegramBrowser2), () -> {
+-                if (MessagesController.getInstance(currentAccount).isWebBrowserExceptionsLimitReached(false)) {
+-                    feed.run();
+-                    Browser.openInTelegramBrowser(getParentActivity(), str, null);
+-                } else {
+-                    AlertsCreator.showOpenExternalBrowserAlert(getParentActivity(), themeDelegate, str, false, true, (confirmed, checked) -> {
+-                        if (confirmed) {
+-                            if (checked) {
+-                                getMessagesController().addWebBrowserException(str, false);
+-                            }
+-                            feed.run();
+-                            Browser.openInTelegramBrowser(getParentActivity(), str, null);
+-                        }
+-                    });
+-                }
++        if (isMail) { // [TEXTGRAM] en la app de correo
++            options.add(R.drawable.msg_openin, getString(R.string.Open), () -> {
++                feed.run();
++                Browser.openInExternalBrowser(getParentActivity(), str, false);
+             });
++        } else if (!isHashtag && allowCustomTabs && !inAppBrowser) {
++            mx.textgram.web.WebLinks.addOption(options, getParentActivity(), str, feed);
+         }
+ 
+         TLRPC.MessageMedia media = MessageObject.getMedia(messageObject);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index dc88e5c..fec581b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -1353,6 +1353,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+             .add(NotificationCenter.guardBotDecisionResult);
+     }
+ 
++    /** [TEXTGRAM] true con la pantalla partida en dos: las pestañas de un lado y el chat del otro. */
++    public boolean isSplit() {
++        return AndroidUtilities.isTablet() && !tabletFullSize;
++    }
++
+     private boolean isTabletSplitMode() {
+         return !AndroidUtilities.isInMultiwindow && (!AndroidUtilities.isSmallTablet() || getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+index 86dc4f8..6bb0d8b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java
+@@ -60,7 +60,6 @@ import org.telegram.ui.Wallet.WalletSendEnterAmount;
+ import org.telegram.ui.Wallet.WalletSendSelectSender;
+ import org.telegram.ui.bots.BotInvite;
+ import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
+-import org.telegram.ui.web.WebBrowserSettings;
+ import org.telegram.ui.QrShare.QrShareActivity;
+ 
+ import java.math.BigDecimal;
+@@ -544,30 +543,8 @@ public class LinkManager {
+         }
+ 
+         if ("chat".equalsIgnoreCase(first) && "browser".equalsIgnoreCase(second)) {
+-            if (TextUtils.isEmpty(third)) {
+-                presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC));
+-                scrollTo("browserRow");
+-                return true;
+-            }
+-
+-            presentFragment(new WebBrowserSettings(null));
+-
+-            if ("enable-browser".equalsIgnoreCase(third))
+-                scrollTo("enableRow");
+-            if ("clear-cookies".equalsIgnoreCase(third))
+-                scrollTo("clearCookiesRow");
+-            if ("clear-cache".equalsIgnoreCase(third))
+-                scrollTo("clearCacheRow");
+-            if ("history".equalsIgnoreCase(third))
+-                scrollTo("historyRow");
+-            if ("clear-history".equalsIgnoreCase(third))
+-                scrollTo("clearHistoryRow");
+-            if ("never-open".equalsIgnoreCase(third))
+-                scrollTo("neverOpenRow");
+-            if ("clear-list".equalsIgnoreCase(third))
+-                scrollTo("clearListRow");
+-            if ("search".equalsIgnoreCase(third))
+-                scrollTo("searchRow");
++            presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC)); // [TEXTGRAM] lo demás era del navegador que trae la app oficial
++            scrollTo("browserRow");
+             return true;
+         }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index cd2ee82..9e89304 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -1002,6 +1002,41 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return tabs;
+     }
+ 
++    /** [TEXTGRAM] Con la pantalla partida en dos, enseña la pestaña del navegador sin quitar el chat del otro lado. False si no se pudo. */
++    public static boolean showBrowser(LaunchActivity activity) {
++        final MainTabsActivity tabs = BROWSER ? findTabs(activity.getActionBarLayout()) : null;
++        if (tabs == null) {
++            return false;
++        }
++        tabs.showTab(INDEX_BROWSER);
++        closeAll(activity.getActionBarLayout(), tabs);
++        closeAll(activity.getLayersActionBarLayout(), null); // lo que se abre encima de los dos lados, como los ajustes
++        return true;
++    }
++
++    /** [TEXTGRAM] */
++    private static void closeAll(org.telegram.ui.ActionBar.INavigationLayout layout, BaseFragment except) {
++        final ArrayList<BaseFragment> fragments = new ArrayList<>(layout.getFragmentStack());
++        fragments.remove(except);
++        for (int a = 0; a < fragments.size() - 1; a++) {
++            layout.removeFragmentFromStack(fragments.get(a));
++        }
++        if (!fragments.isEmpty()) {
++            layout.closeLastFragment(true);
++        }
++    }
++
++    /** [TEXTGRAM] */
++    public void showTab(int index) {
++        final int position = indexToPosition(index);
++        if (position != -1) {
++            showFragmentAtPosition(position);
++            if (fragmentView != null && tabs != null) {
++                selectTab(position, false);
++            }
++        }
++    }
++
+     /** [TEXTGRAM] */
+     private static MainTabsActivity findTabs(org.telegram.ui.ActionBar.INavigationLayout layout) {
+         if (layout != null) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java b/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
+index c8f9085..6eae476 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/NewsLinks.java
+@@ -286,36 +286,13 @@ public class NewsLinks {
+                 }
+             });
+         }
+-        if (customTabs && !isHashtag || isMail) {
+-            options.add(R.drawable.msg_openin, getString(R.string.OpenInSystemBrowser2), () -> {
+-                if (controller().isWebBrowserExceptionsLimitReached(true)) {
+-                    feed.run();
+-                    Browser.openInExternalBrowser(context, str, false);
+-                } else {
+-                    AlertsCreator.showOpenExternalBrowserAlert(context, resourcesProvider, str, true, true, (confirmed, checked) -> {
+-                        if (confirmed) {
+-                            if (checked) controller().addWebBrowserException(str, true);
+-                            feed.run();
+-                            Browser.openInExternalBrowser(context, str, false);
+-                        }
+-                    });
+-                }
+-            });
+-        } else if (!isMail && !isHashtag && allowCustomTabs && !inAppBrowser) {
+-            options.add(R.drawable.menu_website, getString(R.string.OpenInTelegramBrowser2), () -> {
+-                if (controller().isWebBrowserExceptionsLimitReached(false)) {
+-                    feed.run();
+-                    Browser.openInTelegramBrowser(context, str, null);
+-                } else {
+-                    AlertsCreator.showOpenExternalBrowserAlert(context, resourcesProvider, str, false, true, (confirmed, checked) -> {
+-                        if (confirmed) {
+-                            if (checked) controller().addWebBrowserException(str, false);
+-                            feed.run();
+-                            Browser.openInTelegramBrowser(context, str, null);
+-                        }
+-                    });
+-                }
++        if (isMail) { // [TEXTGRAM] en la app de correo
++            options.add(R.drawable.msg_openin, getString(R.string.Open), () -> {
++                feed.run();
++                Browser.openInExternalBrowser(context, str, false);
+             });
++        } else if (!isHashtag && allowCustomTabs && !inAppBrowser) {
++            mx.textgram.web.WebLinks.addOption(options, context, str, feed);
+         }
+ 
+         options.add(R.drawable.msg_copy, getString(isHashtag ? R.string.CopyHashtag : isMail ? R.string.CopyMail : R.string.CopyLink), () -> {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
+index 9001597..d80f1d8 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ThemeActivity.java
+@@ -115,7 +115,6 @@ import org.telegram.ui.bots.BotWebViewAttachedSheet;
+ import org.telegram.ui.bots.BotWebViewSheet;
+ import org.telegram.ui.bots.WebViewRequestProps;
+ import org.telegram.ui.web.SearchEngine;
+-import org.telegram.ui.web.WebBrowserSettings;
+ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
+ 
+ import java.io.File;
+@@ -1513,14 +1512,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+                     presentFragment(new ThemeActivity(THEME_TYPE_NIGHT));
+                 }
+             } else if (position == browserRow) {
+-                if (LocaleController.isRTL && x <= dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - dp(76)) {
+-                    NotificationsCheckCell checkCell = (NotificationsCheckCell) view;
+-                    getMessagesController().toggleWebBrowserInAppEnabled();
+-                    final boolean inAppBrowserEnabled = getMessagesController().isWebBrowserInAppEnabled();
+-                    checkCell.setChecked(inAppBrowserEnabled);
+-                } else {
+-                    presentFragment(new WebBrowserSettings(null));
+-                }
++                mx.textgram.web.WebLinks.choose(this, () -> listAdapter.notifyItemChanged(browserRow)); // [TEXTGRAM]
+             } else if (position == nightDisabledRow) {
+                 if (Theme.selectedAutoNightType == Theme.AUTO_NIGHT_TYPE_NONE) {
+                     return;
+@@ -2743,8 +2735,6 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+                             value = type + " " + value;
+                         }
+                         checkCell.setTextAndValueAndIconAndCheck(getString("AutoNightTheme", R.string.AutoNightTheme), value, R.drawable.menu_night_mode_24, enabled, 0, false, true);
+-                    } else if (position == browserRow) {
+-                        checkCell.setTextAndValueAndIconAndCheck(getString(R.string.InappBrowser), getString(R.string.InappBrowserInfo), R.drawable.msg2_language, getMessagesController().isWebBrowserInAppEnabled(), 0, false, true);
+                     }
+                     break;
+                 }
+@@ -2790,6 +2780,13 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+                         cell.heightDp = 60;
+                         cell.offsetFromImage = 64;
+                         cell.imageLeft = 20;
++                    } else if (position == browserRow) { // [TEXTGRAM]
++                        cell.setColors(Theme.key_dialogIcon, Theme.key_windowBackgroundWhiteBlackText);
++                        cell.setTextAndIcon(getString(R.string.TextGramLinks), R.drawable.msg2_language, true);
++                        cell.setSubtitle(mx.textgram.web.WebLinks.getName());
++                        cell.heightDp = 60;
++                        cell.offsetFromImage = 64;
++                        cell.imageLeft = 20;
+                     } else if (position == stickersRow) {
+                         cell.setColors(Theme.key_dialogIcon, Theme.key_windowBackgroundWhiteBlackText);
+                         cell.setTextAndIcon(getString(R.string.StickersName), R.drawable.msg2_sticker, true);
+@@ -2870,7 +2867,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+                 return TYPE_TEXT_SIZE;
+             } else if (position == chatListRow) {
+                 return TYPE_CHAT_LIST;
+-            } else if (position == nightThemeRow || position == browserRow) {
++            } else if (position == nightThemeRow) {
+                 return TYPE_NIGHT_THEME;
+             } else if (position == themeListRow) {
+                 return TYPE_THEME_LIST;
+@@ -2879,7 +2876,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
+             } else if (position == bubbleRadiusRow) {
+                 return TYPE_BUBBLE_RADIUS;
+             } else if (position == backgroundRow || position == editThemeRow || position == createNewThemeRow ||
+-                        position == liteModeRow || position == stickersRow || position == speechRow) {
++                        position == liteModeRow || position == stickersRow || position == speechRow || position == browserRow) {
+                 return TYPE_TEXT_PREFERENCE;
+             } else if (position == swipeGestureRow) {
+                 return TYPE_SWIPE_GESTURE;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java b/TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
+index 0259b05..6356d72 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/web/WebBrowserSettings.java
+@@ -285,11 +285,8 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
+         clearListRow = -1;
+         searchRow = -1;
+ 
+-        final boolean inAppBrowserEnabled = getMessagesController().isWebBrowserInAppEnabled();
+-
+-        enableRow = items.size();
+-        items.add(UItem.asRippleCheck(BUTTON_TOGGLE, getString(R.string.BrowserSettingsEnable)).setChecked(inAppBrowserEnabled));
+-        items.add(UItem.asShadow(LocaleController.getString(R.string.BrowserSettingsEnableInfo)));
++        // [TEXTGRAM] ya solo se llega aquí desde un sitio .ton: con qué se abren los demás enlaces se escoge en los ajustes de chat (ver WebLinks)
++        final boolean inAppBrowserEnabled = true;
+         if (!inAppBrowserEnabled) {
+             final boolean customTabs = getMessagesController().isWebBrowserUseCustomTabs();
+ 
+@@ -331,21 +328,6 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
+                 items.add(UItem.asShadow(null));
+             }
+ 
+-            items.add(UItem.asHeader(LocaleController.getString(R.string.BrowserSettingsNeverOpenInTitle2)));
+-            neverOpenRow = items.size();
+-            items.add(UItem.asButton(BUTTON_ADD_IN_APP_EXCEPTION, addIcon, LocaleController.getString(R.string.BrowserSettingsNeverOpenInAdd)).accent());
+-            final List<TL_account.WebDomainException> exceptions = getMessagesController().getWebBrowserExceptionsList(true);
+-            for (TL_account.WebDomainException exception : exceptions) {
+-                items.add(WebsiteView.Factory.as(exception.domain, exception.title, exception.favicon));
+-            }
+-
+-            items.add(UItem.asShadow(LocaleController.getString(R.string.BrowserSettingsNeverOpenInInfo2)));
+-            if (!exceptions.isEmpty()) {
+-                clearListRow = items.size();
+-                items.add(UItem.asButton(BUTTON_CLEAR_LIST, LocaleController.getString(R.string.BrowserSettingsNeverOpenInClearList2)).red());
+-                items.add(UItem.asShadow(null));
+-            }
+-
+             searchRow = items.size();
+             items.add(UItem.asButton(BUTTON_SEARCH_ENGINE, R.drawable.msg_search, LocaleController.getString(R.string.SearchEngine), SearchEngine.getCurrent().name));
+             items.add(UItem.asShadow(LocaleController.getString(R.string.BrowserSettingsSearchEngineInfo)));

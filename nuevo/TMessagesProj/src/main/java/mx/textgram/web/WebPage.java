@@ -209,8 +209,12 @@ final class WebPage {
         }
     }
 
+    boolean canGoBack() {
+        return view != null && view.canGoBack();
+    }
+
     boolean goBack() {
-        if (view == null || !view.canGoBack()) {
+        if (!canGoBack()) {
             return false;
         }
         error = null;
@@ -231,6 +235,13 @@ final class WebPage {
         AndroidUtilities.removeFromParent(old);
         old.destroy();
         context = null;
+    }
+
+    /** Con false, si al teléfono le falta memoria, Android puede cerrar el proceso que dibuja las páginas antes que la app. */
+    void setImportant(boolean value) {
+        if (view != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            view.setRendererPriorityPolicy(value ? WebView.RENDERER_PRIORITY_IMPORTANT : WebView.RENDERER_PRIORITY_WAIVED, !value);
+        }
     }
 
     /** true si la persona acaba de tocar la página: lo que esta pida es por eso. */

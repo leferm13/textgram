@@ -137,6 +137,13 @@ public final class DatosDePrueba {
         conversacion.add(crearArchivo(9002, "Notas viejas.zip", 36, 60));
         conversacion.add(crearArchivo(9002, "Notas.feraga", 33, 61));
 
+        // enlaces al sitio inventado de sitio.py: uno a la vista, otro detrás de una palabra y un correo
+        conversacion.add(conEnlace(crearMensaje(9006, false, "Checa http://localhost:8123/segunda", 230, false, 70), "http://localhost:8123/segunda", new TLRPC.TL_messageEntityUrl()));
+        final TLRPC.TL_messageEntityTextUrl aqui = new TLRPC.TL_messageEntityTextUrl();
+        aqui.url = "http://127.0.0.1:8123/segunda?de=aqui";
+        conversacion.add(conEnlace(crearMensaje(9006, false, "La otra parte está aquí", 228, false, 71), "aquí", aqui));
+        conversacion.add(conEnlace(crearMensaje(9006, false, "Escribe a carlos@ejemplo.mx", 226, false, 72), "carlos@ejemplo.mx", new TLRPC.TL_messageEntityEmail()));
+
         MessagesController.getMainSettings(0).edit().putInt("maxPinnedDialogsCountPremium", 10).apply(); // lo que contesta el servidor; antes de eso la app dice 5
         final MessagesStorage storage = guardar(0, yo);
         storage.putMessages(conversacion, true, true, true, 0, 0, 0);
@@ -290,7 +297,7 @@ public final class DatosDePrueba {
     private static void darPorCompletos() {
         try {
             for (String tabla : new String[]{"messages_holes", "media_holes_v2"}) {
-                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, 9003, 9004, -8002, -8005)").stepThis().dispose();
+                MessagesStorage.getInstance(0).getDatabase().executeFast("DELETE FROM " + tabla + " WHERE uid IN (9001, 9002, 9003, 9004, 9006, -8002, -8005)").stepThis().dispose();
             }
         } catch (Exception e) {
             FileLog.e(e);
@@ -315,6 +322,14 @@ public final class DatosDePrueba {
         media.document = documento;
         m.media = media;
         m.attachPath = new File(ApplicationLoader.applicationContext.getFilesDir(), "recibidos/" + nombre).getAbsolutePath();
+        return m;
+    }
+
+    private static TLRPC.Message conEnlace(TLRPC.Message m, String parte, TLRPC.MessageEntity enlace) {
+        enlace.offset = m.message.indexOf(parte);
+        enlace.length = parte.length();
+        m.entities.add(enlace);
+        m.flags |= 128;
         return m;
     }
 

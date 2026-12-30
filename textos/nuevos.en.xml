@@ -167,7 +167,7 @@
     <string name="TextGramBrowserPages">Open pages</string>
     <string name="TextGramBrowserPagesInfo">They stay open while you’re in your chats, and they’re the same for all your Telegram accounts.</string>
     <string name="TextGramBrowserShortcuts">Shortcuts</string>
-    <string name="TextGramBrowserShortcutsInfo">To add another one, open the page and choose ⋮ → Add to shortcuts.</string>
+    <string name="TextGramBrowserShortcutsInfo">To add another, open the page and choose ⋮ → Add to shortcuts.\n\nTo open a link from a chat here, press and hold it and choose “Open in the Browser tab”.</string>
     <string name="TextGramBrowserShortcutAdd">Add to shortcuts</string>
     <string name="TextGramBrowserShortcutRemove">Remove from shortcuts</string>
     <string name="TextGramBrowserShortcutAdded">Added to your shortcuts</string>
@@ -368,7 +368,7 @@
     <string name="TextGramHelpCloudText">FERAGA can copy your notes, tasks and documents to your Google Drive every day, and keep them the same on all your phones.\n\n1. Open Notes and tap ⋮, at the top right.\n2. Choose “Backup and sync” and tap “Connect my Google Drive”.\n3. Choose a password and keep it safe: without it nobody can open the backup.\n\nOn another phone do the same, with the same account and the same password.</string>
     <string name="TextGramPremiumList">What Premium includes</string>
     <string name="TextGramPremiumBrowser">Browser</string>
-    <string name="TextGramPremiumBrowserInfo">Open pages without leaving the app, with WhatsApp Web always at hand.</string>
+    <string name="TextGramPremiumBrowserInfo">Pages and links from your chats without leaving the app, with WhatsApp Web always at hand.</string>
     <string name="TextGramPremiumTasks">Tasks</string>
     <string name="TextGramPremiumTasksInfo">Turn a message into a task, with a date, a reminder and repeats.</string>
     <string name="TextGramPremiumLabels">Labels and archive</string>
@@ -425,4 +425,26 @@
     <string name="TextGramSaveFailedText">Check that the phone has free space. The last thing you wrote stays here as long as you don’t close the app.</string>
     <string name="TextGramPrivacyInfo">Last Seen, Devices, Passcode</string>
     <string name="TextGramCodeInTelegram">The code arrives in a **Telegram** message for %1$s. Look for it in the official app, on this phone or another one.</string>
+    <string name="TextGramLinks">When you tap a link</string>
+    <string name="TextGramLinksOver">Over the chat</string>
+    <string name="TextGramLinksOverInfo">With your phone’s browser. Close it to go back to the chat.</string>
+    <string name="TextGramLinksOwn">In FERAGA’s Browser</string>
+    <string name="TextGramLinksOwnInfo">It stays open in its tab. On large screens, next to the chat.</string>
+    <string name="TextGramLinksOutside">In your browser app</string>
+    <string name="TextGramLinksOutsideInfo">It takes you out of FERAGA.</string>
+    <string name="TextGramLinkOwn">Open in the Browser tab</string>
+    <string name="TextGramLinkOutside">Open in your browser app</string>
+    <string name="TextGramHelpClosed">FERAGA closes by itself</string>
+    <string name="TextGramHelpClosedText">To save memory or battery, your phone may close the apps you are not looking at. When you come back, FERAGA takes you to where you were.\n\nTo make it happen less, tap “Open settings”, go to the app’s battery usage and allow background activity.</string>
+    <string name="TextGramHelpClosedLast">The last times</string>
+    <string name="TextGramHelpClosedButton">Open settings</string>
+    <string name="TextGramHelpClosedSend">Send details</string>
+    <string name="TextGramExitMemory">the phone freed up memory</string>
+    <string name="TextGramExitSystem">the phone stopped it</string>
+    <string name="TextGramExitRemoved">you removed it from recent apps</string>
+    <string name="TextGramExitCrash">it crashed</string>
+    <string name="TextGramExitStuck">it stopped responding</string>
+    <string name="TextGramExitPermission">you changed a permission</string>
+    <string name="TextGramExitUpdate">another version was installed</string>
+    <string name="TextGramExitSelf">it closed on its own</string>
 </resources>

@@ -1,0 +1,41 @@
+Android 36, 1080x2400, 420 ppp
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+lectura: cambió el archivo y la nota, y no lo volvió a leer
+lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
+--- lectura: 210 s
+texto: el texto quedó escrito, para corregirlo
+texto: y se guardó junto con el PDF
+texto: no se ofrece otra vez lo que ya está escrito
+texto: se agregó después de lo que había
+texto: la nota lleva los dos documentos
+texto: no escribió nada en la nota
+texto: tardó en leer cada hoja, en milisegundos: [6125, 578, 2006, 6240]
+texto: cada hoja se leyó una sola vez
+texto: está en el campo, listo para corregirlo
+texto: no dejó el PDF ni una nota
+--- texto: 378 s
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (58) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas, tareas, un escáner de documentos y un navegador. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (58). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Créditos Acerca de FERAGA Go back Web tabs  Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner y lectura de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
+documentos: no lleva a GitHub ni quedó algo sin llenar
+documentos: al tocar el correo: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- documentos: 300 s
+compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · Todo abierto mientras se prueba · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Última vez, dispositivos, código de acceso · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (58) / App no oficial basada en Telegram
+compras: en los Ajustes no hay nada para comprar
+compras: el mensaje sigue en el cuadro, sin mandarse
+compras: en el perfil de un contacto no se ofrece regalar
+--- compras: 297 s
+bienvenida: después de la última no hay más
+bienvenida: también se puede regresar
+bienvenida: no quedó nada de la presentación de Telegram
+--- bienvenida: 121 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
+caida: no quedó nada anotado
+caida: al abrirla otra vez no se cierra
+--- caida: 108 s

@@ -1,33 +1,14 @@
 Android 35, 1080x2400, 420 ppp
---- notas: 73 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 20.35.06.feraga
-respaldo: el respaldo pesa 2077 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 359 s
-tareas: la tarea lleva el texto y de qué mensaje salió
-tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
-tareas: la nueva se guardó con su fecha
-tareas: Android tiene anotada la hora del aviso
-tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-928016409|tarea|10209 groupAlertBehavior=0']
-tareas: al posponerlo se quita y queda para dentro de una hora
-tareas: avisa otra vez
-tareas: desde el aviso se marca como hecha
-tareas: se marca desde la lista
-tareas: y se regresa a pendientes
-tareas: deshacer la regresa a pendientes
-tareas: se borran solo las hechas
-tareas: de un mensaje protegido no se hace una tarea
---- tareas: 449 s
-etiquetas: cada nota tiene las suyas
-etiquetas: al elegir una etiqueta se ven solo sus notas
-etiquetas: la archivada sale de la lista
-etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
-etiquetas: ordena por título
-etiquetas: cambiar y borrar una etiqueta cambia sus notas
-etiquetas: se busca también por etiqueta
---- etiquetas: 266 s
-guardado: todavía no está guardada
-guardado: al haber espacio se guarda sola
-guardado: se leyó y se volvió a guardar completa
---- guardado: 99 s
+claro: búsqueda en (30, 1927, 1050, 2031), 140 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2052, 228, 2147), 'Familia\n2 unread chats' (228, 2052, 451, 2147), 'Trabajo' (451, 2052, 638, 2147), 'Grupos\n1 unread chat' (638, 2052, 861, 2147), 'Canales\n1 unread chat' (861, 2052, 1069, 2147)
+--- claro: 121 s
+--- carpetas: 49 s
+--- busqueda: 31 s
+--- marcar: 35 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 123 s
+bienvenida: después de la última no hay más
+bienvenida: también se puede regresar
+bienvenida: no quedó nada de la presentación de Telegram
+--- bienvenida: 125 s

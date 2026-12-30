@@ -2099,24 +2099,43 @@ def parte_caida():
 
 def parte_diagnostico():
     con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    nota_con_pdf("Bueno", "Bueno.pdf", ["Recibo que se puede leer"])
+    base_de_notas("INSERT INTO notes(id, title, body, scans, created, updated, origin) VALUES(1766600000100, 'Datos del banco', 'Banco Azul', '', 1766600000100, 1766600000100, '')")
+    reiniciar()
+    def campo(donde):
+        t = sh("dumpsys activity top", limite=60)
+        anotar(f"{donde}: " + " // ".join(l.strip() for l in t.splitlines() if "#3e8" in l)[:600])
+    abrir_chat(0)
+    campo("en el chat")
+    toca(ADJUNTAR, pausa=2.5)
+    toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5)
+    anotar("adjuntar: " + " | ".join(n["texto"] for n in nodos() if n["texto"])[:900])
+    captura("adjuntar")
+    atras(2)
+    if not a_la_vista("Ana Torres"):
+        abrir_chat(0)
+    toca(MAS, exacto=True, pausa=1.5)
+    campo("con el menu")
+    toca(NOTAS, exacto=True, pausa=2.5)
+    campo("en las notas")
+    toca("Bueno", exacto=True, largo=True, pausa=2)
+    anotar("largo: " + " | ".join(n["texto"] for n in nodos() if n["texto"])[:900])
+    captura("largo")
+    atras(1.5)
+    atras(2)
+    campo("de regreso en el chat")
+    # la bienvenida, con un recorrido más largo
     sh("setprop debug.feraga.vacia si")
     reiniciar(conservar=False)
-    def donde():
-        t = sh(f"dumpsys activity {APP}/org.telegram.messenger.DefaultIcon; dumpsys activity top", limite=60)
-        return [l.strip() for l in t.splitlines() if re.search("ViewPager|Welcome|ScrollView|BottomPages", l)][:8]
-    anotar("foco: " + sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'").strip())
-    anotar("vistas: " + " // ".join(donde()))
-    for y in (0.15, 0.3, 0.45, 0.5, 0.6, 0.7, 0.93):
-        for ms in (120, 250, 700):
-            sh(f"input swipe {round(ANCHO * 0.8)} {round(ALTO * y)} {round(ANCHO * 0.2)} {round(ALTO * y)} {ms}")
-            time.sleep(1.2)
-            t = [n["texto"].replace("\n", " ") for n in nodos() if n["texto"]]
-            anotar(f"y={y} ms={ms}: " + " | ".join(t)[:110])
-    adb("logcat", "-c")
-    sh(f"input swipe {round(ANCHO * 0.8)} {round(ALTO * 0.5)} {round(ANCHO * 0.2)} {round(ALTO * 0.5)} 300")
-    time.sleep(1)
-    anotar("registro: " + "\n    ".join(l[:200] for l in adb("logcat", "-d", limite=60).splitlines() if re.search("feraga|Input|Gesture|Back|ViewPager", l, re.I))[:4000])
-    captura("al-final")
+    for x0, x1 in ((0.8, 0.2), (0.95, 0.05), (0.95, 0.3)):
+        for ms in (100, 300, 600):
+            sh(f"input swipe {round(ANCHO * x0)} {round(ALTO * 0.6)} {round(ANCHO * x1)} {round(ALTO * 0.6)} {ms}")
+            time.sleep(1.5)
+            anotar(f"{x0}-{x1} ms={ms}: " + " | ".join(n["texto"].replace("\n", " ") for n in nodos() if n["texto"])[:60])
+    captura("bienvenida")
     sh("setprop debug.feraga.vacia no")
 
 

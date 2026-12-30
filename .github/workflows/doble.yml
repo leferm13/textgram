@@ -18,7 +18,7 @@ jobs:
         include:
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: diagnostico}
           - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: diagnostico}
-          - {android: "37.0", imagen: google_atd, grupo: 1, partes: diagnostico}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: diagnostico}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

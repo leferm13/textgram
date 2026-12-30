@@ -1,27 +1,44 @@
 Android 37, 1080x2400, 420 ppp
-foco: mCurrentFocus=Window{5644472 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon}
-  mFocusedApp=ActivityRecord{154587398 u0 mx.feraga.app/org.telegram.messenger.DefaultIcon t5}
-vistas: android.widget.ScrollView{2ba8166 VFED.V... .......D 0,0-1080,2400} // android.widget.ScrollView{2ba8166 VFED.V... .......D 0,0-1080,2400}
-y=0.15 ms=120: Tus chats de siempre | Entra con tu número y aquí están tus chats de Telegram, como los dejaste. | Empezar a c
-y=0.15 ms=250: Tus notas | Escribe lo que no quieres olvidar y guarda los mensajes que te importan. | Empezar a chatear
-y=0.15 ms=700: Tus notas | Escribe lo que no quieres olvidar y guarda los mensajes que te importan. | Empezar a chatear
-y=0.3 ms=120: Escáner | Convierte una hoja en PDF con la cámara y mándala por un chat. | Empezar a chatear
-y=0.3 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.3 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.45 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.45 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.45 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.5 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.5 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.5 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.6 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.6 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.6 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.7 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.7 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.7 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.93 ms=120: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.93 ms=250: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-y=0.93 ms=700: Respaldo | Guarda tus notas en un archivo cerrado con una contraseña que solo tú sabes. | Empezar a chatear
-registro: 12-30 05:41:51.198  2910  2910 I adbd    : adbd service requested 'shell,v2,raw:input swipe 864 1200 216 1200 300'
---- diagnostico: 94 s
+claro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
+--- claro: 35 s
+--- carpetas: 41 s
+--- busqueda: 21 s
+--- marcar: 31 s
+Drive y Keep en el teléfono: no están
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 62 s
+mensajes: la nota lleva el texto del mensaje
+mensajes: el título es el grupo
+mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
+mensajes: el texto es el que acompañaba al contrato
+mensajes: en la base de datos quedó:
+    Nota de la versión anterior||
+    ||9000|9003|0|600|1798610508|Sofía Ruiz
+    Ventas Bajío||9000|-8002|0|40|1798607028|Ventas Bajío
+    |0 Contrato firmado.pdf
+    1 Fotos 2026-12-30 06.45.25.pdf|9000|9002|0|56|1798609488|Luis Herrera
+mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
+mensajes: archivos de las notas:
+    total 48
+    drwxrws--- 2 u0_a113 ext_data_rw  4096 2026-12-30 06:45 .
+    drwxrws--- 6 u0_a113 ext_data_rw  4096 2026-12-30 06:45 ..
+    -rw-rw---- 1 u0_a113 ext_data_rw   512 2026-12-30 06:45 Contrato firmado.pdf
+    -rw-rw---- 1 u0_a113 ext_data_rw 17606 2026-12-30 06:45 Fotos 2026-12-30 06.45.25.pdf
+mensajes: un mensaje protegido no se puede guardar
+--- mensajes: 234 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-977972801|tarea|10113 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 421 s

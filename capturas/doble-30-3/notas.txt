@@ -1,0 +1,2 @@
+Android 30, 1080x2400, 420 ppp
+--- tableta: 548 s

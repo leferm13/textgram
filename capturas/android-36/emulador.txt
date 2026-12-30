@@ -1,60 +1,60 @@
-INFO         |   androidboot.qemu.gltransport.name=pipe
-INFO         |   androidboot.qemu.hwcodec.avcdec=2
-INFO         |   androidboot.qemu.hwcodec.hevcdec=2
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
-INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c7066294bde838d4d5243cce5d37992bd5
-INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6848
-INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fba01001000 as it is in the protected range from 0x7fb901000000 to 0x7fba01200000
-pc_memory_init: above 4g size: 40000000
-INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2287/jwks/981a83b7-d8b9-4a98-b961-6e570308b33c/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2287/jwks/981a83b7-d8b9-4a98-b961-6e570308b33c for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3005/jwks/a51b8f0b-4109-4cec-9eb7-a16bcfc283c9/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3005/jwks/a51b8f0b-4109-4cec-9eb7-a16bcfc283c9 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2287.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3005.ini
+INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for uwb emulation
 INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32849 ms
+INFO         | Boot completed in 42886 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-INFO         | Created VkInstance:0x55e52c5a7000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e52c5a7000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e510cc0000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e510cc0000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e53a5c8000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e53a5c8000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e53a5cb000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e53a5cb000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e5148ff800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e5148ff800 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e5204d0800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e5204d0800 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e52e344800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e52e344800 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e52c2e5800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e52c2e5800 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e51bdbf000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e51bdbf000 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e5204d0800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e5204d0800 for application:'' engine:''.
-INFO         | Created VkInstance:0x55e525114000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x55e525114000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd8580000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd8580000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd8580000 for application:'Chromium' engine:''.
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+INFO         | Destroyed VkInstance:0x559dd8580000 for application:'Chromium' engine:''.
+INFO         | Created VkInstance:0x559de0df3800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559de0df3800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd845b000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd845b000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd4ad5800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd4ad5800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd4d59800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd4d59800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559de0e18000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559de0e18000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dcbee6800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dcbee6800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd6a02000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd6a02000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dcc412000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dcc412000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dcccb5000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dcccb5000 for application:'' engine:''.
+INFO         | Created VkInstance:0x559de3a7f800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559de3a7f800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd6a03800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd6a03800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559de3a7f800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559de3a7f800 for application:'' engine:''.
+INFO         | Created VkInstance:0x559dd8306800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x559dd8306800 for application:'' engine:''.

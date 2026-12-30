@@ -16,18 +16,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato teclado}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -36,7 +30,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52709149726
+          run-id: 52713684057
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual

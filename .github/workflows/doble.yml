@@ -16,10 +16,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: regreso}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: regreso}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: regreso}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: regreso}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: navegador}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios ayuda}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: tableta}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: gratis enchat mensajes}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: navegador}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios ayuda}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: tableta}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: gratis enchat mensajes}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: navegador}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios ayuda}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: tableta}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: gratis enchat mensajes}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: navegador}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: sitios ayuda}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: tableta}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: gratis enchat mensajes}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -28,7 +40,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52713684057
+          run-id: 52814121907
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual

@@ -1,19 +1,8 @@
-INFO         | Disabling sparse binding feature support
-ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
-INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
-INFO         | Sending adb public key [QAAAANcfJ70ZvBRJ5vt6+fPuutiC3hyyPljrGPdSy5KiH3AjHqTdd5DnlmhsgLxd8RavWeLoAfk8xC7i/mtCh0Su6yIe5zKZ9IzA5JcUubiYC8q1sZcBxxnSfsNUbIuM4eD8Bh3ArKAlMt5huuBfjEJcas2pec1rC1QX/hlwHeFYJPt/a4R73wg2R9JgLyldhyzL4fiDr6djSKoLtluPJFiYudmnSAO1Xmg3dYQgLqWeWbFqq3yLXgVIeroo64V1ns8fgz2Ev8GWCildMvnaVaEe9cmbid/yZNI/duJSWJkDwH07Sdu0dtLdtyUHOnpFZtMeNI1WypL8AM7svZZ1klw/DiXvSdbh9gOJIeOh6AYlHpVYD56Ap9dM5TMcoprn3yacjRx5t45gKhYHC+lmBz/DMZ1SINTYuyXpj223l1F43d2V6bRiza+/NtCv3fCNx7vR1i11tNbb5CBpy0syqCgBBnvf0EAxJ19SUx8tvmM8Xb1691zQ/uJ92LQwyyl12+jxBZMcvjWT23MrQFOSgrRo4vwOjkp6uKkTA5Suc30ojd282/cocchgwxLp8nXuHwUeNQzbfaPxk15Yp3Gv4X/bSoOC1M7AKTl5QhzyoAP+ZT/W4t0SfBwZ0HI4DiEcD91FHfv/oW2EKwzbDSeS5WTAdFXzLpcszIKrV6nm7Q+TZLizd+6KQgEAAQA= runner@unknown]
-INFO         | Userspace boot properties:
-INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
-INFO         |   androidboot.dalvik.vm.heapsize=576m
-INFO         |   androidboot.debug.hwui.renderer=skiagl
-INFO         |   androidboot.debug.sf.nobootanimation=1
-INFO         |   androidboot.hardware=ranchu
-INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAANcfJ70ZvBRJ5vt6+fPuutiC3hyyPljrGPdSy5KiH3AjHqTdd5DnlmhsgLxd8RavWeLoAfk8xC7i/mtCh0Su6yIe5zKZ9IzA5JcUubiYC8q1sZcBxxnSfsNUbIuM4eD8Bh3ArKAlMt5huuBfjEJcas2pec1rC1QX/hlwHeFYJPt/a4R73wg2R9JgLyldhyzL4fiDr6djSKoLtluPJFiYudmnSAO1Xmg3dYQgLqWeWbFqq3yLXgVIeroo64V1ns8fgz2Ev8GWCildMvnaVaEe9cmbid/yZNI/duJSWJkDwH07Sdu0dtLdtyUHOnpFZtMeNI1WypL8AM7svZZ1klw/DiXvSdbh9gOJIeOh6AYlHpVYD56Ap9dM5TMcoprn3yacjRx5t45gKhYHC+lmBz/DMZ1SINTYuyXpj223l1F43d2V6bRiza+/NtCv3fCNx7vR1i11tNbb5CBpy0syqCgBBnvf0EAxJ19SUx8tvmM8Xb1691zQ/uJ92LQwyyl12+jxBZMcvjWT23MrQFOSgrRo4vwOjkp6uKkTA5Suc30ojd282/cocchgwxLp8nXuHwUeNQzbfaPxk15Yp3Gv4X/bSoOC1M7AKTl5QhzyoAP+ZT/W4t0SfBwZ0HI4DiEcD91FHfv/oW2EKwzbDSeS5WTAdFXzLpcszIKrV6nm7Q+TZLizd+6KQgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAA0Ai1c7sSYOzHEq9ANVnfHfVfvIJdzm1DXgHWZLhMiZEg6nHFO0AfBhwie3REcrDSxljBuWlVc9HrYJ7kljvKDUqvdyLZWZM0mX5mvA5PqWbjIT4tm02f44isBlr25ZHkdJExfe6koS9Vbv/DRlVBT5rVhzMdB1xJE4ix+2lEqGxWLuwXTzhR1mlrjjtbl2gtav3OkLyudsTYkjcfiXCEl2rL2K51GI6e/VKXJlUKdWrebf8CAXiElx459qCnM6/6ydu4EKVA7bcP/e5k5Q/qUZTuLrdbsW87Ctc1Zlm8Dwk1CUnRnYbThtlDnCPQMTOizULQjWsEWGg0JIZcLpPmq0A1W3ylUPsvXusTJlnE5vqduhg+rg8teJq4ye9P6WWp05EPfW2I19bMgBGdqaKP78WMe4WbDdycgaRhGoeBr/aMuXMt3gl8snunxWBeLip+WKPr1/q6Mxet64pqiXPmk6nEqkOVwJ7KqzGtiuYmw7Qih0Pr5DdaLk6lzE0xlbjzk4z6peX6Qvrdub2+pJkHs9aGHpDgaHA9XzErT1H40v8hW5WLMj2gmqb5uJJNJ3Gffzhq20CG71yVjYX7+sG+t7dPLjwOIL/t0/Q5vpTsjZDVCSxDLjolKkAqdrIb6UXFFUZAbe4QTtNWAWHv0VZ7SIix1UURUGCWu5RZqkHRZrTDg9kQEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=prueba
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -32,15 +21,15 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f4606c01000 as it is in the protected range from 0x7f4506c00000 to 0x7f4606e00000
+WARNING: cannnot unmap ptr 0x7fce14801000 as it is in the protected range from 0x7fcd14800000 to 0x7fce14a00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2279/jwks/00e43e8e-b75d-4b39-826a-0554397ac9c1/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2279/jwks/00e43e8e-b75d-4b39-826a-0554397ac9c1 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2510/jwks/ea95f700-af78-4c7f-921f-d1ac756bbad3/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2510/jwks/ea95f700-af78-4c7f-921f-d1ac756bbad3 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2279.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2510.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -49,12 +38,23 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 28591 ms
+INFO         | Boot completed in 35196 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
-ERROR        | Failed to find ColorBuffer: 138
-ERROR        | Failed to bind to texture: invalid color buffer.
 Performing Streamed Install
 Success
+ERROR        | Failed to find ColorBuffer: 430
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 638
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 657
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 681
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 710
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | bad color buffer handle 713
+ERROR        | Failed to find ColorBuffer: 739
+ERROR        | Failed to bind to texture: invalid color buffer.

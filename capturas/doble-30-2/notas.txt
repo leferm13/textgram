@@ -1,14 +1,36 @@
 Android 30, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
---- claro: 46 s
---- carpetas: 45 s
---- busqueda: 36 s
---- marcar: 34 s
-Drive y Keep en el teléfono: package:com.google.android.apps.docs
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
---- adjuntar: 97 s
-formato: en el editor: Avi · ren · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
-formato: no ofrece comprar nada
-formato: se quitó el formato y se quedó el texto
---- formato: 113 s
+navegador: WebView com.google.android.webview, 83.0.4103.106
+navegador: la barra dice ['Web tabs ', 'Chats', 'Contacts', 'Notas', 'Navegador', 'Settings', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- navegador: 712 s
+sitios: WebView com.google.android.webview, 83.0.4103.106
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+sitios: una ventana nueva se presenta igual que las demás
+sitios: un teléfono se abre en la app de llamadas
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
+sitios: abre el selector de archivos
+sitios: nada de esto se anota
+--- sitios: 457 s

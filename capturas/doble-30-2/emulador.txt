@@ -1,15 +1,46 @@
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Userspace boot properties:
+INFO         |   android.bootanim=0
+INFO         |   android.qemud=1
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6144
+INFO         |   qemu=1
+INFO         |   qemu.avd_name=prueba
+INFO         |   qemu.camera_hq_edge_processing=0
+INFO         |   qemu.camera_protocol_ver=1
+INFO         |   qemu.dalvik.vm.heapsize=576m
+INFO         |   qemu.encrypt=1
+INFO         |   qemu.gles=1
+INFO         |   qemu.gltransport=pipe
+INFO         |   qemu.gltransport.drawFlushInterval=800
+INFO         |   qemu.hwcodec.avcdec=2
+INFO         |   qemu.hwcodec.hevcdec=2
+INFO         |   qemu.hwcodec.vpxdec=2
+INFO         |   qemu.opengles.version=196609
+INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7fd574801000 as it is in the protected range from 0x7fd474800000 to 0x7fd574a00000
+WARNING: cannnot unmap ptr 0x7fbf2d801000 as it is in the protected range from 0x7fbe2d800000 to 0x7fbf2da00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2982/jwks/0bbbba53-8f7b-491c-b97b-58cb71bbb862/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2982/jwks/0bbbba53-8f7b-491c-b97b-58cb71bbb862 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2508/jwks/f0d849ae-bdff-4760-a44e-761130ab9c43/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2508/jwks/f0d849ae-bdff-4760-a44e-761130ab9c43 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2982.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2508.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -17,44 +48,13 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32850 ms
+INFO         | Boot completed in 32840 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
-adb: failed to install prueba.apk: 
-Exception occurred while executing 'install':
-java.lang.IllegalStateException: Cannot access system provider: 'settings' before system providers are installed!
-	at com.android.server.am.ActivityManagerService.getContentProviderImpl(ActivityManagerService.java:7276)
-	at com.android.server.am.ActivityManagerService.getContentProvider(ActivityManagerService.java:7595)
-	at android.app.ActivityThread.acquireProvider(ActivityThread.java:6813)
-	at android.app.ContextImpl$ApplicationContentResolver.acquireProvider(ContextImpl.java:2916)
-	at android.content.ContentResolver.acquireProvider(ContentResolver.java:2465)
-	at android.provider.Settings$ContentProviderHolder.getProvider(Settings.java:2595)
-	at android.provider.Settings$NameValueCache.getStringForUser(Settings.java:2724)
-	at android.provider.Settings$Global.getStringForUser(Settings.java:13427)
-	at android.provider.Settings$Global.getString(Settings.java:13415)
-	at android.provider.Settings$Global.getInt(Settings.java:13620)
-	at com.android.internal.content.PackageHelper$1.getForceAllowOnExternalSetting(PackageHelper.java:111)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:190)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:150)
-	at com.android.internal.content.PackageHelper.resolveInstallVolume(PackageHelper.java:165)
-	at com.android.server.pm.PackageInstallerService.createSessionInternal(PackageInstallerService.java:651)
-	at com.android.server.pm.PackageInstallerService.createSession(PackageInstallerService.java:489)
-	at com.android.server.pm.PackageManagerShellCommand.doCreateSession(PackageManagerShellCommand.java:3087)
-	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1286)
-	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1248)
-	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:184)
-	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
-	at android.os.ShellCommand.exec(ShellCommand.java:44)
-	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
-	at android.os.Binder.shellCommand(Binder.java:929)
-	at android.os.Binder.onTransact(Binder.java:813)
-	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
-	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
-	at android.os.Binder.execTransactInternal(Binder.java:1159)
-	at android.os.Binder.execTransact(Binder.java:1123)
+adb: failed to install prueba.apk: cmd: Failure calling service package: Broken pipe (32)
 
 Performing Streamed Install
 Success

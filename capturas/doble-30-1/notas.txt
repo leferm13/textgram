@@ -1,45 +1,12 @@
 Android 30, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
---- claro: 44 s
---- carpetas: 43 s
---- busqueda: 31 s
---- marcar: 34 s
-Drive y Keep en el teléfono: package:com.google.android.apps.docs
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
-FALTÓ adjuntar sin-drive: LookupError: no encontré «('Más opciones', 'More options')»; había: 38°F, Buscar, Búsqueda por voz, Chrome, Lista de apps, Mayormente nublado (38°F), Mensajes, Miércoles 30 de dic.
---- adjuntar: 84 s
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798610606|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798607126|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-30 06.47.26.pdf|9000|9002|0|56|1798609586|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a167 ext_data_rw  4096 2026-12-30 06:47 .
-    drwxrws--- 6 u0_a167 ext_data_rw  4096 2026-12-30 06:47 ..
-    -rw-rw---- 1 u0_a167 ext_data_rw   512 2026-12-30 06:47 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a167 ext_data_rw 17606 2026-12-30 06:47 Fotos 2026-12-30 06.47.26.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 257 s
-tareas: la tarea lleva el texto y de qué mensaje salió
-tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
-tareas: la nueva se guardó con su fecha
-tareas: Android tiene anotada la hora del aviso
-tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-977855122|tarea|10167 groupAlertBehavior=0']
-tareas: al posponerlo se quita y queda para dentro de una hora
-tareas: avisa otra vez
-tareas: desde el aviso se marca como hecha
-tareas: se marca desde la lista
-tareas: y se regresa a pendientes
-tareas: deshacer la regresa a pendientes
-tareas: se borran solo las hechas
-tareas: de un mensaje protegido no se hace una tarea
---- tareas: 433 s
+FALTÓ tableta notas-en-el-chat: LookupError: no está a la derecha ('Notas', 'Notes')
+FALTÓ tableta opciones: LookupError: no está a la derecha ('Lista del súper',)
+FALTÓ tableta en-el-mensaje: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
+FALTÓ tableta adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+FALTÓ tableta opciones-acostada: LookupError: no está a la derecha ('Lista del súper',)
+FALTÓ tableta en-el-mensaje-acostada: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: 07:40, 1 página, Ana Torres, Ana Torres Waiting for network..., Attach media, Buscar notas, Chat: Ana Torres, Chats, Contacts, Cotización, Documentos, Emoji, stickers, and GIFs, Escanear documento, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper, Message, More options, Navegador, New Message, Nota nueva, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Tareas, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs , texto secreto
+FALTÓ tableta adjuntar-acostada: LookupError: no encontré «('Archivo', 'File')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- tableta: 524 s

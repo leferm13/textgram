@@ -2168,35 +2168,11 @@ def parte_tableta():
         time.sleep(4)
         paso("ayuda", lambda: en_ajustes(AYUDA, *AYUDA))
         paso("copia", en_notas, a_la_copia, lambda: busca(CONECTAR))
-        reiniciar()
-        paso("sin-cuenta", lambda: sh(f"pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
+        paso("sin-cuenta", lambda: sh(f"am force-stop {APP}; pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
         sh("setprop debug.feraga.vacia no")
     finally:
         sh("wm size reset; wm density reset")
         DPI, ANCHO, ALTO = de_antes, min(ANCHO, ALTO), max(ANCHO, ALTO)
-
-
-def parte_muertes():
-    """[temporal] La primera vez que se abre, en tamaño de tableta: ¿se cierra sola?"""
-    con_permisos_de_raiz()
-    reiniciar(conservar=False)
-    for modo in ("tableta", "tableta", "tableta", "tableta", "normal", "normal", "tableta-parada-antes", "tableta-parada-antes"):
-        sh(f"wm density {ANCHO * 160 // 800}" if "tableta" in modo else "wm density reset")
-        reiniciar()
-        adb("logcat", "-c")
-        if "antes" in modo:
-            sh(f"am force-stop {APP}")
-        sh(f"pm clear {APP}")
-        en_espanol()
-        sh("setprop debug.feraga.vacia si")
-        abrir(9)
-        vivos = [sh(f"pidof {APP}").strip() or time.sleep(2) for _ in range(3)]
-        captura(modo)
-        l = adb("logcat", "-d", "-b", "all", "-v", "time", limite=120)
-        anotar(f"{parte} {modo}: procesos {vivos}; al frente {al_frente()[-60:]}")
-        for z in [z for z in l.splitlines() if APP in z and re.search(r"Start proc|Killing|has died|am_kill|am_proc_died|am_proc_start|Force stopping|am_crash|FATAL|Fatal signal|am_anr|START u0|am_create_activity|am_finish|am_destroy", z)][:26]:
-            anotar("    " + z[:230])
-    sh("wm density reset; setprop debug.feraga.vacia no")
 
 
 def parte_ubicacion():
@@ -2710,7 +2686,7 @@ def parte_oscuro():
 
 
 PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado, "muertes": parte_muertes}  # solo si se pide por su nombre
+CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
 def preparar_telefono():

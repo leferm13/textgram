@@ -1,26 +1,23 @@
 Android 35, 1080x2400, 420 ppp
-tareas: la tarea lleva el texto y de qué mensaje salió
-tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
-tareas: la nueva se guardó con su fecha
-tareas: Android tiene anotada la hora del aviso
-tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-1000363431|tarea|10209 groupAlertBehavior=0']
-tareas: al posponerlo se quita y queda para dentro de una hora
-tareas: avisa otra vez
-tareas: desde el aviso se marca como hecha
-tareas: se marca desde la lista
-tareas: y se regresa a pendientes
-FALTÓ tareas: deshacer la regresa a pendientes. 
-FALTÓ tareas las-hechas: LookupError: no encontré «Pagar la luz»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
-FALTÓ tareas menu-de-la-tarea: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
-FALTÓ tareas borrar-las-hechas: LookupError: no encontré «('Borrar las hechas', 'Delete done tasks')»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
-FALTÓ tareas: se borran solo las hechas. Gracias, me sirvió mucho 😊|1798591140272
-Pagar la luz|1798591087081
-FALTÓ tareas buscar: LookupError: no encontré «('Buscar notas', 'Search notes', 'Buscar tareas', 'Search tasks', 'Buscar en los documentos', 'Search in documents')»; había: Agregar etiquetas, Agregar fecha y aviso, Detalles, Go back, Marcar como hecha, More options, Qué hay que hacer, Tarea, Web tabs 
-tareas: de un mensaje protegido no se hace una tarea
-FALTÓ tareas tarea-oscura: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
-FALTÓ tareas tarea-angosta: LookupError: no encontré «Gracias, me sirvió mucho 😊»; había: 2, Buscar tareas, Chats, Contacts, Documentos, More options, Mostrar las hechas, Mostrar las hechas: 2, Navegador, Notas, Profile, Settings, Tarea nueva, Tareas, Web tabs 
---- tareas: 471 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+gratis: se escanea a PDF, pero no a texto
+gratis: no lee el documento ni ofrece su texto
+--- gratis: 207 s
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+lectura: cambió el archivo y la nota, y no lo volvió a leer
+lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
+--- lectura: 180 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 87 s
 etiquetas: cada nota tiene las suyas
 etiquetas: al elegir una etiqueta se ven solo sus notas
 etiquetas: la archivada sale de la lista
@@ -28,35 +25,4 @@ etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
 etiquetas: ordena por título
 etiquetas: cambiar y borrar una etiqueta cambia sus notas
 etiquetas: se busca también por etiqueta
---- etiquetas: 268 s
-navegador: WebView com.google.android.webview, 124.0.6367.219
-navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: de noche el sitio se ve oscuro
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
-giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- navegador: 666 s
-respaldo: quedó en /sdcard/Download/Notas 2026-12-30 00.58.45.feraga
-respaldo: el respaldo pesa 2077 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
-respaldo: no quedó ninguna copia abierta del respaldo
---- respaldo: 356 s
+--- etiquetas: 257 s

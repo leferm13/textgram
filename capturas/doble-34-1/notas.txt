@@ -1,32 +1,28 @@
 Android 34, 1080x2400, 420 ppp
-regreso: WebView com.google.android.webview, 113.0.5672.136
-regreso: cerrada (memoria): el proceso era 7490 y quedó 8119
-regreso: cerrada (detenida): el proceso era 8499 y quedó -
-FALTÓ regreso chat-detenida: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 9221 y quedó 9221
-regreso: cerrada (memoria): el proceso era 9706 y quedó 10230
-FALTÓ regreso navegador-memoria: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (detenida): el proceso era 10574 y quedó -
-FALTÓ regreso navegador-detenida: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 11452 y quedó 11452
-FALTÓ regreso navegador-tamaño: LookupError: no encontré «Ver datos»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
-regreso: cerrada (memoria): el proceso era 12183 y quedó -
-FALTÓ regreso dos-memoria: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 16:29 , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 17:17 , Terminé. ¿Quieres café? Sent at 17:05, Seen , Todavía no, me falta cerrar un reporte Sent at 16:41, Seen , Todo 5 
-regreso: cerrada (detenida): el proceso era 13031 y quedó -
-FALTÓ regreso dos-detenida: LookupError: no encontré «Ana Torres»; había: Chats, Contacts, FERAGA, Familia 1 unread chat, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 5 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 13838 y quedó 13838
-FALTÓ regreso dos-tamaño: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 1 unread chat, Go back, Grupos 1 unread chat, Hola, ¿ya saliste del trabajo? Received at 16:29 , Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Sí, y pan Received at 17:17 , Terminé. ¿Quieres café? Sent at 17:05, Seen , Todavía no, me falta cerrar un reporte Sent at 16:41, Seen , Todo 5 
-regreso: memoria:
-        332,992K: mx.feraga.app (pid 13838 / activities)
-        161,708K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 14136)
-        127,452K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 13989)
-        103,968K: com.google.android.webview:webview_service (pid 5478)
-         92,632K: mx.feraga.app_zygote (pid 13979)
-         87,044K: webview_zygote (pid 3493)
-             92,632K: mx.feraga.app_zygote (pid 13979)
-             87,044K: webview_zygote (pid 3493)
-            332,992K: mx.feraga.app (pid 13838 / activities)
-            161,708K: com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 14136)
-            127,452K: mx.feraga.app:widgets:org.telegram.utils.twidget.WidgetEngineService$Forked:w1 (pid 13989)
-            103,968K: com.google.android.webview:webview_service (pid 5478)
---- regreso: 669 s
+navegador: WebView com.google.android.webview, 113.0.5672.136
+navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: de noche el sitio se ve oscuro
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- navegador: 694 s

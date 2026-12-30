@@ -1,44 +1,25 @@
 Android 37, 1080x2400, 420 ppp
-claro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
-claro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
---- claro: 35 s
---- carpetas: 41 s
---- busqueda: 21 s
---- marcar: 31 s
-Drive y Keep en el teléfono: no están
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
---- adjuntar: 62 s
-mensajes: la nota lleva el texto del mensaje
-mensajes: el título es el grupo
-mensajes: dice quién escribió cada cosa, en orden, y la dirección del enlace
-mensajes: el texto es el que acompañaba al contrato
-mensajes: en la base de datos quedó:
-    Nota de la versión anterior||
-    ||9000|9003|0|600|1798610508|Sofía Ruiz
-    Ventas Bajío||9000|-8002|0|40|1798607028|Ventas Bajío
-    |0 Contrato firmado.pdf
-    1 Fotos 2026-12-30 06.45.25.pdf|9000|9002|0|56|1798609488|Luis Herrera
-mensajes: la nota anterior sigue, y las tres nuevas dicen de qué mensaje salieron
-mensajes: archivos de las notas:
-    total 48
-    drwxrws--- 2 u0_a113 ext_data_rw  4096 2026-12-30 06:45 .
-    drwxrws--- 6 u0_a113 ext_data_rw  4096 2026-12-30 06:45 ..
-    -rw-rw---- 1 u0_a113 ext_data_rw   512 2026-12-30 06:45 Contrato firmado.pdf
-    -rw-rw---- 1 u0_a113 ext_data_rw 17606 2026-12-30 06:45 Fotos 2026-12-30 06.45.25.pdf
-mensajes: un mensaje protegido no se puede guardar
---- mensajes: 234 s
-tareas: la tarea lleva el texto y de qué mensaje salió
-tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
-tareas: la nueva se guardó con su fecha
-tareas: Android tiene anotada la hora del aviso
-tareas: con la app cerrada, llegó el aviso a su hora
-tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-977972801|tarea|10113 groupAlertBehavior=0']
-tareas: al posponerlo se quita y queda para dentro de una hora
-tareas: avisa otra vez
-tareas: desde el aviso se marca como hecha
-tareas: se marca desde la lista
-tareas: y se regresa a pendientes
-tareas: deshacer la regresa a pendientes
-tareas: se borran solo las hechas
-tareas: de un mensaje protegido no se hace una tarea
---- tareas: 421 s
+enchat: las de este chat van primero, y las demás después
+enchat: no están los respaldos, que van en la pestaña
+enchat: sin documentos, no ofrece enviarlos
+enchat: el texto quedó en el mensaje, sin enviarse
+enchat: se agregó después de lo que había
+enchat: se cerraron la nota y la lista
+enchat: salió una sola vez
+enchat: la nota conserva su documento
+enchat: es el del documento
+enchat: no se perdió lo que ya estaba escrito
+FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 1 página, 24.12.25, 8:11 AM, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Luis Herrera, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
+enchat: se abre la nota sin ofrecer lo que no se puede
+enchat: la barra no tapa lo primero de la lista
+enchat: las demás no salen
+--- enchat: 508 s
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 97 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
+caida: no quedó nada anotado
+caida: al abrirla otra vez no se cierra
+--- caida: 106 s

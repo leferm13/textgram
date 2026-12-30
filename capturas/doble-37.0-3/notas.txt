@@ -1,0 +1,88 @@
+Android 37, 1080x2400, 420 ppp
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_-3501813806009105138 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_214077256240766029 flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=messages flags=SHOW_LIGHTS|AUTO_CANCEL|GROUP_SUMMARY groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_214077256240766029 flags=AUTO_CANCEL groupKey=messages flags=AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-3937184498137566678 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_214077256240766029 flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=messages flags=ONLY_ALERT_ONCE|AUTO_CANCEL groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 122 s
+navegador: WebView com.android.webview, 145.0.7632.218
+navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: de noche el sitio se ve oscuro
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+--- navegador: 602 s
+sitios: WebView com.android.webview, 145.0.7632.218
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+sitios: una ventana nueva se presenta igual que las demás
+sitios: un teléfono se abre en la app de llamadas
+sitios: en grande ocupa toda la pantalla
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
+sitios: nada de esto se anota
+--- sitios: 307 s
+cuentas: con una sola cuenta no se abren los lugares de más
+cuentas: con una cuenta, abre en 267 ms, ocupa 83 MB, 71 hilos
+cuentas: al agregar la quinta se abre su lugar, y ningún otro
+cuentas: con diez cuentas, abre en 273 ms, ocupa 96 MB, 82 hilos
+cuentas: caben diez
+cuentas: con diez cuentas ya no ofrece agregar otra
+cuentas: se puede pasar a la última
+cuentas: y al volver a abrir la app sigue ahí
+cuentas: los avisos de cinco cuentas están a la vez
+cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
+--- cuentas: 243 s
+fijados: al empezar hay dos
+fijados: los primeros cinco se fijan en Telegram, como siempre
+fijados: el sexto se queda en el teléfono
+fijados: caben veinte
+fijados: al volver a abrir la app siguen los veinte, en el mismo orden
+fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
+fijados: el orden nuevo se conserva
+fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
+fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
+fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
+fijados: cuando llega la lista de Telegram, los del teléfono siguen
+fijados: uno que se borra deja de estar fijado
+fijados: uno archivado no sale entre los fijados
+fijados: y al sacarlo del archivo vuelve a su lugar
+fijados: se fija uno muy viejo
+fijados: al volver a abrir la app sigue en su lugar
+fijados: desde el principio, cuando solo se han leído 100 de 178 chats
+fijados: al bajar hasta el final siguen igual
+fijados: y no falta ningún chat
+fijados: con Telegram Premium caben diez en Telegram
+fijados: el once se queda en el teléfono
+--- fijados: 253 s
+FALTÓ cajon-claro: no encontré «FERAGA»; había: 
+FALTÓ cajon-oscuro: no encontré «FERAGA»; había: 
+FALTÓ cajon-morado: no encontré «FERAGA»; había: 
+FALTÓ cajon-de-dia-otra-vez: no encontré «FERAGA»; había: 
+--- iconos: 251 s
+oscuro: búsqueda en (30, 1990, 1050, 2094), 116 dp sobre el borde inferior
+oscuro: carpetas 'Todo\n6 unread chats' (42, 2115, 228, 2210), 'Familia\n2 unread chats' (228, 2115, 451, 2210), 'Trabajo' (451, 2115, 638, 2210), 'Grupos\n1 unread chat' (638, 2115, 861, 2210), 'Canales\n1 unread chat' (861, 2115, 1069, 2210)
+giro 1: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+FALTÓ oscuro acostado-busqueda: LookupError: no encontré «('Search Chats', 'Buscar chats', 'Search', 'Buscar')»; había: 
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+--- oscuro: 86 s

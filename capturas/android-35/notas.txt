@@ -1,66 +1,75 @@
 Android 35, 1080x2400, 420 ppp
 enlaces: WebView com.google.android.webview, 124.0.6367.219
-FALTÓ enlaces al-tocar: LookupError: no está el enlace «http://localhost:8123/segunda»: [('Checa http://localhost:8123/segunda\nReceived at 3:11 PM\n', (0, 1788, 1080, 1885))]
-FALTÓ enlaces de-regreso-al-chat: LookupError: no encontré «Carlos Méndez»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-FALTÓ enlaces al-dejarlo-presionado: LookupError: no está el enlace «http://localhost:8123/segunda»: []
+enlaces: se abrió con el navegador del teléfono, encima del chat
 enlaces: ya no se ofrece el navegador de Telegram
-FALTÓ enlaces encima-del-chat: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-FALTÓ enlaces: ocupa el lugar de la barra de pestañas. 
-FALTÓ enlaces menu-encima: LookupError: no encontré «('Agregar a accesos', 'Add to shortcuts')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-FALTÓ enlaces completa-encima: LookupError: no encontré «('Pantalla completa', 'Full screen')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-FALTÓ enlaces otra-direccion: LookupError: no encontré «localhost:8123»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-FALTÓ enlaces escribir-abajo: LookupError: la página no dijo «escribiendo»; decía: No results | Chats | Channels | Apps | Posts | Media | Downloads | Search Chats | Web tabs 
-FALTÓ enlaces: StopIteration: 
+enlaces: ocupa el lugar de la barra de pestañas
+enlaces: el teclado no tapa el renglón de abajo
+enlaces: teclado fuera
+enlaces: teclado escondido
+enlaces: un correo no se abre en el navegador
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+FALTÓ enlaces a-un-lado: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: 1 Selected, 30 de diciembre, Chats, Checa http://localhost:8123/segunda Received at 5:07 PM , Contacts, Copiar, Eliminar, Escribe a carlos@ejemplo.mx Received at 5:11 PM , FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Guardar en Notas, La otra parte está aquí Received at 5:09 PM , Llego en 10 minutos Received at 5:22 PM , More options, Navegador, New Message, Notas, Post Story, Profile, Reenviar, Responder, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
+enlaces: los ajustes salen encima
+enlaces: se abrió con el navegador del teléfono, encima del chat
+--- enlaces: 1289 s
 regreso: WebView com.google.android.webview, 124.0.6367.219
-regreso: memoria en los chats: app 228 MB, páginas 101 MB, app 228 MB, páginas 101 MB, app 87 MB, páginas 5 MB
-regreso: cerrada (memoria): el proceso era 7317 y quedó 7526
-regreso: cerrada (detenida): el proceso era 7727 y quedó -
-regreso: cerrada (tamaño): el proceso era 8132 y quedó 8132
-regreso: cerrada (detenida): el proceso era 8482 y quedó -
-FALTÓ regreso se-puede-salir: LookupError: no encontré «('Chats',)»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Hola, ¿ya saliste del trabajo? Received at 5:34 PM , Message, More options, Record voice message, Sí, y pan Received at 6:22 PM , Terminé. ¿Quieres café? Sent at 6:10 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 5:46 PM, Seen , Va, avísame Received at 5:58 PM , Waiting for network..., Web tabs , ¿Nos vemos a las 6 en el café de siempre? Received at 7:00 PM 
-regreso: memoria con una página: app 317 MB, páginas 166 MB, páginas 103 MB, app 317 MB, páginas 166 MB, páginas 103 MB, app 135 MB, páginas 40 MB, páginas 5 MB
-regreso: cerrada (memoria): el proceso era 8943 y quedó 9376
-regreso: cerrada (detenida): el proceso era 9623 y quedó -
-regreso: cerrada (tamaño): el proceso era 10270 y quedó 10270
-regreso: cerrada (memoria): el proceso era 10947 y quedó 11111
-regreso: cerrada (detenida): el proceso era 11318 y quedó -
-FALTÓ regreso pagina-encima-antes: LookupError: no está el enlace «http://localhost:8123/segunda»: [('Checa http://localhost:8123/segunda\nReceived at 3:14 PM\n', (0, 1788, 1080, 1885))]
-regreso: cerrada (detenida): el proceso era 11686 y quedó -
-FALTÓ regreso pagina-encima: LookupError: no encontré «Es la segunda»; había: 30 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Checa http://localhost:8123/segunda Received at 3:14 PM , Emoji, stickers, and GIFs, Escribe a carlos@ejemplo.mx Received at 3:18 PM , Go back, La otra parte está aquí Received at 3:16 PM , Llego en 10 minutos Received at 3:29 PM , Message, More options, Record voice message, Waiting for network..., Web tabs 
-regreso: cerrada (quitada): el proceso era 12126 y quedó 12126
+regreso: memoria en los chats: app 227 MB, páginas 164 MB, páginas 162 MB, páginas 147 MB, páginas 103 MB, app 227 MB, páginas 164 MB, páginas 103 MB, páginas 162 MB, páginas 147 MB, app 87 MB, páginas 25 MB, páginas 25 MB, páginas 19 MB, páginas 6 MB
+regreso: cerrada (memoria): el proceso era 15148 y quedó 15356
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 15563 y quedó -
+regreso: y sin sacar el teclado
+regreso: cerrada (tamaño): el proceso era 15972 y quedó 15972
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 16325 y quedó -
+regreso: memoria con una página: app 316 MB, páginas 166 MB, páginas 165 MB, páginas 164 MB, páginas 149 MB, páginas 103 MB, app 316 MB, páginas 166 MB, páginas 103 MB, páginas 165 MB, páginas 164 MB, páginas 149 MB, app 125 MB, páginas 27 MB, páginas 22 MB, páginas 22 MB, páginas 17 MB, páginas 6 MB
+regreso: cerrada (memoria): el proceso era 16698 y quedó 17099
+regreso: cerrada (detenida): el proceso era 17346 y quedó -
+regreso: cerrada (tamaño): el proceso era 17989 y quedó 17989
+regreso: cerrada (memoria): el proceso era 18743 y quedó 18906
+regreso: cerrada (detenida): el proceso era 19114 y quedó -
+regreso: cerrada (detenida): el proceso era 19481 y quedó -
+regreso: cerrada (quitada): el proceso era 20033 y quedó 20033
 regreso: si la persona la quitó de las recientes, empieza en los chats
 regreso: queda anotado el chat
 regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
 regreso: horas después empieza en los chats
 regreso: se usa una sola vez
-FALTÓ regreso: no quedó debajo el otro chat. 
-regreso: cerrada (memoria): el proceso era 13028 y quedó 13545
-FALTÓ regreso dos-memoria: LookupError: no encontré «Ana Torres»; había: Abrir su app, Armado aparte, Armado con calma, Avisar, Chats, Confirmar, Contacts, Descargar armado, Descargar del servidor, Descargar del worker, Descargar suelto, Dónde estoy, Escoger archivos, Iniciar sesión, Llamar, More options, Navegador, Notas, Otra ventana, Preguntar, Profile, Páginas abiertas, Recibo aparte, Segunda página, Settings, Sitio de prueba, Tres sin leer, Usar micrófono, Ventana hija, Ventana sin permiso, Ver datos, Verlo en grande, Volver a cargar, Web tabs , ancho 320 · telé
-regreso: cerrada (detenida): el proceso era 13892 y quedó -
-FALTÓ regreso dos-detenida: LookupError: no encontré «Ana Torres»; había: Abrir su app, Armado aparte, Armado con calma, Avisar, Chats, Confirmar, Contacts, Descargar armado, Descargar del servidor, Descargar del worker, Descargar suelto, Dónde estoy, Escoger archivos, Iniciar sesión, Llamar, More options, Navegador, Notas, Otra ventana, Preguntar, Profile, Páginas abiertas, Recibo aparte, Segunda página, Settings, Sitio de prueba, Tres sin leer, Usar micrófono, Ventana hija, Ventana sin permiso, Ver datos, Verlo en grande, Volver a cargar, Web tabs , ancho 320 · telé
-regreso: cerrada (tamaño): el proceso era 14759 y quedó 14759
-FALTÓ regreso dos-tamaño: LookupError: no encontré «Ana Torres»; había: Abrir su app, Armado aparte, Armado con calma, Avisar, Chats, Confirmar, Contacts, Descargar armado, Descargar del servidor, Descargar del worker, Descargar suelto, Dónde estoy, Escoger archivos, Iniciar sesión, Llamar, More options, Navegador, Notas, Otra ventana, Preguntar, Profile, Páginas abiertas, Recibo aparte, Segunda página, Settings, Sitio de prueba, Tres sin leer, Usar micrófono, Ventana hija, Ventana sin permiso, Ver datos, Verlo en grande, Volver a cargar, Web tabs , ancho 320 · telé
-regreso: memoria recién salida, con una página: app 319 MB, páginas 165 MB, páginas 103 MB, páginas 103 MB, app 319 MB, páginas 165 MB, app 141 MB, páginas 43 MB, páginas 6 MB
-regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 100, 900
+regreso: no quedó debajo el otro chat
+regreso: cerrada (memoria): el proceso era 20958 y quedó 21277
+regreso: cerrada (detenida): el proceso era 21544 y quedó -
+regreso: cerrada (tamaño): el proceso era 22104 y quedó 22104
+regreso: memoria recién salida, con una página: app 315 MB, páginas 165 MB, páginas 164 MB, páginas 163 MB, páginas 147 MB, páginas 103 MB, páginas 103 MB, app 315 MB, páginas 165 MB, páginas 164 MB, páginas 163 MB, páginas 147 MB, app 125 MB, páginas 25 MB, páginas 23 MB, páginas 23 MB, páginas 17 MB, páginas 6 MB
+regreso: prioridad para no cerrarse (más es peor): la app 500, las páginas 100, 960, 920, 950, 900
 regreso: si se cierran las páginas, la app sigue
-regreso: memoria después de soltar lo que puede: app 314 MB, app 314 MB, app 145 MB
+regreso: memoria después de soltar lo que puede: app 310 MB, app 310 MB, app 128 MB
 regreso: dice las últimas veces y por qué
 regreso: Android lo anotó así:
-    timestamp=2026-12-30 19:19:46.460 pid=14956 realUid=99010 packageUid=10209 definingUid=10152 user=0
+    timestamp=2026-12-30 21:33:52.544 pid=22301 realUid=99015 packageUid=10209 definingUid=10151 user=0
               process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 19:19:46.414 pid=14759 realUid=10209 packageUid=10209 definingUid=10209 user=0
+    timestamp=2026-12-30 21:33:52.538 pid=22104 realUid=10209 packageUid=10209 definingUid=10209 user=0
               process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 19:18:17.473 pid=14501 realUid=99009 packageUid=10209 definingUid=10152 user=0
+    timestamp=2026-12-30 21:32:53.136 pid=21931 realUid=99014 packageUid=10209 definingUid=10151 user=0
               process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 19:18:17.463 pid=14422 realUid=10209 packageUid=10209 definingUid=10209 user=0
+    timestamp=2026-12-30 21:32:53.125 pid=21852 realUid=10209 packageUid=10209 definingUid=10209 user=0
               process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 19:17:49.535 pid=14093 realUid=99008 packageUid=10209 definingUid=10152 user=0
+    timestamp=2026-12-30 21:32:35.820 pid=21747 realUid=99013 packageUid=10209 definingUid=10151 user=0
               process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 19:17:49.529 pid=13892 realUid=10209 packageUid=10209 definingUid=10209 user=0
+    timestamp=2026-12-30 21:32:35.811 pid=21544 realUid=10209 packageUid=10209 definingUid=10209 user=0
               process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 19:16:50.405 pid=13640 realUid=99007 packageUid=10209 definingUid=10152 user=0
+    timestamp=2026-12-30 21:32:02.825 pid=21374 realUid=99012 packageUid=10209 definingUid=10151 user=0
               process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 19:16:50.398 pid=13545 realUid=10209 packageUid=10209 definingUid=10209 user=0
+    timestamp=2026-12-30 21:32:02.815 pid=21277 realUid=10209 packageUid=10209 definingUid=10209 user=0
               process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
 regreso: abre la información de la app en Android
---- regreso: 1010 s
+--- regreso: 970 s
+desdoblar: el chat quedó a la derecha
+desdoblar: el chat quedó a la derecha
+--- desdoblar: 158 s

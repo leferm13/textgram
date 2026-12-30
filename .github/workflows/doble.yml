@@ -16,11 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enlaces}
-          - {android: "37.0", imagen: google_atd, grupo: 1, partes: enlaces}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
+          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: desdoblar}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -29,7 +28,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52814121907
+          run-id: 52713684057
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual

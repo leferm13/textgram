@@ -2283,8 +2283,7 @@ def parte_enlaces():
     pie = lambda: next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
     paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
     comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
-    sh("input keyevent 111")  # esconde el teclado
-    time.sleep(1.5)
+    atras(2)  # esconde el teclado
     paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Es la segunda"))
     paso("atras-al-chat", lambda: atras(2.5), en_la_charla)
     paso("escondido", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("llegó con ?de=aqui"))
@@ -2484,6 +2483,37 @@ def parte_regreso():
         comprobar("dice las últimas veces y por qué", re.search("la detuvo el teléfono|the phone stopped it|el teléfono liberó memoria|the phone freed up memory", dice), dice)
         anotar(f"{parte}: Android lo anotó así:\n    " + "\n    ".join(re.findall(r"timestamp=.*|.*reason=.*", sh(f"dumpsys activity exit-info {APP}"))[:16]))
     paso("abre-los-ajustes", lambda: toca(("Abrir ajustes", "Open settings"), exacto=True, pausa=3), lambda: comprobar("abre la información de la app en Android", "settings" in al_frente() or API >= 37, al_frente()))
+
+
+def parte_desdoblar():
+    """Un teléfono que se desdobla con un chat abierto: cambia el tamaño y también la densidad, y Android vuelve a crear la pantalla."""
+    global DPI
+    reiniciar(conservar=False)
+    reiniciar()
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True), busca("¿Nos vemos a las 6"))
+    chico, grande = DPI, ANCHO * 160 // 800
+    a_la_derecha = lambda: comprobar("el chat quedó a la derecha", [n for n in nodos() if "¿Quieres café?" in n["texto"] and n["caja"][0] > ANCHO * 0.3], str([(n["texto"][:20], n["caja"]) for n in nodos()])[:300])
+    try:
+        paso("doblado", lambda: abrir_chat(0), en_el_chat)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado", lambda: time.sleep(7), en_el_chat, a_la_derecha)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-otra-vez", lambda: time.sleep(7), en_el_chat)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat, a_la_derecha)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat)
+    finally:
+        DPI = chico
+        sh("wm density reset")
 
 
 def parte_guardado():
@@ -2962,7 +2992,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 

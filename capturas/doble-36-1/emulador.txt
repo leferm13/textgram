@@ -1,10 +1,8 @@
-INFO         |   androidboot.hardware=ranchu
-INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAHuWV/tNJ8EU6mZWfCe3C6r8cfLayP1decW76VwgaPJnc+OLZiz78o8SS0uIG6SxU9EXsbQ1dq5G5u/SH5tBx048j8Uw50O0EXBX+uZqlzZAXoZtsAecoIBzidx6tAvOln3SWjt14tcJrc6aljXClx/Oim0x7SN0WLYB8w6UdWLsgCxTtebIdUkg9i1TlogiXl3DXUuiT8x05uchnNXldTueNPAR194vj/0Ov4Grx/17IvP5H0ZgiybSc+2Oh4LqmoGtU26oBbNbc9BXikchfYSXwyEKh2/ojftMLhnBD2LrmB8X+KWEemKHWgH7f6v6ba6CbfiU6w4RrwoIQeV91i3Bjq/AnKs+DSA5nk1aAlx70kNrlMYflCskoJiGFTOri9a2Sf7mLWHjUtfn0E5ZR8X+GqSam4XQQblVrXNPxDfmrQySPBKUre32C9lAgV3Ew2s3JUe8XQnelbk7K79hMn0LCfsn76kf1c7BQuKvle4EYkTyw9k3pqPMLOlMWsTvshzPJ5CAnu97xI66PvE4sFWHMsGRnXgH44hfOmGJCbBPx/SgXRVwt9E5iBhj5J8wNfZZ5zPA8iqo1hiOgVMuJGue536y59CytQH2NUY8pFclUksRgea0Dm4DWyg6rLjdMCgTfEb+SBNEiaRhGaEw8fwNZWY37NDRpAgYkBo39Aqw15mALQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAAHAauX/v2pVTROq6ZYtokZrIIJEIOylevu/5WUedHI3o59WW9DGh5FfTsZGtBLiGZ0afoocpq0I8aYygD6e8yzeSys4Q88q+KD+RzD8zVTcyNe9WPl8lPgYXzrGWqXZ6Zz3SklN/6cTlsoQ4da4rywlsEo7HDftS42KUy5nKlBpPNHVmIjV4tKRGmKKktdv6AZ5HQYrdz8bUiY3V3wzn35SLecX48Bwk6GgN5edLtLXjAvyjKp1c/GcIfvxCVzK7FgKXeSkFoXIV+cNDNXAXGaDgYLmdcR787sK7WeBZrE00mJb8B/ujcUygs3+9IY+j1RaqbmJBMvqLBr/HyRxfy9mJ5GZ1s9rpYJS8SHpZwtiBRm1TmpIVJh984v4T/kcCekhu2ISNbEgDFhJJrKui6X5bQFvXtOW9tbrKvtwCbC147bqjqmH2bZkOtNlTAz0BldR8HengVO8b0oy0sHvgRe13xYSAMzU9qUrFtlPf5M2pjDP6gOGByduiRQmNzradQBid9UCTw/43ysBnFKNRwrU14FysxF94A7ATkOw3PdcOw/S/3+htckjMkL9gr83XkxiGqOoKbVrSEYHfIZA4CyDuFu2IvBrxqBdGiUKqp2TopnCOTGyANneD1sSdMCuUaiDwPtPSIO9sjdtew/A854KCQ4TreswUpMWqhWwt9VFSuRvbwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=prueba
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -23,15 +21,15 @@ INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c706629
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6848
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f5138801000 as it is in the protected range from 0x7f5038800000 to 0x7f5138a00000
+WARNING: cannnot unmap ptr 0x7f290fc01000 as it is in the protected range from 0x7f280fc00000 to 0x7f290fe00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2300/jwks/50fbc787-d0e5-49fc-8b35-99cc2e55e610/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2300/jwks/50fbc787-d0e5-49fc-8b35-99cc2e55e610 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2320/jwks/7d5ac8c9-4dcc-432c-b9ca-ee46a2009111/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2320/jwks/7d5ac8c9-4dcc-432c-b9ca-ee46a2009111 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2300.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2320.ini
 INFO         | Activated packet streamer for uwb emulation
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
@@ -41,20 +39,22 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 37935 ms
+INFO         | Boot completed in 39528 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-INFO         | Created VkInstance:0x556460a9f000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x556460a9f000 for application:'' engine:''.
-INFO         | Created VkInstance:0x556476858000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x556476858000 for application:'' engine:''.
-INFO         | Created VkInstance:0x5564805d9800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x5564805d9800 for application:'' engine:''.
-INFO         | Created VkInstance:0x556476858000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x556476858000 for application:'' engine:''.
-INFO         | Created VkInstance:0x556460aa0800 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x556460aa0800 for application:'' engine:''.
+INFO         | Created VkInstance:0x558431fff000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x558431fff000 for application:'' engine:''.
+INFO         | Created VkInstance:0x558431fff000 for application:'Chromium' engine:''.
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
+../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
+INFO         | Destroyed VkInstance:0x558431fff000 for application:'Chromium' engine:''.

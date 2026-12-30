@@ -1,28 +1,13 @@
 Android 36, 1080x2400, 420 ppp
-navegador: WebView com.google.android.webview, 133.0.6943.137
-navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: de noche el sitio se ve oscuro
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
-giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- navegador: 684 s
+enlaces: WebView com.google.android.webview, 133.0.6943.137
+enlaces: se abrió con el navegador del teléfono, encima del chat
+FALTÓ enlaces de-regreso-al-chat: LookupError: no encontré «Carlos Méndez»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
+FALTÓ enlaces al-dejarlo-presionado: LookupError: no está el mensaje con «http://localhost:8123/segunda»: Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Segunda página | localhost:8123
+enlaces: ya no se ofrece el navegador de Telegram
+FALTÓ enlaces encima-del-chat: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
+enlaces: ocupa el lugar de la barra de pestañas
+FALTÓ enlaces menu-encima: LookupError: no encontré «('Más opciones', 'More options')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
+FALTÓ enlaces completa-encima: LookupError: no encontré «('Pantalla completa', 'Full screen')»; había: 30 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Checa http://localhost:8123/segunda Received at 3:38 PM , Clear history, Delete Chat, Emoji, stickers, and GIFs, Escribe a carlos@ejemplo.mx Received at 3:42 PM , Go back, La otra parte está aquí Received at 3:40 PM , Llego en 10 minutos Received at 3:53 PM , Message, More options, Mute, Notas, Record voice message, Search, Set Wallpaper, Waiting for network..., Web tabs 
+FALTÓ enlaces otra-direccion: IndexError: list index out of range
+FALTÓ enlaces escribir-abajo: StopIteration: 
+FALTÓ enlaces: StopIteration: 

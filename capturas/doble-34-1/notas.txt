@@ -1,18 +1,4 @@
 Android 34, 1080x2400, 420 ppp
-FALTÓ tableta notas-en-el-chat: LookupError: no está a la derecha ('Notas', 'Notes')
-FALTÓ tableta opciones: LookupError: no está a la derecha ('Lista del súper',)
-FALTÓ tableta en-el-mensaje: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-FALTÓ tableta adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: Calls, Contacts, New Group, Night Mode, Saved Messages
-giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
-FALTÓ tableta notas-acostada: LookupError: no encontré «('Notas', 'Notes')»; había: 
-FALTÓ tableta nota-acostada: LookupError: no encontré «Cotización»; había: 
-FALTÓ tableta documento-acostada: LookupError: no encontré «Cotización 118.pdf»; había: 
-FALTÓ tableta tareas-acostada: LookupError: no encontré «('Notas', 'Notes')»; había: 
-FALTÓ tableta documentos-acostada: LookupError: no encontré «('Notas', 'Notes')»; había: 
-FALTÓ tableta opciones-acostada: LookupError: no está a la derecha ('Lista del súper',)
-FALTÓ tableta en-el-mensaje-acostada: LookupError: no encontré «('Poner en el mensaje', 'Put in the message')»; había: 07:40, 1 página, Ana Torres, Ana Torres Waiting for network..., Attach media, Buscar notas, Chat: Ana Torres, Chats, Contacts, Cotización, Documentos, Emoji, stickers, and GIFs, Escanear documento, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper, Message, More options, Navegador, New Message, Nota nueva, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Tareas, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs , texto secreto
-FALTÓ tableta adjuntar-acostada: LookupError: no encontré «('Archivo', 'File')»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Chats, Contacts, Emoji, stickers, and GIFs, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Message, More options, Navegador, New Message, Notas, Post Story, Profile, Record voice message, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
-SE CERRÓ LA APP en tableta sin-cuenta
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- tableta: 697 s
+FALTÓ tableta adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: AI Editor, Ana Torres, Ana Torres Waiting for network..., Chats, Contacts, Emoji, stickers, and GIFs, Enviar, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper  texto secreto, More options, Navegador, New Message, Notas, Post Story, Profile, Rich Editor, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
+FALTÓ tableta adjuntar-acostada: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: AI Editor, Ana Torres, Ana Torres Waiting for network..., Canales 1 unread chat, Chats, Contacts, Emoji, stickers, and GIFs, Enviar, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper  texto secreto, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Rich Editor, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
+--- tableta: 631 s

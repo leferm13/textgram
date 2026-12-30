@@ -1,8 +1,14 @@
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAA0Ai1c7sSYOzHEq9ANVnfHfVfvIJdzm1DXgHWZLhMiZEg6nHFO0AfBhwie3REcrDSxljBuWlVc9HrYJ7kljvKDUqvdyLZWZM0mX5mvA5PqWbjIT4tm02f44isBlr25ZHkdJExfe6koS9Vbv/DRlVBT5rVhzMdB1xJE4ix+2lEqGxWLuwXTzhR1mlrjjtbl2gtav3OkLyudsTYkjcfiXCEl2rL2K51GI6e/VKXJlUKdWrebf8CAXiElx459qCnM6/6ydu4EKVA7bcP/e5k5Q/qUZTuLrdbsW87Ctc1Zlm8Dwk1CUnRnYbThtlDnCPQMTOizULQjWsEWGg0JIZcLpPmq0A1W3ylUPsvXusTJlnE5vqduhg+rg8teJq4ye9P6WWp05EPfW2I19bMgBGdqaKP78WMe4WbDdycgaRhGoeBr/aMuXMt3gl8snunxWBeLip+WKPr1/q6Mxet64pqiXPmk6nEqkOVwJ7KqzGtiuYmw7Qih0Pr5DdaLk6lzE0xlbjzk4z6peX6Qvrdub2+pJkHs9aGHpDgaHA9XzErT1H40v8hW5WLMj2gmqb5uJJNJ3Gffzhq20CG71yVjYX7+sG+t7dPLjwOIL/t0/Q5vpTsjZDVCSxDLjolKkAqdrIb6UXFFUZAbe4QTtNWAWHv0VZ7SIix1UURUGCWu5RZqkHRZrTDg9kQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAIHcBzh/nDuYJIOkkuAYJMdhKs0ePmC3Gr8r87yCI0DVEBXlUJ/07NlFQfJD2mVu7w/zgyfIZMVeNCzqkISyutyCWbnLTneANfQAj/Yn8F3sP38RKzdljxMjemUjEz/n+clyFedGNTodLNEs3ZHQbpzFYctNO6uCPm5iDvXElY+4TFac+8JQ3d2ii09Y9UGKWYRfRtm9lqHz/2ewgYxcqqe3ItN1QZ8ddogbYnX+4FWOTAMd9QI5dRRFhZdjwALhaeLwtHBgy22at51SFIGX+j6y0mL7KzV3kQaTW2z/eWY3EXBE7dgU4AZujAQ+JmjwaEtD6Z3TtVlZCu5KDYz7WG3HXYXaG1QinlG9jyhFqpCNndII0NhFmVyHcNqdgVcm/Fuen3xdEvkyuEKsHXHb1WHgrvp9fFuuWK8Be4+AZmOAgHViCZNWO4eVYdfkkM+ndtjrEXZBmbKiSoVcd/ww2SJHo2t8bwuZ/jV2E2/R749VEQLqynz31EcXxjt1ncobQsSoJvoRxLPKKeghU2yHgTd66tyEPseuxHupaqlREFduVsbiWIR0qDGnsJqK7lLs0J9Nh+F38EOx2QWEDxSkG3nKD93KZ0YlKwlEEtIFIFZsXg9uGcWtc3jK1XkLPexBEB/cUsMU7RAdu0YghK1A/m04dw+UGUpMg7nimvzA6oCpO/r7hQEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=prueba
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -21,15 +27,15 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fce14801000 as it is in the protected range from 0x7fcd14800000 to 0x7fce14a00000
+WARNING: cannnot unmap ptr 0x7fa6f6801000 as it is in the protected range from 0x7fa5f6800000 to 0x7fa6f6a00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2510/jwks/ea95f700-af78-4c7f-921f-d1ac756bbad3/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2510/jwks/ea95f700-af78-4c7f-921f-d1ac756bbad3 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2305/jwks/c09b9262-d140-4ab2-878e-acdd6ad3dcfd/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2305/jwks/c09b9262-d140-4ab2-878e-acdd6ad3dcfd for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2510.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2305.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -38,23 +44,17 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 35196 ms
+INFO         | Boot completed in 29102 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX
 INFO         | Restarting framework.
 Performing Streamed Install
 Success
-ERROR        | Failed to find ColorBuffer: 430
+ERROR        | Failed to find ColorBuffer: 560
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 638
+ERROR        | bad color buffer handle 621
+ERROR        | Failed to find ColorBuffer: 731
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 657
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 681
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 710
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | bad color buffer handle 713
-ERROR        | Failed to find ColorBuffer: 739
+ERROR        | Failed to find ColorBuffer: 942
 ERROR        | Failed to bind to texture: invalid color buffer.

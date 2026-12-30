@@ -1,25 +1,22 @@
 Android 36, 1080x2400, 420 ppp
-enchat: las de este chat van primero, y las demás después
-enchat: no están los respaldos, que van en la pestaña
-enchat: sin documentos, no ofrece enviarlos
-enchat: el texto quedó en el mensaje, sin enviarse
-enchat: se agregó después de lo que había
-enchat: se cerraron la nota y la lista
-enchat: salió una sola vez
-enchat: la nota conserva su documento
-enchat: es el del documento
-enchat: no se perdió lo que ya estaba escrito
-FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 1 página, 24.12.25, 8:12 AM, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Luis Herrera, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
-enchat: se abre la nota sin ofrecer lo que no se puede
-FALTÓ enchat: la barra no tapa lo primero de la lista. 166 en vez de 294
-enchat: las demás no salen
---- enchat: 957 s
-guardado: todavía no está guardada
-guardado: al haber espacio se guarda sola
-guardado: se leyó y se volvió a guardar completa
---- guardado: 109 s
-caida: la app se cerró 2 veces y ya no más
-caida: el dañado quedó sin leer y el otro se leyó
-caida: no quedó nada anotado
-caida: al abrirla otra vez no se cierra
---- caida: 113 s
+formato: en el editor: Aviso · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+FALTÓ formato titulo: LookupError: no encontré «Heading»; había: AI Editor, Attach media, Aviso, Emoji, stickers, and GIFs, Enviar, Formula, Go back, List style, Redo, Table, Text style, Undo, Web tabs , renglon
+FALTÓ formato no-se-manda-asi: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+formato: no ofrece comprar nada
+FALTÓ formato sin-formato: LookupError: no encontré «Remove Formatting»; había: Attach media, Emoji, stickers, and GIFs, Familia Torres, Familia Torres Waiting for network..., Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ formato: se quitó el formato y se quedó el texto. 
+--- formato: 148 s
+--- notas: 78 s
+respaldo: quedó en /sdcard/Download/Notas 2026-12-30 08.48.17.feraga
+respaldo: el respaldo pesa 2089 bytes, no se puede leer sin la contraseña y con ella trae escaneos/Keep 2025-12-06 06.20.00-000000.pdf, Notas.txt, notas.jsonl, etiquetas.jsonl: 'Ideas para el libro', 'Lista del súper', 'Recibo de la luz'
+respaldo: no quedó ninguna copia abierta del respaldo
+FALTÓ respaldo en-guardados: LookupError: no encontré «('Chats',)»; había: Cancelar, Contraseña, Crear respaldo, Elige una contraseña, La necesitarás para restaurar tus notas. Guárdala bien: si se te olvida, nadie puede abrir este respaldo., Mostrar contraseña, Repite la contraseña, •••••••••••••, ••••••••••••••
+--- respaldo: 369 s
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+etiquetas: se busca también por etiqueta
+--- etiquetas: 270 s

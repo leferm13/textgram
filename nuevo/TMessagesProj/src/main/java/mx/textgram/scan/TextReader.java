@@ -6,6 +6,7 @@ package mx.textgram.scan;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.pdf.PdfRenderer;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
@@ -24,6 +25,7 @@ import org.telegram.messenger.Utilities;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import mx.textgram.notes.DocumentsStore;
@@ -38,6 +40,9 @@ import mx.textgram.premium.PlanCatalog;
  * Lo hace el lector de Google (ML Kit) dentro del teléfono, sin internet: ni la hoja ni lo que dice salen de aquí.
  */
 public final class TextReader {
+
+    /** Sube cuando cambia cómo se lee, para volver a leer los documentos que ya había. */
+    public static final int VERSION = 2;
 
     /** Con este ancho se lee bien la letra chica de una hoja completa. */
     private static final int PAGE_WIDTH = 1700;
@@ -148,7 +153,7 @@ public final class TextReader {
                 } finally {
                     bitmap.recycle();
                 }
-                final String text = found.getText().trim();
+                final String text = PageText.compose(getLines(found));
                 any |= !text.isEmpty();
                 all.append(i > 0 ? String.valueOf(DocumentsStore.PAGE) : "").append(text);
             }
@@ -159,6 +164,24 @@ public final class TextReader {
         }
         FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
         return result;
+    }
+
+    /** Los renglones que encontró, con su lugar en la hoja. */
+    private static ArrayList<PageText.Line> getLines(Text found) {
+        final ArrayList<PageText.Line> lines = new ArrayList<>();
+        final List<Text.TextBlock> blocks = found.getTextBlocks();
+        for (int i = 0; i < blocks.size(); i++) {
+            for (Text.Line line : blocks.get(i).getLines()) {
+                final String text = line.getText().trim();
+                final Rect box = line.getBoundingBox();
+                if (text.isEmpty() || box == null) {
+                    continue;
+                }
+                final Rect first = line.getElements().isEmpty() ? null : line.getElements().get(0).getBoundingBox();
+                lines.add(new PageText.Line(text, box.left, box.top, box.right, box.bottom, first == null ? box.width() : first.width(), i));
+            }
+        }
+        return lines;
     }
 
     private static Bitmap render(PdfRenderer.Page page) {

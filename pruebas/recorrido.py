@@ -1711,7 +1711,9 @@ def parte_tareas():
     toca(("Mostrar las hechas", "Show done"), pausa=1.5)
     toca(("Regresar a pendientes: Gracias", "Mark as not done: Gracias"), pausa=1.5)
     comprobar("y se regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
-    paso("deshacer", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=0.3), lambda: toca(("Deshacer", "Undo"), exacto=True, pausa=1.5))  # el letrero dura cinco segundos
+    # el letrero dura cinco segundos, y preguntar qué hay en la pantalla a veces tarda más: «Deshacer» se toca por su lugar, arriba de las pestañas
+    abajo = centro(busca(NOTAS, exacto=True, abajo=True))[1] - dp(73)
+    paso("deshacer", lambda: toca(("Marcar como hecha: Gracias", "Mark as done: Gracias"), pausa=1), lambda: toca(ANCHO * 0.84, abajo, pausa=1.5))
     comprobar("deshacer la regresa a pendientes", base_de_notas("SELECT done FROM tasks WHERE title LIKE 'Gracias%'") == "0")
     paso("las-hechas", lambda: busca("Pagar la luz"))
     paso("menu-de-la-tarea", lambda: toca(GRACIAS, exacto=True, largo=True, pausa=1.5), lambda: busca(("Cambiar fecha", "Change date")))

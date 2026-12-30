@@ -154,12 +154,19 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     /** Desde otra pantalla: muestra la pestaña de las notas, ya en las tareas. */
     public static void openTasks(BaseFragment from) {
-        requested = MainTabsActivity.openTab(from, false) ? Section.TASKS : null;
+        open(from, Section.TASKS);
     }
 
     /** Desde otra pantalla: muestra la pestaña de las notas, ya en los documentos. */
     public static void openDocuments(BaseFragment from) {
-        requested = MainTabsActivity.openTab(from, false) ? Section.DOCUMENTS : null;
+        open(from, Section.DOCUMENTS);
+    }
+
+    private static void open(BaseFragment from, Section section) {
+        requested = section; // antes de regresar, porque la pestaña puede aparecer en ese momento
+        if (!MainTabsActivity.openTab(from, false)) {
+            requested = null;
+        }
     }
 
     @Override

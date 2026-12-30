@@ -5,11 +5,14 @@
 package mx.textgram.notes;
 
 import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
 import java.io.File;
@@ -34,6 +37,9 @@ public final class DocumentsStore implements Note.DocumentTexts {
     public static final int EMPTY = 2;
     /** No se pudo abrir: está dañado o tiene contraseña. */
     public static final int FAILED = 3;
+
+    /** Con qué versión del lector se leyeron. */
+    private static final String KEY_READER = "documentReader";
 
     private static final int SNIPPET = 160;
     private static final int SNIPPET_BEFORE = 30;
@@ -281,7 +287,12 @@ public final class DocumentsStore implements Note.DocumentTexts {
         }
         loading = true;
         final ArrayList<Doc> stored = new ArrayList<>();
+        final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("textgram", Context.MODE_PRIVATE);
         NotesDatabase.post(db -> {
+            if (preferences.getInt(KEY_READER, 1) < TextReader.VERSION) { // se vuelve a leer, porque ahora queda mejor; mientras, sirve lo de antes
+                db.execSQL("UPDATE documents SET state = " + WAITING + " WHERE state = " + READ);
+                preferences.edit().putInt(KEY_READER, TextReader.VERSION).apply();
+            }
             try (Cursor cursor = db.rawQuery("SELECT name, size, modified, hash, pages, state, text FROM documents", null)) {
                 while (cursor.moveToNext()) {
                     final Doc doc = new Doc(cursor.getString(0));

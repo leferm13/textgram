@@ -1,0 +1,4 @@
+Android 36, 1080x2400, 420 ppp
+desdoblar: el chat quedó a la derecha
+desdoblar: el chat quedó a la derecha
+--- desdoblar: 165 s

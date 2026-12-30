@@ -1,0 +1,40 @@
+Android 35, 1080x2400, 420 ppp
+FALTÓ texto: el texto quedó escrito, para corregirlo. 'Contrato de renta\nDepósito: 4,500.00 pe\nFirma: 3 de enero'
+texto: y se guardó junto con el PDF
+texto: no se ofrece otra vez lo que ya está escrito
+texto: se agregó después de lo que había
+texto: la nota lleva los dos documentos
+texto: no escribió nada en la nota
+texto: tardó en leer cada hoja, en milisegundos: [731, 211, 1382, 242]
+texto: cada hoja se leyó una sola vez
+texto: está en el campo, listo para corregirlo
+texto: no dejó el PDF ni una nota
+FALTÓ texto otra-hoja-en-el-mensaje: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: 29 de diciembre, Cotización 118 Vigencia: 15 días, Emoji, stickers, and GIFs, Enviar, Go back, Gracias, me sirvió mucho 😊 Received at 11:44 PM , More options, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
+FALTÓ texto: se agregó a lo que ya estaba escrito. 'Cotización 118\nVigencia: 15 días'
+FALTÓ texto pdf-en-el-chat: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: 29 de diciembre, Cotización 118 Vigencia: 15 días, Emoji, stickers, and GIFs, Enviar, Go back, Gracias, me sirvió mucho 😊 Received at 11:44 PM , More options, Sofía Ruiz, Sofía Ruiz Waiting for network..., Waiting for network..., Web tabs 
+FALTÓ texto nota-oscura: LookupError: no encontré «('.pdf', '1 documento', '1 document')»; había: 1 página, 12:26 AM, 12:27 AM, 2 páginas, Buscar notas, Chats, Contacts, Contrato de renta, Depósito: 4,500.00 pe Firma: 3 de enero Segunda hoja Aval: Ana Torres, Documento escaneado, Documentos, Escanear documento, More options, Navegador, Nota nueva, Notas, Profile, Settings, Tareas, Web tabs 
+--- texto: 222 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Abrir páginas sin salir de la app, con WhatsApp Web siempre a la mano. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · FERAGA Premium · Go back · Web tabs  · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono.
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+FALTÓ premium: se anotan las aperturas y las visitas a Premium, y nada de lo que se abrió desde ahí. ['APP_OPEN', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED', 'NOTE_CREATED', 'APP_OPEN', 'PREMIUM_OFFER_VIEWED']
+--- premium: 319 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas, los documentos ni las etiquetas
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+gratis: se escanea a PDF, pero no a texto
+gratis: no lee el documento ni ofrece su texto
+--- gratis: 202 s
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad\nRecibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+lectura: cambió el archivo y la nota, y no lo volvió a leer
+lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
+--- lectura: 175 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 86 s

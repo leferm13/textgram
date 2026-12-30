@@ -4,3 +4,5 @@
 {"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36", "movil": "?1", "sistema": "\"Android\"", "app": "mx.feraga.app", "cookie": null}
 {"ruta": "/segunda", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36", "movil": "?1", "sistema": "\"Android\"", "app": "mx.feraga.app", "cookie": null}
 {"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36", "movil": "?1", "sistema": "\"Android\"", "app": "mx.feraga.app", "cookie": null}
+{"ruta": "/segunda", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36", "movil": "?0", "sistema": "\"Android\"", "app": "mx.feraga.app", "cookie": null}
+{"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36", "movil": "?0", "sistema": "\"Android\"", "app": "mx.feraga.app", "cookie": null}

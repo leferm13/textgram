@@ -10,11 +10,8 @@ real: y el texto del documento, el nombre del archivo
 la nota dice: Nota | Luz | Escaneo 2026-12-01.pdf | 2 páginas · 1010 B | Ver el texto | Comisión Federal de Electricidad Recibo de energía eléctrica Total a pagar: 1,250.00 pesos Fecha límite: 15 de enero Consumo de los últimoS meses Noviembre 310 | Escribe aquí tu nota
 real: WebView com.google.android.webview, 133.0.6943.137
 real: se abrió con el navegador del teléfono, encima del chat
-real: cerrada (detenida): el proceso era 8122 y quedó -
-real: cerrada (detenida): el proceso era 8760 y quedó -
-real: cerrada (memoria): el proceso era 9053 y quedó 9221
-FALTÓ real memoria-en-el-chat: LookupError: no encontré «Carlos Méndez»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
-FALTÓ real desdoblado: LookupError: no encontré «Carlos Méndez»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
-FALTÓ real pagina-a-la-izquierda: LookupError: no encontré «('Navegador', 'Browser')»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
-FALTÓ real doblado-otra-vez: LookupError: no encontré «Carlos Méndez»; había: App no oficial para la red de Telegram, con notas y escáner de documentos., Empezar a chatear, FERAGA, Switch to night theme, Web tabs 
+real: cerrada (detenida): el proceso era 8102 y quedó -
+real: cerrada (detenida): el proceso era 8736 y quedó -
+real: el chat quedó a la derecha
+real: cerrada (memoria): el proceso era 9043 y quedó 9826
 cierres: ninguno

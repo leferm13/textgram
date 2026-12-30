@@ -247,7 +247,7 @@ def reiniciar(historias=False, clase="", conservar=True):
     abrir(9)
     if not conservar and sh("getprop debug.feraga.vacia").strip() != "si":  # que acabe de escribir los datos inventados
         for _ in range(15):
-            if any("Ana Torres" in n["texto"] for n in nodos()):
+            if any(n["texto"].startswith("Trabajo") or n["desc"].startswith("Trabajo") for n in nodos()):  # una de las carpetas
                 break
             time.sleep(3)
 
@@ -2235,12 +2235,12 @@ def charla(quien=9006, pausa=4):
     enlace(f"tg:openmessage?user_id={quien}", pausa)
 
 
-def en_el_enlace(que, largo=False, pausa=3):
+def en_el_enlace(que, largo=False, pausa=3, mas=0):
     """Toca un enlace de la charla, por su lugar en el renglón: aparte del mensaje no todos los teléfonos lo dicen."""
     n = [x for x in nodos() if que in x["texto"] and x["caja"][2] - x["caja"][0] > dp(200)]
     if not n:
         raise LookupError(f"no está el mensaje con «{que}»: " + " | ".join(x["texto"] for x in nodos() if x["texto"])[:300])
-    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que]), centro(n[-1])[1], largo=largo, pausa=pausa)
+    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que] + mas), centro(n[-1])[1], largo=largo, pausa=pausa)
 
 
 def escoger_como_se_abren(como):
@@ -2361,8 +2361,8 @@ def parte_enlaces():
         sh(f"wm density {DPI}")
         time.sleep(7)
         paso("al-desdoblar", lambda: en_su_lado("Es la segunda", True), lambda: en_su_lado("Carlos Méndez", False))
-        paso("a-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2))
-        paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
+        paso("a-los-chats", lambda: a_la_vista(CHATS) or time.sleep(3), lambda: toca(CHATS, exacto=True, abajo=True, pausa=2))
+        paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5, mas=10), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
         paso("desde-un-perfil", lambda: enlace("tg://settings/chat/browser", 3), lambda: comprobar("los ajustes salen encima", a_la_vista(AL_TOCAR)))
         paso("tocar-en-grande", lambda: atras(2), lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
         paso("de-regreso-en-grande", de_chrome, lambda: en_su_lado("Carlos Méndez", False))

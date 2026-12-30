@@ -1,23 +1,7 @@
 Android 34, 1080x2400, 420 ppp
-enlaces: WebView com.google.android.webview, 113.0.5672.136
-enlaces: se abrió con el navegador del teléfono, encima del chat
-enlaces: ya no se ofrece el navegador de Telegram
-enlaces: ocupa el lugar de la barra de pestañas
-enlaces: el teclado no tapa el renglón de abajo
-enlaces: un correo no se abre en el navegador
-enlaces: la página de los accesos siguió cargada
-enlaces: sin salir de la app
-enlaces: se abrió con el navegador del teléfono, como otra app
-giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
-enlaces: se abrió con el navegador del teléfono, encima del chat
-enlaces: sin Premium no se ofrece nuestro navegador
-enlaces: ni se puede escoger
-enlaces: se abrió con el navegador del teléfono, como otra app
-FALTÓ enlaces al-desdoblar: LookupError: no encontré «Carlos Méndez»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-FALTÓ enlaces a-un-lado: LookupError: no está el mensaje con «aquí»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
-enlaces: los ajustes salen encima
-FALTÓ enlaces tocar-en-grande: LookupError: no está el mensaje con «http://localhost:8123/segunda»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
-FALTÓ enlaces de-regreso-en-grande: LookupError: no se regresó a la app: com.google.android.apps.nexuslauncher/.NexusLauncherActivity com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-FALTÓ enlaces al-doblar: LookupError: no encontré «Carlos Méndez»; había: App de Google, Buscar, Búsqueda por voz, Chrome, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
---- enlaces: 1418 s
+FALTÓ desdoblar doblado: LookupError: no encontré «¿Nos vemos a las 6»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ desdoblar desdoblado: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar doblado-otra-vez: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar desdoblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar doblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+--- desdoblar: 167 s

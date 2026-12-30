@@ -1,70 +1,53 @@
 Android 36, 1080x2400, 420 ppp
 enlaces: WebView com.google.android.webview, 133.0.6943.137
-enlaces: se abrió con el navegador del teléfono, encima del chat
-FALTÓ enlaces de-regreso-al-chat: LookupError: no encontré «Carlos Méndez»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
-FALTÓ enlaces al-dejarlo-presionado: LookupError: no está el mensaje con «http://localhost:8123/segunda»: Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme | Segunda página | localhost:8123
+FALTÓ enlaces charla: LookupError: no encontré «Carlos Méndez»; había: 
+FALTÓ enlaces al-tocar: LookupError: no está el mensaje con «http://localhost:8123/segunda»: 
+FALTÓ enlaces de-regreso-al-chat: LookupError: no se regresó a la app: com.google.android.apps.nexuslauncher/.NexusLauncherActivity com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+FALTÓ enlaces al-dejarlo-presionado: LookupError: no está el mensaje con «http://localhost:8123/segunda»: Mié 30 de dic | Gmail | Fotos | YouTube | Teléfono | Mensajes | Chrome | Gmail
 enlaces: ya no se ofrece el navegador de Telegram
-FALTÓ enlaces encima-del-chat: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
+FALTÓ enlaces encima-del-chat: LookupError: no encontré «('Abrir en el Navegador', 'Open in the Browser tab')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
 enlaces: ocupa el lugar de la barra de pestañas
-FALTÓ enlaces menu-encima: LookupError: no encontré «('Más opciones', 'More options')»; había: Cerrar pestaña, Cerrarme, Es la segunda, Minimizar pestaña, Personalizar y controlar Google Chrome, Segunda página, Share, Tu conexión con este sitio no es segura, llegó con · ancho 980, localhost:8123
-FALTÓ enlaces completa-encima: LookupError: no encontré «('Pantalla completa', 'Full screen')»; había: 30 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Checa http://localhost:8123/segunda Received at 4:03 PM , Clear history, Delete Chat, Emoji, stickers, and GIFs, Escribe a carlos@ejemplo.mx Received at 4:07 PM , Go back, La otra parte está aquí Received at 4:05 PM , Llego en 10 minutos Received at 4:18 PM , Message, More options, Mute, Notas, Record voice message, Search, Set Wallpaper, Waiting for network..., Web tabs 
-FALTÓ enlaces otra-direccion: IndexError: list index out of range
+FALTÓ enlaces menu-encima: LookupError: no encontré «('Más opciones', 'More options')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ enlaces completa-encima: LookupError: no encontré «('Más opciones', 'More options')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ enlaces ya-no-completa: LookupError: no encontré «('Más opciones', 'More options')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ enlaces otra-direccion: LookupError: no encontré «localhost:8123»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
 FALTÓ enlaces escribir-abajo: StopIteration: 
 FALTÓ enlaces: StopIteration: 
 regreso: WebView com.google.android.webview, 133.0.6943.137
-regreso: memoria en los chats: páginas 240 MB, app 231 MB, páginas 108 MB, app 231 MB, páginas 240 MB, páginas 108 MB, app 86 MB, páginas 65 MB, páginas 6 MB
-regreso: cerrada (memoria): el proceso era 7466 y quedó 7466
-FALTÓ regreso: y sin sacar el teclado. 
-regreso: cerrada (detenida): el proceso era 7819 y quedó -
-FALTÓ regreso chat-detenida: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo 6 unread chats, Trabajo, Web tabs 
-regreso: cerrada (tamaño): el proceso era 8321 y quedó 8321
-regreso: y sin sacar el teclado
-regreso: cerrada (detenida): el proceso era 8707 y quedó -
-regreso: memoria con una página: app 333 MB, páginas 252 MB, páginas 242 MB, páginas 108 MB, app 333 MB, páginas 252 MB, páginas 242 MB, páginas 108 MB, app 134 MB, páginas 50 MB, páginas 43 MB, páginas 6 MB
-regreso: cerrada (memoria): el proceso era 9116 y quedó 9591
-regreso: cerrada (detenida): el proceso era 9840 y quedó -
-regreso: cerrada (tamaño): el proceso era 10503 y quedó 10503
-regreso: cerrada (memoria): el proceso era 11211 y quedó 11372
-regreso: cerrada (detenida): el proceso era 11575 y quedó -
-regreso: cerrada (detenida): el proceso era 11941 y quedó -
-regreso: cerrada (quitada): el proceso era 12473 y quedó 12473
-regreso: si la persona la quitó de las recientes, empieza en los chats
-regreso: queda anotado el chat
-regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
-regreso: horas después empieza en los chats
-regreso: se usa una sola vez
-FALTÓ regreso: no quedó debajo el otro chat. 
-FALTÓ regreso dos-antes-memoria: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-regreso: cerrada (memoria): el proceso era 13362 y quedó 13766
-FALTÓ regreso dos-memoria: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-FALTÓ regreso dos-antes-detenida: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-regreso: cerrada (detenida): el proceso era 14114 y quedó -
-FALTÓ regreso dos-detenida: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-FALTÓ regreso dos-antes-tamaño: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-regreso: cerrada (tamaño): el proceso era 14828 y quedó 14828
-FALTÓ regreso dos-tamaño: LookupError: no encontré «Ver datos»; había: 30 de diciembre, Ana Torres, Ana Torres Waiting for network..., Attach media, Cerrarme, Chats, Contacts, Emoji, stickers, and GIFs, Es la segunda, Go back, Hola, ¿ya saliste del trabajo? Received at 6:25 PM , Message, More options, Navegador, Notas, Profile, Páginas abiertas, Record voice message, Segunda página, Settings, Sí, y pan Received at 7:13 PM , Terminé. ¿Quieres café? Sent at 7:01 PM, Seen , Todavía no, me falta cerrar un reporte Sent at 6:37 PM, Seen , Va, avísame Received at 6:49 PM 
-regreso: memoria recién salida, con una página: app 328 MB, páginas 250 MB, páginas 243 MB, páginas 109 MB, app 328 MB, páginas 250 MB, páginas 243 MB, páginas 109 MB, app 131 MB, páginas 47 MB, páginas 43 MB, páginas 6 MB
-regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 920, 930, 900
-regreso: si se cierran las páginas, la app sigue
-regreso: memoria después de soltar lo que puede: app 323 MB, app 323 MB, app 134 MB
-FALTÓ regreso vuelve-a-cargar-la-pagina: LookupError: no encontré «Ver datos»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-regreso: dice las últimas veces y por qué
-regreso: Android lo anotó así:
-    timestamp=2026-12-30 20:11:02.126 pid=15032 realUid=99011 packageUid=10216 definingUid=10166 user=0
-              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 20:11:02.120 pid=14828 realUid=10216 packageUid=10216 definingUid=10216 user=0
-              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 20:09:46.311 pid=14589 realUid=99010 packageUid=10216 definingUid=10166 user=0
-              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 20:09:46.296 pid=14500 realUid=10216 packageUid=10216 definingUid=10216 user=0
-              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 20:09:18.573 pid=14317 realUid=99009 packageUid=10216 definingUid=10166 user=0
-              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 20:09:18.568 pid=14114 realUid=10216 packageUid=10216 definingUid=10216 user=0
-              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-    timestamp=2026-12-30 20:08:37.661 pid=13876 realUid=99008 packageUid=10216 definingUid=10166 user=0
-              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
-    timestamp=2026-12-30 20:08:37.653 pid=13766 realUid=10216 packageUid=10216 definingUid=10216 user=0
-              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
-regreso: abre la información de la app en Android
---- regreso: 1012 s
+regreso: memoria en los chats: app 226 MB, app 226 MB, app 82 MB
+FALTÓ regreso chat-antes-memoria: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+regreso: cerrada (memoria): el proceso era 7810 y quedó 8085
+FALTÓ regreso chat-memoria: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ regreso chat-antes-detenida: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+regreso: cerrada (detenida): el proceso era 8390 y quedó -
+FALTÓ regreso chat-detenida: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ regreso chat-antes-tamaño: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+regreso: cerrada (tamaño): el proceso era 8971 y quedó 8971
+FALTÓ regreso chat-tamaño: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ regreso se-puede-salir: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ regreso navegador-antes-memoria: LookupError: no encontré «('Navegador', 'Browser')»; había: 
+regreso: memoria con una página: app 232 MB, app 232 MB, app 88 MB
+regreso: cerrada (memoria): el proceso era 9877 y quedó 10211
+FALTÓ regreso navegador-memoria: LookupError: no encontré «Ver datos»; había: 
+FALTÓ regreso navegador-antes-detenida: LookupError: no encontré «('Navegador', 'Browser')»; había: 
+regreso: cerrada (detenida): el proceso era 10508 y quedó -
+FALTÓ regreso navegador-detenida: LookupError: no encontré «Ver datos»; había: 
+FALTÓ regreso navegador-antes-tamaño: LookupError: no encontré «('Navegador', 'Browser')»; había: 
+regreso: cerrada (tamaño): el proceso era 11087 y quedó 11087
+FALTÓ regreso navegador-tamaño: LookupError: no encontré «Ver datos»; había: 
+FALTÓ regreso nota-antes: LookupError: no encontré «('Notas', 'Notes')»; había: 
+FALTÓ regreso nota-memoria: LookupError: no encontré «('Notas', 'Notes')»; había: 
+FALTÓ regreso de-la-nota-a-la-lista-memoria: LookupError: no encontré «('Nota nueva', 'New note')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ regreso nota-detenida: LookupError: no encontré «('Notas', 'Notes')»; había: 
+FALTÓ regreso de-la-nota-a-la-lista-detenida: LookupError: no encontré «('Nota nueva', 'New note')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ regreso pagina-encima-antes: LookupError: no está el mensaje con «http://localhost:8123/segunda»: 
+regreso: cerrada (detenida): el proceso era 12868 y quedó -
+FALTÓ regreso pagina-encima: LookupError: no encontré «Es la segunda»; había: 
+FALTÓ regreso debajo-esta-el-chat: LookupError: no encontré «Carlos Méndez»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+FALTÓ regreso: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ desdoblar doblado: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ desdoblar desdoblado: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ desdoblar doblado-otra-vez: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ desdoblar desdoblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: 
+FALTÓ desdoblar doblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: 
+--- desdoblar: 564 s

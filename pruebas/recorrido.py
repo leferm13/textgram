@@ -716,6 +716,16 @@ def textos_de_la_pagina(vueltas=14):
     return vistos
 
 
+def hasta_arriba(que):
+    """Sube hasta que ese texto quede a la vista. Devuelve dónde tocarlo."""
+    for _ in range(12):
+        n = [x for x in nodos() if x["texto"] in que and x["caja"][1] > ALTO * 0.12]
+        if n:
+            return centro(n[0])
+        arrastra(ANCHO / 2, ALTO * 0.4, ANCHO / 2, ALTO * 0.65, 350, 0.8)
+    raise LookupError(f"no apareció {que}")
+
+
 def hasta(que, limite=0.85, inicio=False):
     """Baja hasta que ese texto quede a la vista. Devuelve dónde tocarlo: a la mitad o, con inicio=True, en sus primeras letras."""
     for _ in range(12):
@@ -1016,17 +1026,17 @@ def parte_premium():
     comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
     comprobar("dice qué será siempre gratis", [x for x in dice if "nunca se va a cobrar" in x or "will never be charged" in x], repr(dice))
     # cada renglón de Premium abre su función
-    def desde_premium(renglon, *senal):
+    def desde_premium(renglon, *senal, pausa=3):
         reiniciar()
         abrir_premium()
-        toca(*hasta(renglon), pausa=3)
+        toca(*hasta(renglon), pausa=pausa)
         busca(senal, exacto=True, espera=15)
     paso("abre-el-navegador", lambda: desde_premium(NAVEGADOR, *DIRECCION))
     paso("abre-las-tareas", lambda: desde_premium(TAREAS, *TAREA_NUEVA))
     paso("abre-las-etiquetas", lambda: desde_premium(("Etiquetas y archivo", "Labels and archive"), *ETIQUETA_NUEVA))
     paso("abre-los-documentos", lambda: desde_premium(("Buscar dentro de los documentos", "Search inside documents"), "Aún no hay documentos", "No documents yet"))
     paso("y-regresa-a-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: fila(0))
-    paso("notas-en-un-chat", lambda: desde_premium(("Notas en cualquier chat", "Notes in any chat"), "Abre un chat, toca ⋮ y elige «Notas».", "Open a chat, tap ⋮ and choose “Notes”."), lambda: fila(0))
+    paso("notas-en-un-chat", lambda: desde_premium(("Notas en cualquier chat", "Notes in any chat"), "Abre un chat, toca ⋮ y elige «Notas».", "Open a chat, tap ⋮ and choose “Notes”.", pausa=0.7), lambda: fila(0))
     paso("abre-la-copia", lambda: desde_premium(("Copia automática y sincronización", "Automatic backup and sync"), *CONECTAR))
     con_permisos_de_raiz()
     hoja("Texto desde Premium")
@@ -2067,8 +2077,8 @@ def parte_caida():
     caidas = lambda: adb("logcat", "-d", "-s", "FERAGA-caida:I", limite=60).count("Malo.pdf")
     for vez in range(1, 6):
         antes = caidas()
-        if not sh(f"pidof {APP}").strip():
-            abrir(9)
+        if vez > 1:
+            abrir(9)  # siempre: después de un cierre, Android la enciende solo por dentro, sin su pantalla
         try:
             a_las_notas()
         except LookupError:
@@ -2091,11 +2101,15 @@ def parte_bienvenida():
     """Lo que ve quien abre la app por primera vez, sin cuenta."""
     sh("setprop debug.feraga.vacia si")
     reiniciar(conservar=False)
-    titulos = [("App no oficial para la red de Telegram", "An unofficial app for the Telegram"), ("Tus chats de siempre", "Your usual chats"), ("Tus notas", "Your notes"), ("Escáner", "Scanner"), ("Respaldo", "Backup")]
+    titulos = [("FERAGA",), ("Tus chats de siempre", "Your usual chats"), ("Tus notas", "Your notes"), ("Escáner", "Scanner"), ("Respaldo", "Backup")]
+    # en un teléfono lento, un recorrido corto no alcanza la velocidad para pasar de página; más cerca de la orilla sería «atrás»
+    siguiente = lambda: arrastra(ANCHO * 0.9, ALTO * 0.6, ANCHO * 0.1, ALTO * 0.6, 400, 1.5)
     for i, titulo in enumerate(titulos, 1):
-        paso(f"pagina-{i}", lambda t=titulo: busca(t))
-        arrastra(ANCHO * 0.8, ALTO * 0.5, ANCHO * 0.2, ALTO * 0.5, 250, 1.5)
+        paso(f"pagina-{i}", lambda t=titulo: busca(t, exacto=True))
+        siguiente()
     comprobar("después de la última no hay más", a_la_vista(titulos[-1]))
+    arrastra(ANCHO * 0.1, ALTO * 0.6, ANCHO * 0.9, ALTO * 0.6, 400, 1.5)
+    comprobar("también se puede regresar", a_la_vista(titulos[-2]))
     arrastra(ANCHO * 0.55, ALTO * 0.5, ANCHO * 0.75, ALTO * 0.5, 1500, 0)
     captura("entre-dos")
     dice = " ".join(n["texto"] for n in nodos())
@@ -2104,14 +2118,14 @@ def parte_bienvenida():
     reiniciar()
     for i in range(5):
         captura(f"oscura-{i + 1}")
-        arrastra(ANCHO * 0.8, ALTO * 0.5, ANCHO * 0.2, ALTO * 0.5, 250, 1.5)
+        siguiente()
     paso("entrar", lambda: toca(("Empezar a chatear", "Start Messaging"), exacto=True, pausa=4), lambda: busca(("Tu número de teléfono", "Your phone number", "Número de teléfono", "Phone number")))
     sh("cmd uimode night no")
     sh(f"wm density {ANCHO * 160 // 320}")
     reiniciar()
     for i in range(5):
         captura(f"angosta-{i + 1}")
-        arrastra(ANCHO * 0.8, ALTO * 0.5, ANCHO * 0.2, ALTO * 0.5, 250, 1.5)
+        siguiente()
     sh("wm density reset; setprop debug.feraga.vacia no")
 
 
@@ -2147,6 +2161,9 @@ def a_la_copia():
     toca(COPIA, exacto=True, pausa=2)
 
 
+COPIAR_AHORA, ESPERAR_WIFI = ("Copiar ahora", "Copy now"), ("Esperar al Wi-Fi", "Wait for Wi-Fi")
+
+
 def conectar(nueva=True):
     """Desde la pantalla de la copia, hasta que diga que está al día."""
     toca(CONECTAR, exacto=True, pausa=4)
@@ -2157,7 +2174,9 @@ def conectar(nueva=True):
     else:
         escribir(CLAVE)
         toca(ABRIR, exacto=True, abajo=True, pausa=6)
-    busca(AL_DIA, espera=40)
+    if busca((*AL_DIA, *COPIAR_AHORA), espera=40)["texto"] in COPIAR_AHORA:  # hay teléfonos que solo se conectan con la red del celular
+        toca(COPIAR_AHORA, exacto=True, pausa=6)
+        busca(AL_DIA, espera=40)
 
 
 def parte_copia():
@@ -2244,6 +2263,27 @@ def parte_copia():
     paso("telefonos", a_la_copia, lambda: busca("Tablet de Ana"))
     paso("copiar-ahora", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=5))
     comprobar("la copia a mano se guarda aunque ya hubiera una de hoy", len(en_drive("copia-")) == 2, str(en_drive("copia-")))
+
+    # con los datos del teléfono, los documentos no se suben sin preguntar
+    subidos = len(en_drive("doc-"))
+    nota_con_pdf("Pesada", "Pesada.pdf", ["Una hoja que espera"])
+    sh("svc wifi disable; svc data enable")
+    time.sleep(12)
+    abrir(9)
+    a_las_notas()
+    a_la_copia()
+    if not a_la_vista(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi")):
+        hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1)
+    solo_wifi = "false" not in re.findall(r'name="wifiOnly" value="(\w+)"', sh(f"cat /data/data/{APP}/shared_prefs/feraga_copia.xml"))
+    if not solo_wifi:  # se apagó arriba, si este teléfono solo se conecta con la red del celular
+        toca(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), exacto=True, pausa=4)
+    paso("pregunta-por-los-datos", lambda: toca(*hasta_arriba(("Hacer una copia ahora", "Back up now")), pausa=7), lambda: busca(COPIAR_AHORA, exacto=True, espera=15), lambda: busca(ESPERAR_WIFI, exacto=True))
+    paso("espera", lambda: toca(ESPERAR_WIFI, exacto=True, pausa=2), lambda: hasta(("1 documento espera a que haya Wi-Fi.", "1 document is waiting for Wi-Fi."), 1))
+    comprobar("el documento no se subió", len(en_drive("doc-")) == subidos, str(en_drive("doc-")))
+    paso("con-los-datos", lambda: toca(*hasta_arriba(("Hacer una copia ahora", "Back up now")), pausa=7), lambda: toca(COPIAR_AHORA, exacto=True, espera=15, pausa=6))
+    comprobar("al aceptar, sí se subió", bool(espera_a(lambda: len(en_drive("doc-")) == subidos + 1, 30)), str(en_drive("doc-")))
+    con_conexion()
+    time.sleep(8)
 
     # problemas
     sh("setprop debug.feraga.cuenta no")

@@ -17,6 +17,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
@@ -44,9 +45,14 @@ public final class NotesChat {
     private static final long CLOSING = 350;
 
     private final ChatActivity chat;
+    /** Se ven al abrir las notas, con el chat todavía a la vista: mientras algo lo tapa, él esconde su campo. */
+    private final boolean canWrite, canSendFiles;
 
     private NotesChat(ChatActivity chat) {
         this.chat = chat;
+        final TLRPC.Chat group = chat.getCurrentChat();
+        canWrite = getMessageField(chat) != null;
+        canSendFiles = isFieldFree(chat) && (group == null || ChatObject.canSendDocument(group));
     }
 
     /** false en los mensajes programados, las respuestas rápidas y otros lugares donde lo elegido no llegaría a un chat en ese momento. */
@@ -59,13 +65,21 @@ public final class NotesChat {
         chat.presentFragment(new NotesActivity(new NotesChat(chat)));
     }
 
-    /** El campo del mensaje; null si en ese chat no se puede escribir, o si se está cambiando uno que ya se mandó. */
+    /**
+     * El campo del mensaje; null si en ese chat no se puede escribir, o si se está cambiando uno que ya se mandó.
+     *
+     * Solo se puede saber con el chat a la vista.
+     */
     @Nullable
     public static ChatActivityEnterView getMessageField(ChatActivity chat) {
+        final TLRPC.Chat group = chat.getCurrentChat();
+        return isFieldFree(chat) && (group == null || ChatObject.canSendPlain(group)) ? chat.getChatActivityEnterView() : null;
+    }
+
+    private static boolean isFieldFree(ChatActivity chat) {
         final ChatActivityEnterView field = chat.getChatActivityEnterView();
-        final boolean canWrite = chat.getCurrentChat() == null || ChatObject.canSendPlain(chat.getCurrentChat());
         // si no se puede mandar nada, en su lugar está otro botón: «Unirse», «Iniciar», «Desbloquear»
-        return canWrite && field != null && field.getVisibility() == View.VISIBLE && field.getEditField() != null && !field.isEditingMessage() ? field : null;
+        return field != null && field.getVisibility() == View.VISIBLE && field.getEditField() != null && !field.isEditingMessage();
     }
 
     /** Lo pone después de lo que ya se haya escrito. */
@@ -74,17 +88,12 @@ public final class NotesChat {
         field.setFieldText(before == null ? text : TextUtils.concat(before, "\n\n", text));
     }
 
-    private boolean canSendFiles() {
-        final ChatActivityEnterView field = chat.getChatActivityEnterView();
-        return field != null && field.getVisibility() == View.VISIBLE && !field.isEditingMessage() && (chat.getCurrentChat() == null || ChatObject.canSendDocument(chat.getCurrentChat()));
-    }
-
     String getName() {
         return MessageNotes.getChatName(chat.getCurrentAccount(), chat.getDialogId());
     }
 
     boolean canWrite() {
-        return getMessageField(chat) != null;
+        return canWrite;
     }
 
     /** true si la nota se guardó de un mensaje de este chat. */
@@ -114,11 +123,11 @@ public final class NotesChat {
                 files.add(file.getAbsolutePath());
             }
         }
-        final boolean canWrite = !text.isEmpty() && canWrite(), canSend = !files.isEmpty() && canSendFiles();
+        final boolean hasText = canWrite && !text.isEmpty(), hasFiles = canSendFiles && !files.isEmpty();
         options
-            .addIf(canWrite, R.drawable.msg_edit, getString(write), () -> write(from, text))
-            .addIf(canSend, R.drawable.msg_send, formatPluralString("TextGramChatSend", files.size()), () -> askSend(from, files));
-        return canWrite || canSend;
+            .addIf(hasText, R.drawable.msg_edit, getString(write), () -> write(from, text))
+            .addIf(hasFiles, R.drawable.msg_send, formatPluralString("TextGramChatSend", files.size()), () -> askSend(from, files));
+        return hasText || hasFiles;
     }
 
     void write(BaseFragment from, Note note) {
@@ -127,7 +136,7 @@ public final class NotesChat {
 
     private void write(BaseFragment from, String text) {
         close(from, () -> {
-            final ChatActivityEnterView field = getMessageField(chat);
+            final ChatActivityEnterView field = chat.getChatActivityEnterView();
             if (field != null && !text.isEmpty()) {
                 addText(field, text);
                 field.openKeyboard();

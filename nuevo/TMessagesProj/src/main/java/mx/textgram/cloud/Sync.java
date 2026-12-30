@@ -117,8 +117,9 @@ final class Sync {
     }
 
     static final class Result {
-        /** Documentos que esperan al Wi-Fi para subir o bajar. */
+        /** Documentos que esperan al Wi-Fi para subir o bajar, y cuánto pesan. */
         int waiting;
+        long waitingBytes;
         /** Documentos que ningún teléfono ha subido todavía. */
         int missing;
         /** Lo que no se pudo leer, por ejemplo porque lo hizo una versión más nueva de la app. */
@@ -495,6 +496,7 @@ final class Sync {
             }
             if (!phone.canMoveDocuments()) {
                 result.waiting++;
+                result.waitingBytes += file.length();
                 continue;
             }
             final File temp = phone.createTemp();
@@ -522,6 +524,7 @@ final class Sync {
             }
             if (!phone.canMoveDocuments()) {
                 result.waiting++;
+                result.waitingBytes += item.size;
                 continue;
             }
             final File temp = phone.createTemp();

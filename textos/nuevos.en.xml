@@ -409,11 +409,16 @@
     <string name="TextGramHelpChatButton">Go to chats</string>
     <string name="TextGramHelpChatText">You can see your notes without leaving the chat, and send their text or documents.\n\n1. In the chat, tap ⋮, at the top right.\n2. Choose “Notes”. The ones you saved from that chat come first.\n3. Tap a note and choose “Put in the message” or “Send document”.\n\nNothing is sent by itself: the text stays in the message so you can check it, and you are asked before a document is sent.</string>
     <string name="TextGramWelcomeChats">Your usual chats</string>
-    <string name="TextGramWelcomeChatsText">Log in with your number and here are\nyour **Telegram chats**, as you left them.</string>
+    <string name="TextGramWelcomeChatsText">Log in with your number and your\n**Telegram chats** are here, as you left them.</string>
     <string name="TextGramWelcomeNotes">Your notes</string>
     <string name="TextGramWelcomeNotesText">Write down what you don’t want to forget\nand **save the messages** that matter to you.</string>
     <string name="TextGramWelcomeScanner">Scanner</string>
     <string name="TextGramWelcomeScannerText">Turn a sheet into a **PDF** with the camera\nand send it in a chat.</string>
     <string name="TextGramWelcomeBackup">Backup</string>
     <string name="TextGramWelcomeBackupText">Save your notes in a file locked\nwith a **password only you know**.</string>
+    <string name="TextGramCloudDataTitle">Documents waiting</string>
+    <string name="TextGramCloudDataText_one">Your notes are copied, but %1$d document (%2$s) is waiting for Wi-Fi. Copy it now with your mobile data?</string>
+    <string name="TextGramCloudDataText_other">Your notes are copied, but %1$d documents (%2$s) are waiting for Wi-Fi. Copy them now with your mobile data?</string>
+    <string name="TextGramCloudDataNow">Copy now</string>
+    <string name="TextGramCloudDataWait">Wait for Wi-Fi</string>
 </resources>

@@ -5,6 +5,7 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Notas.** Una pestaña propia para escribir, buscar, fijar y mandar notas a cualquier chat, con etiquetas de colores y un lugar aparte para las que ya no usas. Se guardan en tu teléfono.
 - **Tareas.** Con fecha, aviso a su hora y repetición. Se crean a mano o tocando un mensaje: la tarea recuerda de cuál salió.
 - **De un mensaje a una nota.** Toca un mensaje, o marca varios, y elige Guardar en Notas. La nota lleva el texto, las fotos y los PDF que ya hayas descargado, y un enlace que regresa a ese mensaje.
+- **Notas en cualquier chat.** Sin salir de él, en ⋮ → Notas o en Adjuntar → Archivo → Notas: pone el texto de una nota en el mensaje, para corregirlo antes de mandarlo, o manda sus documentos. Primero salen las que se guardaron de ese chat.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
 - **Escanear texto (OCR).** El escáner también entrega el texto de la hoja en cuanto se escanea: en Notas queda escrito junto con el PDF, y en un chat queda en el mensaje, listo para corregirlo y mandarlo. Los párrafos llegan completos y cada concepto queda con su importe. Lo lee el teléfono, sin internet.
 - **Buscar dentro de los documentos.** También lee los escaneos y los PDF que ya están en las notas, para encontrarlos por lo que dicen y copiar su texto.
@@ -142,7 +143,7 @@ Viene apagada. En Notas → ⋮ → Copia y sincronización se elige la cuenta d
 
 - **Copia diaria.** Una por día si algo cambió; de cada teléfono se conservan las últimas 10. Al recuperar una, lo que falta regresa y lo que hoy es distinto llega aparte: nunca se borra ni se cambia lo que hay.
 - **Sincronización.** Cada teléfono sube cómo tiene todo y lee lo de los demás. Si se cambió lo mismo en dos sin que uno supiera del otro, se juntan los cambios; si los dos reescribieron el mismo texto, se guardan las dos versiones.
-- **Documentos.** Se suben una sola vez y, si no se dice otra cosa, solo con Wi-Fi.
+- **Documentos.** Se suben una sola vez y, si no se dice otra cosa, solo con Wi-Fi. Si se pide una copia sin Wi-Fi y hay documentos esperando, la app pregunta antes de usar los datos.
 
 FERAGA no tiene servidores: todo pasa entre el teléfono y el Drive de cada persona. Usa la carpeta que Drive aparta para cada app, así que no puede ver nada más. Todo se cifra antes de subirlo, con AES-256 y una clave que solo se abre con la contraseña; **si se olvida, nadie puede abrir la copia**. Se puede cambiar desde cualquier teléfono conectado. Cómo son los archivos está en [`Vault.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Vault.java) y [`Sync.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Sync.java).
 
@@ -193,7 +194,7 @@ Llegan el título, el texto, las listas, las etiquetas y los enlaces. Las imáge
 
 - Sin la copia en Google Drive, el respaldo no es automático. Antes de cambiar de teléfono o desinstalar, haz uno desde el menú de la pestaña Notas.
 - Android puede atrasar los avisos de las tareas unos minutos, o más si el teléfono está ahorrando batería. Desde Android 14, para que lleguen a la hora exacta la persona tiene que permitirlo; la app lo explica la primera vez.
-- La lectura de texto entiende los idiomas que usan nuestro alfabeto, con letra impresa. De un documento muy largo lee solo el principio.
+- La lectura de texto entiende los idiomas que usan nuestro alfabeto, con letra impresa. De un documento muy largo lee solo el principio. Si un archivo dañado cierra la app al leerlo, después de dos veces se queda sin leer.
 - La contraseña protege el respaldo, no las notas que están en el teléfono: a esas las cuidan el bloqueo de la pantalla y el código de acceso de la app.
 - En Android 10 o anterior, otras apps con permiso de almacenamiento pueden leer los PDF escaneados.
 - El cambio del ícono con el modo oscuro depende de la pantalla de inicio de cada marca. En algunas se ve hasta que se vuelve a abrir la app.

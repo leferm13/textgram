@@ -416,4 +416,9 @@
     <string name="TextGramWelcomeScannerText">Convierte una hoja en **PDF** con la cámara\ny mándala por un chat.</string>
     <string name="TextGramWelcomeBackup">Respaldo</string>
     <string name="TextGramWelcomeBackupText">Guarda tus notas en un archivo cerrado\ncon una **contraseña que solo tú sabes**.</string>
+    <string name="TextGramCloudDataTitle">Documentos en espera</string>
+    <string name="TextGramCloudDataText_one">Las notas ya se copiaron, pero falta %1$d documento (%2$s), que espera a que haya Wi-Fi. ¿Copiarlo ahora con tus datos?</string>
+    <string name="TextGramCloudDataText_other">Las notas ya se copiaron, pero faltan %1$d documentos (%2$s), que esperan a que haya Wi-Fi. ¿Copiarlos ahora con tus datos?</string>
+    <string name="TextGramCloudDataNow">Copiar ahora</string>
+    <string name="TextGramCloudDataWait">Esperar al Wi-Fi</string>
 </resources>

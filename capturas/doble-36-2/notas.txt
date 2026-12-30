@@ -1,16 +1,24 @@
 Android 36, 1080x2400, 420 ppp
-sitios: WebView com.google.android.webview, 133.0.6943.137
-sitios: micrófono sí
-sitios: ya con permiso no vuelve a preguntar
-sitios: una ventana nueva se presenta igual que las demás
-sitios: un teléfono se abre en la app de llamadas
-sitios: en grande ocupa toda la pantalla
-sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
-sitios: abre el selector de archivos
-sitios: nada de esto se anota
---- sitios: 385 s
-ayuda: dice qué versión es: ['Versión 13.4.6 (57)']
-ayuda: «Restaurar respaldo» abre el selector de archivos
-ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
-ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
---- ayuda: 249 s
+FALTÓ claro: la búsqueda no está en la pantalla
+claro: carpetas 
+--- claro: 147 s
+FALTÓ carpetas menu-de-carpeta: IndexError: list index out of range
+FALTÓ carpetas otra-carpeta: IndexError: list index out of range
+FALTÓ carpetas carpeta-inicial: IndexError: list index out of range
+FALTÓ carpetas solo-no-leidos: IndexError: list index out of range
+--- carpetas: 81 s
+FALTÓ busqueda: LookupError: no encontré «EditText»; había: 
+FALTÓ marcar chat-marcado: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ marcar grupo-con-temas: LookupError: no encontré «('Más opciones', 'More options')»; había: App de Google, Búsqueda de Google, Búsqueda por voz, Chrome, De un vistazo, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+--- marcar: 145 s
+FALTÓ adjuntar chat: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ adjuntar adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: 
+FALTÓ adjuntar archivo: LookupError: no encontré «('Archivo', 'File')»; había: 
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+FALTÓ adjuntar drive: LookupError: no encontré «Google Drive»; había: 
+FALTÓ adjuntar sin-drive: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+--- adjuntar: 529 s
+FALTÓ formato campo: LookupError: no encontré «('Más opciones', 'More options')»; había: 
+FALTÓ formato editor: LookupError: no encontré «Rich Editor»; había: 
+formato: en el editor: 
+FALTÓ formato: LookupError: no encontré «Text style»; había: 

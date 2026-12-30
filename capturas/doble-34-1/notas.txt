@@ -1,4 +1,25 @@
 Android 34, 1080x2400, 420 ppp
-FALTÓ tableta adjuntar: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: AI Editor, Ana Torres, Ana Torres Waiting for network..., Chats, Contacts, Emoji, stickers, and GIFs, Enviar, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper  texto secreto, More options, Navegador, New Message, Notas, Post Story, Profile, Rich Editor, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
-FALTÓ tableta adjuntar-acostada: LookupError: no encontré «('Adjuntar', 'Attach media')»; había: AI Editor, Ana Torres, Ana Torres Waiting for network..., Canales 1 unread chat, Chats, Contacts, Emoji, stickers, and GIFs, Enviar, FERAGA, Familia 2 unread chats, Go back, Grupos 1 unread chat, Lista del súper  texto secreto, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Rich Editor, Search Chats, Settings, Todo 6 unread chats, Trabajo, Waiting for network..., Web tabs 
---- tableta: 631 s
+enchat: las de este chat van primero, y las demás después
+enchat: no están los respaldos, que van en la pestaña
+enchat: sin documentos, no ofrece enviarlos
+enchat: el texto quedó en el mensaje, sin enviarse
+enchat: se agregó después de lo que había
+enchat: se cerraron la nota y la lista
+enchat: salió una sola vez
+enchat: la nota conserva su documento
+enchat: es el del documento
+enchat: no se perdió lo que ya estaba escrito
+FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 08:12, 1 página, 24.12.25, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Luis Herrera, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
+enchat: se abre la nota sin ofrecer lo que no se puede
+FALTÓ enchat desde-adjuntar: LookupError: no encontré «('Archivo', 'File')»; había: Contacto, File, Gallery, Instant camera, Location, Music, Poll
+FALTÓ enchat notas-desde-adjuntar: LookupError: no encontré «('El texto de una nota o sus documentos', 'The text of a note or its documents')»; había: Contacto, File, Gallery, Instant camera, Location, Music, Poll
+FALTÓ enchat: LookupError: no encontré «('Tareas', 'Tasks')»; había: Contacto, File, Gallery, Instant camera, Location, Music, Poll
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 106 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
+caida: no quedó nada anotado
+caida: al abrirla otra vez no se cierra
+--- caida: 111 s

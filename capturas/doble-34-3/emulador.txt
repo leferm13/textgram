@@ -1,0 +1,60 @@
+INFO         | Sending adb public key [QAAAAI3HYmK7LLwMYywirIbLi7QxrjlGFMwtJ3Htr4FOB/dPpXLLOXailDeprx6lzgFx97eIgNV3zGzkVdvfS483CndwYQDTos8XNTgipectza8CETuEuCLno3Kx2nZSxE/4vsAnUS4ag4HX2GyhHAYjenFa3TAg3VWoqOBh4yvs4VPXrKlwfJdrRC3ed0G1BpVmMCjpMSXljzmeGFLkwU3wwLZxsHmXRnhN4g+Bxtm/eQVjUqB+ezQV17TZSbXL2zZi8h4ycq97weo3hPGW4yGRkVwJuiZ+ZX3qJ957Z/FFJg06CM1rMF9DF4zglGsdXKkimVp7mo/My4tqxzDZCmUVIG92qNG7actHpoNM7LA4RxIUKkLiwF/c8V12GVZx9jIcXLunhwYf7J7Snb4TCfis3am2ejmTDHmjqpzIt9z4DFFb8FKuO9BL4qhpbjYuP3sARrLinxgAQt9To/9hsSY9UDOWRhjxbXE9gEm246wG4aR5FwB0gRtwDP6D8P5QVynJJrIZWnygpZgWKOYs9i5AFr3p3VM1oecOHe+muAmJzOpa26l+9jU51v4VUA8imEmw31JqV5dI8TgBW88ie+vw39xUfvZiXerl/KuLDokIdnol0hNC/tGXP52OSY/yaeqJIiTISicSGBgJq6TqFt3wZ40O5Y97YtYRebfFcndqZu3R1JL3qwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAI3HYmK7LLwMYywirIbLi7QxrjlGFMwtJ3Htr4FOB/dPpXLLOXailDeprx6lzgFx97eIgNV3zGzkVdvfS483CndwYQDTos8XNTgipectza8CETuEuCLno3Kx2nZSxE/4vsAnUS4ag4HX2GyhHAYjenFa3TAg3VWoqOBh4yvs4VPXrKlwfJdrRC3ed0G1BpVmMCjpMSXljzmeGFLkwU3wwLZxsHmXRnhN4g+Bxtm/eQVjUqB+ezQV17TZSbXL2zZi8h4ycq97weo3hPGW4yGRkVwJuiZ+ZX3qJ957Z/FFJg06CM1rMF9DF4zglGsdXKkimVp7mo/My4tqxzDZCmUVIG92qNG7actHpoNM7LA4RxIUKkLiwF/c8V12GVZx9jIcXLunhwYf7J7Snb4TCfis3am2ejmTDHmjqpzIt9z4DFFb8FKuO9BL4qhpbjYuP3sARrLinxgAQt9To/9hsSY9UDOWRhjxbXE9gEm246wG4aR5FwB0gRtwDP6D8P5QVynJJrIZWnygpZgWKOYs9i5AFr3p3VM1oecOHe+muAmJzOpa26l+9jU51v4VUA8imEmw31JqV5dI8TgBW88ie+vw39xUfvZiXerl/KuLDokIdnol0hNC/tGXP52OSY/yaeqJIiTISicSGBgJq6TqFt3wZ40O5Y97YtYRebfFcndqZu3R1JL3qwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=prueba
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f0d88601000 as it is in the protected range from 0x7f0c88600000 to 0x7f0d88800000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2288/jwks/e4c21172-f478-4dd0-b718-d6081ef4f8ab/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2288/jwks/e4c21172-f478-4dd0-b718-d6081ef4f8ab for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2288.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 29453 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Changing language, country or locale...
+INFO         | Changing locale to es-MX
+INFO         | Restarting framework.
+Performing Streamed Install
+Success
+ERROR        | bad color buffer handle 717
+ERROR        | Failed to find ColorBuffer: 783
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 825
+ERROR        | Failed to bind to texture: invalid color buffer.

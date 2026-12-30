@@ -1,0 +1,3 @@
+Android 34, 1080x2400, 420 ppp
+SE CERRÓ LA APP en tableta sin-cuenta
+--- tableta: 634 s

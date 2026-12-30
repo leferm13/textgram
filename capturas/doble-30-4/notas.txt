@@ -1,0 +1,50 @@
+Android 30, 1080x2400, 420 ppp
+ayuda: dice qué versión es: ['Versión 13.4.6 (54)']
+ayuda: «Restaurar respaldo» abre el selector de archivos
+ayuda: al tocar «Escribirnos»: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+ayuda: se abre fuera de la app: com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity ['https://telegram.org/...']
+--- ayuda: 218 s
+medir: sin un proyecto de Firebase no hay interruptor ni se apunta nada
+medir: apagada, abre en 1383 ms, ocupa 92 MB, 68 hilos
+medir: con unos Servicios de Google viejos no se apunta nada
+medir: no apunta en qué pantalla está ni nada de lo escrito
+medir: encendida, abre en 1188 ms, ocupa 92 MB, 68 hilos
+medir: hay un número de instalación: 51c43938f2d93437d45e2fecdd5d736d
+medir: al pedirlo queda al frente mx.feraga.app/org.telegram.ui.LaunchActivity mx.feraga.app/org.telegram.ui.LaunchActivity
+medir: al apagarlas ya no ofrece pedir que se borre
+medir: al apagarlas se borra el número de la instalación
+medir: apagadas no se apunta nada, ni al volver a abrir
+medir: al encenderlas otra vez se apunta con un número nuevo
+--- medir: 229 s
+documentos: «Acerca de» dice: FERAGA Versión 13.4.6 (54) Qué es FERAGA es una app para usar tu cuenta de Telegram, con notas, tareas, un escáner de documentos y un navegador. No es una app oficial. Telegram no la hace ni la respalda. Contacto Para dudas, problemas o sugerencias, escribe a feragagram@gmail.com. Licencia FERAGA está hecha sobre Telegram para Android, que es software libre, y se distribuye con la misma licencia: la Licencia Pública General de GNU (GPL), versión 2 o posterior. Ahí están las condiciones para usarla, copiarla, modificarla y compartirla. Se entrega sin garantía de ningún tipo. Leer la licencia Código fuente. Cualquier persona puede pedir el código fuente completo de esta versión, la 13.4.6 (54). Escribe a feragagram@gmail.com y se te manda sin costo. Este ofrecimiento vale al menos tres años desde que recibes la app. Acerca de FERAGA Go back Web tabs  Créditos Telegram para Android: © Nikolai Kudashov y los demás autores. Notas y demás cambios de FERAGA: © 2026 FERAGA. Escáner y lectura de documentos: ML Kit, de Google. Avisos en ColorOS: Artur Terkazarian. Letra del logotipo: Figtree, de Erik Kennedy.
+documentos: dice la licencia, cómo pedir el código, a qué correo y los créditos
+documentos: no lleva a GitHub ni quedó algo sin llenar
+documentos: al tocar el correo: com.google.android.gm/.welcome.WelcomeTourActivity com.google.android.gm/.welcome.WelcomeTourActivity
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- documentos: 236 s
+avisos normal: «FERAGA» importance=4 channel=0channel_private_b9fad_7764070588964751842 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=0
+avisos normal: «Ana Torres» importance=3 channel=Other3 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Familia Torres: Ana Torres» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos normal: «Sofía Ruiz» importance=3 channel=Other3 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «FERAGA» importance=4 channel=0channel_private_b9fad_-1000192333582209382 flags=0x211 groupKey=messages flags=0x211 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Ana Torres» importance=4 channel=0channel_private_b9fad_-1000192333582209382 flags=0x10 groupKey=messages flags=0x10 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=2
+avisos coloros: «Familia Torres: Ana Torres» importance=4 channel=0channel_groups_b9fad_-267067787696998616 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+avisos coloros: «Sofía Ruiz» importance=4 channel=0channel_private_b9fad_-1000192333582209382 flags=0x18 groupKey=messages flags=0x18 groupKey=0|mx.feraga.app|g:messages groupAlertBehavior=1
+--- avisos: 134 s
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo' (409, 1989, 596, 2084), 'Grupos\n1 unread chat' (596, 1989, 819, 2084), 'Canales\n1 unread chat' (819, 1989, 1055, 2084), 'No leídos\n6 unread chats' (1055, 1989, 1069, 2084)
+--- claro: 44 s
+--- carpetas: 42 s
+--- busqueda: 32 s
+--- marcar: 33 s
+cajon-claro: ícono en (237, 579, 439, 906)
+cajon-oscuro: ícono en (237, 579, 439, 906)
+cajon-morado: ícono en (237, 579, 439, 906)
+cajon-de-dia-otra-vez: ícono en (237, 579, 439, 906)
+--- iconos: 217 s
+oscuro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+oscuro: carpetas 'Todo' (42, 1989, 186, 2084), 'Familia\n2 unread chats' (186, 1989, 409, 2084), 'Trabajo' (409, 1989, 596, 2084), 'Grupos\n1 unread chat' (596, 1989, 819, 2084), 'Canales\n1 unread chat' (819, 1989, 1055, 2084), 'No leídos\n6 unread chats' (1055, 1989, 1069, 2084)
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- oscuro: 102 s

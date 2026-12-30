@@ -1,7 +1,27 @@
-Android 35
-ancho 1900: todas; ms por hoja: [2208, 849, 1067, 1099, 939, 943, 310, 290, 479, 453, 498, 439, 449, 401, 396, 397, 310, 293, 340, 277, 397, 440, 475, 432, 280, 286, 384, 380, 288, 344, 397, 422, 411, 434, 669, 675, 1959, 1805, 1229, 1108, 1452, 1301, 806, 759]
-ancho 2000: todas; ms por hoja: [1547, 800, 1016, 1071, 979, 927, 253, 285, 415, 405, 447, 454, 397, 416, 416, 382, 274, 296, 269, 284, 376, 409, 418, 427, 319, 287, 395, 387, 282, 294, 452, 422, 394, 419, 676, 651, 1923, 1514, 1207, 1129, 1424, 1299, 805, 761]
-ancho 2100: todas; ms por hoja: [1440, 842, 1060, 991, 977, 1027, 302, 273, 459, 428, 492, 413, 400, 407, 386, 417, 350, 296, 261, 301, 411, 397, 537, 440, 292, 382, 408, 437, 302, 294, 385, 428, 477, 485, 660, 683, 1941, 1556, 1198, 1154, 1474, 1323, 832, 752]
-ancho 2200: todas; ms por hoja: [1471, 872, 1088, 1049, 1022, 952, 311, 303, 448, 496, 444, 451, 463, 413, 356, 386, 303, 303, 297, 307, 423, 405, 420, 426, 271, 327, 418, 406, 231, 306, 436, 432, 384, 447, 674, 684, 1910, 1581, 1175, 1162, 1423, 1334, 858, 781]
-ancho 2300: todas; ms por hoja: [1528, 888, 1063, 1051, 1001, 938, 309, 315, 468, 457, 433, 445, 462, 403, 378, 386, 308, 313, 315, 307, 394, 397, 405, 436, 311, 305, 394, 396, 271, 316, 411, 455, 410, 438, 679, 692, 1911, 1528, 1189, 1153, 1485, 1351, 855, 858]
-ancho 2400: todas; ms por hoja: [1375, 818, 1102, 1690, 997, 974, 269, 281, 471, 431, 448, 443, 388, 435, 362, 438, 334, 297, 318, 320, 398, 444, 385, 430, 309, 297, 390, 449, 295, 349, 425, 446, 409, 475, 686, 735, 2025, 1559, 1266, 1209, 1539, 1358, 856, 849]
+Android 35, 1080x2400, 420 ppp
+texto: el texto quedó escrito, para corregirlo
+texto: y se guardó junto con el PDF
+texto: no se ofrece otra vez lo que ya está escrito
+texto: se agregó después de lo que había
+texto: la nota lleva los dos documentos
+texto: no escribió nada en la nota
+texto: tardó en leer cada hoja, en milisegundos: [5543, 402, 2484, 314]
+texto: cada hoja se leyó una sola vez
+texto: está en el campo, listo para corregirlo
+texto: no dejó el PDF ni una nota
+--- texto: 356 s
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=AUTO_CANCEL flags=AUTO_CANCEL groupKey=0|mx.feraga.app|-994018042|tarea|10209 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 448 s

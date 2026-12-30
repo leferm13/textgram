@@ -1,0 +1,22 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+index 464ba91..8072f9d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+@@ -8617,7 +8617,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                 if (plainTextEnabled) {
+                     locationButton = buttonsCount++;
+                 }
+-                if (plainTextEnabled && MessagesController.getInstance(currentAccount).richEditorAvailable()) {
++                if (plainTextEnabled && MessagesController.getInstance(currentAccount).richEditorAvailable() && MessagesController.getInstance(currentAccount).richEditorAllowed()) { // [TEXTGRAM] sin el Premium de Telegram no se puede mandar, y aquí no se vende
+                     richButton = buttonsCount++;
+                 }
+ 
+@@ -8628,7 +8628,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                     contactButton = buttonsCount++;
+                 }
+                 musicButton = buttonsCount++;
+-                if (todoEnabled) {
++                if (todoEnabled && UserConfig.getInstance(currentAccount).isPremium()) { // [TEXTGRAM] tampoco
+                     todoButton = buttonsCount++;
+                 }
+                 if (baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == 0 && user != null && !paidUser && !user.bot && QuickRepliesController.getInstance(currentAccount).hasReplies()) {

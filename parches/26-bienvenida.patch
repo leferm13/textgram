@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 8c90f15..04ec730 100644
+index 8c90f15..b6a5ad4 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -133,22 +133,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
@@ -95,18 +95,28 @@ index 8c90f15..04ec730 100644
              }
  
              @Override
-@@ -390,8 +328,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -366,7 +304,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+             protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                 int size = MeasureSpec.getSize(widthMeasureSpec);
+                 if (size > dp(260)) {
+-                    super.onMeasure(MeasureSpec.makeMeasureSpec(dp(320), MeasureSpec.EXACTLY), heightMeasureSpec);
++                    super.onMeasure(MeasureSpec.makeMeasureSpec(Math.min(size, dp(320)), MeasureSpec.EXACTLY), heightMeasureSpec); // [TEXTGRAM] que en un teléfono angosto no llegue a las orillas
+                 } else {
+                     super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                 }
+@@ -390,8 +328,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
              destroyed = true;
          });
  
 -        bottomPages = new BottomPagesView(context, viewPager, 6);
 -        frameContainerView.addView(bottomPages, LayoutHelper.createFrame(66, 5, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, ICON_HEIGHT_DP + 200, 0, 0));
 +        bottomPages = new BottomPagesView(context, viewPager, titles.length); // [TEXTGRAM]
++        bottomPages.setColor(Theme.key_windowBackgroundWhiteGrayText4, Theme.key_featuredStickers_addButton); // [TEXTGRAM] para que en lo oscuro se vea cuál es
 +        frameContainerView.addView(bottomPages, LayoutHelper.createFrame(titles.length * 11, 5, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, ICON_HEIGHT_DP + 200, 0, 0));
  
          switchLanguageTextView = new TextView(context);
          switchLanguageTextView.setGravity(Gravity.CENTER);
-@@ -445,13 +383,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -445,13 +384,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
      public void onResume() {
          super.onResume();
          if (justCreated) {

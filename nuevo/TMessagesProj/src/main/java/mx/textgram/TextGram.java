@@ -7,15 +7,20 @@ package mx.textgram;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
+import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 
 import java.util.HashSet;
 
 import mx.textgram.cloud.Cloud;
+import mx.textgram.notes.NotesDatabase;
 import mx.textgram.tasks.TaskReminders;
 
 /**
@@ -44,6 +49,20 @@ public final class TextGram {
         Analytics.log(Analytics.Event.APP_OPEN);
         TaskReminders.start();
         Cloud.onAppOpened();
+        NotesDatabase.retry();
+    }
+
+    /**
+     * Los márgenes de una lista que pasa por debajo de las barras. Si estaba en el principio se queda ahí: por sí sola conservaría el
+     * lugar de antes, y la barra taparía lo primero.
+     */
+    public static void setListMargins(RecyclerView list, int top, int bottom, int paddingTop, int paddingBottom) {
+        final boolean atStart = !list.canScrollVertically(-1);
+        final int before = list.getPaddingTop();
+        BaseFragmentSimpleGlass.setListViewParams(list, top, bottom, paddingTop, paddingBottom);
+        if (atStart && list.getPaddingTop() != before) {
+            ((LinearLayoutManager) list.getLayoutManager()).scrollToPositionWithOffset(0, 0);
+        }
     }
 
     /**

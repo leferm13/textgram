@@ -439,12 +439,12 @@ CLAVE = "Luna-llena-27"
 
 
 def escribir(texto, campo=0):
-    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite."""
-    for _ in range(4):
+    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite, más despacio."""
+    for letras in (5, 5, 2, 1, 1):
         toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
         sh("input keyevent 123" + " 67" * 24)
-        for i in range(0, len(texto), 5):
-            sh("input text '" + texto[i:i + 5].replace(" ", "%s") + "'")
+        for i in range(0, len(texto), letras):
+            sh("input text '" + texto[i:i + letras].replace(" ", "%s") + "'")
         time.sleep(1)
         if len([n for n in nodos() if n["clase"] == "EditText"][campo]["texto"]) == len(texto):
             return
@@ -1973,6 +1973,7 @@ def parte_texto():
     sh("cmd uimode night no")
 
 
+NOTA_NUEVA = ("Nota nueva", "New note")
 EN_EL_MENSAJE, ENVIAR_DOCUMENTO, SU_TEXTO = ("Poner en el mensaje", "Put in the message"), ("Enviar documento", "Send document"), ("Poner su texto en el mensaje", "Put its text in the message")
 
 
@@ -2003,6 +2004,7 @@ def parte_enchat():
     paso("notas-desde-el-chat", lambda: toca(NOTAS, exacto=True, pausa=2.5), lambda: busca("Chat: Ana Torres", exacto=True), lambda: busca(("De este chat", "From this chat"), exacto=True))
     comprobar("las de este chat van primero, y las demás después", altura(("De este chat", "From this chat")) < altura("Datos del banco") < altura(("Las demás", "All others")) < min(altura("Reglas del grupo"), altura("Lista del súper"), altura("Cotización")))
     comprobar("no están los respaldos, que van en la pestaña", not [x for x in (CREAR_RESPALDO,) if a_la_vista(x)])
+    arriba = altura(TAREAS)
     paso("opciones", lambda: toca("Datos del banco", exacto=True, pausa=1.5), lambda: busca(EN_EL_MENSAJE, exacto=True), lambda: busca(ABRIR, exacto=True))
     comprobar("sin documentos, no ofrece enviarlos", not a_la_vista(ENVIAR_DOCUMENTO))
     paso("en-el-mensaje", lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("Banco Azul", clase="EditText"))
@@ -2041,14 +2043,16 @@ def parte_enchat():
 
     # donde no se puede escribir
     reiniciar()
-    paso("canal", lambda: toca(*fila(3), pausa=3), notas_del_chat, lambda: busca("Chat: Noticias de Morelia", exacto=True), lambda: toca("Lista del súper", exacto=True, pausa=2.5), lambda: busca("Leche y pan", clase="EditText"))
+    paso("canal", lambda: toca(*fila(4), pausa=3), notas_del_chat, lambda: busca("Chat: Noticias de Morelia", exacto=True),  # con lo que se le mandó, Sofía ya pasó arriba de él
+          lambda: toca("Lista del súper", exacto=True, pausa=2.5), lambda: busca("Leche y pan", clase="EditText"))
     comprobar("se abre la nota sin ofrecer lo que no se puede", not a_la_vista(EN_EL_MENSAJE))
 
     # desde Adjuntar, y una nota nueva
     reiniciar()
     paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents")))
     paso("notas-desde-adjuntar", lambda: toca(("El texto de una nota o sus documentos", "The text of a note or its documents"), pausa=3), lambda: busca("Chat: Familia Torres", exacto=True))
-    paso("nota-nueva", lambda: toca(("Nueva nota", "Nota nueva", "New note"), exacto=True, pausa=2.5), lambda: escribir("Traer hielo", 1), lambda: atras(1), lambda: a_la_vista("Chat: Familia Torres") or atras(1.5), lambda: busca("Traer hielo"))
+    comprobar("la barra no tapa lo primero de la lista", altura(TAREAS) == arriba, f"{altura(TAREAS)} en vez de {arriba}")
+    paso("nota-nueva", lambda: toca(NOTA_NUEVA, exacto=True, pausa=2.5), lambda: escribir("Traer hielo", 1), lambda: atras(1), lambda: a_la_vista("Chat: Familia Torres") or atras(1.5), lambda: busca("Traer hielo"))
     paso("de-vuelta-al-chat", lambda: atras(2), lambda: busca(None, clase="EditText"), lambda: busca("Familia Torres"))
     paso("buscar", notas_del_chat, lambda: toca(BUSCAR, exacto=True, pausa=1.5), lambda: sh("input text hielo"), lambda: time.sleep(2), lambda: busca("Traer hielo"))
     comprobar("las demás no salen", not a_la_vista("Lista del súper"))
@@ -2080,7 +2084,7 @@ def parte_guardado():
     paso("se-puede-seguir", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: escrito.append(busca("Llamar a", clase="EditText")["texto"]))
     comprobar("todavía no está guardada", cuerpo() == "Llamar" and escrito, repr(cuerpo()))
     sh("setprop debug.feraga.lleno no")
-    paso("sigue-en-la-lista", lambda: atras(1), lambda: a_la_vista("Pendientes", 2) or atras(1.5), lambda: busca(escrito[0]))
+    paso("sigue-en-la-lista", lambda: atras(1), lambda: a_la_vista(NOTA_NUEVA, 2) or atras(1.5), lambda: busca(NOTA_NUEVA, exacto=True), lambda: busca(escrito[0]))
     comprobar("al haber espacio se guarda sola", espera_a(lambda: cuerpo() in escrito, 10, 1), repr(cuerpo()))
 
     # más de 3 MB en un renglón: Android no lo puede leer de una vez
@@ -2107,8 +2111,7 @@ def parte_caida():
     caidas = lambda: adb("logcat", "-d", "-s", "FERAGA-caida:I", limite=60).count("Malo.pdf")
     for vez in range(1, 6):
         antes = caidas()
-        if vez > 1:
-            abrir(9)  # siempre: después de un cierre, Android la enciende solo por dentro, sin su pantalla
+        abrir(9)  # siempre: después de un cierre, Android la enciende solo por dentro, sin su pantalla
         try:
             a_las_notas()
         except LookupError:
@@ -2204,7 +2207,12 @@ def conectar(nueva=True):
     else:
         escribir(CLAVE)
         toca(ABRIR, exacto=True, abajo=True, pausa=6)
-    if busca((*AL_DIA, *COPIAR_AHORA), espera=40)["texto"] in COPIAR_AHORA:  # hay teléfonos que solo se conectan con la red del celular
+    al_dia()
+
+
+def al_dia():
+    """Espera a que la copia esté al día. Hay teléfonos que solo se conectan con la red del celular: ahí pregunta por los documentos."""
+    if busca((*AL_DIA, *COPIAR_AHORA), espera=40)["texto"] in COPIAR_AHORA:
         toca(COPIAR_AHORA, exacto=True, pausa=6)
         busca(AL_DIA, espera=40)
 
@@ -2295,6 +2303,9 @@ def parte_copia():
     comprobar("la copia a mano se guarda aunque ya hubiera una de hoy", len(en_drive("copia-")) == 2, str(en_drive("copia-")))
 
     # con los datos del teléfono, los documentos no se suben sin preguntar
+    if "false" in re.findall(r'name="wifiOnly" value="(\w+)"', sh(f"cat /data/data/{APP}/shared_prefs/feraga_copia.xml")):
+        hasta_arriba(("Hacer una copia ahora", "Back up now"))  # se apagó arriba, si este teléfono solo se conecta con la red del celular
+        toca(*hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1), pausa=4)
     subidos = len(en_drive("doc-"))
     nota_con_pdf("Pesada", "Pesada.pdf", ["Una hoja que espera"])
     sh("svc wifi disable; svc data enable")
@@ -2302,11 +2313,6 @@ def parte_copia():
     abrir(9)
     a_las_notas()
     a_la_copia()
-    if not a_la_vista(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi")):
-        hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1)
-    solo_wifi = "false" not in re.findall(r'name="wifiOnly" value="(\w+)"', sh(f"cat /data/data/{APP}/shared_prefs/feraga_copia.xml"))
-    if not solo_wifi:  # se apagó arriba, si este teléfono solo se conecta con la red del celular
-        toca(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), exacto=True, pausa=4)
     paso("pregunta-por-los-datos", lambda: toca(*hasta_arriba(("Hacer una copia ahora", "Back up now")), pausa=7), lambda: busca(COPIAR_AHORA, exacto=True, espera=15), lambda: busca(ESPERAR_WIFI, exacto=True))
     paso("espera", lambda: toca(ESPERAR_WIFI, exacto=True, pausa=2), lambda: hasta(("1 documento espera a que haya Wi-Fi.", "1 document is waiting for Wi-Fi."), 1))
     comprobar("el documento no se subió", len(en_drive("doc-")) == subidos, str(en_drive("doc-")))
@@ -2330,7 +2336,7 @@ def parte_copia():
     reiniciar()
     paso("nuevo", lambda: a_las_notas(), lambda: toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2))
     paso("pide-la-contrasena", lambda: toca(CONECTAR, exacto=True, pausa=4), lambda: escribir("no-es-esta"), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=4), lambda: busca(ABRIR, exacto=True))
-    paso("todo-de-vuelta", lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=8), lambda: busca(AL_DIA, espera=40))
+    paso("todo-de-vuelta", lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=8), al_dia)
     titulos = base_de_notas("SELECT group_concat(title) FROM notes")
     comprobar("regresaron las notas, la tarea y los documentos", all(x in titulos for x in ("Recibo", "Desde la tablet", "Escrita en el teléfono")) and base_de_notas("SELECT count(*) FROM tasks") == "1" and espera_a(lambda: "Contrato.pdf" in sh(f"ls {ESCANEOS}") and "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40), titulos + " " + sh(f"ls {ESCANEOS}"))
 

@@ -46,13 +46,13 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.MainTabsActivity;
-import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import mx.textgram.TextGram;
 import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
 import mx.textgram.premium.FeatureGate;
@@ -785,7 +785,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     private void updateListPadding() {
         if (listView != null) {
             final int bottom = chat != null ? FragmentFloatingButton.SIZE + 28 : DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS; // que el botón no tape la última
-            BaseFragmentSimpleGlass.setListViewParams(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(bottom));
+            TextGram.setListMargins(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(bottom));
         }
     }
 

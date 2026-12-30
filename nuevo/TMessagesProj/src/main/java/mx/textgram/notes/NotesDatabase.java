@@ -104,8 +104,8 @@ public final class NotesDatabase extends SQLiteOpenHelper {
         });
     }
 
-    /** Al regresar a las notas: la persona pudo haber hecho espacio. */
-    static void retry() {
+    /** Al regresar a la app o a las notas: la persona pudo haber hecho espacio. */
+    public static void retry() {
         QUEUE.postRunnable(NotesDatabase::savePending);
     }
 

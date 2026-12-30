@@ -423,4 +423,5 @@
     <string name="TextGramCloudDataWait">Wait for Wi-Fi</string>
     <string name="TextGramSaveFailedTitle">Couldn’t save</string>
     <string name="TextGramSaveFailedText">Check that the phone has free space. The last thing you wrote stays here as long as you don’t close the app.</string>
+    <string name="TextGramPrivacyInfo">Last Seen, Devices, Passcode</string>
 </resources>

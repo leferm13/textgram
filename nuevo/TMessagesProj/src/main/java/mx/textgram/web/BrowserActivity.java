@@ -55,11 +55,11 @@ import org.telegram.ui.Components.LineProgressView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.MainTabsActivity;
-import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
 import java.util.ArrayList;
 
+import mx.textgram.TextGram;
 import mx.textgram.notes.Note;
 import mx.textgram.notes.NotesStore;
 
@@ -615,7 +615,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         if (listView == null || pageLayout == null) {
             return;
         }
-        BaseFragmentSimpleGlass.setListViewParams(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
+        TextGram.setListMargins(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
         final int top = mSystemInsets.top + (expanded ? 0 : ActionBar.getCurrentActionBarHeight() + dp(6));
         final int bottom = mSystemInsets.bottom + (expanded ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
         AndroidUtilities.setViewLayoutMargins(pageLayout, 0, top, 0, Math.max(bottom, keyboardHeight));

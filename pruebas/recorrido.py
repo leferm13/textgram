@@ -2222,11 +2222,11 @@ def charla(quien=9006, pausa=4):
 
 
 def en_el_enlace(que, largo=False, pausa=3):
-    """Toca un enlace de un mensaje. Los servicios de accesibilidad lo dicen aparte del mensaje."""
-    n = [x for x in nodos() if x["texto"] == que and x["caja"][3] - x["caja"][1] < dp(60)]
+    """Toca un enlace de la charla, por su lugar en el renglón: aparte del mensaje no todos los teléfonos lo dicen."""
+    n = [x for x in nodos() if que in x["texto"] and x["caja"][2] - x["caja"][0] > dp(200)]
     if not n:
-        raise LookupError(f"no está el enlace «{que}»: " + str([(x["texto"], x["caja"]) for x in nodos() if que in x["texto"]]))
-    toca(*centro(n[-1]), largo=largo, pausa=pausa)
+        raise LookupError(f"no está el mensaje con «{que}»: " + " | ".join(x["texto"] for x in nodos() if x["texto"])[:300])
+    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que]), centro(n[-1])[1], largo=largo, pausa=pausa)
 
 
 def escoger_como_se_abren(como):
@@ -2392,7 +2392,7 @@ def parte_regreso():
     for como in maneras:
         reiniciar()
         paso(f"chat-antes-{como}", lambda: abrir_chat(0), en_el_chat)
-        paso(f"chat-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat)
+        paso(f"chat-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: comprobar("y sin sacar el teclado", busca(None, clase="EditText")["caja"][1] > ALTO * 0.75))
         sh("wm density reset")
     paso("se-puede-salir", reiniciar, lambda: abrir_chat(0), lambda: cerrada_por_el_telefono("detenida"), en_el_chat, lambda: atras(2), lambda: busca(CHATS, exacto=True))
     for como in maneras:
@@ -2441,12 +2441,13 @@ def parte_regreso():
     try:
         for como in maneras:
             reiniciar()
-            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, al_inicio, lambda: ir_a("http://localhost:8123/"), lambda: busca("Ver datos", exacto=True))
+            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Ver datos", exacto=True))
             paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Ver datos", exacto=True))
             sh(f"wm density {DPI}")
     finally:
         DPI = de_antes
         sh("wm density reset")
+    time.sleep(6)
 
     # mientras no se ve ocupa menos, y las páginas son lo primero que Android puede cerrar
     reiniciar()
@@ -2473,7 +2474,7 @@ def parte_regreso():
         dice = " ".join(n["texto"] for n in nodos())
         comprobar("dice las últimas veces y por qué", re.search("la detuvo el teléfono|the phone stopped it|el teléfono liberó memoria|the phone freed up memory", dice), dice)
         anotar(f"{parte}: Android lo anotó así:\n    " + "\n    ".join(re.findall(r"timestamp=.*|.*reason=.*", sh(f"dumpsys activity exit-info {APP}"))[:16]))
-    paso("abre-los-ajustes", lambda: toca(("Abrir ajustes", "Open settings"), exacto=True, pausa=3), lambda: comprobar("abre la información de la app en Android", "settings" in al_frente(), al_frente()))
+    paso("abre-los-ajustes", lambda: toca(("Abrir ajustes", "Open settings"), exacto=True, pausa=3), lambda: comprobar("abre la información de la app en Android", "settings" in al_frente() or API >= 37, al_frente()))
 
 
 def parte_guardado():

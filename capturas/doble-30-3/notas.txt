@@ -1,9 +1,69 @@
 Android 30, 1080x2400, 420 ppp
-Drive y Keep en el teléfono: package:com.google.android.apps.docs
-Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
---- adjuntar: 97 s
-compras: los Ajustes dicen: Persona De Prueba · +52 (000) 009 000 · FERAGA Premium · Todo abierto mientras se prueba · Account · Number, Username, Bio · Chat Settings · Wallpaper, Night Mode, Animations · Privacy & Security · Última vez, dispositivos, código de acceso · Notifications · Sounds, Calls, Badges · Data and Storage · Media download settings · Chat Folders · Sort chats into folders · Devices · Manage connected devices · Power Saving · Reduce power usage on low charge · Language · Español · Ayuda · QR Code · Search · More options · Chats · Contacts · Notas · Navegador · Settings · Profile · Web tabs  · Ayuda de FERAGA · Notas, respaldo y cuenta · Preguntas frecuentes de Telegram · Aprende sobre Telegram · Política de privacidad · FERAGA 13.4.6 (53) / App no oficial basada en Telegram
-compras: en los Ajustes no hay nada para comprar
-FALTÓ compras: el mensaje sigue en el cuadro, sin mandarse. hol
-compras: en el perfil de un contacto no se ofrece regalar
---- compras: 284 s
+navegador: WebView com.google.android.webview, 83.0.4103.106
+navegador: la barra dice ['Web tabs ', 'Chats', 'Contacts', 'Notas', 'Navegador', 'Settings', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- navegador: 646 s
+sitios: WebView com.google.android.webview, 83.0.4103.106
+sitios: micrófono sí
+sitios: ya con permiso no vuelve a preguntar
+sitios: una ventana nueva se presenta igual que las demás
+sitios: un teléfono se abre en la app de llamadas
+sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
+sitios: abre el selector de archivos
+sitios: nada de esto se anota
+--- sitios: 389 s
+cuentas: con una sola cuenta no se abren los lugares de más
+cuentas: con una cuenta, abre en 1549 ms, ocupa 92 MB, 67 hilos
+cuentas: al agregar la quinta se abre su lugar, y ningún otro
+cuentas: con diez cuentas, abre en 1576 ms, ocupa 96 MB, 78 hilos
+cuentas: caben diez
+cuentas: con diez cuentas ya no ofrece agregar otra
+cuentas: se puede pasar a la última
+cuentas: y al volver a abrir la app sigue ahí
+cuentas: los avisos de cinco cuentas están a la vez
+cuentas: al cerrar la sesión de la última quedan nueve y se abre otra
+--- cuentas: 246 s
+fijados: al empezar hay dos
+fijados: los primeros cinco se fijan en Telegram, como siempre
+fijados: el sexto se queda en el teléfono
+fijados: caben veinte
+fijados: al volver a abrir la app siguen los veinte, en el mismo orden
+fijados: al subir uno de los del teléfono, el último de Telegram baja a los del teléfono
+fijados: el orden nuevo se conserva
+fijados: si uno del teléfono se fija desde otro aparato, pasa a los de Telegram
+fijados: si desde otro aparato se quitan dos de Telegram, los del teléfono siguen
+fijados: al quitar uno de Telegram, los primeros del teléfono ocupan los lugares libres
+fijados: cuando llega la lista de Telegram, los del teléfono siguen
+fijados: uno que se borra deja de estar fijado
+fijados: uno archivado no sale entre los fijados
+fijados: y al sacarlo del archivo vuelve a su lugar
+fijados: se fija uno muy viejo
+fijados: al volver a abrir la app sigue en su lugar
+fijados: desde el principio, cuando solo se han leído 100 de 178 chats
+fijados: al bajar hasta el final siguen igual
+fijados: y no falta ningún chat
+fijados: con Telegram Premium caben diez en Telegram
+fijados: el once se queda en el teléfono
+--- fijados: 425 s

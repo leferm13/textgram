@@ -76,6 +76,16 @@ r.sh(f"am force-stop {APP}")
 r.sh(f"rm -f {DATOS}/files/tgnet.dat*")
 r.encender_sitio()
 r.con_chrome()
+abrir_de_siempre = r.abrir
+
+
+def abrir_sin_llaves(pausa=5):
+    """La cuenta es inventada: la app final la cerraría al volver a empezar si encontrara el archivo de llaves de la vez anterior."""
+    r.sh(f"rm -f {DATOS}/files/tgnet.dat*")
+    abrir_de_siempre(pausa)
+
+
+r.abrir = abrir_sin_llaves
 r.abrir(12)
 en_la_charla = lambda: (r.busca("Carlos Méndez", exacto=True, espera=15), r.busca(None, clase="EditText"))
 r.paso("enlace-tocado", r.charla, lambda: r.en_el_enlace(r.PLAIN, pausa=9), r.en_chrome)
@@ -91,7 +101,7 @@ r.paso("desdoblado", lambda: time.sleep(12), en_la_charla, lambda: r.comprobar("
 r.paso("pagina-a-la-izquierda", lambda: r.al_navegador(6), lambda: r.busca("Es la segunda"), en_la_charla)
 r.DPI = chico
 r.sh("wm density reset")
-time.sleep(8)
+r.paso("doblado-otra-vez", lambda: time.sleep(10), en_la_charla)
 r.enlace("tg://settings/ask-question", 6)
 r.paso("se-cierra-sola", lambda: r.toca(*r.hasta(("FERAGA se cierra sola", "FERAGA closes by itself")), pausa=3), lambda: r.busca(("Abrir ajustes", "Open settings"), exacto=True), lambda: r.busca(("la detuvo el teléfono", "the phone stopped it")))
 r.sh(f"am force-stop {APP}")

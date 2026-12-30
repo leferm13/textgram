@@ -63,15 +63,16 @@ public final class LastPlace {
     /** Se llama una vez, al arrancar la app. */
     public static void watch(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            /* Si el teléfono va lento, a onActivityStopped puede no llegar */
             @Override
-            public void onActivityStopped(@NonNull Activity activity) {
+            public void onActivityPaused(@NonNull Activity activity) {
                 if (activity instanceof LaunchActivity && !activity.isFinishing()) {
                     save((LaunchActivity) activity);
                 }
             }
 
             @Override
-            public void onActivityStarted(@NonNull Activity activity) {
+            public void onActivityResumed(@NonNull Activity activity) {
                 if (activity instanceof LaunchActivity) {
                     forget();
                 }
@@ -89,11 +90,11 @@ public final class LastPlace {
             }
 
             @Override
-            public void onActivityResumed(@NonNull Activity activity) {
+            public void onActivityStarted(@NonNull Activity activity) {
             }
 
             @Override
-            public void onActivityPaused(@NonNull Activity activity) {
+            public void onActivityStopped(@NonNull Activity activity) {
             }
 
             @Override
@@ -156,6 +157,9 @@ public final class LastPlace {
      * @param savedBySystem true si Android guardó el estado: entonces quien cerró la app fue el teléfono
      */
     public static void restore(LaunchActivity activity, boolean savedBySystem) {
+        if (savedBySystem) {
+            keepKeyboardHidden(activity);
+        }
         final String text = getPreferences().getString(KEY, null);
         if (text == null) {
             return;
@@ -178,11 +182,14 @@ public final class LastPlace {
         return intent == null || Intent.ACTION_MAIN.equals(intent.getAction()) || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
     }
 
-    private static void restore(LaunchActivity activity, JSONObject place) {
-        // al crear una pantalla que tiene dónde escribir, Android saca el teclado, que taparía medio chat
+    /** Al crear una pantalla que tiene dónde escribir, Android saca el teclado, que taparía medio chat. */
+    private static void keepKeyboardHidden(Activity activity) {
         final Window window = activity.getWindow();
         window.getDecorView().post(() -> window.setSoftInputMode(window.getAttributes().softInputMode & WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN));
+    }
 
+    private static void restore(LaunchActivity activity, JSONObject place) {
+        keepKeyboardHidden(activity);
         final INavigationLayout layout = activity.getActionBarLayout();
         final List<BaseFragment> fragments = activity.getOpenFragments();
         if (fragments.get(0) instanceof MainTabsActivity) {

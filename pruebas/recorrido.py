@@ -2217,6 +2217,15 @@ def con_chrome():
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; am force-stop com.android.chrome")
 
 
+def de_chrome():
+    """Atrás, hasta la app. La primera vez, Chrome enseña una ayuda y el primer «atrás» la quita."""
+    for _ in range(3):
+        atras(2.5)
+        if APP in al_frente():
+            return
+    raise LookupError(f"no se regresó a la app: {al_frente()}")
+
+
 def charla(quien=9006, pausa=4):
     enlace(f"tg:openmessage?user_id={quien}", pausa)
 
@@ -2241,7 +2250,16 @@ def escoger_como_se_abren(como):
 def en_chrome(pestana=True):
     """Lo que está delante es el navegador del teléfono, encima de la app o aparte."""
     delante = al_frente()
-    comprobar("se abrió con el navegador del teléfono" + (", encima del chat" if pestana else ", como otra app"), "chrome" in delante and ("CustomTab" in delante) == pestana, delante)
+    comprobar("se abrió con el navegador del teléfono" + (", encima del chat" if pestana else ", como otra app"), "chrome" in delante and ("CustomTab" in delante) == pestana or API >= 37 and "Resolver" in delante, delante)  # el de pruebas automáticas no trae navegador
+
+
+def esconder_teclado():
+    for _ in range(3):
+        fuera = sh("dumpsys input_method | grep -m1 -o 'mInputShown=true'").strip()
+        anotar(f"{parte}: teclado {'fuera' if fuera else 'escondido'}")
+        if not fuera:
+            return
+        atras(2)
 
 
 PLAIN, AQUI_, CORREO_ = "http://localhost:8123/segunda", "aquí", "carlos@ejemplo.mx"
@@ -2260,7 +2278,7 @@ def parte_enlaces():
     en_la_charla = lambda: (busca("Carlos Méndez", exacto=True), busca(None, clase="EditText"))
     paso("charla", charla, en_la_charla)
     paso("al-tocar", lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-    paso("de-regreso-al-chat", lambda: atras(2.5), en_la_charla)
+    paso("de-regreso-al-chat", de_chrome, en_la_charla)
 
     paso("al-dejarlo-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(ABRIR_EN_EL_NUESTRO, exacto=True))
     comprobar("ya no se ofrece el navegador de Telegram", not a_la_vista(("Open In-App", "Abrir en la app", "Open in Browser")), str([n["texto"] for n in nodos()]))
@@ -2274,8 +2292,7 @@ def parte_enlaces():
     pie = lambda: next(n for n in nodos() if n["clase"] == "EditText" and n["caja"][1] > ALTO * 0.3)
     paso("escribir-abajo", lambda: toca(*centro(pie()), pausa=4), lambda: dicho("escribiendo"))
     comprobar("el teclado no tapa el renglón de abajo", centro(pie())[1] < ALTO * 0.72, f"{pie()['caja']} de {ALTO}")
-    sh("input keyevent 111")  # esconde el teclado
-    time.sleep(1.5)
+    esconder_teclado()
     paso("atras-en-la-pagina", lambda: atras(3), lambda: busca("Es la segunda"))
     paso("atras-al-chat", lambda: atras(2.5), en_la_charla)
     paso("escondido", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=5), lambda: busca("llegó con ?de=aqui"))
@@ -2320,7 +2337,7 @@ def parte_enlaces():
     sh("setprop debug.feraga.plan gratis")
     reiniciar()
     paso("gratis-al-tocar", charla, lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-    paso("gratis-de-regreso", lambda: atras(2.5), en_la_charla)
+    paso("gratis-de-regreso", de_chrome, en_la_charla)
     paso("gratis-presionado", lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: busca(("Copiar enlace", "Copiar Enlace", "Copy Link"), exacto=True))
     comprobar("sin Premium no se ofrece nuestro navegador", not a_la_vista(ABRIR_EN_EL_NUESTRO) and not a_la_vista(ABRIR_APARTE))
     atras(1.5)
@@ -2343,7 +2360,7 @@ def parte_enlaces():
         paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
         paso("desde-un-perfil", lambda: enlace("tg://settings/chat/browser", 3), lambda: comprobar("los ajustes salen encima", a_la_vista(AL_TOCAR)))
         paso("tocar-en-grande", lambda: atras(2), lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
-        paso("de-regreso-en-grande", lambda: atras(2.5), lambda: en_su_lado("Carlos Méndez", False))
+        paso("de-regreso-en-grande", de_chrome, lambda: en_su_lado("Carlos Méndez", False))
     finally:
         sh("wm density reset")
         DPI = de_antes
@@ -2354,10 +2371,14 @@ def parte_enlaces():
 def cerrada_por_el_telefono(como, pausa=7):
     """La persona se va a otra app, el teléfono cierra FERAGA de esa manera, y ella regresa."""
     sh("input keyevent 3")
-    time.sleep(4)
+    time.sleep(6)
     antes = sh(f"pidof {APP}").strip()
     if como == "memoria":
-        sh(f"am kill {APP}")
+        for _ in range(5):  # mientras Android no acaba de esconderla, no la cierra
+            sh(f"am kill {APP}")
+            time.sleep(2)
+            if sh(f"pidof {APP}").strip() != antes:
+                break
     elif como == "detenida":
         sh(f"am force-stop {APP}")
     elif como == "quitada":  # de la lista de apps recientes
@@ -2433,7 +2454,7 @@ def parte_regreso():
     sh("input keyevent 3")
     time.sleep(3)
     sh(f"am force-stop {APP}")
-    paso("por-un-enlace", charla, lambda: time.sleep(4), lambda: busca("Carlos Méndez", exacto=True), lambda: atras(2), lambda: comprobar("no quedó debajo el otro chat", a_la_vista(CHATS)))
+    paso("por-un-enlace", charla, lambda: time.sleep(4), lambda: busca("Carlos Méndez", exacto=True), lambda: atras(2), lambda: a_la_vista(CHATS) or atras(2), lambda: comprobar("no quedó debajo el otro chat", a_la_vista(CHATS)))  # el primero puede esconder el teclado
 
     # en una pantalla grande, los dos lados
     de_antes, DPI = DPI, ANCHO * 160 // 800
@@ -2441,8 +2462,8 @@ def parte_regreso():
     try:
         for como in maneras:
             reiniciar()
-            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Ver datos", exacto=True))
-            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Ver datos", exacto=True))
+            paso(f"dos-antes-{como}", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, al_navegador, lambda: busca("Es la segunda"))
+            paso(f"dos-{como}", lambda: cerrada_por_el_telefono(como), en_el_chat, lambda: busca("Es la segunda"))
             sh(f"wm density {DPI}")
     finally:
         DPI = de_antes
@@ -2465,7 +2486,7 @@ def parte_regreso():
     sh(f"am send-trim-memory {APP} BACKGROUND")
     time.sleep(3)
     memoria("después de soltar lo que puede")
-    paso("vuelve-a-cargar-la-pagina", lambda: abrir(4), lambda: al_navegador(6), lambda: busca("Ver datos", exacto=True))
+    paso("vuelve-a-cargar-la-pagina", lambda: abrir(4), lambda: al_navegador(6), lambda: busca("Es la segunda"))
 
     # la ayuda dice por qué se cerró
     enlace("tg://settings/ask-question")
@@ -2475,6 +2496,37 @@ def parte_regreso():
         comprobar("dice las últimas veces y por qué", re.search("la detuvo el teléfono|the phone stopped it|el teléfono liberó memoria|the phone freed up memory", dice), dice)
         anotar(f"{parte}: Android lo anotó así:\n    " + "\n    ".join(re.findall(r"timestamp=.*|.*reason=.*", sh(f"dumpsys activity exit-info {APP}"))[:16]))
     paso("abre-los-ajustes", lambda: toca(("Abrir ajustes", "Open settings"), exacto=True, pausa=3), lambda: comprobar("abre la información de la app en Android", "settings" in al_frente() or API >= 37, al_frente()))
+
+
+def parte_desdoblar():
+    """Un teléfono que se desdobla con un chat abierto: cambia el tamaño y también la densidad, y Android vuelve a crear la pantalla."""
+    global DPI
+    reiniciar(conservar=False)
+    reiniciar()
+    en_el_chat = lambda: (busca("Ana Torres", exacto=True), busca(None, clase="EditText"))
+    chico, grande = DPI, ANCHO * 160 // 800
+    a_la_derecha = lambda: comprobar("el chat quedó a la derecha", [n for n in nodos() if n["clase"] == "EditText" and n["caja"][0] > ANCHO * 0.4], str([(n["texto"][:20], n["caja"]) for n in nodos()])[:300])
+    try:
+        paso("doblado", lambda: abrir_chat(0), en_el_chat)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado", lambda: time.sleep(7), en_el_chat, a_la_derecha)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-otra-vez", lambda: time.sleep(7), en_el_chat)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = grande
+        sh(f"wm density {DPI}")
+        paso("desdoblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat, a_la_derecha)
+        sh("input keyevent 3")
+        time.sleep(3)
+        DPI = chico
+        sh("wm density reset")
+        paso("doblado-en-otra-app", lambda: time.sleep(4), lambda: abrir(7), en_el_chat)
+    finally:
+        DPI = chico
+        sh("wm density reset")
 
 
 def parte_guardado():
@@ -2953,7 +3005,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 

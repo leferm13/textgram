@@ -21,10 +21,18 @@ index e4ddb7b..67b4045 100644
  
          //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 05791f2..ef9052c 100644
+index 05791f2..f50ef4a 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -652,6 +652,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -528,6 +528,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+             }
+         });
+         setupActionBarLayout();
++        AndroidUtilities.resetWasTabletFlag(); // [TEXTGRAM] ya se creó como corresponde: si no, al desdoblar el teléfono invalidateTabletMode() quitaba el chat
+         drawerLayoutContainer.setParentActionBarLayout(actionBarLayout);
+         actionBarLayout.setDrawerLayoutContainer(drawerLayoutContainer);
+         actionBarLayout.setFragmentStack(mainFragmentsStack);
+@@ -652,6 +653,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              } catch (Exception e) {
                  FileLog.e(e);
              }
@@ -32,7 +40,7 @@ index 05791f2..ef9052c 100644
          }
          checkLayout();
          checkSystemBarColors();
-@@ -1358,6 +1359,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -1358,6 +1360,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
          return AndroidUtilities.isTablet() && !tabletFullSize && rightActionBarLayout != null && layersActionBarLayout != null;
      }
  
@@ -47,7 +55,7 @@ index 05791f2..ef9052c 100644
      private boolean isTabletSplitMode() {
          return !AndroidUtilities.isInMultiwindow && (!AndroidUtilities.isSmallTablet() || getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE);
      }
-@@ -8653,6 +8662,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -8653,6 +8663,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
          return true;
      }
  

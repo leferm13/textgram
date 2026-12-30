@@ -6,7 +6,7 @@ App de mensajería **no oficial** para Android, hecha sobre el [código abierto 
 - **Tareas.** Con fecha, aviso a su hora y repetición. Se crean a mano o tocando un mensaje: la tarea recuerda de cuál salió.
 - **De un mensaje a una nota.** Toca un mensaje, o marca varios, y elige Guardar en Notas. La nota lleva el texto, las fotos y los PDF que ya hayas descargado, y un enlace que regresa a ese mensaje.
 - **Escáner de documentos.** Convierte hojas en PDF con la cámara: detecta los bordes, endereza y junta varias páginas. Está en la pestaña Notas y, dentro de un chat, en Adjuntar → Archivo → Escanear documento.
-- **Escanear texto (OCR).** El escáner también entrega el texto de la hoja en cuanto se escanea: en Notas queda escrito junto con el PDF, y en un chat queda en el mensaje, listo para corregirlo y mandarlo. Lo lee el teléfono, sin internet.
+- **Escanear texto (OCR).** El escáner también entrega el texto de la hoja en cuanto se escanea: en Notas queda escrito junto con el PDF, y en un chat queda en el mensaje, listo para corregirlo y mandarlo. Los párrafos llegan completos y cada concepto queda con su importe. Lo lee el teléfono, sin internet.
 - **Buscar dentro de los documentos.** También lee los escaneos y los PDF que ya están en las notas, para encontrarlos por lo que dicen y copiar su texto.
 - **Copia automática y sincronización.** Las notas, las tareas y los documentos se copian solos a tu Google Drive y aparecen en tus otros teléfonos, cerrados con una contraseña que solo tú sabes (ver [más abajo](#la-copia-en-google-drive)).
 - **Búsqueda y carpetas abajo.** En la lista de chats quedan al alcance del pulgar, sobre las pestañas principales.

@@ -44,10 +44,10 @@ public final class TextReader {
     /** Sube cuando cambia cómo se lee, para volver a leer los documentos que ya había. */
     public static final int VERSION = 2;
 
-    /** Con este ancho se lee bien la letra chica de una hoja completa. */
-    private static final int PAGE_WIDTH = 1700;
+    /** Con cuántos puntos de ancho se dibuja cada hoja: de los que se probaron, con este hubo menos letras equivocadas. */
+    private static final int PAGE_WIDTH = 2300;
     private static final int MAX_PIXELS = 9_000_000;
-    /** De un libro entero se lee el principio: cada página tarda alrededor de un segundo. */
+    /** De un libro entero se lee el principio: cada página tarda entre medio segundo y dos. */
     private static final int MAX_PAGES = 150;
     /** Letras: unas cien páginas. Lo que se leyó de todos los documentos está en la memoria, para buscar mientras se escribe. */
     private static final int MAX_TEXT = 300_000;

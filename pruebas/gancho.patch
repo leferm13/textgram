@@ -162,3 +162,82 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.
          return feature.plan == PlanCatalog.Plan.FREE || !PlanCatalog.PREMIUM_ON_SALE || hasPremium();
      }
  
+diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
+--- a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
++++ b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
+@@ -50,6 +50,14 @@
+         if (activity == null || activity.isFinishing()) {
+             return;
+         }
++        final String test = AndroidUtilities.getSystemProperty("debug.feraga.escaneo");
++        if (test != null && !test.isEmpty()) { // en las pruebas la hoja ya viene escaneada: el teléfono virtual no tiene el escáner de Google
++            AndroidUtilities.runOnUIThread(() -> {
++                final File pdf = ScanFiles.copyPdf(new File(activity.getExternalFilesDir(null), test), getString(R.string.TextGramScanFileName) + " " + System.currentTimeMillis());
++                if (pdf == null) fail(activity, null); else callback.onScanned(pdf, 1);
++            }, 500);
++            return;
++        }
+         pendingCallback = callback;
+         try {
+             final GmsDocumentScannerOptions options = new GmsDocumentScannerOptions.Builder()
+diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
+--- a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
++++ b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
+@@ -154,6 +154,7 @@
+                     bitmap.recycle();
+                 }
+                 final String text = PageText.compose(getLines(found));
++                write(file, i, found); // en las pruebas
+                 any |= !text.isEmpty();
+                 all.append(i > 0 ? String.valueOf(DocumentsStore.PAGE) : "").append(text);
+             }
+@@ -162,6 +163,7 @@
+         } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
+             FileLog.e(e);
+         }
++        android.util.Log.i("FERAGA-leer", result.pages + " paginas en " + (SystemClock.elapsedRealtime() - start) + " ms"); // en las pruebas
+         FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
+         return result;
+     }
+@@ -184,10 +186,39 @@
+         return lines;
+     }
+ 
++    /** En las pruebas: el ancho que se pide para medir con cuál se lee mejor. */
++    private static int getWidth() {
++        final String width = AndroidUtilities.getSystemProperty("debug.feraga.ancho");
++        return width == null || width.isEmpty() ? PAGE_WIDTH : Integer.parseInt(width);
++    }
++
++    /** En las pruebas: deja en un archivo cada renglón con su lugar, para comparar lo leído con lo que dice la hoja. */
++    private static void write(File file, int page, Text found) throws Exception {
++        final String width = AndroidUtilities.getSystemProperty("debug.feraga.ancho");
++        if (width == null || width.isEmpty()) return;
++        final org.json.JSONArray lines = new org.json.JSONArray();
++        int block = 0;
++        for (Text.TextBlock b : found.getTextBlocks()) {
++            for (Text.Line line : b.getLines()) {
++                final android.graphics.Rect r = line.getBoundingBox();
++                final org.json.JSONArray parts = new org.json.JSONArray();
++                for (Text.Element e : line.getElements()) {
++                    final android.graphics.Rect q = e.getBoundingBox();
++                    parts.put(new org.json.JSONArray().put(e.getText()).put(q.left).put(q.top).put(q.right).put(q.bottom).put(e.getConfidence()));
++                }
++                lines.put(new org.json.JSONObject().put("b", block).put("t", line.getText()).put("x0", r.left).put("y0", r.top).put("x1", r.right).put("y1", r.bottom).put("c", line.getConfidence()).put("a", line.getAngle()).put("e", parts));
++            }
++            block++;
++        }
++        try (java.io.FileOutputStream out = new java.io.FileOutputStream(new File(file.getParentFile().getParentFile(), "lecturas.txt"), true)) {
++            out.write((new org.json.JSONObject().put("hoja", file.getName()).put("pagina", page).put("ancho", width).put("texto", found.getText()).put("renglones", lines) + "\n").getBytes("UTF-8"));
++        }
++    }
++
+     private static Bitmap render(PdfRenderer.Page page) {
+-        float scale = (float) PAGE_WIDTH / Math.min(page.getWidth(), page.getHeight());
++        float scale = (float) getWidth() / Math.min(page.getWidth(), page.getHeight());
+         final float pixels = page.getWidth() * scale * page.getHeight() * scale;
+-        if (pixels > MAX_PIXELS) {
++        if (pixels > MAX_PIXELS && getWidth() == PAGE_WIDTH) {
+             scale *= (float) Math.sqrt(MAX_PIXELS / pixels);
+         }
+         final Bitmap bitmap = Bitmap.createBitmap(Math.max(1, Math.round(page.getWidth() * scale)), Math.max(1, Math.round(page.getHeight() * scale)), Bitmap.Config.ARGB_8888);

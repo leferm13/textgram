@@ -40,7 +40,9 @@ import java.util.ArrayList;
 
 import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
+import mx.textgram.notes.NotesActivity;
 import mx.textgram.notes.NotesBackupUi;
+import mx.textgram.scan.ScanText;
 
 /**
  * La ayuda propia: cómo respaldar y recuperar las notas, cómo borrar la cuenta, las estadísticas de uso, a quién escribirle y qué es
@@ -65,6 +67,7 @@ public class HelpActivity extends UniversalFragment {
     private static final int ID_STATS = 10;
     private static final int ID_STATS_ERASE = 11;
     private static final int ID_CLOUD = 12;
+    private static final int ID_SCAN = 13;
 
     private View headerView;
 
@@ -153,6 +156,9 @@ public class HelpActivity extends UniversalFragment {
         if (Cloud.isOpen()) {
             items.add(UItem.asButton(ID_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramHelpCloud)));
         }
+        if (ScanText.isOpen()) {
+            items.add(UItem.asButton(ID_SCAN, R.drawable.textgram_scan_text, getString(R.string.TextGramHelpScan)));
+        }
         items.add(UItem.asButton(ID_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramHelpBackup)));
         items.add(UItem.asButton(ID_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramHelpRestore)));
         items.add(UItem.asButton(ID_MOVE, R.drawable.msg2_devices, getString(R.string.TextGramHelpMove)));
@@ -188,6 +194,9 @@ public class HelpActivity extends UniversalFragment {
         switch (item.id) {
             case ID_CLOUD:
                 explain(R.string.TextGramHelpCloud, R.string.TextGramHelpCloudText, R.string.TextGramCloud, () -> presentFragment(new CloudActivity()));
+                break;
+            case ID_SCAN:
+                explain(R.string.TextGramHelpScan, R.string.TextGramHelpScanText, R.string.TextGramHelpScanButton, () -> NotesActivity.scanText(this));
                 break;
             case ID_BACKUP:
                 explain(R.string.TextGramHelpBackup, R.string.TextGramHelpBackupText, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));

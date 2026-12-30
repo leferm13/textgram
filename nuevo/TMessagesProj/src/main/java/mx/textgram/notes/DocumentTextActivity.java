@@ -63,9 +63,8 @@ public final class DocumentTextActivity extends BaseFragment {
         return doc == null ? "" : doc.text;
     }
 
-    /** Para sacarlo de aquí: las páginas quedan separadas por un renglón vacío. */
     private String getPlainText() {
-        return getText().replaceAll("\\s*" + DocumentsStore.PAGE + "\\s*", "\n\n").trim();
+        return DocumentsStore.toPlain(getText());
     }
 
     @Override
@@ -196,8 +195,7 @@ public final class DocumentTextActivity extends BaseFragment {
         if (target == null) {
             return;
         }
-        final String body = target.body.trim();
-        target.setContent(target.title, body.isEmpty() ? getPlainText() : body + "\n\n" + getPlainText());
+        target.addText(getPlainText());
         NotesStore.getInstance().save(target, true);
         BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, getString(R.string.TextGramDocumentAdded)).show();
     }

@@ -123,7 +123,8 @@ final class DriveAuth {
     /** true si Google no conoce la app: falta registrarla en Google Cloud, o su firma no es la que se registró. */
     static boolean isSetup(Throwable error) {
         final String message = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
-        return getCode(error) == CommonStatusCodes.DEVELOPER_ERROR || message.contains("developer console") || message.contains("28444");
+        return getCode(error) == CommonStatusCodes.DEVELOPER_ERROR || message.contains("developer console") || message.contains("28444")
+            || message.contains("unregistered"); // con el código 8: UNREGISTERED_ON_API_CONSOLE
     }
 
     /** El número con el que Google explica por qué no lo dio; 0 si no fue Google. */

@@ -5,11 +5,14 @@
 package mx.textgram.notes;
 
 import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
 import java.io.File;
@@ -34,6 +37,9 @@ public final class DocumentsStore implements Note.DocumentTexts {
     public static final int EMPTY = 2;
     /** No se pudo abrir: está dañado o tiene contraseña. */
     public static final int FAILED = 3;
+
+    /** Con qué versión del lector se leyeron. */
+    private static final String KEY_READER = "documentReader";
 
     private static final int SNIPPET = 160;
     private static final int SNIPPET_BEFORE = 30;
@@ -179,6 +185,17 @@ public final class DocumentsStore implements Note.DocumentTexts {
         return text;
     }
 
+    /** El texto para sacarlo de aquí: las páginas quedan separadas por un renglón vacío. */
+    public static String toPlain(String text) {
+        return text.replaceAll("\\s*" + PAGE + "\\s*", "\n\n").trim();
+    }
+
+    /** Cómo empieza, en un solo renglón; vacío si no se encontró texto. */
+    String getStart(String fileName) {
+        final Doc doc = docs.get(fileName);
+        return doc == null || doc.state != READ || !canRead() ? "" : doc.text.substring(0, Math.min(doc.text.length(), SNIPPET)).replaceAll("\\s+", " ").trim();
+    }
+
     /** Lo que se leyó. */
     public void setText(String fileName, long size, long modified, int pages, int state, String text) {
         final Doc doc = getOrCreate(fileName, size, modified);
@@ -241,7 +258,7 @@ public final class DocumentsStore implements Note.DocumentTexts {
     }
 
     /** Borra el archivo y lo que se sabía de él. */
-    void delete(String fileName) {
+    public void delete(String fileName) {
         docs.remove(fileName);
         NotesDatabase.post(db -> {
             db.delete("documents", "name = ?", new String[]{fileName});
@@ -270,7 +287,12 @@ public final class DocumentsStore implements Note.DocumentTexts {
         }
         loading = true;
         final ArrayList<Doc> stored = new ArrayList<>();
+        final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("textgram", Context.MODE_PRIVATE);
         NotesDatabase.post(db -> {
+            if (preferences.getInt(KEY_READER, 1) < TextReader.VERSION) { // se vuelve a leer, porque ahora queda mejor; mientras, sirve lo de antes
+                db.execSQL("UPDATE documents SET state = " + WAITING + " WHERE state = " + READ);
+                preferences.edit().putInt(KEY_READER, TextReader.VERSION).apply();
+            }
             try (Cursor cursor = db.rawQuery("SELECT name, size, modified, hash, pages, state, text FROM documents", null)) {
                 while (cursor.moveToNext()) {
                     final Doc doc = new Doc(cursor.getString(0));

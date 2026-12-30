@@ -6,8 +6,10 @@ package mx.textgram.scan;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.pdf.PdfRenderer;
 import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 
 import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.vision.common.InputImage;
@@ -19,9 +21,11 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.Utilities;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import mx.textgram.notes.DocumentsStore;
@@ -37,10 +41,13 @@ import mx.textgram.premium.PlanCatalog;
  */
 public final class TextReader {
 
-    /** Con este ancho se lee bien la letra chica de una hoja completa. */
-    private static final int PAGE_WIDTH = 1700;
+    /** Sube cuando cambia cómo se lee, para volver a leer los documentos que ya había. */
+    public static final int VERSION = 2;
+
+    /** Con cuántos puntos de ancho se dibuja cada hoja: de los que se probaron, con este hubo menos letras equivocadas. */
+    private static final int PAGE_WIDTH = 2300;
     private static final int MAX_PIXELS = 9_000_000;
-    /** De un libro entero se lee el principio: cada página tarda alrededor de un segundo. */
+    /** De un libro entero se lee el principio: cada página tarda entre medio segundo y dos. */
     private static final int MAX_PAGES = 150;
     /** Letras: unas cien páginas. Lo que se leyó de todos los documentos está en la memoria, para buscar mientras se escribe. */
     private static final int MAX_TEXT = 300_000;
@@ -48,6 +55,8 @@ public final class TextReader {
     private static final DispatchQueue QUEUE = new DispatchQueue("feragaReader", true, android.os.Process.THREAD_PRIORITY_BACKGROUND);
 
     private static boolean reading;
+    /** El que se está leyendo aparte porque la persona lo espera. */
+    private static String urgent;
 
     private TextReader() {
     }
@@ -90,13 +99,33 @@ public final class TextReader {
         });
     }
 
+    /**
+     * Lee uno en este momento, sin esperar a los demás: el que se acaba de escanear para sacarle el texto.
+     *
+     * @param onRead recibe el texto en el hilo principal; vacío si no tiene o no se pudo leer
+     */
+    static void readNow(File file, Utilities.Callback<String> onRead) {
+        final String name = file.getName();
+        final long size = file.length();
+        final long modified = file.lastModified();
+        urgent = name;
+        new Thread(() -> {
+            final Result result = read(file);
+            AndroidUtilities.runOnUIThread(() -> {
+                urgent = null;
+                DocumentsStore.getInstance().setText(name, size, modified, result.pages, result.state, result.text); // así no se lee otra vez
+                onRead.run(DocumentsStore.toPlain(result.text));
+            });
+        }, "feragaReadNow").start();
+    }
+
     /** Primero los de las notas más nuevas. */
     private static String findNext(DocumentsStore store) {
         final ArrayList<Note> notes = NotesStore.getInstance().snapshot();
         Note.sort(notes);
         for (Note note : notes) {
             for (Note.Scan scan : note.scans) {
-                if (store.needsReading(scan.fileName)) {
+                if (!scan.fileName.equals(urgent) && store.needsReading(scan.fileName)) {
                     return scan.fileName;
                 }
             }
@@ -105,6 +134,7 @@ public final class TextReader {
     }
 
     private static Result read(File file) {
+        final long start = SystemClock.elapsedRealtime();
         final Result result = new Result();
         final StringBuilder all = new StringBuilder();
         try (ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
@@ -117,12 +147,13 @@ public final class TextReader {
                 try (PdfRenderer.Page page = renderer.openPage(i)) {
                     bitmap = render(page);
                 }
-                final String text;
+                final Text found;
                 try {
-                    text = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)), 2, TimeUnit.MINUTES).getText().trim();
+                    found = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)), 2, TimeUnit.MINUTES);
                 } finally {
                     bitmap.recycle();
                 }
+                final String text = PageText.compose(getLines(found));
                 any |= !text.isEmpty();
                 all.append(i > 0 ? String.valueOf(DocumentsStore.PAGE) : "").append(text);
             }
@@ -131,7 +162,26 @@ public final class TextReader {
         } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
             FileLog.e(e);
         }
+        FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
         return result;
+    }
+
+    /** Los renglones que encontró, con su lugar en la hoja. */
+    private static ArrayList<PageText.Line> getLines(Text found) {
+        final ArrayList<PageText.Line> lines = new ArrayList<>();
+        final List<Text.TextBlock> blocks = found.getTextBlocks();
+        for (int i = 0; i < blocks.size(); i++) {
+            for (Text.Line line : blocks.get(i).getLines()) {
+                final String text = line.getText().trim();
+                final Rect box = line.getBoundingBox();
+                if (text.isEmpty() || box == null) {
+                    continue;
+                }
+                final Rect first = line.getElements().isEmpty() ? null : line.getElements().get(0).getBoundingBox();
+                lines.add(new PageText.Line(text, box.left, box.top, box.right, box.bottom, first == null ? box.width() : first.width(), i));
+            }
+        }
+        return lines;
     }
 
     private static Bitmap render(PdfRenderer.Page page) {

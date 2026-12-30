@@ -1,9 +1,0 @@
-Android 34
-la de pruebas: bien
-quitar la de pruebas: Success
-la 18: bien
-real: leyó el documento en 0 s o menos: Escaneo 2026-12-01.pdf:1:2
-real: entendió los acentos y los números
-leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimoS meses\nNoviembre 310 kWh'
-la nota dice: Waiting for network... | Luz | Escaneo 2026-12-01.pdf | 2 páginas · 1010 B | Ver el texto | Comisión Federal de Electricidad Recibo de energía eléctrica Total a pagar: 1,250.00 pesos Fecha límite: 15 de enero Consumo de los últimoS meses Noviembre 310 | Escribe aquí tu nota
-cierres: ninguno

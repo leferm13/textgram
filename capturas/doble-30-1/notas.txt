@@ -1,24 +1,7 @@
 Android 30, 1080x2400, 420 ppp
-enlaces: WebView com.google.android.webview, 83.0.4103.106
-enlaces: se abrió con el navegador del teléfono, encima del chat
-enlaces: ya no se ofrece el navegador de Telegram
-enlaces: ocupa el lugar de la barra de pestañas
-enlaces: el teclado no tapa el renglón de abajo
-enlaces: un correo no se abre en el navegador
-enlaces: la página de los accesos siguió cargada
-enlaces: sin salir de la app
-enlaces: se abrió con el navegador del teléfono, como otra app
-giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
-giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
-enlaces: se abrió con el navegador del teléfono, encima del chat
-enlaces: sin Premium no se ofrece nuestro navegador
-enlaces: ni se puede escoger
-enlaces: se abrió con el navegador del teléfono, como otra app
-FALTÓ enlaces al-desdoblar: LookupError: no encontré «Carlos Méndez»; había: Cerrarme, Es la segunda, More options, Páginas abiertas, Segunda página, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-FALTÓ enlaces a-los-chats: LookupError: no encontré «('Chats',)»; había: Cerrarme, Es la segunda, More options, Páginas abiertas, Segunda página, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
-FALTÓ enlaces a-un-lado: LookupError: no está el mensaje con «aquí»: Segunda página | http://localhost:8123 | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme
-enlaces: los ajustes salen encima
-FALTÓ enlaces tocar-en-grande: LookupError: no está el mensaje con «http://localhost:8123/segunda»: Segunda página | http://localhost:8123 | Segunda página | Es la segunda | llegó con · ancho 980 | Cerrarme
-FALTÓ enlaces de-regreso-en-grande: LookupError: no encontré «Carlos Méndez»; había: Accesos, Busca o escribe una dirección, Cerrar Segunda página, Cerrar Sitio de prueba, More options, Navegador, Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.  Para abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador»., Páginas abiertas, Segunda página, Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram., Sitio de prueba, Web tabs , WhatsApp Web, http://127.0.0.1:8123, http://127.0.http, http://localhos
-FALTÓ enlaces al-doblar: LookupError: no encontré «Carlos Méndez»; había: Accesos, Busca o escribe una dirección, Cerrar Segunda página, Cerrar Sitio de prueba, Chats, Contacts, More options, Navegador, Notas, Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.  Para abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador»., Profile, Páginas abiertas, Segunda página, Settings, Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram., Sitio de prueba, Web tabs , WhatsApp Web, http://127.0.0
---- enlaces: 1279 s
+FALTÓ desdoblar doblado: LookupError: no encontré «¿Nos vemos a las 6»; había: Ana Torres, Ana Torres Waiting for network..., Attach media, Emoji, stickers, and GIFs, Go back, Message, More options, Record voice message, Waiting for network..., Web tabs 
+FALTÓ desdoblar desdoblado: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, New Message, Post Story, Search Chats, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar doblado-otra-vez: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar desdoblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+FALTÓ desdoblar doblado-en-otra-app: LookupError: no encontré «Ana Torres»; había: Canales 1 unread chat, Chats, Contacts, FERAGA, Familia 2 unread chats, Grupos 1 unread chat, More options, Navegador, New Message, No leídos 6 unread chats, Notas, Post Story, Profile, Search Chats, Settings, Todo, Trabajo, Web tabs 
+--- desdoblar: 142 s

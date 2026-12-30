@@ -35,15 +35,15 @@ INFO         |   qemu.skin=1080x2400
 INFO         |   qemu.uirenderer=skiagl
 INFO         |   qemu.virtiowifi=1
 INFO         |   qemu.vsync=60
-WARNING: cannnot unmap ptr 0x7fd812c01000 as it is in the protected range from 0x7fd712c00000 to 0x7fd812e00000
+WARNING: cannnot unmap ptr 0x7f1dbac01000 as it is in the protected range from 0x7f1cbac00000 to 0x7f1dbae00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2798/jwks/207dbc19-1970-4c1e-a481-26dfa4835b0e/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2798/jwks/207dbc19-1970-4c1e-a481-26dfa4835b0e for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2423/jwks/3612e087-9fae-44ba-85d9-1d13464e2357/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2423/jwks/3612e087-9fae-44ba-85d9-1d13464e2357 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2798.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2423.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -51,7 +51,7 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 27516 ms
+INFO         | Boot completed in 28836 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 INFO         | Changing language, country or locale...
 INFO         | Changing locale to es-MX

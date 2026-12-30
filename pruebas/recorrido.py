@@ -245,6 +245,11 @@ def reiniciar(historias=False, clase="", conservar=True):
     sh(f"setprop debug.feraga.historias {'si' if historias else 'no'}")
     sh(f"setprop debug.feraga.clase {clase or 'normal'}")
     abrir(9)
+    if not conservar and sh("getprop debug.feraga.vacia").strip() != "si":  # que acabe de escribir los datos inventados
+        for _ in range(15):
+            if any(n["texto"].startswith("Trabajo") or n["desc"].startswith("Trabajo") for n in nodos()):  # una de las carpetas
+                break
+            time.sleep(3)
 
 
 def video(nombre, *acciones, segundos=4):
@@ -2230,12 +2235,12 @@ def charla(quien=9006, pausa=4):
     enlace(f"tg:openmessage?user_id={quien}", pausa)
 
 
-def en_el_enlace(que, largo=False, pausa=3):
+def en_el_enlace(que, largo=False, pausa=3, mas=0):
     """Toca un enlace de la charla, por su lugar en el renglón: aparte del mensaje no todos los teléfonos lo dicen."""
     n = [x for x in nodos() if que in x["texto"] and x["caja"][2] - x["caja"][0] > dp(200)]
     if not n:
         raise LookupError(f"no está el mensaje con «{que}»: " + " | ".join(x["texto"] for x in nodos() if x["texto"])[:300])
-    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que]), centro(n[-1])[1], largo=largo, pausa=pausa)
+    toca(n[-1]["caja"][0] + dp({PLAIN: 175, AQUI_: 166, CORREO_: 159}[que] + mas), centro(n[-1])[1], largo=largo, pausa=pausa)
 
 
 def escoger_como_se_abren(como):
@@ -2356,8 +2361,8 @@ def parte_enlaces():
         sh(f"wm density {DPI}")
         time.sleep(7)
         paso("al-desdoblar", lambda: en_su_lado("Es la segunda", True), lambda: en_su_lado("Carlos Méndez", False))
-        paso("a-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2))
-        paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
+        paso("a-los-chats", lambda: a_la_vista(CHATS) or time.sleep(3), lambda: toca(CHATS, exacto=True, abajo=True, pausa=2))
+        paso("a-un-lado", lambda: en_el_enlace(AQUI_, largo=True, pausa=1.5, mas=10), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: en_su_lado("llegó con ?de=aqui", True), lambda: en_su_lado("Carlos Méndez", False))
         paso("desde-un-perfil", lambda: enlace("tg://settings/chat/browser", 3), lambda: comprobar("los ajustes salen encima", a_la_vista(AL_TOCAR)))
         paso("tocar-en-grande", lambda: atras(2), lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
         paso("de-regreso-en-grande", de_chrome, lambda: en_su_lado("Carlos Méndez", False))
@@ -2433,6 +2438,18 @@ def parte_regreso():
     paso("pagina-encima-antes", charla, lambda: en_el_enlace(PLAIN, largo=True, pausa=1.5), lambda: toca(ABRIR_EN_EL_NUESTRO, exacto=True, pausa=4), lambda: busca("Es la segunda"))
     paso("pagina-encima", lambda: cerrada_por_el_telefono("detenida"), lambda: busca("Es la segunda"))
     paso("debajo-esta-el-chat", lambda: atras(2.5), lambda: busca("Carlos Méndez", exacto=True))
+
+    # si cambia el modo oscuro, y con él el ícono automático, la app ni se entera
+    reiniciar()
+    abrir_chat(0)
+    era = sh(f"pidof {APP}").strip()
+    sh("input keyevent 3")
+    time.sleep(3)
+    sh("cmd uimode night yes")
+    time.sleep(8)
+    paso("se-hizo-de-noche", lambda: abrir(4), en_el_chat, lambda: comprobar("no se cerró por cambiar el ícono", sh(f"pidof {APP}").strip() == era, era))
+    sh("cmd uimode night no")
+    time.sleep(3)
 
     # cuando no hay que regresar
     reiniciar()
@@ -3009,7 +3026,21 @@ PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_bu
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
+def con_su_carpeta():
+    """A veces, el Android 16 virtual instala la app sin crearle su carpeta. Entonces no puede guardar nada y la lista de chats nunca carga."""
+    con_permisos_de_raiz()
+    for _ in range(3):
+        if "No such file" not in sh(f"ls -d /data/data/{APP} 2>&1"):
+            return
+        anotar("Android no le hizo su carpeta a la app: se instala otra vez")
+        adb("uninstall", APP)
+        time.sleep(5)
+        subprocess.run(["adb", "install", "-g", "prueba.apk"], capture_output=True, timeout=300)
+        time.sleep(5)
+
+
 def preparar_telefono():
+    con_su_carpeta()
     sin_conexion()
     sh("cmd uimode night no; settings put system accelerometer_rotation 0; settings put system user_rotation 0; settings put system screen_off_timeout 1800000; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1")
     en_espanol()

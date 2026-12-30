@@ -219,6 +219,18 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
         }
     }
 
+    /** Para lo que pide la persona. Si falla, no se repite solo, como sí pasa con la copia. */
+    private static int getActionText(Cloud.Problem problem) {
+        switch (problem) {
+            case INTERNET:
+                return R.string.TextGramCloudProblemInternetNow;
+            case OTHER:
+                return R.string.TextGramCloudProblemNow;
+            default:
+                return getText(problem);
+        }
+    }
+
     private void showMessage(int title, int text) {
         if (getParentActivity() != null) {
             NotesBackupUi.showError(getParentActivity(), title, text);
@@ -226,13 +238,13 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
     }
 
     private void showProblem(Cloud.Problem problem) {
-        showMessage(R.string.TextGramCloudProblemTitle, getText(problem));
+        showMessage(R.string.TextGramCloudProblemTitle, getActionText(problem));
     }
 
     /** Google no dio el permiso. El número ayuda a saber por qué. */
     private void showRefusal(Exception error) {
         final int code = DriveAuth.getCode(error);
-        final String text = getString(getText(Cloud.toProblem(error)));
+        final String text = getString(getActionText(Cloud.toProblem(error)));
         if (getParentActivity() != null) {
             showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
                 .setTitle(getString(R.string.TextGramCloudProblemTitle))

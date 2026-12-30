@@ -68,13 +68,14 @@ final class DocumentCell extends LinearLayout {
     private final TextView nameView;
     private final TextView infoView;
     private final TextView textView;
+    private final ImageView textButton;
     private boolean needDivider;
 
     DocumentCell(Context context, Theme.ResourcesProvider resourcesProvider) {
         super(context);
         this.resourcesProvider = resourcesProvider;
         setOrientation(HORIZONTAL);
-        setPadding(dp(18), dp(10), dp(18), dp(11));
+        setPadding(LocaleController.isRTL ? dp(8) : dp(18), dp(10), LocaleController.isRTL ? dp(18) : dp(8), dp(11));
         setWillNotDraw(false);
         final int side = LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT;
 
@@ -116,9 +117,20 @@ final class DocumentCell extends LinearLayout {
         textView.setGravity(side);
         ThemeBind.textColor(textView, Theme.key_windowBackgroundWhiteGrayText2, resourcesProvider);
         texts.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 3, 0, 0));
+
+        textButton = new ImageView(context);
+        textButton.setScaleType(ImageView.ScaleType.CENTER);
+        textButton.setImageResource(R.drawable.textgram_scan_text);
+        textButton.setContentDescription(getString(R.string.TextGramDocumentText));
+        textButton.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), Theme.RIPPLE_MASK_CIRCLE_20DP));
+        ThemeBind.colorFilter(textButton, Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider, PorterDuff.Mode.SRC_IN);
+        addView(textButton, LayoutHelper.createLinear(44, 44, Gravity.CENTER_VERTICAL, 6, 0, 0, 0));
     }
 
-    void set(Item item, boolean divider) {
+    /** @param onText lo que hace el botón que muestra el texto, si el documento tiene */
+    void set(Item item, boolean divider, OnClickListener onText) {
+        textButton.setOnClickListener(onText);
+        textButton.setVisibility(DocumentsStore.getInstance().getStart(item.scan.fileName).isEmpty() ? GONE : VISIBLE);
         nameView.setText(item.scan.fileName);
         infoView.setText(describe(item));
         final CharSequence snippet = DocumentsStore.getInstance().getSnippet(item.scan.fileName, item.query, Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2, resourcesProvider));
@@ -176,12 +188,13 @@ final class DocumentCell extends LinearLayout {
 
         @Override
         public void bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView) {
-            ((DocumentCell) view).set((Item) item.object, divider);
+            ((DocumentCell) view).set((Item) item.object, divider, item.clickCallback);
         }
 
-        static UItem of(Item document) {
+        static UItem of(Item document, OnClickListener onText) {
             final UItem item = UItem.ofFactory(Factory.class);
             item.object = document;
+            item.clickCallback = onText;
             return item;
         }
 

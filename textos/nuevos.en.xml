@@ -383,4 +383,14 @@
     <string name="TextGramCloudWaiting_other">%1$d documents are waiting for Wi-Fi.</string>
     <string name="TextGramCloudChanged">Updated with a change from another phone</string>
     <string name="TextGramCloudChangedBoth">It also changed on another phone. What you had here is now in “%1$s”.</string>
+    <string name="TextGramCloudProblemInternetNow">No internet connection. Try again when it is back.</string>
+    <string name="TextGramCloudProblemNow">Could not connect to Google Drive. Try again in a few minutes.</string>
+    <string name="TextGramScanText">Scan text (OCR)</string>
+    <string name="TextGramScanTextInfo">Gets the text from a sheet with the camera</string>
+    <string name="TextGramScanTextNoneTitle">No text found</string>
+    <string name="TextGramScanTextNone">The scan was kept as a PDF. If the sheet does have text, try again with more light.</string>
+    <string name="TextGramPremiumOcrInfo">Get the text from a sheet as you scan it, to edit, copy or send it.</string>
+    <string name="TextGramHelpScan">Get the text from a sheet</string>
+    <string name="TextGramHelpScanButton">Scan</string>
+    <string name="TextGramHelpScanText">FERAGA can read a sheet with the camera and give you its text. Everything happens on the phone.\n\nIn Notes:\n1. Tap the scanner button and choose “Scan text (OCR)”.\n2. Take a photo of the sheet.\n3. The text goes into a note, along with the PDF.\n\nIn a chat, tap Attach → File → “Scan text (OCR)”. The text goes into the message, so you can edit it and send it.\n\nTo get it from a PDF you already have, open Notes → Documents and tap the text button on the right.</string>
 </resources>

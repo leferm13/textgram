@@ -383,4 +383,14 @@
     <string name="TextGramCloudWaiting_other">%1$d documentos esperan a que haya Wi-Fi.</string>
     <string name="TextGramCloudChanged">Se actualizó con un cambio de otro teléfono</string>
     <string name="TextGramCloudChangedBoth">También cambió en otro teléfono. Lo que tenías aquí quedó en «%1$s».</string>
+    <string name="TextGramCloudProblemInternetNow">Sin conexión a internet. Inténtalo otra vez cuando regrese.</string>
+    <string name="TextGramCloudProblemNow">No se pudo conectar con Google Drive. Inténtalo otra vez en unos minutos.</string>
+    <string name="TextGramScanText">Escanear texto (OCR)</string>
+    <string name="TextGramScanTextInfo">Saca el texto de una hoja con la cámara</string>
+    <string name="TextGramScanTextNoneTitle">No se encontró texto</string>
+    <string name="TextGramScanTextNone">El escaneo quedó como PDF. Si la hoja sí tiene letras, inténtalo otra vez con más luz.</string>
+    <string name="TextGramPremiumOcrInfo">Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo.</string>
+    <string name="TextGramHelpScan">Sacar el texto de una hoja</string>
+    <string name="TextGramHelpScanButton">Escanear</string>
+    <string name="TextGramHelpScanText">FERAGA puede leer una hoja con la cámara y darte su texto. Todo pasa dentro del teléfono.\n\nEn Notas:\n1. Toca el botón del escáner y elige «Escanear texto (OCR)».\n2. Toma la foto de la hoja.\n3. El texto queda en una nota, junto con el PDF.\n\nEn un chat, toca Adjuntar → Archivo → «Escanear texto (OCR)». El texto queda en el mensaje, para que lo corrijas y lo mandes.\n\nPara sacarlo de un PDF que ya tienes, abre Notas → Documentos y toca el botón del texto, a la derecha.</string>
 </resources>

@@ -36,7 +36,7 @@ public final class PlanCatalog {
         TASKS(Plan.PREMIUM, true),
         /** Etiquetas, archivo y orden de las notas. */
         LABELS(Plan.PREMIUM, true),
-        /** Leer el texto de los documentos, buscar en él y la lista de documentos. */
+        /** Sacar el texto de una hoja al escanearla, leer el de los documentos, buscar en él y la lista de documentos. */
         DOCUMENT_TEXT(Plan.PREMIUM, true),
         AUTO_BACKUP(Plan.PREMIUM, true),
         SYNC(Plan.PREMIUM, true);

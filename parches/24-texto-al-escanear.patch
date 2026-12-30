@@ -1,0 +1,181 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+index d9ff020..2fd8ec7 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+@@ -294,7 +294,7 @@ public class SharedDocumentCell extends FrameLayout implements Theme.Colorable,
+                 } else if (resId == R.drawable.files_internal) {
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
+-                } else if (resId == R.drawable.textgram_files_scan) { // [TEXTGRAM]
++                } else if (resId == R.drawable.textgram_files_scan || resId == R.drawable.textgram_files_text) { // [TEXTGRAM]
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
+                 } else if (resId == R.drawable.textgram_files_cloud) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+index 2af09fe..b8a4f24 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+@@ -447,6 +447,8 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                 } else if (file == null) {
+                     if (item.icon == R.drawable.textgram_files_scan) { // [TEXTGRAM]
+                         scanDocument();
++                    } else if (item.icon == R.drawable.textgram_files_text) {
++                        scanText();
+                     } else if (item.icon == R.drawable.textgram_files_cloud) {
+                         if (parentAlert.checkEditingCaptionLimit()) {
+                             mx.textgram.DriveFiles.choose(parentAlert.baseFragment, 21);
+@@ -1319,24 +1321,54 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+ 
+     /** [TEXTGRAM] Escanea con la cámara y deja el PDF marcado en la lista: solo falta escribir un comentario o enviar. */
+     private void scanDocument() {
+-        mx.textgram.scan.DocScanner.start(AndroidUtilities.findActivity(getContext()), (pdf, pages) -> {
+-            if (!isAttachedToWindow()) {
+-                // se cerró el chat mientras se escaneaba: queda en las notas
+-                mx.textgram.notes.NotesStore.getInstance().createWithScan(pdf, pages);
++        mx.textgram.scan.DocScanner.start(AndroidUtilities.findActivity(getContext()), this::addScan);
++    }
++
++    /** [TEXTGRAM] */
++    private void addScan(File pdf, int pages) {
++        if (!isAttachedToWindow()) {
++            // se cerró el chat mientras se escaneaba: queda en las notas
++            mx.textgram.notes.NotesStore.getInstance().createWithScan(pdf, pages);
++            return;
++        }
++        final ListItem item = new ListItem();
++        item.title = pdf.getName();
++        item.ext = "pdf";
++        item.subtitle = AndroidUtilities.formatFileSize(pdf.length());
++        item.file = pdf;
++        listAdapter.recentItems.add(0, item);
++        hasFiles = true;
++        onItemClick(null, item);
++        listAdapter.notifyDataSetChanged();
++        if (listAdapter.history.isEmpty()) {
++            listView.smoothScrollToPosition(listAdapter.items.size() + 2);
++        }
++    }
++
++    /** [TEXTGRAM] El campo del mensaje, si en este chat se puede escribir; null al cambiar el archivo de un mensaje, donde no hace falta. */
++    private ChatActivityEnterView getMessageField() {
++        if (parentAlert == null || parentAlert.getEditingMessageObject() != null || !(parentAlert.baseFragment instanceof ChatActivity)) {
++            return null;
++        }
++        final ChatActivity chatActivity = (ChatActivity) parentAlert.baseFragment;
++        final ChatActivityEnterView field = chatActivity.getChatActivityEnterView();
++        final boolean canWrite = chatActivity.getCurrentChat() == null || org.telegram.messenger.ChatObject.canSendPlain(chatActivity.getCurrentChat());
++        return canWrite && field != null && field.getEditField() != null && !field.isEditingMessage() ? field : null;
++    }
++
++    /** [TEXTGRAM] Escanea una hoja y pone lo que dice en el mensaje, para corregirlo y mandarlo. */
++    private void scanText() {
++        mx.textgram.scan.ScanText.start(AndroidUtilities.findActivity(getContext()), (pdf, pages, text) -> {
++            final ChatActivityEnterView field = isAttachedToWindow() ? getMessageField() : null;
++            if (field == null || text == null || text.isEmpty()) {
++                addScan(pdf, pages);
+                 return;
+             }
+-            final ListItem item = new ListItem();
+-            item.title = pdf.getName();
+-            item.ext = "pdf";
+-            item.subtitle = AndroidUtilities.formatFileSize(pdf.length());
+-            item.file = pdf;
+-            listAdapter.recentItems.add(0, item);
+-            hasFiles = true;
+-            onItemClick(null, item);
+-            listAdapter.notifyDataSetChanged();
+-            if (listAdapter.history.isEmpty()) {
+-                listView.smoothScrollToPosition(listAdapter.items.size() + 2);
+-            }
++            mx.textgram.notes.DocumentsStore.getInstance().delete(pdf.getName()); // solo se quería el texto
++            final CharSequence before = field.getFieldText();
++            field.setFieldText(before == null ? text : android.text.TextUtils.concat(before, "\n\n", text));
++            parentAlert.dismiss(true);
++            AndroidUtilities.runOnUIThread(field::openKeyboard, 300); // cuando ya se cerró esta ventana
+         });
+     }
+ 
+@@ -1357,6 +1389,14 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+             scan.icon = R.drawable.textgram_files_scan;
+             listAdapter.items.add(scan);
+ 
++            if (mx.textgram.scan.ScanText.isOpen() && getMessageField() != null) {
++                ListItem text = new ListItem();
++                text.title = LocaleController.getString(R.string.TextGramScanText);
++                text.subtitle = LocaleController.getString(R.string.TextGramScanTextInfo);
++                text.icon = R.drawable.textgram_files_text;
++                listAdapter.items.add(text);
++            }
++
+             if (parentAlert != null && parentAlert.baseFragment instanceof ChatActivity) {
+                 ListItem drive = new ListItem();
+                 drive.title = LocaleController.getString(R.string.TextGramDrive);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index e05ddaf..c964fd2 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -957,6 +957,45 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return dialogsActivity;
+     }
+ 
++    /** [TEXTGRAM] Regresa a las pestañas desde una pantalla que está encima, ya en la de las notas o en la del navegador. False si no se pudo. */
++    public static boolean openTab(BaseFragment from, boolean browser) {
++        final org.telegram.ui.ActionBar.INavigationLayout layout = from.getParentLayout();
++        if (layout == null) {
++            return false;
++        }
++        MainTabsActivity tabs = findTabs(layout);
++        if (tabs == null && LaunchActivity.instance != null) {
++            tabs = findTabs(LaunchActivity.instance.getActionBarLayout()); // en una tableta, los ajustes se abren encima, en otro lugar
++        }
++        if (tabs == null) {
++            return false;
++        }
++        final int position = browser && BROWSER ? POSITION_BROWSER : POSITION_NOTES;
++        tabs.showFragmentAtPosition(position);
++        if (tabs.fragmentView != null && tabs.tabs != null) {
++            tabs.selectTab(position, false);
++        }
++        for (BaseFragment fragment : new ArrayList<>(layout.getFragmentStack())) {
++            if (fragment != tabs && fragment != from) {
++                fragment.removeSelfFromStack();
++            }
++        }
++        from.finishFragment();
++        return true;
++    }
++
++    /** [TEXTGRAM] */
++    private static MainTabsActivity findTabs(org.telegram.ui.ActionBar.INavigationLayout layout) {
++        if (layout != null) {
++            for (BaseFragment fragment : layout.getFragmentStack()) {
++                if (fragment instanceof MainTabsActivity) {
++                    return (MainTabsActivity) fragment;
++                }
++            }
++        }
++        return null;
++    }
++
+     /* */
+ 
+     public GlassTabView[] tabs;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
+index c81a913..008f12c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ViewPagerActivity.java
+@@ -131,6 +131,14 @@ public abstract class ViewPagerActivity extends BaseFragment {
+         return fragmentView;
+     }
+ 
++    /** [TEXTGRAM] Cambia de página sin animación, aunque esta pantalla esté tapada o todavía sin crear. */
++    protected void showFragmentAtPosition(int position) {
++        initialFragmentPosition = position;
++        if (viewPager != null && fragmentView != null) {
++            viewPager.setPosition(position);
++        }
++    }
++
+     protected void putFragmentAtPosition(int position, BaseFragment fragment) {
+         fragmentsArr.put(position, new FragmentState(fragment));
+     }

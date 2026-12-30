@@ -10,6 +10,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Window;
+import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -177,6 +179,10 @@ public final class LastPlace {
     }
 
     private static void restore(LaunchActivity activity, JSONObject place) {
+        // al crear una pantalla que tiene dónde escribir, Android saca el teclado, que taparía medio chat
+        final Window window = activity.getWindow();
+        window.getDecorView().post(() -> window.setSoftInputMode(window.getAttributes().softInputMode & WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN));
+
         final INavigationLayout layout = activity.getActionBarLayout();
         final List<BaseFragment> fragments = activity.getOpenFragments();
         if (fragments.get(0) instanceof MainTabsActivity) {

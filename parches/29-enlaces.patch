@@ -87,7 +87,7 @@ index bd1b9dd..f831b92 100644
  
          TLRPC.MessageMedia media = MessageObject.getMedia(messageObject);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index dc88e5c..fec581b 100644
+index dc88e5c..05791f2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 @@ -1353,6 +1353,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
@@ -96,7 +96,7 @@ index dc88e5c..fec581b 100644
  
 +    /** [TEXTGRAM] true con la pantalla partida en dos: las pestañas de un lado y el chat del otro. */
 +    public boolean isSplit() {
-+        return AndroidUtilities.isTablet() && !tabletFullSize;
++        return AndroidUtilities.isTablet() && !tabletFullSize && rightActionBarLayout != null && layersActionBarLayout != null;
 +    }
 +
      private boolean isTabletSplitMode() {

@@ -21,7 +21,7 @@ index e4ddb7b..67b4045 100644
  
          //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index fec581b..fd4a5f7 100644
+index 05791f2..ef9052c 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 @@ -652,6 +652,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
@@ -33,7 +33,7 @@ index fec581b..fd4a5f7 100644
          checkLayout();
          checkSystemBarColors();
 @@ -1358,6 +1359,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
-         return AndroidUtilities.isTablet() && !tabletFullSize;
+         return AndroidUtilities.isTablet() && !tabletFullSize && rightActionBarLayout != null && layersActionBarLayout != null;
      }
  
 +    /** [TEXTGRAM] Las pantallas abiertas, de la de más abajo a la de más arriba. */

@@ -1,25 +1,9 @@
 Android 35, 1080x2400, 420 ppp
-enchat: las de este chat van primero, y las demás después
-enchat: no están los respaldos, que van en la pestaña
-enchat: sin documentos, no ofrece enviarlos
-enchat: el texto quedó en el mensaje, sin enviarse
-enchat: se agregó después de lo que había
-enchat: se cerraron la nota y la lista
-enchat: salió una sola vez
-enchat: la nota conserva su documento
-enchat: es el del documento
-enchat: no se perdió lo que ya estaba escrito
-FALTÓ enchat canal: LookupError: no encontré «Chat: Noticias de Morelia»; había: 1 página, 24.12.25, 8:12 AM, Ana Torres, Avisar antes de las 6, Banco Azul, a nombre de Ana, Buscar notas, Chat: Luis Herrera, Cotización, Datos del banco, Documentos, Escanear documento, Go back, Leche y pan, Lista del súper, More options, Nota nueva, Notas, Reglas del grupo, Tareas, Ventas Bajío, Web tabs 
-enchat: se abre la nota sin ofrecer lo que no se puede
-FALTÓ enchat: la barra no tapa lo primero de la lista. 166 en vez de 294
-enchat: las demás no salen
---- enchat: 733 s
-guardado: todavía no está guardada
-guardado: al haber espacio se guarda sola
-guardado: se leyó y se volvió a guardar completa
---- guardado: 101 s
-caida: la app se cerró 2 veces y ya no más
-caida: el dañado quedó sin leer y el otro se leyó
-caida: no quedó nada anotado
-caida: al abrirla otra vez no se cierra
---- caida: 108 s
+formato: en el editor: Avi · renglon · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+formato: no ofrece comprar nada
+FALTÓ formato: se quitó el formato y se quedó el texto. 
+--- formato: 105 s
+teclado una-palabra: buscó; dice: google.com · Páginas abiertas · Volver a cargar · More options · No se pudo abrir la página · Revisa la dirección y tu conexión a internet.
+
+net::ERR_INTERNET_DISCONNECTED · Reintentar · Chats · Conta
+FALTÓ teclado: LookupError: no encontré «('Busca o escribe una dirección', 'Search or type an address')»; había: Chats, Contacts, More options, Navegador, No se pudo abrir la página, Notas, Profile, Páginas abiertas, Reintentar, Revisa la dirección y tu conexión a internet.  net::ERR_INTERNET_DISCONNECTED, Settings, Volver a cargar, Web tabs , google.com

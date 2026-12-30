@@ -2064,6 +2064,36 @@ def parte_enchat():
     sh("wm density reset")
 
 
+def parte_guardado():
+    """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    base_de_notas("INSERT INTO notes(id, title, body, scans, created, updated) VALUES(1766600000100, 'Pendientes', 'Llamar', '', 1766600000100, 1766600000100)")
+    reiniciar()
+    AVISO, escrito = ("No se pudo guardar", "Couldn’t save"), []
+    cuerpo = lambda: base_de_notas("SELECT body FROM notes WHERE id = 1766600000100")
+    paso("nota-abierta", a_las_notas, lambda: toca("Pendientes", exacto=True, pausa=2.5), lambda: busca("Llamar", clase="EditText"))
+    sh("setprop debug.feraga.lleno si")
+    paso("avisa-que-no-se-guardo", lambda: toca("Llamar", clase="EditText", pausa=1), lambda: sh("input keyevent 123; input text '%sa%sAna'"), lambda: busca(AVISO, exacto=True, espera=10))
+    paso("se-puede-seguir", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: escrito.append(busca("Llamar a", clase="EditText")["texto"]))
+    comprobar("todavía no está guardada", cuerpo() == "Llamar" and escrito, repr(cuerpo()))
+    sh("setprop debug.feraga.lleno no")
+    paso("sigue-en-la-lista", lambda: atras(1), lambda: a_la_vista("Pendientes", 2) or atras(1.5), lambda: busca(escrito[0]))
+    comprobar("al haber espacio se guarda sola", espera_a(lambda: cuerpo() in escrito, 10, 1), repr(cuerpo()))
+
+    # más de 3 MB en un renglón: Android no lo puede leer de una vez
+    enorme = "replace(hex(zeroblob(400000)), '00', 'añ😀z')"
+    sh(f"am force-stop {APP}")
+    base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated) VALUES(1766600000200, 'Enorme', {enorme}, '', 1766600000200, 1766600000200)")
+    abrir(9)
+    paso("con-una-enorme", a_las_notas, lambda: busca("Pendientes", exacto=True, espera=20), lambda: busca("Enorme", exacto=True))
+    espera_a(lambda: base_de_notas("SELECT count(*) FROM notes WHERE version != ''") == "2", 30)
+    comprobar("se leyó y se volvió a guardar completa", base_de_notas(f"SELECT version != '' AND body = {enorme} FROM notes WHERE id = 1766600000200") == "1", base_de_notas("SELECT id, length(CAST(body AS BLOB)), version FROM notes"))
+    paso("se-abre-otra", lambda: toca("Pendientes", exacto=True, pausa=2.5), lambda: busca("Llamar a", clase="EditText"))
+
+
 def parte_caida():
     """Un archivo que cierra la app al leerlo: después de dos veces se deja sin leer, y lo demás sigue."""
     con_permisos_de_raiz()
@@ -2509,7 +2539,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
 
 
@@ -2530,7 +2560,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

@@ -151,6 +151,17 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/cloud/DriveAuth.java b/TMes
      /** true si Google no conoce la app: falta registrarla en Google Cloud, o su firma no es la que se registró. */
      static boolean isSetup(Throwable error) {
          final String message = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
+diff --git a/TMessagesProj/src/main/java/mx/textgram/notes/NotesDatabase.java b/TMessagesProj/src/main/java/mx/textgram/notes/NotesDatabase.java
+--- a/TMessagesProj/src/main/java/mx/textgram/notes/NotesDatabase.java
++++ b/TMessagesProj/src/main/java/mx/textgram/notes/NotesDatabase.java
+@@ -140,6 +140,7 @@
+             final SQLiteDatabase db = instance.getWritableDatabase();
+             db.beginTransaction();
+             try {
++                if ("si".equals(AndroidUtilities.getSystemProperty("debug.feraga.lleno"))) throw new android.database.sqlite.SQLiteFullException("en las pruebas");
+                 work.run(db);
+                 db.setTransactionSuccessful();
+             } finally {
 diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
 --- a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java

@@ -196,6 +196,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         } else {
             updateItems(); // «hoy» y «atrasadas» cambian con la hora
         }
+        NotesDatabase.retry();
         Cloud.onNotesOpened();
     }
 

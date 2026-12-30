@@ -149,6 +149,10 @@ def claves(c):
         (r"SUPPORTS_PASSKEYS = true;", "SUPPORTS_PASSKEYS = false;" + marca),
         (r"SUPPORTS_FPNV = true;", "SUPPORTS_FPNV = false;" + marca),
     ])
+    # «Iniciar sesión con Google», al entrar con un correo o al cambiarlo: Google solo se lo acepta a la app oficial. Queda el código que llega al correo
+    c.cambiar("TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java", [
+        ('int v = params.getBoolean("googleSignInAllowed") && ', 'int v = /* [TEXTGRAM] */ false && params.getBoolean("googleSignInAllowed") && ', 2),
+    ])
     # los valores entre llaves los pone TMessagesProj_App/build.gradle
     c.ajustar("TMessagesProj/config/release/AndroidManifest_SDK23.xml", [
         (r'([ \t]*)<meta-data android:name="com\.google\.android\.maps\.v2\.API_KEY" android:value="[^"]*" />',

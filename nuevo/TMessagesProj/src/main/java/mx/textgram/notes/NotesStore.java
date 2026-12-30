@@ -223,8 +223,7 @@ public class NotesStore {
     }
 
     private static void write(Note note) {
-        final ContentValues values = toValues(note);
-        NotesDatabase.post(db -> NotesDatabase.put(db, "notes", values));
+        NotesDatabase.save("notes", String.valueOf(note.id), toValues(note));
     }
 
     private static ContentValues toValues(Note note) {
@@ -382,8 +381,7 @@ public class NotesStore {
     private void remove(Note note) {
         notes.remove(note);
         if (note.id != 0) {
-            final String id = String.valueOf(note.id);
-            NotesDatabase.post(db -> db.delete("notes", "id = ?", new String[]{id}));
+            NotesDatabase.save("notes", String.valueOf(note.id), null);
         }
         for (Note.Scan scan : note.scans) {
             deleteScanFile(scan);
@@ -413,11 +411,11 @@ public class NotesStore {
         final ArrayList<Note> stored = new ArrayList<>();
         final HashMap<String, Version> gone = new HashMap<>();
         NotesDatabase.post(db -> {
-            try (Cursor cursor = db.rawQuery("SELECT id, title, body, scans, pinned, created, updated, origin, labels, archived, version, base FROM notes", null)) {
+            try (Cursor cursor = db.rawQuery("SELECT id, " + NotesDatabase.text("title") + ", " + NotesDatabase.text("body") + ", scans, pinned, created, updated, origin, labels, archived, version, base FROM notes", null)) {
                 while (cursor.moveToNext()) {
                     final Note note = new Note();
                     note.id = cursor.getLong(0);
-                    note.setContent(cursor.getString(1), cursor.getString(2));
+                    note.setContent(NotesDatabase.getText(db, cursor, 1, "notes", "title"), NotesDatabase.getText(db, cursor, 2, "notes", "body"));
                     note.decodeScans(cursor.getString(3));
                     note.pinned = cursor.getInt(4) != 0;
                     note.created = cursor.getLong(5);

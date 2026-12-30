@@ -1,0 +1,14 @@
+Android 30, 1080x2400, 420 ppp
+claro: búsqueda en (30, 1864, 1050, 1968), 164 dp sobre el borde inferior
+claro: carpetas 'Todo\n6 unread chats' (42, 1989, 228, 2084), 'Familia\n2 unread chats' (228, 1989, 451, 2084), 'Trabajo' (451, 1989, 638, 2084), 'Grupos\n1 unread chat' (638, 1989, 861, 2084), 'Canales\n1 unread chat' (861, 1989, 1069, 2084)
+--- claro: 46 s
+--- carpetas: 45 s
+--- busqueda: 36 s
+--- marcar: 34 s
+Drive y Keep en el teléfono: package:com.google.android.apps.docs
+Al tocar Google Drive se abrió: mx.feraga.app/org.telegram.messenger.DefaultIcon mx.feraga.app/org.telegram.messenger.DefaultIcon
+--- adjuntar: 97 s
+formato: en el editor: Avi · ren · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+formato: no ofrece comprar nada
+formato: se quitó el formato y se quedó el texto
+--- formato: 113 s

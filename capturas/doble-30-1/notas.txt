@@ -1,2 +1,22 @@
 Android 30, 1080x2400, 420 ppp
---- tableta: 624 s
+enlaces: WebView com.google.android.webview, 83.0.4103.106
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: ya no se ofrece el navegador de Telegram
+enlaces: ocupa el lugar de la barra de pestañas
+enlaces: el teclado no tapa el renglón de abajo
+enlaces: teclado fuera
+enlaces: teclado escondido
+enlaces: un correo no se abre en el navegador
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+FALTÓ enlaces a-los-chats: LookupError: no encontré «('Chats',)»; había: 30 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Cerrarme, Checa http://localhost:8123/segunda Received at 17:58 , Emoji, stickers, and GIFs, Es la segunda, Escribe a carlos@ejemplo.mx Received at 18:02 , Go back, La otra parte está aquí Received at 18:00 , Llego en 10 minutos Received at 18:13 , Message, More options, Páginas abiertas, Record voice message, Segunda página, Volver a cargar, Waiting for network..., Web tabs , http://localhost:8123, llegó con · a
+enlaces: los ajustes salen encima
+enlaces: se abrió con el navegador del teléfono, encima del chat
+--- enlaces: 1196 s

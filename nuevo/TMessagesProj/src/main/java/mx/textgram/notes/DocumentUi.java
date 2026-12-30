@@ -8,6 +8,8 @@ import static org.telegram.messenger.LocaleController.getString;
 
 import android.app.Activity;
 
+import androidx.annotation.Nullable;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
@@ -85,12 +87,16 @@ final class DocumentUi {
     /**
      * @param open  la nota está abierta en la pantalla: aunque se quede vacía, todavía se puede escribir en ella
      * @param query lo que se buscaba, para resaltarlo en el texto
+     * @param chat  el chat desde el que se llegó aquí; null si ninguno
      */
-    static void addOptions(BaseFragment fragment, ItemOptions options, Note note, Note.Scan scan, String query, boolean open) {
+    static void addOptions(BaseFragment fragment, ItemOptions options, Note note, Note.Scan scan, String query, boolean open, @Nullable NotesChat chat) {
+        if (chat != null && chat.addOptions(fragment, options, scan)) {
+            options.addGap();
+        }
         options
             .add(R.drawable.textgram_document, getString(R.string.Open), () -> open(fragment, scan))
             .addIf(DocumentsStore.canRead(), R.drawable.textgram_scan_text, getString(R.string.TextGramDocumentText), () -> fragment.presentFragment(new DocumentTextActivity(note, scan.fileName, query)))
-            .addIf(!open, R.drawable.textgram_tab_notes_outline, getString(R.string.TextGramDocumentNote), () -> fragment.presentFragment(new NoteEditActivity(note)))
+            .addIf(!open, R.drawable.textgram_tab_notes_outline, getString(R.string.TextGramDocumentNote), () -> fragment.presentFragment(new NoteEditActivity(note, chat)))
             .add(R.drawable.msg_forward, getString(R.string.TextGramNoteSend), () -> send(fragment, scan))
             .add(R.drawable.msg_edit, getString(R.string.TextGramDocumentRename), () -> rename(fragment, scan))
             .add(R.drawable.msg_delete, getString(R.string.Delete), true, () -> confirmDelete(fragment, note, scan, open));

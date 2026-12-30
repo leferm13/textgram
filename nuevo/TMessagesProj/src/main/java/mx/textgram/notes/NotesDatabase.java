@@ -10,16 +10,23 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.os.SystemClock;
 import android.provider.Settings;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
@@ -36,8 +43,16 @@ public final class NotesDatabase extends SQLiteOpenHelper {
     private static final DispatchQueue QUEUE = new DispatchQueue("textgramNotes");
     private static final String KEY_DEVICE = "deviceId";
     private static final String KEY_DEVICE_CHECK = "deviceCheck";
+    /** Android no deja leer un renglón de más de 2 MB. De un texto que pese más que esto se leen aparte sus pedazos. */
+    private static final int MAX_READ = 500_000;
+    /** Cada cuánto se avisa que no se puede guardar: con cada letra se vuelve a intentar. */
+    private static final long NOTICE_EVERY = 2 * 60 * 1000;
+
+    /** Lo que no se pudo guardar. Solo se toca desde la cola. */
+    private static final LinkedHashMap<String, Work> PENDING = new LinkedHashMap<>();
 
     private static volatile int failures;
+    private static long nextNotice;
     private static NotesDatabase instance;
     private static String device;
 
@@ -50,32 +65,92 @@ public final class NotesDatabase extends SQLiteOpenHelper {
         post(work, null);
     }
 
-    /** Todo o nada: si falla a la mitad no queda un cambio a medias. El resultado llega en el hilo principal. */
+    /** El resultado llega en el hilo principal. */
     public static void post(Work work, Utilities.Callback<Boolean> onDone) {
         QUEUE.postRunnable(() -> {
-            boolean ok = false;
-            try {
-                if (instance == null) {
-                    instance = new NotesDatabase(ApplicationLoader.applicationContext);
-                }
-                final SQLiteDatabase db = instance.getWritableDatabase();
-                db.beginTransaction();
-                try {
-                    work.run(db);
-                    db.setTransactionSuccessful();
-                } finally {
-                    db.endTransaction();
-                }
-                ok = true;
-            } catch (Exception e) {
-                failures++;
-                FileLog.e(e);
-            }
+            final boolean ok = run(work);
             if (onDone != null) {
-                final boolean success = ok;
-                AndroidUtilities.runOnUIThread(() -> onDone.run(success));
+                AndroidUtilities.runOnUIThread(() -> onDone.run(ok));
             }
         });
+    }
+
+    /**
+     * Un cambio de la persona, que no se puede perder. Si no se guarda, casi siempre porque el teléfono está lleno, se le avisa y se
+     * vuelve a intentar después del siguiente cambio que sí se guarde.
+     *
+     * @param what de qué renglón es: un cambio más nuevo toma el lugar del que no se pudo guardar
+     */
+    public static void save(String what, Work work) {
+        QUEUE.postRunnable(() -> {
+            if (run(work)) {
+                PENDING.remove(what);
+                savePending();
+            } else {
+                PENDING.put(what, work);
+                AndroidUtilities.runOnUIThread(NotesDatabase::showFailure);
+            }
+        });
+    }
+
+    /** Pone un renglón o, si no trae valores, lo borra. */
+    public static void save(String table, String id, ContentValues values) {
+        save(table + " " + id, db -> {
+            if (values == null) {
+                db.delete(table, "id = ?", new String[]{id});
+            } else {
+                put(db, table, values);
+            }
+        });
+    }
+
+    /** Al regresar a la app o a las notas: la persona pudo haber hecho espacio. */
+    public static void retry() {
+        QUEUE.postRunnable(NotesDatabase::savePending);
+    }
+
+    private static void savePending() {
+        for (Iterator<Work> i = PENDING.values().iterator(); i.hasNext(); i.remove()) {
+            if (!run(i.next())) {
+                return;
+            }
+        }
+    }
+
+    private static void showFailure() {
+        final LaunchActivity activity = LaunchActivity.instance;
+        final long now = SystemClock.elapsedRealtime();
+        if (activity != null && !ApplicationLoader.mainInterfacePaused && now >= nextNotice) {
+            nextNotice = now + NOTICE_EVERY;
+            NotesBackupUi.showError(activity, R.string.TextGramSaveFailedTitle, R.string.TextGramSaveFailedText);
+        }
+    }
+
+    /** Cuando termine lo que ya se pidió. */
+    public static void afterAll(Runnable action) {
+        QUEUE.postRunnable(action);
+    }
+
+    /** Todo o nada: si falla a la mitad no queda un cambio a medias. */
+    private static boolean run(Work work) {
+        try {
+            if (instance == null) {
+                instance = new NotesDatabase(ApplicationLoader.applicationContext);
+            }
+            final SQLiteDatabase db = instance.getWritableDatabase();
+            db.beginTransaction();
+            try {
+                work.run(db);
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
+            }
+            return true;
+        } catch (Exception e) {
+            failures++;
+            FileLog.e(e);
+            return false;
+        }
     }
 
     /** Cuántos trabajos no se pudieron guardar desde que se abrió la app. */
@@ -85,6 +160,27 @@ public final class NotesDatabase extends SQLiteOpenHelper {
 
     public static void put(SQLiteDatabase db, String table, ContentValues values) {
         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    /** Para pedir una columna que puede traer un texto enorme: entonces llega vacía (null) y se lee con {@link #getText}. */
+    public static String text(String column) {
+        return "CASE WHEN length(CAST(" + column + " AS BLOB)) <= " + MAX_READ + " THEN " + column + " END";
+    }
+
+    /** Lo que trae una columna que se pidió con {@link #text}. El id va en la columna 0. */
+    public static String getText(SQLiteDatabase db, Cursor row, int index, String table, String column) {
+        if (!row.isNull(index)) {
+            return row.getString(index);
+        }
+        final ByteArrayOutputStream all = new ByteArrayOutputStream();
+        for (int from = 1, read = MAX_READ; read == MAX_READ; from += read) {
+            try (Cursor part = db.rawQuery("SELECT substr(CAST(" + column + " AS BLOB), " + from + ", " + MAX_READ + ") FROM " + table + " WHERE id = " + row.getLong(0), null)) {
+                final byte[] bytes = part.moveToFirst() ? part.getBlob(0) : null;
+                read = bytes == null ? 0 : bytes.length;
+                all.write(bytes == null ? new byte[0] : bytes, 0, read);
+            }
+        }
+        return new String(all.toByteArray(), StandardCharsets.UTF_8);
     }
 
     /** Cómo conocen los demás teléfonos cada nota o tarea, por su id. */

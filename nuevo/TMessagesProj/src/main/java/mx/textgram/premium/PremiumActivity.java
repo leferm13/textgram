@@ -93,6 +93,7 @@ public class PremiumActivity extends UniversalFragment {
         };
         premium = new View[]{
             createPremiumRow(context, PlanCatalog.Feature.BROWSER, R.drawable.textgram_tab_browser_filled, R.string.TextGramPremiumBrowser, R.string.TextGramPremiumBrowserInfo, () -> MainTabsActivity.openTab(this, true)),
+            createPremiumRow(context, PlanCatalog.Feature.NOTES_IN_CHAT, R.drawable.msg_msgbubble3, R.string.TextGramPremiumChat, R.string.TextGramPremiumChatInfo, () -> MainTabsActivity.openChats(this, getString(R.string.TextGramChatHint))),
             createPremiumRow(context, PlanCatalog.Feature.TASKS, R.drawable.textgram_task, R.string.TextGramPremiumTasks, R.string.TextGramPremiumTasksInfo, () -> NotesActivity.openTasks(this)),
             createPremiumRow(context, PlanCatalog.Feature.LABELS, R.drawable.menu_tag_edit, R.string.TextGramPremiumLabels, R.string.TextGramPremiumLabelsInfo, () -> presentFragment(new LabelsActivity())),
             createPremiumRow(context, PlanCatalog.Feature.DOCUMENT_TEXT, R.drawable.textgram_scan_text, R.string.TextGramScanText, R.string.TextGramPremiumOcrInfo, () -> NotesActivity.scanText(this)),

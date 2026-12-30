@@ -158,8 +158,11 @@ public final class MessageNotes {
         final long account = UserConfig.getInstance(message.currentAccount).getClientUserId();
         final TLRPC.Chat group = chat < 0 ? MessagesController.getInstance(message.currentAccount).getChat(-chat) : null;
         final long topic = group != null && group.forum ? MessageObject.getTopicId(message.currentAccount, message.messageOwner, true) : 0;
-        final String name = chat == account ? getString(R.string.SavedMessages) : getName(message.currentAccount, chat);
-        return Note.Origin.of(account, chat, topic, message.getId(), message.messageOwner.date, name);
+        return Note.Origin.of(account, chat, topic, message.getId(), message.messageOwner.date, getChatName(message.currentAccount, chat));
+    }
+
+    static String getChatName(int account, long chat) {
+        return chat == UserConfig.getInstance(account).getClientUserId() ? getString(R.string.SavedMessages) : getName(account, chat);
     }
 
     /** Junta lo que dicen varios mensajes. Si son de varias personas, dice de quién es cada uno. */

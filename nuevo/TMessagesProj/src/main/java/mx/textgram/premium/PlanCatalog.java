@@ -36,6 +36,8 @@ public final class PlanCatalog {
         TASKS(Plan.PREMIUM, true),
         /** Etiquetas, archivo y orden de las notas. */
         LABELS(Plan.PREMIUM, true),
+        /** Abrir las notas desde un chat, para poner su texto en el mensaje o mandar sus documentos. */
+        NOTES_IN_CHAT(Plan.PREMIUM, true),
         /** Sacar el texto de una hoja al escanearla, leer el de los documentos, buscar en él y la lista de documentos. */
         DOCUMENT_TEXT(Plan.PREMIUM, true),
         AUTO_BACKUP(Plan.PREMIUM, true),

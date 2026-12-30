@@ -149,6 +149,13 @@ def claves(c):
         (r"SUPPORTS_PASSKEYS = true;", "SUPPORTS_PASSKEYS = false;" + marca),
         (r"SUPPORTS_FPNV = true;", "SUPPORTS_FPNV = false;" + marca),
     ])
+    # «Iniciar sesión con Google», al entrar con un correo o al cambiarlo: Google solo se lo acepta a la app oficial. Queda el código que llega al correo
+    c.cambiar("TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java", [
+        ('int v = params.getBoolean("googleSignInAllowed") && ', 'int v = /* [TEXTGRAM] */ false && params.getBoolean("googleSignInAllowed") && ', 2),
+    ])
+    # las llaves de acceso (passkeys): SUPPORTS_PASSKEYS quita casi todo, menos lo que dice de ellas en los Ajustes y un enlace que las abre
+    c.cambiar("TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java", [("getString(R.string.SettingsPrivacySecurityInfo)", "getString(R.string.TextGramPrivacyInfo /* [TEXTGRAM] */)", 1)])
+    c.cambiar("TMessagesProj/src/main/java/org/telegram/ui/LinkManager.java", [('"passkey".equalsIgnoreCase(second) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)', '"passkey".equalsIgnoreCase(second) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && BuildVars.SUPPORTS_PASSKEYS /* [TEXTGRAM] */)', 1)])
     # los valores entre llaves los pone TMessagesProj_App/build.gradle
     c.ajustar("TMessagesProj/config/release/AndroidManifest_SDK23.xml", [
         (r'([ \t]*)<meta-data android:name="com\.google\.android\.maps\.v2\.API_KEY" android:value="[^"]*" />',

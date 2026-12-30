@@ -137,7 +137,7 @@ COPIA, CONECTAR, AL_DIA, RECUPERAR_DE_DRIVE = ("Copia y sincronización", "Backu
 EN_EL_TELEFONO, EN_GUARDADOS, ABRIR = ("Guardar en el teléfono o en Drive", "Save to your phone or Drive"), ("Enviar a Mensajes guardados", "Send to Saved Messages"), ("Abrir", "Open")
 
 
-def busca(que, clase=None, exacto=False, abajo=False, espera=6):
+def busca(que, clase=None, exacto=False, abajo=False, espera=10):
     """El primer elemento con ese texto (o con cualquiera, si son varios); con abajo=True, el último."""
     fin = time.time() + espera
     opciones = [que] if que is None or isinstance(que, str) else que
@@ -188,6 +188,15 @@ def fila(i):
 def arrastra(x0, y0, x1, y1, ms=250, pausa=1.2):
     sh(f"input swipe {round(x0)} {round(y0)} {round(x1)} {round(y1)} {ms}")
     time.sleep(pausa)
+
+
+def pagina(x0, x1, y):
+    """Pasa de página con el dedo. Con «input swipe», en un teléfono lento el último movimiento queda a la mitad y la página se regresa."""
+    if API < 31:
+        return arrastra(x0, y, x1, y, 400, 1.5)
+    xs = [round(x0 + (x1 - x0) * i / 5) for i in range(6)]
+    sh("; ".join(f"input motionevent {que} {x} {round(y)}" for que, x in [("DOWN", xs[0]), *(("MOVE", x) for x in xs[1:]), ("UP", xs[-1])]))
+    time.sleep(1.5)
 
 
 def atras(pausa=1.3):
@@ -439,12 +448,12 @@ CLAVE = "Luna-llena-27"
 
 
 def escribir(texto, campo=0):
-    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite."""
-    for _ in range(4):
+    """Cambia lo que haya en uno de los campos de la pantalla. Si el teléfono va lento se pierden letras: entonces lo repite, más despacio."""
+    for letras in (5, 5, 2, 1, 1):
         toca(*centro([n for n in nodos() if n["clase"] == "EditText"][campo]), pausa=0.8)
         sh("input keyevent 123" + " 67" * 24)
-        for i in range(0, len(texto), 5):
-            sh("input text '" + texto[i:i + 5].replace(" ", "%s") + "'")
+        for i in range(0, len(texto), letras):
+            sh("input text '" + texto[i:i + letras].replace(" ", "%s") + "'")
         time.sleep(1)
         if len([n for n in nodos() if n["clase"] == "EditText"][campo]["texto"]) == len(texto):
             return
@@ -714,6 +723,16 @@ def textos_de_la_pagina(vueltas=14):
             break
         arrastra(ANCHO / 2, ALTO * 0.65, ANCHO / 2, ALTO * 0.35, 350, 0.8)
     return vistos
+
+
+def hasta_arriba(que):
+    """Sube hasta que ese texto quede a la vista. Devuelve dónde tocarlo."""
+    for _ in range(12):
+        n = [x for x in nodos() if x["texto"] in que and x["caja"][1] > ALTO * 0.12]
+        if n:
+            return centro(n[0])
+        arrastra(ANCHO / 2, ALTO * 0.4, ANCHO / 2, ALTO * 0.65, 350, 0.8)
+    raise LookupError(f"no apareció {que}")
 
 
 def hasta(que, limite=0.85, inicio=False):
@@ -1016,16 +1035,17 @@ def parte_premium():
     comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
     comprobar("dice qué será siempre gratis", [x for x in dice if "nunca se va a cobrar" in x or "will never be charged" in x], repr(dice))
     # cada renglón de Premium abre su función
-    def desde_premium(renglon, *senal):
+    def desde_premium(renglon, *senal, pausa=3):
         reiniciar()
         abrir_premium()
-        toca(*hasta(renglon), pausa=3)
+        toca(*hasta(renglon), pausa=pausa)
         busca(senal, exacto=True, espera=15)
     paso("abre-el-navegador", lambda: desde_premium(NAVEGADOR, *DIRECCION))
     paso("abre-las-tareas", lambda: desde_premium(TAREAS, *TAREA_NUEVA))
     paso("abre-las-etiquetas", lambda: desde_premium(("Etiquetas y archivo", "Labels and archive"), *ETIQUETA_NUEVA))
     paso("abre-los-documentos", lambda: desde_premium(("Buscar dentro de los documentos", "Search inside documents"), "Aún no hay documentos", "No documents yet"))
     paso("y-regresa-a-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: fila(0))
+    paso("notas-en-un-chat", lambda: desde_premium(("Notas en cualquier chat", "Notes in any chat"), "Abre un chat, toca ⋮ y elige «Notas».", "Open a chat, tap ⋮ and choose “Notes”.", pausa=0.7), lambda: fila(0))
     paso("abre-la-copia", lambda: desde_premium(("Copia automática y sincronización", "Automatic backup and sync"), *CONECTAR))
     con_permisos_de_raiz()
     hoja("Texto desde Premium")
@@ -1317,6 +1337,38 @@ def parte_sitios():
     paso("otra-direccion", lambda: toca("http://localhost:9", pausa=1.5), lambda: escribir("http://localhost:8123/segunda"), lambda: sh("input keyevent 66"), lambda: time.sleep(4), lambda: busca("Es la segunda"))
     paso("busqueda", al_inicio, lambda: ir_a("clima en morelia", 5), lambda: busca("google.com"))
     comprobar("nada de esto se anota", [x for x in medido() if x != "APP_OPEN"] == [], str(medido()))
+
+
+def parte_teclado():
+    """Buscar en el navegador justo después de dejar una página, con las teclas de la pantalla: lo escrito debe llegar al campo."""
+    encender_sitio()
+    reiniciar(conservar=False)
+    reiniciar()
+    toca(NAVEGADOR, exacto=True, abajo=True, pausa=3)
+    bien = 0
+    for vuelta in range(1, 5):
+        ir_a("http://localhost:8123/", 3)
+        if vuelta % 2:  # con el campo de la página, el teclado se queda con otro acomodo
+            toca("http://localhost:8123", pausa=1.5)
+            escribir("http://localhost:8123/segunda")
+            sh("input keyevent 66")
+            time.sleep(3)
+        al_inicio()
+        toca(DIRECCION, exacto=True, pausa=1)
+        espera_a(lambda: "mInputShown=true" in sh("dumpsys input_method"), 15, 1)  # en un teléfono lento tarda en salir
+        time.sleep(1)
+        for _ in range(3):
+            toca(ANCHO * 0.055, ALTO * 0.777, pausa=0.4)  # la «a»
+        time.sleep(1)
+        texto = busca(None, clase="EditText")["texto"]
+        captura(f"escrito-{vuelta}")
+        toca(ANCHO * 0.92, ALTO * 0.907, pausa=4)  # la tecla de buscar
+        busco = a_la_vista("google.com", 4)
+        anotar(f"{parte}: vuelta {vuelta}: en el campo quedó {texto!r}; {'buscó' if busco else 'NO buscó'}")
+        captura(f"despues-{vuelta}")
+        bien += texto.lower() == "aaa" and busco
+        al_inicio()
+    comprobar("siempre llega lo escrito y siempre busca", bien == 4, f"{bien} de 4")
 
 
 REDES_DE_WHATSAPP = "31.13.0.0/16 45.64.40.0/22 57.128.0.0/10 66.220.144.0/20 69.63.176.0/20 69.171.224.0/19 74.119.76.0/22 102.132.96.0/20 102.221.188.0/22 103.4.96.0/22 129.134.0.0/16 157.240.0.0/16 163.70.128.0/17 163.77.128.0/17 173.252.64.0/18 179.60.192.0/22 185.60.216.0/22 185.89.216.0/22".split()
@@ -1962,6 +2014,295 @@ def parte_texto():
     sh("cmd uimode night no")
 
 
+NOTA_NUEVA = ("Nota nueva", "New note")
+EN_EL_MENSAJE, ENVIAR_DOCUMENTO, SU_TEXTO = ("Poner en el mensaje", "Put in the message"), ("Enviar documento", "Send document"), ("Poner su texto en el mensaje", "Put its text in the message")
+
+
+def parte_enchat():
+    """Las notas desde un chat: verlas, poner su texto en el mensaje y mandar sus documentos."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    nota_con_pdf("Cotización", "Cotización 118.pdf", ["Cotización 118", "Vigencia: 15 días"])
+    origen = "'9000' || char(9) || '%s' || char(9) || '0' || char(9) || '50' || char(9) || '1766600000' || char(9) || '%s'"
+    for i, (titulo, texto, de) in enumerate((("Datos del banco", "Banco Azul, a nombre de Ana", origen % (9001, "Ana Torres")), ("Reglas del grupo", "Avisar antes de las 6", origen % (-8002, "Ventas Bajío")), ("Lista del súper", "Leche y pan", "''"))):
+        base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated, origin) VALUES({1766600000100 + i}, '{titulo}', '{texto}', '', {1766600000100 + i}, {1766600000100 + i}, {de})")
+    reiniciar()
+    espera_a(lambda: base_de_notas("SELECT count(*) FROM notes WHERE version != ''") in ("0", "4"), 5)
+
+    def notas_del_chat():
+        toca(MAS, exacto=True, pausa=1.5)
+        toca(NOTAS, exacto=True, pausa=2.5)
+    def en_el_chat():
+        """El mensaje a medio escribir, ya de vuelta en el chat."""
+        n = busca(None, clase="EditText", espera=8)
+        return n["texto"]
+    def altura(que):
+        return busca(que, exacto=True)["caja"][1]
+
+    paso("menu-del-chat", lambda: abrir_chat(0), lambda: toca(MAS, exacto=True, pausa=1.5), lambda: busca(NOTAS, exacto=True))
+    paso("notas-desde-el-chat", lambda: toca(NOTAS, exacto=True, pausa=2.5), lambda: busca("Chat: Ana Torres", exacto=True), lambda: busca(("De este chat", "From this chat"), exacto=True))
+    comprobar("las de este chat van primero, y las demás después", altura(("De este chat", "From this chat")) < altura("Datos del banco") < altura(("Las demás", "All others")) < min(altura("Reglas del grupo"), altura("Lista del súper"), altura("Cotización")))
+    comprobar("no están los respaldos, que van en la pestaña", not [x for x in (CREAR_RESPALDO,) if a_la_vista(x)])
+    arriba = altura(TAREAS)
+    paso("opciones", lambda: toca("Datos del banco", exacto=True, pausa=1.5), lambda: busca(EN_EL_MENSAJE, exacto=True), lambda: busca(ABRIR, exacto=True))
+    comprobar("sin documentos, no ofrece enviarlos", not a_la_vista(ENVIAR_DOCUMENTO))
+    paso("en-el-mensaje", lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("Banco Azul", clase="EditText"))
+    comprobar("el texto quedó en el mensaje, sin enviarse", en_el_chat() == "Datos del banco\n\nBanco Azul, a nombre de Ana", repr(en_el_chat()))
+    paso("otra-nota-despues", notas_del_chat, lambda: toca("Lista del súper", exacto=True, pausa=1.5), lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("Leche y pan", clase="EditText"))
+    comprobar("se agregó después de lo que había", en_el_chat() == "Datos del banco\n\nBanco Azul, a nombre de Ana\n\nLista del súper\n\nLeche y pan", repr(en_el_chat()))
+
+    # leerla completa, y de ahí al mensaje
+    reiniciar()
+    paso("nota-abierta", lambda: abrir_chat(2), notas_del_chat, lambda: toca("Lista del súper", exacto=True, pausa=1.5), lambda: toca(ABRIR, exacto=True, pausa=2.5), lambda: busca("Leche y pan", clase="EditText"))
+    paso("menu-de-la-nota", lambda: toca(MAS, exacto=True, pausa=1.5), lambda: busca(EN_EL_MENSAJE, exacto=True))
+    paso("de-la-nota-al-mensaje", lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("Lista del súper\n\nLeche y pan", clase="EditText"))
+    comprobar("se cerraron la nota y la lista", len([n for n in nodos() if n["clase"] == "EditText"]) == 1 and not a_la_vista(("Chat: Luis Herrera",)))
+    paso("atras-sale-a-los-chats", lambda: atras(1), lambda: a_la_vista(CHATS) or atras(1.5), lambda: fila(0))
+
+    # sus documentos
+    reiniciar()
+    paso("documento", lambda: abrir_chat(4), notas_del_chat, lambda: toca("Cotización", exacto=True, pausa=1.5), lambda: busca(ENVIAR_DOCUMENTO, exacto=True))
+    paso("pregunta-antes", lambda: toca(ENVIAR_DOCUMENTO, exacto=True, pausa=1.5), lambda: busca("Sofía Ruiz"), lambda: busca("Cotización 118.pdf"))
+    paso("cancelar", lambda: toca(CANCELAR, exacto=True, pausa=1.5), lambda: busca("Chat: Sofía Ruiz", exacto=True))
+    paso("enviado", lambda: toca("Cotización", exacto=True, pausa=1.5), lambda: toca(ENVIAR_DOCUMENTO, exacto=True, pausa=1.5), lambda: toca(("Enviar", "Send"), exacto=True, pausa=4), lambda: busca("Cotización 118.pdf", espera=10), lambda: busca(None, clase="EditText"))
+    comprobar("salió una sola vez", len([n for n in nodos() if "Cotización 118.pdf" in n["texto"] + n["desc"]]) == 1, str([n["texto"] + n["desc"] for n in nodos() if "Cotización" in n["texto"] + n["desc"]]))
+    comprobar("la nota conserva su documento", "Cotización 118.pdf" in sh(f"ls {ESCANEOS}"), sh(f"ls {ESCANEOS}"))
+    espera_a(lambda: base_de_notas("SELECT count(*) FROM documents WHERE state = 1") == "1", 60)
+    paso("texto-del-documento", notas_del_chat, lambda: toca(DOCUMENTOS, exacto=True, pausa=1.5), lambda: toca("Cotización 118.pdf", exacto=True, pausa=1.5), lambda: busca(SU_TEXTO, exacto=True))
+    paso("su-texto-en-el-mensaje", lambda: toca(SU_TEXTO, exacto=True, pausa=3), lambda: busca("Vigencia", clase="EditText"))
+    comprobar("es el del documento", en_el_chat() == "Cotización 118\nVigencia: 15 días", repr(en_el_chat()))
+
+    # con un borrador en Mensajes guardados, que al regresar se vuelve a poner en su lugar
+    reiniciar()
+    def guardados():
+        enlace("tg://openmessage?user_id=9000", pausa=4)
+        busca(None, clase="EditText")
+    paso("mensajes-guardados", guardados, lambda: escribir("hola"), notas_del_chat, lambda: toca("Lista del súper", exacto=True, pausa=1.5), lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("Leche y pan", clase="EditText"))
+    comprobar("no se perdió lo que ya estaba escrito", en_el_chat() == "hola\n\nLista del súper\n\nLeche y pan", repr(en_el_chat()))
+
+    # donde no se puede escribir
+    reiniciar()
+    def abrir_canal():
+        """Según cuáles se movieron con lo que se mandó, está un lugar más arriba o más abajo."""
+        for i in (4, 3, 5):
+            toca(*fila(i), pausa=3)
+            if any("Noticias de Morelia" in x for n in nodos() for x in (n["texto"], n["desc"])):
+                return
+            atras(2)
+        raise LookupError("no se encontró el canal")
+    paso("canal", abrir_canal, notas_del_chat, lambda: busca("Chat: Noticias de Morelia", exacto=True),  # con lo que se le mandó, Sofía ya pasó arriba de él
+          lambda: toca("Lista del súper", exacto=True, pausa=2.5), lambda: busca("Leche y pan", clase="EditText"))
+    comprobar("se abre la nota sin ofrecer lo que no se puede", not a_la_vista(EN_EL_MENSAJE))
+
+    # desde Adjuntar, y una nota nueva
+    reiniciar()
+    paso("desde-adjuntar", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5, espera=12), lambda: busca(("El texto de una nota o sus documentos", "The text of a note or its documents"), espera=12))
+    paso("notas-desde-adjuntar", lambda: toca(("El texto de una nota o sus documentos", "The text of a note or its documents"), pausa=3), lambda: busca("Chat: Familia Torres", exacto=True))
+    comprobar("la barra no tapa lo primero de la lista", altura(TAREAS) == arriba, f"{altura(TAREAS)} en vez de {arriba}")
+    paso("nota-nueva", lambda: toca(NOTA_NUEVA, exacto=True, pausa=2.5), lambda: escribir("Traer hielo", 1), lambda: atras(1), lambda: a_la_vista("Chat: Familia Torres") or atras(1.5), lambda: busca("Traer hielo"))
+    paso("de-vuelta-al-chat", lambda: atras(2), lambda: busca(None, clase="EditText"), lambda: busca("Familia Torres"))
+    paso("buscar", notas_del_chat, lambda: toca(BUSCAR, exacto=True, pausa=1.5), lambda: sh("input text hielo"), lambda: time.sleep(2), lambda: busca("Traer hielo"))
+    comprobar("las demás no salen", not a_la_vista("Lista del súper"))
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("oscuras", lambda: abrir_chat(0), notas_del_chat, lambda: busca("Chat: Ana Torres", exacto=True))
+    paso("opciones-oscuras", lambda: toca("Cotización", exacto=True, pausa=1.5), lambda: busca(ENVIAR_DOCUMENTO, exacto=True))
+    sh("cmd uimode night no")
+    sh(f"wm density {ANCHO * 160 // 320}")
+    reiniciar()
+    paso("angostas", lambda: abrir_chat(0), notas_del_chat, lambda: busca("Chat: Ana Torres"))
+    sh("wm density reset")
+
+
+def parte_tableta():
+    """En una tableta la app se parte en dos: los chats a la izquierda, y lo que se abre a la derecha."""
+    global DPI, ANCHO, ALTO
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    nota_con_pdf("Cotización", "Cotización 118.pdf", ["Cotización 118", "Vigencia: 15 días"])
+    nota_nueva("Lista del súper")
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    sh(f"wm density {DPI}")
+    def chat(i):
+        toca(ANCHO * 0.15, fila(i)[1], pausa=3)
+    def a_la_derecha(que, pausa=2.5):
+        n = [x for x in nodos() if (x["texto"] in que or x["desc"] in que) and centro(x)[0] > ANCHO * 0.42]
+        if not n:
+            raise LookupError(f"no está a la derecha {que}")
+        toca(*centro(n[0]), pausa=pausa)
+    def en_ajustes(que, *senal):
+        reiniciar()
+        toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+        toca(*hasta(que), pausa=2.5)
+        busca(senal, exacto=True)
+    def en_notas(seccion=None):
+        reiniciar()
+        a_las_notas(seccion)
+    try:
+        for cual in ("", "-acostada"):
+            if cual:
+                ANCHO, ALTO = ALTO, ANCHO
+                sh(f"wm size {ANCHO}x{ALTO}")
+                time.sleep(4)
+            paso("chats" + cual, reiniciar)
+            paso("notas" + cual, en_notas, lambda: busca("Cotización", exacto=True))
+            paso("nota" + cual, lambda: toca("Cotización", exacto=True, pausa=2.5), lambda: busca(None, clase="EditText"))
+            paso("documento" + cual, lambda: toca("Cotización 118.pdf", pausa=4))
+            paso("tareas" + cual, lambda: en_notas(TAREAS), lambda: toca(TAREA_NUEVA, exacto=True, pausa=2.5))
+            paso("documentos" + cual, lambda: en_notas(DOCUMENTOS), lambda: busca("Cotización 118.pdf"))
+            paso("navegador" + cual, reiniciar, lambda: toca(NAVEGADOR, exacto=True, abajo=True, pausa=3), lambda: busca(DIRECCION))
+            paso("premium" + cual, lambda: en_ajustes((PREMIUM,), "Lo que lleva Premium", "What Premium includes"))
+            paso("chat" + cual, reiniciar, lambda: chat(0), lambda: busca(None, clase="EditText"))
+            paso("adjuntar" + cual, lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=3))
+            reiniciar()
+            paso("notas-en-el-chat" + cual, lambda: chat(0), lambda: a_la_derecha(MAS, 1.5), lambda: a_la_derecha(NOTAS), lambda: busca("Chat: Ana Torres", exacto=True))
+            paso("opciones" + cual, lambda: toca("Lista del súper", exacto=True, abajo=True, pausa=1.5), lambda: busca(EN_EL_MENSAJE, exacto=True))
+            paso("en-el-mensaje" + cual, lambda: toca(EN_EL_MENSAJE, exacto=True, pausa=3), lambda: busca("texto secreto", clase="EditText"))
+        sh("wm size reset")
+        ANCHO, ALTO = min(ANCHO, ALTO), max(ANCHO, ALTO)
+        time.sleep(4)
+        paso("ayuda", lambda: en_ajustes(AYUDA, *AYUDA))
+        paso("copia", en_notas, a_la_copia, lambda: busca(CONECTAR))
+        reiniciar()
+        paso("sin-cuenta", lambda: sh(f"pm clear {APP}"), en_espanol, lambda: sh("setprop debug.feraga.vacia si"), lambda: abrir(9))
+        sh("setprop debug.feraga.vacia no")
+    finally:
+        sh("wm size reset; wm density reset")
+        DPI, ANCHO, ALTO = de_antes, min(ANCHO, ALTO), max(ANCHO, ALTO)
+
+
+def parte_ubicacion():
+    """Mandar dónde está uno. Sin la clave de Google Maps, el mapa sale en blanco."""
+    con_permisos_de_raiz()
+    con_conexion()
+    sh("cmd location set-location-enabled true; settings put secure location_mode 3")
+    subprocess.run(["adb", "emu", "geo", "fix", "-101.1949", "19.7026"], capture_output=True, timeout=30)
+    time.sleep(6)
+    reiniciar(conservar=False)
+    reiniciar()
+    adb("logcat", "-c")
+    paso("mapa", lambda: abrir_chat(1), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(("Ubicación", "Location"), exacto=True, abajo=True, pausa=15))
+    anotar(f"{parte}: dice: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:600])
+    anotar(f"{parte}: Google Maps: " + " | ".join(sorted(set(x[:200] for x in re.findall(r"Google (?:Android )?Maps[^\n]*|Authorization failure[^\n]*|API_KEY[^\n]*", adb("logcat", "-d", limite=60))))[:6]))
+    sin_conexion()
+
+
+def parte_formato():
+    """Los títulos y las tablas en un mensaje piden el Premium de Telegram: se ofrece quitarlos, pero no comprarlo."""
+    reiniciar(conservar=False)
+    reiniciar()
+    paso("campo", lambda: abrir_chat(1), lambda: toca(None, clase="EditText"), lambda: sh("input text Aviso"), lambda: [sh("input keyevent 66") for _ in range(3)], lambda: sh("input text renglon"), lambda: time.sleep(2))
+    paso("editor", lambda: toca("Rich Editor", exacto=True, pausa=3))
+    anotar(f"{parte}: en el editor: " + " · ".join(x for n in nodos() for x in (n["texto"], n["desc"]) if x)[:600])
+    # lo que dicen esos menús no lo ven los servicios de accesibilidad: se tocan por su lugar, arriba del botón
+    x, y = centro(busca("Text style", exacto=True))
+    paso("tipos-de-texto", lambda: toca(x, y, pausa=2))
+    paso("titulos", lambda: toca(x - dp(40), y - dp(290), pausa=2))
+    paso("titulo", lambda: toca(x - dp(40), y - dp(200), pausa=2))
+    paso("no-se-manda-asi", lambda: toca(("Enviar", "Send"), exacto=True, abajo=True, pausa=2.5), lambda: busca("Remove Formatting", exacto=True))
+    comprobar("no ofrece comprar nada", not a_la_vista(("Subscribe to Premium",)))
+    paso("sin-formato", lambda: toca("Remove Formatting", exacto=True, abajo=True, pausa=2.5))
+    comprobar("se quitó el formato y se quedó el texto", any(n["texto"].startswith("Av") for n in nodos()) and not a_la_vista("Remove Formatting"))
+
+
+def parte_guardado():
+    """Con el teléfono lleno se avisa y no se pierde lo escrito. Y una nota enorme no impide abrir las demás."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    base_de_notas("INSERT INTO notes(id, title, body, scans, created, updated) VALUES(1766600000100, 'Pendientes', 'Llamar', '', 1766600000100, 1766600000100)")
+    reiniciar()
+    AVISO, escrito = ("No se pudo guardar", "Couldn’t save"), []
+    cuerpo = lambda: base_de_notas("SELECT body FROM notes WHERE id = 1766600000100")
+    paso("nota-abierta", a_las_notas, lambda: toca("Pendientes", exacto=True, pausa=2.5), lambda: busca("Llamar", clase="EditText"))
+    sh("setprop debug.feraga.lleno si")
+    paso("avisa-que-no-se-guardo", lambda: toca("Llamar", clase="EditText", pausa=1), lambda: sh("input keyevent 123; input text '%sa%sAna'"), lambda: busca(AVISO, exacto=True, espera=10))
+    paso("se-puede-seguir", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: escrito.append(busca("Llamar a", clase="EditText")["texto"]))
+    comprobar("todavía no está guardada", cuerpo() == "Llamar" and escrito, repr(cuerpo()))
+    sh("setprop debug.feraga.lleno no")
+    paso("sigue-en-la-lista", lambda: atras(1), lambda: a_la_vista(NOTA_NUEVA, 2) or atras(1.5), lambda: busca(NOTA_NUEVA, exacto=True), lambda: busca(escrito[0]))
+    comprobar("al haber espacio se guarda sola", espera_a(lambda: cuerpo() in escrito, 10, 1), repr(cuerpo()))
+
+    # más de 3 MB en un renglón: Android no lo puede leer de una vez
+    enorme = "replace(hex(zeroblob(400000)), '00', 'añ😀z')"
+    sh(f"am force-stop {APP}")
+    base_de_notas(f"INSERT INTO notes(id, title, body, scans, created, updated) VALUES(1766600000200, 'Enorme', {enorme}, '', 1766600000200, 1766600000200)")
+    abrir(9)
+    paso("con-una-enorme", a_las_notas, lambda: busca("Pendientes", exacto=True, espera=20), lambda: busca("Enorme", exacto=True))
+    espera_a(lambda: base_de_notas("SELECT count(*) FROM notes WHERE version != ''") == "2", 30)
+    comprobar("se leyó y se volvió a guardar completa", base_de_notas(f"SELECT version != '' AND body = {enorme} FROM notes WHERE id = 1766600000200") == "1", base_de_notas("SELECT id, length(CAST(body AS BLOB)), version FROM notes"))
+    paso("se-abre-otra", lambda: toca("Pendientes", exacto=True, pausa=2.5), lambda: busca("Llamar a", clase="EditText"))
+
+
+def parte_caida():
+    """Un archivo que cierra la app al leerlo: después de dos veces se deja sin leer, y lo demás sigue."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    nota_con_pdf("Bueno", "Bueno.pdf", ["Recibo que se puede leer"])
+    time.sleep(1)
+    nota_con_pdf("Malo", "Malo.pdf", ["Primera hoja"], ["Segunda hoja"])
+    sh("setprop debug.feraga.caida Malo.pdf")
+    caidas = lambda: adb("logcat", "-d", "-s", "FERAGA-caida:I", limite=60).count("Malo.pdf")
+    for vez in range(1, 6):
+        antes = caidas()
+        abrir(9)  # siempre: después de un cierre, Android la enciende solo por dentro, sin su pantalla
+        try:
+            a_las_notas()
+        except LookupError:
+            pass  # se cerró mientras se buscaba la pestaña
+        espera_a(lambda: caidas() > antes or base_de_notas("SELECT count(*) FROM documents WHERE state > 0") == "2", 60)
+        time.sleep(3)
+        if caidas() == antes:
+            break
+    comprobar(f"la app se cerró {caidas()} veces y ya no más", caidas() == 2 and bool(sh(f"pidof {APP}").strip()))
+    estados = base_de_notas("SELECT name || ':' || state FROM documents ORDER BY name")
+    comprobar("el dañado quedó sin leer y el otro se leyó", estados == "Bueno.pdf:1\nMalo.pdf:3", estados)
+    comprobar("no quedó nada anotado", "documentPlace" not in sh(f"cat /data/data/{APP}/shared_prefs/textgram.xml"))
+    reiniciar()
+    paso("documentos", lambda: a_las_notas(DOCUMENTOS), lambda: busca("Malo.pdf"), lambda: time.sleep(5), lambda: busca("Bueno.pdf"))
+    comprobar("al abrirla otra vez no se cierra", caidas() == 2)
+    sh("setprop debug.feraga.caida ''")
+
+
+def parte_bienvenida():
+    """Lo que ve quien abre la app por primera vez, sin cuenta."""
+    sh("setprop debug.feraga.vacia si")
+    reiniciar(conservar=False)
+    titulos = [("FERAGA",), ("Tus chats de siempre", "Your usual chats"), ("Tus notas", "Your notes"), ("Escáner", "Scanner"), ("Respaldo", "Backup")]
+    siguiente = lambda: pagina(ANCHO * 0.9, ANCHO * 0.1, ALTO * 0.6)  # más cerca de la orilla sería «atrás»
+    for i, titulo in enumerate(titulos, 1):
+        paso(f"pagina-{i}", lambda t=titulo: busca(t, exacto=True))
+        siguiente()
+    comprobar("después de la última no hay más", a_la_vista(titulos[-1]))
+    pagina(ANCHO * 0.1, ANCHO * 0.9, ALTO * 0.6)
+    comprobar("también se puede regresar", a_la_vista(titulos[-2]))
+    arrastra(ANCHO * 0.55, ALTO * 0.5, ANCHO * 0.75, ALTO * 0.5, 1500, 0)
+    captura("entre-dos")
+    dice = " ".join(n["texto"] for n in nodos())
+    comprobar("no quedó nada de la presentación de Telegram", not re.search(r"delivers messages|free forever|no limits|hacker|cloud-based|entrega los mensajes|gratis para siempre|basado en la nube", dice, re.I), dice)
+    sh("cmd uimode night yes")
+    reiniciar()
+    for i in range(5):
+        captura(f"oscura-{i + 1}")
+        siguiente()
+    paso("entrar", lambda: toca(("Empezar a chatear", "Start Messaging"), exacto=True, pausa=4), lambda: busca(("Tu número de teléfono", "Your phone number", "Número de teléfono", "Phone number")))
+    sh("cmd uimode night no")
+    sh(f"wm density {ANCHO * 160 // 320}")
+    reiniciar()
+    for i in range(5):
+        captura(f"angosta-{i + 1}")
+        siguiente()
+    sh("wm density reset; setprop debug.feraga.vacia no")
+
+
 def lecturas():
     """Cuántos milisegundos tardó en leer cada documento."""
     return [int(x) for x in re.findall(r"FERAGA-leer\S*: \d+ paginas en (\d+) ms", adb("logcat", "-d", "-s", "FERAGA-leer:I", limite=60))]
@@ -1994,6 +2335,9 @@ def a_la_copia():
     toca(COPIA, exacto=True, pausa=2)
 
 
+COPIAR_AHORA, ESPERAR_WIFI = ("Copiar ahora", "Copy now"), ("Esperar al Wi-Fi", "Wait for Wi-Fi")
+
+
 def conectar(nueva=True):
     """Desde la pantalla de la copia, hasta que diga que está al día."""
     toca(CONECTAR, exacto=True, pausa=4)
@@ -2004,7 +2348,14 @@ def conectar(nueva=True):
     else:
         escribir(CLAVE)
         toca(ABRIR, exacto=True, abajo=True, pausa=6)
-    busca(AL_DIA, espera=40)
+    al_dia()
+
+
+def al_dia():
+    """Espera a que la copia esté al día. Hay teléfonos que solo se conectan con la red del celular: ahí pregunta por los documentos."""
+    if busca((*AL_DIA, *COPIAR_AHORA), espera=40)["texto"] in COPIAR_AHORA:
+        toca(COPIAR_AHORA, exacto=True, pausa=6)
+        busca(AL_DIA, espera=40)
 
 
 def parte_copia():
@@ -2092,6 +2443,25 @@ def parte_copia():
     paso("copiar-ahora", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=5))
     comprobar("la copia a mano se guarda aunque ya hubiera una de hoy", len(en_drive("copia-")) == 2, str(en_drive("copia-")))
 
+    # con los datos del teléfono, los documentos no se suben sin preguntar
+    if "false" in re.findall(r'name="wifiOnly" value="(\w+)"', sh(f"cat /data/data/{APP}/shared_prefs/feraga_copia.xml")):
+        hasta_arriba(("Hacer una copia ahora", "Back up now"))  # se apagó arriba, si este teléfono solo se conecta con la red del celular
+        toca(*hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1), pausa=4)
+    subidos = len(en_drive("doc-"))
+    nota_con_pdf("Pesada", "Pesada.pdf", ["Una hoja que espera"])
+    sh("svc wifi disable; svc data enable")
+    time.sleep(12)
+    abrir(9)
+    a_las_notas()
+    a_la_copia()
+    paso("pregunta-por-los-datos", lambda: toca(*hasta_arriba(("Hacer una copia ahora", "Back up now")), pausa=7), lambda: busca(COPIAR_AHORA, exacto=True, espera=15), lambda: busca(ESPERAR_WIFI, exacto=True))
+    paso("espera", lambda: toca(ESPERAR_WIFI, exacto=True, pausa=2), lambda: hasta(("1 documento espera a que haya Wi-Fi.", "1 document is waiting for Wi-Fi."), 1))
+    comprobar("el documento no se subió", len(en_drive("doc-")) == subidos, str(en_drive("doc-")))
+    paso("con-los-datos", lambda: toca(*hasta_arriba(("Hacer una copia ahora", "Back up now")), pausa=7), lambda: toca(COPIAR_AHORA, exacto=True, espera=15, pausa=6))
+    comprobar("al aceptar, sí se subió", bool(espera_a(lambda: len(en_drive("doc-")) == subidos + 1, 30)), str(en_drive("doc-")))
+    con_conexion()
+    time.sleep(8)
+
     # problemas
     sh("setprop debug.feraga.cuenta no")
     paso("sin-permiso", lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=5), lambda: busca(("Dar permiso otra vez", "Allow access again")))
@@ -2107,7 +2477,7 @@ def parte_copia():
     reiniciar()
     paso("nuevo", lambda: a_las_notas(), lambda: toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2))
     paso("pide-la-contrasena", lambda: toca(CONECTAR, exacto=True, pausa=4), lambda: escribir("no-es-esta"), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=4), lambda: busca(ABRIR, exacto=True))
-    paso("todo-de-vuelta", lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=8), lambda: busca(AL_DIA, espera=40))
+    paso("todo-de-vuelta", lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=8), al_dia)
     titulos = base_de_notas("SELECT group_concat(title) FROM notes")
     comprobar("regresaron las notas, la tarea y los documentos", all(x in titulos for x in ("Recibo", "Desde la tablet", "Escrita en el teléfono")) and base_de_notas("SELECT count(*) FROM tasks") == "1" and espera_a(lambda: "Contrato.pdf" in sh(f"ls {ESCANEOS}") and "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40), titulos + " " + sh(f"ls {ESCANEOS}"))
 
@@ -2215,7 +2585,10 @@ def parte_gratis():
     comprobar("se puede guardar en Notas, pero no crear una tarea", not a_la_vista(CREAR_TAREA))
     atras(1)
     paso("adjuntar", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(ESCANEAR))
-    comprobar("se escanea a PDF, pero no a texto", not a_la_vista(ESCANEAR_TEXTO))
+    comprobar("se escanea a PDF, pero no a texto ni ofrece las notas", not a_la_vista(ESCANEAR_TEXTO) and not a_la_vista(("El texto de una nota o sus documentos", "The text of a note or its documents")))
+    reiniciar()
+    paso("menu-del-chat", lambda: abrir_chat(4), lambda: toca(MAS, exacto=True, pausa=1.5), lambda: busca(("Silenciar", "Mute")))
+    comprobar("el chat no ofrece las notas", not a_la_vista(NOTAS))
     hoja("Sin leer")
     reiniciar()
     a_las_notas()
@@ -2313,8 +2686,8 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
 def preparar_telefono():
@@ -2334,7 +2707,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm size reset; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

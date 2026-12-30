@@ -221,6 +221,7 @@ public final class NotesBackupUi {
                     ok = true;
                 } catch (Exception e) {
                     FileLog.e(e);
+                    ok = false; // también puede fallar al cerrarlo, con todo ya escrito
                 }
             }
             if (ok) {
@@ -318,6 +319,7 @@ public final class NotesBackupUi {
                 ok = true;
             } catch (Exception e) {
                 FileLog.e(e);
+                ok = false;
             }
             final boolean success = ok;
             AndroidUtilities.runOnUIThread(() -> {
@@ -356,6 +358,7 @@ public final class NotesBackupUi {
                 wrong = true;
             } catch (Exception e) {
                 FileLog.e(e);
+                ok = false;
             }
             final boolean tryAgain = wrong;
             final boolean success = ok;

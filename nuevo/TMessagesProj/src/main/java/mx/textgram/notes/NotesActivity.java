@@ -46,13 +46,13 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.MainTabsActivity;
-import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.source.GlassSourceRenderNode;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import mx.textgram.TextGram;
 import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
 import mx.textgram.premium.FeatureGate;
@@ -106,6 +106,10 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     /** Lo que se pidió ver desde otra pantalla. */
     private static Section requested;
 
+    /** El chat desde el que se abrió, encima de él; null si es la pestaña. */
+    @Nullable
+    private final NotesChat chat;
+
     private final NotesStore store = NotesStore.getInstance();
     private final TasksStore tasks = TasksStore.getInstance();
 
@@ -133,6 +137,19 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     private boolean scrollingDown;
     private int navigationBarHeight;
     private float bulletinOffset;
+
+    public NotesActivity() {
+        this(null);
+    }
+
+    NotesActivity(@Nullable NotesChat chat) {
+        super();
+        this.chat = chat;
+    }
+
+    boolean isFor(NotesChat other) {
+        return chat == other;
+    }
 
     @Override
     public boolean onFragmentCreate() {
@@ -172,13 +189,14 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     @Override
     public void onResume() {
         super.onResume();
-        if (requested != null) {
+        if (requested != null && chat == null) {
             filter = null;
             setSection(requested);
             requested = null;
         } else {
             updateItems(); // «hoy» y «atrasadas» cambian con la hora
         }
+        NotesDatabase.retry();
         Cloud.onNotesOpened();
     }
 
@@ -204,6 +222,10 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         scrollingDown = false;
 
         simpleActionBar.setTitle(getString(R.string.TextGramNotes));
+        if (chat != null) {
+            simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            simpleActionBar.setSubtitle(formatString(R.string.TextGramChatFor, chat.getName()));
+        }
         simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -234,15 +256,19 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
         otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
-        if (Cloud.isOpen()) {
-            otherItem.addSubItem(MENU_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramCloud));
+        if (chat == null) { // desde un chat solo se busca una nota: lo del respaldo está en la pestaña
+            if (Cloud.isOpen()) {
+                otherItem.addSubItem(MENU_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramCloud));
+            }
+            otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
+            otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
+            otherItem.addSubItem(MENU_KEEP, R.drawable.msg_download, getString(R.string.TextGramKeepImport));
         }
-        otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
-        otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
-        otherItem.addSubItem(MENU_KEEP, R.drawable.msg_download, getString(R.string.TextGramKeepImport));
         if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
             otherItem.addSubItem(MENU_LABELS, R.drawable.menu_tag_rename, getString(R.string.TextGramLabels));
             otherItem.addSubItem(MENU_SORT, R.drawable.textgram_sort, getString(R.string.TextGramSort));
+        } else if (chat != null) {
+            otherItem.setVisibility(View.GONE);
         }
 
         final FrameLayout contentView = new FrameLayout(context) {
@@ -350,7 +376,9 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     }
 
     private void onMenuClick(int id) {
-        if (id == MENU_BACKUP) {
+        if (id == -1) {
+            finishFragment();
+        } else if (id == MENU_BACKUP) {
             NotesBackupUi.create(this);
         } else if (id == MENU_RESTORE) {
             NotesBackupUi.chooseFile(this);
@@ -445,6 +473,10 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
             count = found.size();
         } else {
             final ArrayList<Note> found = store.find(query, getLabel(), isArchive());
+            count = found.size();
+            if (chat != null) {
+                fillFromChat(items, found);
+            }
             boolean archive = isArchive();
             for (Note note : found) {
                 if (note.archived != archive) { // al buscar, las archivadas van después de las demás
@@ -454,7 +486,30 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
                 }
                 items.add(NoteCell.Factory.of(note, query));
             }
-            count = found.size();
+        }
+    }
+
+    /** Las que se guardaron de este chat van primero, y se quitan de las demás. */
+    private void fillFromChat(ArrayList<UItem> items, ArrayList<Note> found) {
+        final ArrayList<Note> here = new ArrayList<>();
+        for (Note note : found) {
+            if (chat.isOrigin(note)) {
+                here.add(note);
+            }
+        }
+        if (here.isEmpty()) {
+            return;
+        }
+        found.removeAll(here);
+        items.add(UItem.asHeader(getString(R.string.TextGramChatNotesHere)));
+        for (Note note : here) {
+            items.add(NoteCell.Factory.of(note, query));
+        }
+        if (!found.isEmpty()) {
+            items.add(UItem.asShadow(null));
+            if (found.get(0).archived == isArchive()) { // si no, sigue el encabezado de las archivadas
+                items.add(UItem.asHeader(getString(R.string.TextGramChatNotesOthers)));
+            }
         }
     }
 
@@ -550,7 +605,13 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         } else if (item.id == ITEM_DELETE_DONE) {
             TaskActions.confirmDeleteDone(this);
         } else if (item.object instanceof Note) {
-            openNote((Note) item.object);
+            final Note note = (Note) item.object;
+            final ItemOptions options = chat == null ? null : createOptions(view);
+            if (options != null && chat.addOptions(this, options, note)) {
+                options.add(R.drawable.textgram_tab_notes_outline, getString(R.string.Open), () -> openNote(note)).show();
+            } else {
+                openNote(note);
+            }
         } else if (item.object instanceof Task) {
             if (((TaskCell) view).isOnCheckBox(x)) {
                 TaskActions.toggle(this, (Task) item.object);
@@ -558,19 +619,32 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
                 presentFragment(new TaskEditActivity((Task) item.object));
             }
         } else if (item.object instanceof DocumentCell.Item) {
-            openDocument((DocumentCell.Item) item.object);
+            final DocumentCell.Item document = (DocumentCell.Item) item.object;
+            final ItemOptions options = chat == null ? null : createOptions(view);
+            if (options != null && chat.addOptions(this, options, document.scan)) {
+                options.add(R.drawable.textgram_document, getString(R.string.Open), () -> openDocument(document)).show();
+            } else {
+                openDocument(document);
+            }
         }
     }
 
+    private ItemOptions createOptions(View view) {
+        return ItemOptions.makeOptions(this, view).setScrimViewBackground(listView.getClipBackground(view));
+    }
+
     private boolean onLongClick(UItem item, View view, int position, float x, float y) {
-        final ItemOptions options = ItemOptions.makeOptions(this, view).setScrimViewBackground(listView.getClipBackground(view));
+        final ItemOptions options = createOptions(view);
         if (item.object instanceof Note) {
+            if (chat != null && chat.addOptions(this, options, (Note) item.object)) {
+                options.addGap();
+            }
             addNoteOptions(options, (Note) item.object);
         } else if (item.object instanceof Task) {
             TaskActions.addOptions(this, options, (Task) item.object);
         } else if (item.object instanceof DocumentCell.Item) {
             final DocumentCell.Item document = (DocumentCell.Item) item.object;
-            DocumentUi.addOptions(this, options, document.note, document.scan, query, false);
+            DocumentUi.addOptions(this, options, document.note, document.scan, query, false, chat);
         } else {
             return false;
         }
@@ -596,26 +670,26 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     }
 
     private void openNote(Note note) {
-        presentFragment(new NoteEditActivity(note));
+        presentFragment(new NoteEditActivity(note, chat));
     }
 
     private void chooseScan(View button) {
         ScanText.choose(this, button,
-            () -> DocScanner.start(getParentActivity(), (pdf, pages) -> openScan(this, createNote(), pdf, pages, null)),
-            () -> ScanText.start(getParentActivity(), (pdf, pages, text) -> openScan(this, createNote(), pdf, pages, text)));
+            () -> DocScanner.start(getParentActivity(), (pdf, pages) -> openNote(createWithScan(createNote(), pdf, pages, null))),
+            () -> ScanText.start(getParentActivity(), (pdf, pages, text) -> openNote(createWithScan(createNote(), pdf, pages, text))));
     }
 
     /** Desde cualquier pantalla: escanea una hoja y deja su texto en una nota nueva. */
     public static void scanText(BaseFragment fragment) {
-        ScanText.start(fragment.getParentActivity(), (pdf, pages, text) -> openScan(fragment, new Note(), pdf, pages, text));
+        ScanText.start(fragment.getParentActivity(), (pdf, pages, text) -> fragment.presentFragment(new NoteEditActivity(createWithScan(new Note(), pdf, pages, text))));
     }
 
     /** @param text lo que dice la hoja, si se pidió: queda escrito en la nota, además del PDF */
-    private static void openScan(BaseFragment fragment, Note note, File pdf, int pages, @Nullable String text) {
+    private static Note createWithScan(Note note, File pdf, int pages, @Nullable String text) {
         note.scans.add(new Note.Scan(pdf.getName(), pages));
         note.setContent("", text);
         NotesStore.getInstance().save(note, true);
-        fragment.presentFragment(new NoteEditActivity(note));
+        return note;
     }
 
     /** Si se encontró por lo que dice, se abre el texto en ese lugar: el lector de PDF no sabe llegar ahí. */
@@ -694,7 +768,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     @Override
     public boolean drawEdgeNavigationBar() {
-        return false; // debajo está la barra de pestañas, que pinta su propio fondo
+        return chat != null; // debajo de la pestaña está la barra de pestañas, que pinta su propio fondo
     }
 
     @Override
@@ -704,13 +778,14 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         updateButtonsPosition();
     }
 
-    private static int getTabsOffset() {
-        return dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN);
+    private int getTabsOffset() {
+        return chat != null ? 0 : dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN);
     }
 
     private void updateListPadding() {
         if (listView != null) {
-            BaseFragmentSimpleGlass.setListViewParams(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS));
+            final int bottom = chat != null ? FragmentFloatingButton.SIZE + 28 : DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS; // que el botón no tape la última
+            TextGram.setListMargins(listView, mSystemInsets.top, mSystemInsets.bottom, ActionBar.getCurrentActionBarHeight(), dp(bottom));
         }
     }
 
@@ -728,6 +803,11 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     @Override
     public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
         return header == null || !header.canScroll(listView, ev.getX(), ev.getY());
+    }
+
+    @Override
+    public boolean isSwipeBackEnabled(MotionEvent ev) {
+        return ev == null || canParentTabsSlide(ev, false); // que recorrer las etiquetas no cierre la pantalla
     }
 
     @Override

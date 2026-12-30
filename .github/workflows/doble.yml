@@ -16,21 +16,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enchat guardado caida}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: copia bienvenida premium}
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: adjuntar compras}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enchat guardado caida}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: copia bienvenida premium}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: adjuntar compras}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enchat guardado caida}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: copia bienvenida premium}
-          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: adjuntar compras}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: enchat guardado caida}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: copia bienvenida premium}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: adjuntar compras}
-          - {android: "37.0", imagen: google_atd, grupo: 1, partes: enchat guardado caida}
-          - {android: "37.0", imagen: google_atd, grupo: 2, partes: copia bienvenida premium}
-          - {android: "37.0", imagen: google_atd, grupo: 3, partes: adjuntar compras}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: formato notas respaldo etiquetas}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto tareas mensajes}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: navegador sitios cuentas fijados}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: ayuda medir documentos avisos claro carpetas busqueda marcar iconos oscuro}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -39,7 +36,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 52704027913
+          run-id: 52709149726
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual

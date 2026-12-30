@@ -1,4 +1,4 @@
-"""[temporal] La versión 19 de verdad (arm64, traducida en este teléfono virtual), con la cuenta inventada que arma la app de pruebas: lee un documento y lo enseña.
+"""[temporal] La versión 20 de verdad (arm64, traducida en este teléfono virtual), con la cuenta inventada que arma la app de pruebas: lee un documento y lo enseña.
 
 Nunca hay internet: a nadie se le manda nada."""
 import os, re, subprocess, sys, time
@@ -30,7 +30,7 @@ r.sh(f"am force-stop {APP}")
 time.sleep(2)
 r.sh(f"rm -f {DATOS}/files/tgnet.dat*; cd {DATOS} && tar -cf /data/local/tmp/datos.tar shared_prefs databases files")
 r.anotar("quitar la de pruebas: " + r.adb("uninstall", APP).strip()[-40:])
-r.anotar("la 19: " + instalar("nueva.apk"))
+r.anotar("la 20: " + instalar("nueva.apk"))
 r.en_espanol()
 r.abrir(15)
 r.captura("sin-cuenta")
@@ -56,6 +56,10 @@ r.sh(f"am force-stop {APP}")
 r.sh(f"rm -f {DATOS}/files/tgnet.dat*")
 r.abrir(12)
 r.paso("la-nota", lambda: r.a_las_notas(), lambda: r.toca("Luz", exacto=True, pausa=3))
+r.comprobar("sin conexión, la nota conserva su título", bool([n for n in r.nodos() if n["texto"] in ("Nota", "Note")]) and not [n for n in r.nodos() if "network" in n["texto"]], " | ".join(n["texto"] for n in r.nodos() if n["texto"])[:200])
+r.paso("texto-del-documento", lambda: r.toca(("Ver el texto", "See the text", "View text"), exacto=True, pausa=3), lambda: r.busca("Comisión Federal"))
+r.comprobar("y el texto del documento, el nombre del archivo", bool([n for n in r.nodos() if n["texto"] == "Escaneo 2026-12-01.pdf"]) and not [n for n in r.nodos() if "network" in n["texto"]], " | ".join(n["texto"] for n in r.nodos() if n["texto"])[:200])
+r.atras(1.5)
 r.anotar("la nota dice: " + " | ".join(n["texto"] for n in r.nodos() if n["texto"])[:600])
 
 # las notas desde un chat, con la app final

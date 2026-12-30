@@ -1,4 +1,4 @@
-name: "[temporal] La versión 19 de verdad"
+name: "[temporal] La versión 20 de verdad"
 on:
   push:
     branches: [pruebas-doble]
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: |
           gh run download 52713684057 -n apk-de-prueba -D prueba && mv "$(find prueba -name '*.apk' | head -1)" prueba.apk
-          gh release download v13.4.6-19 -p '*.apk' -O nueva.apk
+          gh release download v13.4.6-20 -p '*.apk' -O nueva.apk
           sha256sum *.apk
       - name: Encender
         run: |

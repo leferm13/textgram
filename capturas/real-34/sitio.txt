@@ -1,0 +1,6 @@
+{"ruta": "/segunda", "agente": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": "?1", "sistema": "\"Android\"", "app": null, "cookie": null}
+{"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": "?1", "sistema": "\"Android\"", "app": null, "cookie": null}
+{"ruta": "/segunda", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": null, "sistema": null, "app": "mx.feraga.app", "cookie": null}
+{"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": null, "sistema": null, "app": "mx.feraga.app", "cookie": null}
+{"ruta": "/segunda", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": null, "sistema": null, "app": "mx.feraga.app", "cookie": null}
+{"ruta": "/favicon.ico", "agente": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36", "movil": null, "sistema": null, "app": "mx.feraga.app", "cookie": null}

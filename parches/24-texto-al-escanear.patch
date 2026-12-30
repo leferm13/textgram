@@ -111,25 +111,25 @@ index 2af09fe..b8a4f24 100644
                  ListItem drive = new ListItem();
                  drive.title = LocaleController.getString(R.string.TextGramDrive);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index e05ddaf..4dac9ac 100644
+index e05ddaf..c964fd2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -957,6 +957,44 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -957,6 +957,45 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          return dialogsActivity;
      }
  
-+    /** [TEXTGRAM] Regresa a las pestañas desde una pantalla que está encima, ya en la de las notas o en la del navegador. */
-+    public static void openTab(BaseFragment from, boolean browser) {
++    /** [TEXTGRAM] Regresa a las pestañas desde una pantalla que está encima, ya en la de las notas o en la del navegador. False si no se pudo. */
++    public static boolean openTab(BaseFragment from, boolean browser) {
 +        final org.telegram.ui.ActionBar.INavigationLayout layout = from.getParentLayout();
 +        if (layout == null) {
-+            return;
++            return false;
 +        }
 +        MainTabsActivity tabs = findTabs(layout);
 +        if (tabs == null && LaunchActivity.instance != null) {
 +            tabs = findTabs(LaunchActivity.instance.getActionBarLayout()); // en una tableta, los ajustes se abren encima, en otro lugar
 +        }
 +        if (tabs == null) {
-+            return;
++            return false;
 +        }
 +        final int position = browser && BROWSER ? POSITION_BROWSER : POSITION_NOTES;
 +        tabs.showFragmentAtPosition(position);
@@ -142,6 +142,7 @@ index e05ddaf..4dac9ac 100644
 +            }
 +        }
 +        from.finishFragment();
++        return true;
 +    }
 +
 +    /** [TEXTGRAM] */

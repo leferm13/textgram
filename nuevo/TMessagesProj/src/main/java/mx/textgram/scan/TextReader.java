@@ -142,12 +142,13 @@ public final class TextReader {
                 try (PdfRenderer.Page page = renderer.openPage(i)) {
                     bitmap = render(page);
                 }
-                final String text;
+                final Text found;
                 try {
-                    text = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)), 2, TimeUnit.MINUTES).getText().trim();
+                    found = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)), 2, TimeUnit.MINUTES);
                 } finally {
                     bitmap.recycle();
                 }
+                final String text = found.getText().trim();
                 any |= !text.isEmpty();
                 all.append(i > 0 ? String.valueOf(DocumentsStore.PAGE) : "").append(text);
             }

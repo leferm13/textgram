@@ -386,7 +386,7 @@
     <string name="TextGramCloudProblemInternetNow">No internet connection. Try again when it is back.</string>
     <string name="TextGramCloudProblemNow">Could not connect to Google Drive. Try again in a few minutes.</string>
     <string name="TextGramScanText">Scan text (OCR)</string>
-    <string name="TextGramScanTextInfo">Reads a sheet with the camera and puts its text in the message</string>
+    <string name="TextGramScanTextInfo">Gets the text from a sheet with the camera</string>
     <string name="TextGramScanTextNoneTitle">No text found</string>
     <string name="TextGramScanTextNone">The scan was kept as a PDF. If the sheet does have text, try again with more light.</string>
     <string name="TextGramPremiumOcrInfo">Get the text from a sheet as you scan it, to edit, copy or send it.</string>

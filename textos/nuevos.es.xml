@@ -386,7 +386,7 @@
     <string name="TextGramCloudProblemInternetNow">Sin conexión a internet. Inténtalo otra vez cuando regrese.</string>
     <string name="TextGramCloudProblemNow">No se pudo conectar con Google Drive. Inténtalo otra vez en unos minutos.</string>
     <string name="TextGramScanText">Escanear texto (OCR)</string>
-    <string name="TextGramScanTextInfo">Lee una hoja con la cámara y pone el texto en el mensaje</string>
+    <string name="TextGramScanTextInfo">Saca el texto de una hoja con la cámara</string>
     <string name="TextGramScanTextNoneTitle">No se encontró texto</string>
     <string name="TextGramScanTextNone">El escaneo quedó como PDF. Si la hoja sí tiene letras, inténtalo otra vez con más luz.</string>
     <string name="TextGramPremiumOcrInfo">Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo.</string>

@@ -1,31 +1,4 @@
 Android 36, 1080x2400, 420 ppp
-navegador: WebView com.google.android.webview, 133.0.6943.137
-navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Mobile Safari/537.36', 'movil': '?1', 'sistema': '"Android"', 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: de noche el sitio se ve oscuro
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
-giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
-giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- navegador: 798 s
 sitios: WebView com.google.android.webview, 133.0.6943.137
 sitios: micrófono sí
 sitios: ya con permiso no vuelve a preguntar
@@ -34,7 +7,5 @@ sitios: un teléfono se abre en la app de llamadas
 sitios: en grande ocupa toda la pantalla
 sitios: al dejar el dedo sobre un texto sale el menú para copiarlo
 sitios: abre el selector de archivos
-FALTÓ sitios no-hay-nadie: LookupError: no encontré «('No se pudo abrir la página', 'The page couldn’t be opened')»; había: Accesos, Busca o escribe una dirección, Cerrar Segunda página, Cerrar Sitio de prueba, Chats, Clear, Contacts, Navegador, Notas, Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.  Para abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador»., Profile, Páginas abiertas, Segunda página, Settings, Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram., Sitio de prueba, Web tabs , WhatsApp Web, http://localhost:8123
-FALTÓ sitios reintentar: LookupError: no encontré «('Reintentar', 'Try again')»; había: Accesos, Busca o escribe una dirección, Cerrar Segunda página, Cerrar Sitio de prueba, Chats, Clear, Contacts, Navegador, Notas, Para agregar otro, abre la página y elige ⋮ → Agregar a accesos.  Para abrir aquí un enlace de un chat, déjalo presionado y elige «Abrir en el Navegador»., Profile, Páginas abiertas, Segunda página, Settings, Siguen abiertas mientras estás en tus chats, y son las mismas para todas tus cuentas de Telegram., Sitio de prueba, Web tabs , WhatsApp Web, http://localhost:8123
 sitios: nada de esto se anota
---- sitios: 506 s
+--- sitios: 372 s

@@ -16,7 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 91, partes: desdoblar}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 91, partes: barra}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 91, partes: barra}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:

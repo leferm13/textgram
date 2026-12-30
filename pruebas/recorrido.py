@@ -1007,8 +1007,25 @@ def parte_premium():
     anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
     comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
     comprobar("dice qué será siempre gratis", [x for x in dice if "nunca se va a cobrar" in x or "will never be charged" in x], repr(dice))
+    # cada renglón de Premium abre su función
+    def desde_premium(renglon, *senal):
+        reiniciar()
+        abrir_premium()
+        toca(*hasta(renglon), pausa=3)
+        busca(senal, exacto=True, espera=15)
+    paso("abre-el-navegador", lambda: desde_premium(NAVEGADOR, *DIRECCION))
+    paso("abre-las-tareas", lambda: desde_premium(TAREAS, *TAREA_NUEVA))
+    paso("abre-las-etiquetas", lambda: desde_premium(("Etiquetas y archivo", "Labels and archive"), *ETIQUETA_NUEVA))
+    paso("abre-los-documentos", lambda: desde_premium(("Buscar dentro de los documentos", "Search inside documents"), "Aún no hay documentos", "No documents yet"))
+    paso("y-regresa-a-los-chats", lambda: toca(CHATS, exacto=True, abajo=True, pausa=2), lambda: fila(0))
+    paso("abre-la-copia", lambda: desde_premium(("Copia automática y sincronización", "Automatic backup and sync"), *CONECTAR))
+    con_permisos_de_raiz()
+    hoja("Texto desde Premium")
+    paso("abre-el-ocr", lambda: desde_premium(ESCANEAR_TEXTO, "Texto desde Premium"))
+    reiniciar()
+    abrir_premium()
     paso("se-cierra", lambda: atras(2), lambda: busca((PREMIUM,), exacto=True))
-    comprobar("se anotan la apertura y la visita a Premium, y nada más", [x for x in medido() if x != "APP_OPEN"] == ["PREMIUM_OFFER_VIEWED"] and "APP_OPEN" in medido(), str(medido()))
+    comprobar("se anotan las aperturas y las visitas a Premium, y nada de lo que se abrió desde ahí", set(medido()) == {"APP_OPEN", "PREMIUM_OFFER_VIEWED"}, str(medido()))
     sh("cmd uimode night yes")
     reiniciar()
     paso("oscura", abrir_premium)
@@ -1843,6 +1860,98 @@ def parte_lectura():
     comprobar("se borró el archivo y lo que se leyó en él; la nota sigue con su texto", "diciembre" not in sh(f"ls {ESCANEOS}") and base_de_notas("SELECT count(*) FROM documents") == "2" and "energía" in base_de_notas("SELECT body FROM notes WHERE title = 'Luz' AND scans = ''"), sh(f"ls {ESCANEOS}") + base_de_notas("SELECT title, scans FROM notes"))
 
 
+ESCANEAR, ESCANEAR_TEXTO, VER_TEXTO = ("Escanear documento", "Scan document"), ("Escanear texto (OCR)", "Scan text (OCR)"), ("Ver el texto", "View text")
+
+
+def hoja(*renglones):
+    """Lo que tiene enfrente la cámara: el siguiente escaneo entrega esta hoja (ver gancho.patch)."""
+    adb("push", pdf_con_texto("/tmp/hoja.pdf", renglones), "/data/local/tmp/hoja.pdf")
+    archivos = f"/sdcard/Android/data/{APP}/files"
+    sh(f"mkdir -p {archivos}; cat /data/local/tmp/hoja.pdf > {archivos}/hoja.pdf")
+    if API > 30:
+        sh(f"chown -R $(stat -c %u /data/data/{APP}/files):1078 /data/media/0/Android/data/{APP}/files; chmod -R u+rwX,g+rwX /data/media/0/Android/data/{APP}/files")
+    sh("setprop debug.feraga.escaneo hoja.pdf")
+
+
+def elegir_modo(modo):
+    """En el menú que sale del botón del escáner. El botón y la primera opción se llaman igual: la opción es la que tiene letras."""
+    fin = time.time() + 6
+    while time.time() < fin:
+        for n in nodos():
+            if n["texto"] in modo:
+                toca(*centro(n), pausa=4)
+                return
+        time.sleep(0.6)
+    raise LookupError(f"no salió el menú con «{modo[0]}»")
+
+
+def en_la_nota(i=0):
+    """Los documentos y el texto de la nota más nueva."""
+    return base_de_notas(f"SELECT replace(scans, char(9), ' '), body FROM notes ORDER BY id DESC LIMIT 1 OFFSET {i}")
+
+
+def parte_texto():
+    """El otro modo del escáner: saca el texto de la hoja en cuanto se escanea, en Notas y en un chat."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    hoja("Contrato de renta", "Depósito: 4,500.00 pesos", "Firma: 3 de enero")
+    paso("modos", lambda: toca(ESCANEAR, exacto=True, pausa=1.5), lambda: busca(ESCANEAR_TEXTO, exacto=True))
+    paso("texto-en-la-nota", lambda: elegir_modo(ESCANEAR_TEXTO), lambda: busca("Contrato de renta", espera=20))
+    comprobar("el texto quedó escrito, para corregirlo", campo(1) == "Contrato de renta\nDepósito: 4,500.00 pesos\nFirma: 3 de enero", repr(campo(1)))
+    comprobar("y se guardó junto con el PDF", ".pdf" in en_la_nota() and "Depósito" in en_la_nota(), en_la_nota())
+    comprobar("no se ofrece otra vez lo que ya está escrito", not a_la_vista(VER_TEXTO))
+
+    # en la nota abierta se agrega al final
+    hoja("Segunda hoja", "Aval: Ana Torres")
+    paso("otra-hoja-en-la-misma-nota", lambda: toca(ESCANEAR, exacto=True, pausa=1.5), lambda: elegir_modo(ESCANEAR_TEXTO), lambda: busca("Segunda hoja", espera=20))
+    comprobar("se agregó después de lo que había", campo(1).endswith("Firma: 3 de enero\n\nSegunda hoja\nAval: Ana Torres"), repr(campo(1)))
+    comprobar("la nota lleva los dos documentos", en_la_nota().count(".pdf") == 2, en_la_nota())
+    atras(1.5)
+
+    # el modo de siempre: el PDF, con su texto a un toque
+    hoja("Recibo de agua", "Total: 310.00 pesos")
+    paso("pdf-en-la-nota", lambda: toca(ESCANEAR, exacto=True, pausa=1.5), lambda: elegir_modo(ESCANEAR), lambda: busca(VER_TEXTO, exacto=True, espera=20))
+    comprobar("no escribió nada en la nota", campo(1) in ("", "Escribe aquí…", "Write here…") or "Recibo" not in campo(1), repr(campo(1)))
+    paso("su-texto", lambda: toca(VER_TEXTO, exacto=True, pausa=2), lambda: busca("Total: 310.00 pesos"))
+    atras(1.5)
+    atras(1.5)
+    paso("documentos", lambda: toca(DOCUMENTOS, exacto=True, pausa=1.5), lambda: busca(VER_TEXTO, exacto=True))
+    paso("texto-desde-la-lista", lambda: toca(VER_TEXTO, exacto=True, pausa=2), lambda: busca("Total: 310.00 pesos"))
+    atras(1.5)
+
+    hoja(" ")
+    paso("hoja-sin-texto", lambda: toca(ESCANEAR, exacto=True, pausa=1.5), lambda: elegir_modo(ESCANEAR_TEXTO), lambda: busca(("No se encontró texto", "No text found"), exacto=True, espera=20))
+    paso("queda-el-pdf", lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: busca(".pdf"))
+    anotar(f"{parte}: tardó en leer cada hoja, en milisegundos: {lecturas()}")
+    comprobar("cada hoja se leyó una sola vez", base_de_notas("SELECT group_concat(state) FROM (SELECT state FROM documents ORDER BY name)") == "1,1,1,2" and len(lecturas()) == 4, base_de_notas("SELECT name, state FROM documents") + f" {lecturas()}")
+
+    # en un chat: el texto queda en el mensaje, sin mandarse
+    reiniciar()
+    notas_antes, archivos_antes = base_de_notas("SELECT count(*) FROM notes"), sh(f"ls {ESCANEOS}")
+    hoja("Cotización 118", "Vigencia: 15 días")
+    paso("chat", lambda: abrir_chat(4), lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(ESCANEAR_TEXTO))
+    paso("texto-en-el-mensaje", lambda: toca(ESCANEAR_TEXTO, pausa=5), lambda: busca("Cotización 118", clase="EditText", espera=20))
+    comprobar("está en el campo, listo para corregirlo", campo(0) == "Cotización 118\nVigencia: 15 días", repr(campo(0)))
+    comprobar("no dejó el PDF ni una nota", base_de_notas("SELECT count(*) FROM notes") == notas_antes and sh(f"ls {ESCANEOS}") == archivos_antes, sh(f"ls {ESCANEOS}"))
+    sh("input keyevent 111")  # quita el teclado, si salió
+    hoja("Atentamente, Ventas")
+    paso("otra-hoja-en-el-mensaje", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca(ESCANEAR_TEXTO, pausa=5), lambda: busca("Atentamente", clase="EditText", espera=20))
+    comprobar("se agregó a lo que ya estaba escrito", campo(0) == "Cotización 118\nVigencia: 15 días\n\nAtentamente, Ventas", repr(campo(0)))
+    sh("input keyevent 111")
+    paso("pdf-en-el-chat", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: toca(ESCANEAR, pausa=4), lambda: busca((".pdf", "Escaneo", "Scan 2")))
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("nota-oscura", lambda: a_las_notas(), lambda: toca("Recibo de agua" if a_la_vista("Recibo de agua") else (".pdf", "1 documento", "1 document"), pausa=2), lambda: busca(".pdf"))
+    sh("cmd uimode night no")
+
+
+def lecturas():
+    """Cuántos milisegundos tardó en leer cada documento."""
+    return [int(x) for x in re.findall(r"FERAGA-leer\S*: \d+ paginas en (\d+) ms", adb("logcat", "-d", "-s", "FERAGA-leer:I", limite=60))]
+
+
 drive = None
 
 
@@ -2089,6 +2198,14 @@ def parte_gratis():
     toca(CHATS, exacto=True, abajo=True, pausa=2)
     paso("menu-del-mensaje", lambda: abrir_chat(4), lambda: mensaje("Gracias, me sirvió", pausa=2), lambda: busca(A_NOTAS))
     comprobar("se puede guardar en Notas, pero no crear una tarea", not a_la_vista(CREAR_TAREA))
+    atras(1)
+    paso("adjuntar", lambda: toca(ADJUNTAR, pausa=2.5), lambda: toca(ARCHIVO, exacto=True, abajo=True, pausa=2.5), lambda: busca(ESCANEAR))
+    comprobar("se escanea a PDF, pero no a texto", not a_la_vista(ESCANEAR_TEXTO))
+    hoja("Sin leer")
+    reiniciar()
+    a_las_notas()
+    paso("escanea-sin-preguntar", lambda: toca(ESCANEAR, exacto=True, pausa=5), lambda: busca(".pdf", espera=15))
+    comprobar("no lee el documento ni ofrece su texto", not a_la_vista(VER_TEXTO, 3) and base_de_notas("SELECT count(*) FROM documents WHERE state > 0") == "0", base_de_notas("SELECT name, state FROM documents"))
     sh("setprop debug.feraga.plan todo")
     reiniciar()
     paso("otra-vez-con-premium", lambda: a_las_notas(), lambda: busca("Casa", exacto=True), lambda: busca(TAREAS, exacto=True))
@@ -2181,7 +2298,7 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
 CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio}  # solo si se pide por su nombre
 
 
@@ -2202,7 +2319,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

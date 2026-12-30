@@ -1,28 +1,23 @@
 Android 34, 1080x2400, 420 ppp
-navegador: WebView com.google.android.webview, 113.0.5672.136
-navegador: la barra dice ['Web tabs ', 'Todo\n6 unread chats', 'Chats', 'Contacts', 'Familia\n2 unread chats', 'Notas', 'Trabajo', 'Navegador', 'Grupos\n1 unread chat', 'Settings', 'Canales\n1 unread chat', 'Profile']
-navegador: se presenta como un Chrome de teléfono
-navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
-navegador: empieza sin nada guardado y de color claro
-navegador: el teclado no tapa el renglón de abajo
-navegador: al volver de los chats la página sigue como estaba
-navegador: «Contrato armado.pdf» llega entero a Descargas
-navegador: «suelto.txt» llega entero a Descargas
-navegador: «del worker.txt» llega entero a Descargas
-navegador: si ya había uno con ese nombre, no lo encima
-navegador: lo que manda el servidor se baja con la sesión iniciada
-navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
-navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
-navegador: la vista de computadora es ancha y así se presenta
-navegador: y se regresa a la de teléfono
-navegador: en pantalla completa no hay barra ni encabezado
-navegador: con otra cuenta de Telegram la página sigue abierta
-navegador: de noche el sitio se ve oscuro
-navegador: al abrir la app otra vez la sesión sigue iniciada
-navegador: al borrar se cierran las páginas y quedan los accesos
-navegador: y ya no queda nada de la sesión
-navegador: no se quedan cargadas más de tres páginas a la vez
+enlaces: WebView com.google.android.webview, 113.0.5672.136
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: ya no se ofrece el navegador de Telegram
+enlaces: ocupa el lugar de la barra de pestañas
+enlaces: el teclado no tapa el renglón de abajo
+enlaces: un correo no se abre en el navegador
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
 giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
 giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
---- navegador: 694 s
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+FALTÓ enlaces al-desdoblar: LookupError: no encontré «Carlos Méndez»; había: Cerrarme, Chats, Contacts, Es la segunda, More options, Navegador, Notas, Profile, Páginas abiertas, Segunda página, Settings, Volver a cargar, Web tabs , http://localhost:8123, llegó con · ancho 980
+FALTÓ enlaces a-un-lado: LookupError: no está el mensaje con «aquí»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
+enlaces: los ajustes salen encima
+FALTÓ enlaces tocar-en-grande: LookupError: no está el mensaje con «http://localhost:8123/segunda»: FERAGA | Search Chats | Chats | Contacts | Notas | Navegador | Settings | Profile
+FALTÓ enlaces de-regreso-en-grande: LookupError: no se regresó a la app: com.google.android.apps.nexuslauncher/.NexusLauncherActivity com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+FALTÓ enlaces al-doblar: LookupError: no encontré «Carlos Méndez»; había: App de Google, Buscar, Búsqueda por voz, Chrome, Fotos, Gmail, Google Lens, Mensajes, Mié 30 de dic, Pantalla principal, Predicción de app: Gmail, Teléfono, YouTube
+--- enlaces: 1418 s

@@ -183,7 +183,26 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java b/TMes
 diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
 --- a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java
-@@ -154,6 +154,7 @@
+@@ -186,6 +186,7 @@
+             result.text = "";
+             FileLog.e(e);
+         }
++        android.util.Log.i("FERAGA-leer", result.pages + " paginas en " + (SystemClock.elapsedRealtime() - start) + " ms"); // en las pruebas
+         FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
+         return result;
+     }
+@@ -203,6 +204,10 @@
+             for (int i = 0; i < Math.min(result.pages, MAX_PAGES) && all.length() < MAX_TEXT; i++) {
+                 if (place != null) {
+                     place.enter(i + 1);
++                    if (file.getName().equals(AndroidUtilities.getSystemProperty("debug.feraga.caida"))) { // en las pruebas: un archivo que cierra la app
++                        android.util.Log.i("FERAGA-caida", file.getName());
++                        android.os.Process.killProcess(android.os.Process.myPid());
++                    }
+                 }
+                 final Bitmap bitmap;
+                 try (PdfRenderer.Page page = renderer.openPage(i)) {
+@@ -215,6 +220,7 @@
                      bitmap.recycle();
                  }
                  final String text = PageText.compose(getLines(found));
@@ -191,15 +210,7 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/TextReader.java b/TMes
                  any |= !text.isEmpty();
                  all.append(i > 0 ? String.valueOf(DocumentsStore.PAGE) : "").append(text);
              }
-@@ -162,6 +163,7 @@
-         } catch (Throwable e) { // un PDF que llegó de un chat puede estar dañado, tener contraseña o no caber en la memoria
-             FileLog.e(e);
-         }
-+        android.util.Log.i("FERAGA-leer", result.pages + " paginas en " + (SystemClock.elapsedRealtime() - start) + " ms"); // en las pruebas
-         FileLog.d("textgram: " + result.pages + " páginas leídas en " + (SystemClock.elapsedRealtime() - start) + " ms");
-         return result;
-     }
-@@ -184,10 +186,39 @@
+@@ -241,10 +247,39 @@
          return lines;
      }
  

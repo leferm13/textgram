@@ -35,6 +35,7 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalFragment;
+import org.telegram.ui.MainTabsActivity;
 
 import java.util.ArrayList;
 
@@ -42,6 +43,8 @@ import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
 import mx.textgram.notes.NotesActivity;
 import mx.textgram.notes.NotesBackupUi;
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.ScanText;
 
 /**
@@ -68,6 +71,7 @@ public class HelpActivity extends UniversalFragment {
     private static final int ID_STATS_ERASE = 11;
     private static final int ID_CLOUD = 12;
     private static final int ID_SCAN = 13;
+    private static final int ID_CHAT = 14;
 
     private View headerView;
 
@@ -159,6 +163,9 @@ public class HelpActivity extends UniversalFragment {
         if (ScanText.isOpen()) {
             items.add(UItem.asButton(ID_SCAN, R.drawable.textgram_scan_text, getString(R.string.TextGramHelpScan)));
         }
+        if (FeatureGate.isOpen(PlanCatalog.Feature.NOTES_IN_CHAT)) {
+            items.add(UItem.asButton(ID_CHAT, R.drawable.msg_msgbubble3, getString(R.string.TextGramHelpChat)));
+        }
         items.add(UItem.asButton(ID_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramHelpBackup)));
         items.add(UItem.asButton(ID_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramHelpRestore)));
         items.add(UItem.asButton(ID_MOVE, R.drawable.msg2_devices, getString(R.string.TextGramHelpMove)));
@@ -197,6 +204,9 @@ public class HelpActivity extends UniversalFragment {
                 break;
             case ID_SCAN:
                 explain(R.string.TextGramHelpScan, R.string.TextGramHelpScanText, R.string.TextGramHelpScanButton, () -> NotesActivity.scanText(this));
+                break;
+            case ID_CHAT:
+                explain(R.string.TextGramHelpChat, R.string.TextGramHelpChatText, R.string.TextGramHelpChatButton, () -> MainTabsActivity.openChats(this, getString(R.string.TextGramChatHint)));
                 break;
             case ID_BACKUP:
                 explain(R.string.TextGramHelpBackup, R.string.TextGramHelpBackupText, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));

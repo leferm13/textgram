@@ -1,0 +1,161 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+index 2fd8ec7..ff9e997 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SharedDocumentCell.java
+@@ -294,7 +294,7 @@ public class SharedDocumentCell extends FrameLayout implements Theme.Colorable,
+                 } else if (resId == R.drawable.files_internal) {
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
+-                } else if (resId == R.drawable.textgram_files_scan || resId == R.drawable.textgram_files_text) { // [TEXTGRAM]
++                } else if (resId == R.drawable.textgram_files_scan || resId == R.drawable.textgram_files_text || resId == R.drawable.textgram_files_notes) { // [TEXTGRAM]
+                     backKey = Theme.key_chat_attachGalleryBackground;
+                     iconKey = Theme.key_chat_attachIcon;
+                 } else if (resId == R.drawable.textgram_files_cloud) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 801286b..bd1b9dd 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -1729,6 +1729,7 @@ public class ChatActivity extends BaseFragment implements
+ 
+     private final static int share = 69;
+     private final static int save_to_notes = 7411; // [TEXTGRAM]
++    private final static int open_notes = 7413; // [TEXTGRAM]
+     private final static int open_direct = 70;
+     private final static int remove_fee = 71;
+     private final static int charge_fee = 72;
+@@ -4088,6 +4089,8 @@ public class ChatActivity extends BaseFragment implements
+                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/help", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                 } else if (id == bot_settings) {
+                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
++                } else if (id == open_notes) { // [TEXTGRAM]
++                    mx.textgram.notes.NotesChat.open(ChatActivity.this);
+                 } else if (id == search) {
+                     openSearchWithText(isSupportedTags() ? "" : null);
+                 } else if (id == translate) {
+@@ -4498,6 +4501,9 @@ public class ChatActivity extends BaseFragment implements
+             if (searchItem != null) {
+                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+             }
++            if (mx.textgram.notes.NotesChat.canOpen(this)) { // [TEXTGRAM]
++                headerItem.lazilyAddSubItem(open_notes, R.drawable.textgram_tab_notes_outline, LocaleController.getString(R.string.TextGramNotes));
++            }
+             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
+                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
+                 headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+index b8a4f24..2043584 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertDocumentLayout.java
+@@ -449,6 +449,9 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                         scanDocument();
+                     } else if (item.icon == R.drawable.textgram_files_text) {
+                         scanText();
++                    } else if (item.icon == R.drawable.textgram_files_notes) {
++                        parentAlert.dismiss(true);
++                        mx.textgram.notes.NotesChat.open((ChatActivity) parentAlert.baseFragment);
+                     } else if (item.icon == R.drawable.textgram_files_cloud) {
+                         if (parentAlert.checkEditingCaptionLimit()) {
+                             mx.textgram.DriveFiles.choose(parentAlert.baseFragment, 21);
+@@ -1347,13 +1350,12 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+ 
+     /** [TEXTGRAM] El campo del mensaje, si en este chat se puede escribir; null al cambiar el archivo de un mensaje, donde no hace falta. */
+     private ChatActivityEnterView getMessageField() {
+-        if (parentAlert == null || parentAlert.getEditingMessageObject() != null || !(parentAlert.baseFragment instanceof ChatActivity)) {
+-            return null;
+-        }
+-        final ChatActivity chatActivity = (ChatActivity) parentAlert.baseFragment;
+-        final ChatActivityEnterView field = chatActivity.getChatActivityEnterView();
+-        final boolean canWrite = chatActivity.getCurrentChat() == null || org.telegram.messenger.ChatObject.canSendPlain(chatActivity.getCurrentChat());
+-        return canWrite && field != null && field.getEditField() != null && !field.isEditingMessage() ? field : null;
++        return isInChat() ? mx.textgram.notes.NotesChat.getMessageField((ChatActivity) parentAlert.baseFragment) : null;
++    }
++
++    /** [TEXTGRAM] false al cambiar el archivo de un mensaje que ya se mandó. */
++    private boolean isInChat() {
++        return parentAlert != null && parentAlert.getEditingMessageObject() == null && parentAlert.baseFragment instanceof ChatActivity;
+     }
+ 
+     /** [TEXTGRAM] Escanea una hoja y pone lo que dice en el mensaje, para corregirlo y mandarlo. */
+@@ -1365,8 +1367,7 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                 return;
+             }
+             mx.textgram.notes.DocumentsStore.getInstance().delete(pdf.getName()); // solo se quería el texto
+-            final CharSequence before = field.getFieldText();
+-            field.setFieldText(before == null ? text : android.text.TextUtils.concat(before, "\n\n", text));
++            mx.textgram.notes.NotesChat.addText(field, text);
+             parentAlert.dismiss(true);
+             AndroidUtilities.runOnUIThread(field::openKeyboard, 300); // cuando ya se cerró esta ventana
+         });
+@@ -1397,6 +1398,14 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
+                 listAdapter.items.add(text);
+             }
+ 
++            if (isInChat() && mx.textgram.notes.NotesChat.canOpen((ChatActivity) parentAlert.baseFragment)) {
++                ListItem notes = new ListItem();
++                notes.title = LocaleController.getString(R.string.TextGramNotes);
++                notes.subtitle = LocaleController.getString(R.string.TextGramChatNotesInfo);
++                notes.icon = R.drawable.textgram_files_notes;
++                listAdapter.items.add(notes);
++            }
++
+             if (parentAlert != null && parentAlert.baseFragment instanceof ChatActivity) {
+                 ListItem drive = new ListItem();
+                 drive.title = LocaleController.getString(R.string.TextGramDrive);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index c964fd2..cd2ee82 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -959,21 +959,39 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+     /** [TEXTGRAM] Regresa a las pestañas desde una pantalla que está encima, ya en la de las notas o en la del navegador. False si no se pudo. */
+     public static boolean openTab(BaseFragment from, boolean browser) {
++        return openTab(from, browser && BROWSER ? POSITION_BROWSER : POSITION_NOTES) != null;
++    }
++
++    /** [TEXTGRAM] Igual, pero en los chats, con un aviso sobre la lista. */
++    public static void openChats(BaseFragment from, String hint) {
++        final MainTabsActivity tabs = openTab(from, -1);
++        if (tabs != null) {
++            AndroidUtilities.runOnUIThread(() -> {
++                final DialogsActivity chats = tabs.getDialogsActivity();
++                if (chats != null && org.telegram.ui.Components.BulletinFactory.canShowBulletin(chats)) {
++                    org.telegram.ui.Components.BulletinFactory.of(chats).createSimpleBulletin(R.raw.info, hint, 4, org.telegram.ui.Components.Bulletin.DURATION_PROLONG).show();
++                }
++            }, 300); // cuando ya se cerró la otra pantalla
++        }
++    }
++
++    /** [TEXTGRAM] La posición -1 es la de los chats, que cambia si está la pestaña de noticias. Devuelve null si no se pudo. */
++    private static MainTabsActivity openTab(BaseFragment from, int position) {
+         final org.telegram.ui.ActionBar.INavigationLayout layout = from.getParentLayout();
+         if (layout == null) {
+-            return false;
++            return null;
+         }
+         MainTabsActivity tabs = findTabs(layout);
+         if (tabs == null && LaunchActivity.instance != null) {
+             tabs = findTabs(LaunchActivity.instance.getActionBarLayout()); // en una tableta, los ajustes se abren encima, en otro lugar
+         }
+         if (tabs == null) {
+-            return false;
++            return null;
+         }
+-        final int position = browser && BROWSER ? POSITION_BROWSER : POSITION_NOTES;
+-        tabs.showFragmentAtPosition(position);
++        final int shown = position < 0 ? tabs.positionChats() : position;
++        tabs.showFragmentAtPosition(shown);
+         if (tabs.fragmentView != null && tabs.tabs != null) {
+-            tabs.selectTab(position, false);
++            tabs.selectTab(shown, false);
+         }
+         for (BaseFragment fragment : new ArrayList<>(layout.getFragmentStack())) {
+             if (fragment != tabs && fragment != from) {
+@@ -981,7 +999,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             }
+         }
+         from.finishFragment();
+-        return true;
++        return tabs;
+     }
+ 
+     /** [TEXTGRAM] */

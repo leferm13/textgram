@@ -393,4 +393,27 @@
     <string name="TextGramHelpScan">Sacar el texto de una hoja</string>
     <string name="TextGramHelpScanButton">Escanear</string>
     <string name="TextGramHelpScanText">FERAGA puede leer una hoja con la cámara y darte su texto. Todo pasa dentro del teléfono.\n\nEn Notas:\n1. Toca el botón del escáner y elige «Escanear texto (OCR)».\n2. Toma la foto de la hoja.\n3. El texto queda en una nota, junto con el PDF.\n\nEn un chat, toca Adjuntar → Archivo → «Escanear texto (OCR)». El texto queda en el mensaje, para que lo corrijas y lo mandes.\n\nPara sacarlo de un PDF que ya tienes, abre Notas → Documentos y toca el botón del texto, a la derecha.</string>
+    <string name="TextGramChatFor">Chat: %1$s</string>
+    <string name="TextGramChatWrite">Poner en el mensaje</string>
+    <string name="TextGramChatWriteDocument">Poner su texto en el mensaje</string>
+    <string name="TextGramChatSend_one">Enviar documento</string>
+    <string name="TextGramChatSend_other">Enviar %1$d documentos</string>
+    <string name="TextGramChatSendTo">¿Enviar a %1$s?</string>
+    <string name="TextGramChatNotesHere">De este chat</string>
+    <string name="TextGramChatNotesOthers">Las demás</string>
+    <string name="TextGramChatNotesInfo">El texto de una nota o sus documentos</string>
+    <string name="TextGramChatHint">Abre un chat, toca ⋮ y elige «Notas».</string>
+    <string name="TextGramPremiumChat">Notas en cualquier chat</string>
+    <string name="TextGramPremiumChatInfo">Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos.</string>
+    <string name="TextGramHelpChat">Usar tus notas en un chat</string>
+    <string name="TextGramHelpChatButton">Ir a los chats</string>
+    <string name="TextGramHelpChatText">Puedes ver tus notas sin salir del chat, y mandar su texto o sus documentos.\n\n1. En el chat, toca ⋮, arriba a la derecha.\n2. Elige «Notas». Primero salen las que guardaste de ese chat.\n3. Toca una nota y elige «Poner en el mensaje» o «Enviar documento».\n\nNada se envía solo: el texto queda en el mensaje para que lo revises, y antes de mandar un documento se te pregunta.</string>
+    <string name="TextGramWelcomeChats">Tus chats de siempre</string>
+    <string name="TextGramWelcomeChatsText">Entra con tu número y aquí están\ntus **chats de Telegram**, como los dejaste.</string>
+    <string name="TextGramWelcomeNotes">Tus notas</string>
+    <string name="TextGramWelcomeNotesText">Escribe lo que no quieres olvidar\ny **guarda los mensajes** que te importan.</string>
+    <string name="TextGramWelcomeScanner">Escáner</string>
+    <string name="TextGramWelcomeScannerText">Convierte una hoja en **PDF** con la cámara\ny mándala por un chat.</string>
+    <string name="TextGramWelcomeBackup">Respaldo</string>
+    <string name="TextGramWelcomeBackupText">Guarda tus notas en un archivo cerrado\ncon una **contraseña que solo tú sabes**.</string>
 </resources>

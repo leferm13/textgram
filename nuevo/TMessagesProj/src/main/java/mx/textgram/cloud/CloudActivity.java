@@ -42,7 +42,10 @@ import mx.textgram.notes.NotesBackupUi;
 import mx.textgram.notes.NotesDatabase;
 import mx.textgram.premium.PremiumActivity;
 
-/** «Copia y sincronización»: conectar Google Drive, qué se hace solo, recuperar lo de una copia y dejar de usarlo. */
+/**
+ * «Copia y sincronización»: conectar Google Drive, qué se hace solo, recuperar lo de una copia y dejar de usarlo. Sin Premium queda lo
+ * necesario para recuperar o borrar lo que ya se había guardado.
+ */
 public final class CloudActivity extends UniversalFragment implements Cloud.Listener {
 
     private static final int CONNECT = 1;
@@ -55,6 +58,7 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
     private static final int PASSWORD = 8;
     private static final int DISCONNECT = 9;
     private static final int ERASE = 10;
+    private static final int PREMIUM = 11;
 
     private View headerView;
     private TextView titleView;
@@ -149,29 +153,40 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        final boolean open = Cloud.isOpen();
         items.add(UItem.asCustomShadow(headerView));
         if (!Cloud.isConnected()) {
-            titleView.setText(getString(R.string.TextGramCloudTitle));
-            textView.setText(getString(R.string.TextGramCloudText));
+            titleView.setText(getString(open ? R.string.TextGramCloudTitle : R.string.TextGramCloudRecover));
+            textView.setText(getString(open ? R.string.TextGramCloudText : R.string.TextGramCloudClosed));
             ThemeBind.textColor(textView, Theme.key_windowBackgroundWhiteGrayText4, getResourceProvider());
             items.add(UItem.asButton(CONNECT, R.drawable.textgram_cloud, getString(R.string.TextGramCloudConnect)).accent());
-            items.add(UItem.asShadow(getString(R.string.TextGramCloudConnectInfo)));
+            items.add(UItem.asShadow(getString(open ? R.string.TextGramCloudConnectInfo : R.string.TextGramCloudClosedConnect)));
+            if (!open) {
+                addPremium(items);
+            }
             return;
         }
 
         final Cloud.Problem problem = Cloud.getProblem();
-        final boolean failed = problem != Cloud.Problem.NONE && !Cloud.isRunning();
+        final boolean needsPerson = problem == Cloud.Problem.PERMISSION || problem == Cloud.Problem.PASSWORD;
+        final boolean failed = (open ? problem != Cloud.Problem.NONE : needsPerson) && !Cloud.isRunning();
         titleView.setText(Cloud.getEmail());
-        textView.setText(Cloud.isRunning() ? getString(R.string.TextGramCloudRunning)
+        textView.setText(!open && !failed ? getString(R.string.TextGramCloudClosedOn)
+            : Cloud.isRunning() ? getString(R.string.TextGramCloudRunning)
             : failed ? getString(getText(problem))
             : Cloud.getLastTime() == 0 ? getString(R.string.TextGramCloudNever)
             : formatString(R.string.TextGramCloudUpToDate, LocaleController.formatDateTime(Cloud.getLastTime() / 1000, true)));
         ThemeBind.textColor(textView, failed ? Theme.key_text_RedRegular : Theme.key_windowBackgroundWhiteGrayText4, getResourceProvider());
-        if (problem == Cloud.Problem.PERMISSION || problem == Cloud.Problem.PASSWORD) {
+        if (needsPerson) {
             items.add(UItem.asButton(FIX, R.drawable.msg2_secret, getString(problem == Cloud.Problem.PERMISSION ? R.string.TextGramCloudFixPermission : R.string.TextGramCloudFixPassword)).accent());
             items.add(UItem.asShadow(null));
         }
 
+        if (!open) {
+            items.add(UItem.asButton(RESTORE, R.drawable.msg_reset, getString(R.string.TextGramCloudRestore)));
+            items.add(UItem.asShadow(null));
+            addPremium(items);
+        }
         if (Cloud.isBackupOpen()) {
             items.add(UItem.asCheck(BACKUP, getString(R.string.TextGramCloudBackup)).setChecked(Cloud.isBackupOn()));
             items.add(UItem.asButton(COPY_NOW, R.drawable.textgram_cloud, getString(R.string.TextGramCloudCopyNow)));
@@ -198,6 +213,11 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
         items.add(UItem.asButton(DISCONNECT, R.drawable.msg_leave, getString(R.string.TextGramCloudDisconnect)));
         items.add(UItem.asButton(ERASE, R.drawable.msg_delete, getString(R.string.TextGramCloudErase)).red());
         items.add(UItem.asShadow(getString(R.string.TextGramCloudEraseInfo)));
+    }
+
+    private static void addPremium(ArrayList<UItem> items) {
+        items.add(UItem.asButton(PREMIUM, R.drawable.filled_rating_crown, getString(R.string.TextGramPlanSee)));
+        items.add(UItem.asShadow(null));
     }
 
     private static int getText(Cloud.Problem problem) {
@@ -300,6 +320,9 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
                 break;
             case PASSWORD:
                 changePassword();
+                break;
+            case PREMIUM:
+                presentFragment(new PremiumActivity());
                 break;
             case DISCONNECT:
                 confirm(R.string.TextGramCloudDisconnect, getString(R.string.TextGramCloudDisconnectText), R.string.TextGramCloudDisconnectButton, () -> {
@@ -429,8 +452,10 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
                     showProblem(problem);
                 } else if (account.isUsed()) {
                     askPassword(account);
-                } else {
+                } else if (Cloud.isOpen()) {
                     choosePassword(account);
+                } else {
+                    showMessage(R.string.TextGramCloudRestore, R.string.TextGramCloudNoCopies);
                 }
             });
         });
@@ -495,10 +520,12 @@ public final class CloudActivity extends UniversalFragment implements Cloud.List
             final AlertDialog progress = NotesBackupUi.showProgress(getParentActivity());
             Cloud.erase(account, (done, problem) -> {
                 progress.dismiss();
-                if (problem == Cloud.Problem.NONE) {
+                if (problem != Cloud.Problem.NONE) {
+                    showProblem(problem);
+                } else if (Cloud.isOpen()) {
                     choosePassword(account);
                 } else {
-                    showProblem(problem);
+                    showDone(R.string.TextGramCloudEraseDone);
                 }
             });
         });

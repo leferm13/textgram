@@ -1,0 +1,237 @@
+diff --git a/TMessagesProj/build.gradle b/TMessagesProj/build.gradle
+index e8e3e46..1be7507 100644
+--- a/TMessagesProj/build.gradle
++++ b/TMessagesProj/build.gradle
+@@ -173,6 +173,12 @@ android {
+         buildConfigField "String", "TEXTGRAM_UPDATES_URL", "\"" + textgram("UPDATES_URL", "https://telegram.org/apps") + "\""
+         buildConfigField "boolean", "TEXTGRAM_PUSH", textgram("PUSH", "false")
+         buildConfigField "String", "TEXTGRAM_CONTACT", "\"" + textgram("CONTACT", "") + "\""
++        // true en lo que se sube a Google Play: no lleva el modo de prueba de Premium
++        buildConfigField "boolean", "TEXTGRAM_STORE", textgram("STORE", "false")
++        // lo que hace falta para cobrar (ver mx.textgram.premium.PlayStore). Sin eso no se vende nada
++        buildConfigField "String", "TEXTGRAM_PRODUCTS", "\"" + textgram("PRODUCTS", "") + "\""
++        buildConfigField "String", "TEXTGRAM_LICENSES_URL", "\"" + textgram("LICENSES_URL", "") + "\""
++        buildConfigField "String", "TEXTGRAM_LICENSES_KEY", "\"" + textgram("LICENSES_KEY", "") + "\""
+         ndk.abiFilters.addAll(textgram("ABIS", "arm64-v8a").split(",").toList())
+ 
+         externalNativeBuild {
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 8ebdd38..e1a7599 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -83,7 +83,7 @@
+     <uses-permission android:name="com.oppo.launcher.permission.WRITE_SETTINGS"/>
+     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ"/>
+     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"/>
+-    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/> <!-- [TEXTGRAM] era para lo que vende Telegram -->
++    <uses-permission android:name="com.android.vending.BILLING"/> <!-- [TEXTGRAM] para FERAGA Premium: ver mx.textgram.premium.PlanCatalog -->
+     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace" />
+ 
+     <uses-sdk tools:overrideLibrary="com.google.mlkit.vision.segmentation.subject"/>
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index f831b92..66e230e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -4501,9 +4501,8 @@ public class ChatActivity extends BaseFragment implements
+             if (searchItem != null) {
+                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+             }
+-            if (mx.textgram.notes.NotesChat.canOpen(this)) { // [TEXTGRAM]
+-                headerItem.lazilyAddSubItem(open_notes, R.drawable.textgram_tab_notes_outline, LocaleController.getString(R.string.TextGramNotes));
+-            }
++            headerItem.lazilyAddSubItem(open_notes, R.drawable.textgram_tab_notes_outline, LocaleController.getString(R.string.TextGramNotes)); // [TEXTGRAM]
++            updateNotesItem();
+             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
+                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
+                 headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
+@@ -11038,6 +11037,13 @@ public class ChatActivity extends BaseFragment implements
+         actionMode.setItemVisibility(save_to_notes, View.GONE); // [TEXTGRAM] ver updateSaveToNotesItem
+     }
+ 
++    /** [TEXTGRAM] El plan puede cambiar con el chat abierto. */
++    public void updateNotesItem() {
++        if (headerItem != null) {
++            headerItem.setSubItemShown(open_notes, mx.textgram.notes.NotesChat.canOpen(this));
++        }
++    }
++
+     /** [TEXTGRAM] El botón aparece si todo lo marcado se puede guardar y si cabe: en un teléfono angosto los demás van primero. */
+     private void updateSaveToNotesItem() {
+         final ActionBarMenu actionMode = actionBar.createActionMode();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index 3163f16..bcdf51e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -95,9 +95,9 @@ import me.vkryl.android.animator.FactorAnimator;
+ 
+ public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+ 
+-    /** [TEXTGRAM] La pestaña del navegador se puede quitar desde el catálogo de funciones. */
+-    private static final boolean BROWSER = mx.textgram.premium.FeatureGate.isOpen(mx.textgram.premium.PlanCatalog.Feature.BROWSER);
+-    public static final int TABS_COUNT = BROWSER ? 6 : 5; // [TEXTGRAM]
++    /** [TEXTGRAM] La del navegador solo está si el plan la incluye. Si eso cambia se hacen otras pestañas: ver {@link #checkBrowserTab}. */
++    private final boolean browserTabShown = mx.textgram.premium.FeatureGate.isOpen(mx.textgram.premium.PlanCatalog.Feature.BROWSER);
++    public final int TABS_COUNT = browserTabShown ? 6 : 5; // [TEXTGRAM]
+     /**
+      * The first two pages follow the news_feed app config: News, Chats when it lets this user have News; Chats, Contacts
+      * when it doesn't. The app starts at Chats either way ({@link #getStartPosition}).
+@@ -109,8 +109,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         return newsTabShown ? 0 : 1;
+     }
+     /** Settings, or Calls when the user asked for that tab; with News there is no Calls tab. */
+-    private static final int POSITION_CALLS_OR_SETTINGS = BROWSER ? 4 : 3; // [TEXTGRAM]
+-    private static final int POSITION_PROFILE = BROWSER ? 5 : 4; // [TEXTGRAM]
++    private final int POSITION_CALLS_OR_SETTINGS = browserTabShown ? 4 : 3; // [TEXTGRAM]
++    private final int POSITION_PROFILE = browserTabShown ? 5 : 4; // [TEXTGRAM]
+     /** [TEXTGRAM] La zona de notas, entre Contactos y Ajustes. */
+     private static final int POSITION_NOTES = 2;
+     private static final int POSITION_BROWSER = 3; // [TEXTGRAM]
+@@ -133,7 +133,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             case INDEX_NEWS:
+             case INDEX_CONTACTS: return positionNewsOrContacts();
+             case INDEX_NOTES: return POSITION_NOTES; // [TEXTGRAM]
+-            case INDEX_BROWSER: return BROWSER ? POSITION_BROWSER : -1; // [TEXTGRAM]
++            case INDEX_BROWSER: return browserTabShown ? POSITION_BROWSER : -1; // [TEXTGRAM]
+             case INDEX_SETTINGS:
+             case INDEX_CALLS: return POSITION_CALLS_OR_SETTINGS;
+             default: return POSITION_PROFILE;
+@@ -381,7 +381,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView = new MainTabsLayout(context, resourceProvider);
+         tabsView.setClipChildren(false);
+         tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
+-        tabsView.setMaxWidth(dp((BROWSER ? 392 : 328) + DialogsActivity.MAIN_TABS_MARGIN * 2)); // [TEXTGRAM]
++        tabsView.setMaxWidth(dp((browserTabShown ? 392 : 328) + DialogsActivity.MAIN_TABS_MARGIN * 2)); // [TEXTGRAM]
+ 
+         tabs = new GlassTabView[INDEX_BROWSER + 1];
+         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
+@@ -919,7 +919,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             return new ContactsActivity(args);
+         } else if (position == POSITION_NOTES) { // [TEXTGRAM]
+             return new mx.textgram.notes.NotesActivity();
+-        } else if (BROWSER && position == POSITION_BROWSER) { // [TEXTGRAM]
++        } else if (browserTabShown && position == POSITION_BROWSER) { // [TEXTGRAM]
+             return new mx.textgram.web.BrowserActivity();
+         } else if (position == POSITION_CALLS_OR_SETTINGS) {
+             if (callsTabShown) {
+@@ -959,12 +959,12 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+     /** [TEXTGRAM] Regresa a las pestañas desde una pantalla que está encima, ya en la de las notas o en la del navegador. False si no se pudo. */
+     public static boolean openTab(BaseFragment from, boolean browser) {
+-        return openTab(from, browser && BROWSER ? POSITION_BROWSER : POSITION_NOTES) != null;
++        return openTab(from, browser ? INDEX_BROWSER : INDEX_NOTES) != null;
+     }
+ 
+     /** [TEXTGRAM] Igual, pero en los chats, con un aviso sobre la lista. */
+     public static void openChats(BaseFragment from, String hint) {
+-        final MainTabsActivity tabs = openTab(from, -1);
++        final MainTabsActivity tabs = openTab(from, INDEX_CHATS);
+         if (tabs != null) {
+             AndroidUtilities.runOnUIThread(() -> {
+                 final DialogsActivity chats = tabs.getDialogsActivity();
+@@ -975,8 +975,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         }
+     }
+ 
+-    /** [TEXTGRAM] La posición -1 es la de los chats, que cambia si está la pestaña de noticias. Devuelve null si no se pudo. */
+-    private static MainTabsActivity openTab(BaseFragment from, int position) {
++    /** [TEXTGRAM] Devuelve null si no se pudo. */
++    private static MainTabsActivity openTab(BaseFragment from, int index) {
+         final org.telegram.ui.ActionBar.INavigationLayout layout = from.getParentLayout();
+         if (layout == null) {
+             return null;
+@@ -988,11 +988,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         if (tabs == null) {
+             return null;
+         }
+-        final int shown = position < 0 ? tabs.positionChats() : position;
+-        tabs.showFragmentAtPosition(shown);
+-        if (tabs.fragmentView != null && tabs.tabs != null) {
+-            tabs.selectTab(shown, false);
+-        }
++        tabs.showTab(index);
+         for (BaseFragment fragment : new ArrayList<>(layout.getFragmentStack())) {
+             if (fragment != tabs && fragment != from) {
+                 fragment.removeSelfFromStack();
+@@ -1004,8 +1000,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+     /** [TEXTGRAM] Con la pantalla partida en dos, enseña la pestaña del navegador sin quitar el chat del otro lado. False si no se pudo. */
+     public static boolean showBrowser(LaunchActivity activity) {
+-        final MainTabsActivity tabs = BROWSER ? findTabs(activity.getActionBarLayout()) : null;
+-        if (tabs == null) {
++        final MainTabsActivity tabs = findTabs(activity.getActionBarLayout());
++        if (tabs == null || !tabs.browserTabShown) {
+             return false;
+         }
+         tabs.showTab(INDEX_BROWSER);
+@@ -1047,6 +1043,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         }
+     }
+ 
++    /** [TEXTGRAM] Cambió el plan: si la pestaña del navegador aparece o se quita, se hacen otras pestañas en lugar de las que había. */
++    public static void checkBrowserTab() {
++        final org.telegram.ui.ActionBar.INavigationLayout layout = LaunchActivity.instance == null ? null : LaunchActivity.instance.getActionBarLayout();
++        final MainTabsActivity old = findTabs(layout);
++        if (old == null || old.browserTabShown == mx.textgram.premium.FeatureGate.isOpen(mx.textgram.premium.PlanCatalog.Feature.BROWSER)) {
++            return;
++        }
++        final MainTabsActivity tabs = new MainTabsActivity();
++        tabs.prepareDialogsActivity(null);
++        tabs.showTab(old.getShownTab());
++        layout.addFragmentToStack(tabs, 0);
++        layout.removeFragmentFromStack(old, true);
++    }
++
+     /** [TEXTGRAM] */
+     private static MainTabsActivity findTabs(org.telegram.ui.ActionBar.INavigationLayout layout) {
+         if (layout != null) {
+@@ -1305,7 +1315,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+             tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown, animated);
+             tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callsTabShown, animated);
+             tabsView.setViewVisible(tabs[INDEX_CALLS], callsTabShown, animated);
+-            tabsView.setViewVisible(tabs[INDEX_BROWSER], BROWSER, animated); // [TEXTGRAM]
++            tabsView.setViewVisible(tabs[INDEX_BROWSER], browserTabShown, animated); // [TEXTGRAM]
+         }
+     }
+ 
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+index ca93a53..b238624 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
+@@ -212,6 +212,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             .add(NotificationCenter.updateInterfaces)
+             .add(NotificationCenter.starBalanceUpdated)
+             .add(NotificationCenter.newSuggestionsAvailable);
++        mx.textgram.premium.EntitlementManager.addListener(planListener); // [TEXTGRAM]
+ 
+         if (arguments != null) {
+             hasMainTabs = arguments.getBoolean("hasMainTabs", false);
+@@ -494,12 +495,20 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+     @Override
+     public void onFragmentDestroy() {
+         super.onFragmentDestroy();
++        mx.textgram.premium.EntitlementManager.removeListener(planListener); // [TEXTGRAM]
+         if (observersGroup != null) {
+             observersGroup.removeAllObservers();
+             observersGroup = null;
+         }
+     }
+ 
++    /** [TEXTGRAM] El renglón de FERAGA Premium dice cómo va el plan. */
++    private final mx.textgram.premium.EntitlementManager.Listener planListener = () -> {
++        if (listView != null) {
++            listView.adapter.update(true);
++        }
++    };
++
+     @Override
+     public void didReceivedNotification(int id, int account, Object... args) {
+         if (id == NotificationCenter.starBalanceUpdated) {
+@@ -794,7 +803,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+             items.add(UItem.asShadow(null));
+         }
+ 
+-        items.add(SettingCell.Factory.of(26, 0xFF9B51F5, 0xFF6D15E4, R.drawable.filled_rating_crown, getString(R.string.TextGramPremium), getString(R.string.TextGramPremiumSummary))); // [TEXTGRAM]
++        items.add(SettingCell.Factory.of(26, 0xFF9B51F5, 0xFF6D15E4, R.drawable.filled_rating_crown, getString(R.string.TextGramPremium), mx.textgram.premium.PremiumActivity.getSummary())); // [TEXTGRAM]
+         items.add(UItem.asShadow(null));
+         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
+         items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));

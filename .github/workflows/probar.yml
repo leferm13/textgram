@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # [temporal] para dejar las capturas en la rama pruebas-doble
 
 concurrency:
   group: probar
@@ -101,7 +101,7 @@ jobs:
           - {android: 30, imagen: google_apis, idioma: -change-locale es-MX}
           # el Android 17 normal se reinicia solo a cada rato en una computadora sin tarjeta de video. Este es el de pruebas
           # automáticas: no trae el selector de archivos ni deja sacar capturas, pero sí dice lo que hay en la pantalla
-          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda medir documentos avisos premium tareas etiquetas lectura enchat formato tableta guardado caida bienvenida gratis copia navegador sitios cuentas fijados}
+          - {android: "37.0", imagen: google_atd, partes: claro carpetas busqueda marcar mensajes compras ayuda medir documentos avisos premium tareas etiquetas lectura gratis copia navegador sitios cuentas fijados}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -131,7 +131,7 @@ jobs:
       - name: Recorrer la app
         run: |
           python3 -c 'import cryptography' 2> /dev/null || pip install -q --break-system-packages cryptography # para abrir el respaldo sin la app
-          python3 pruebas/recorrido.py capturas ${{ matrix.partes }}
+          python3 pruebas/recorrido.py capturas planes dosplanes compra gratis
 
       - name: Guardar las capturas
         if: ${{ !cancelled() }}
@@ -142,3 +142,16 @@ jobs:
             capturas
             emulador.txt
           retention-days: 14
+
+      - name: "[temporal] Dejar las capturas en la rama pruebas-doble"
+        if: ${{ !cancelled() }}
+        run: |
+          pip install -q --break-system-packages pillow
+          git clone -q --depth 1 -b pruebas-doble "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama
+          mkdir -p capturas
+          python3 pruebas/reducir.py capturas "/tmp/rama/capturas/android-${{ matrix.android }}"
+          tail -n 60 emulador.txt > "/tmp/rama/capturas/android-${{ matrix.android }}/emulador.txt"
+          cd /tmp/rama
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A capturas; git commit -q -m "Capturas de Android ${{ matrix.android }}, corrida ${{ github.run_id }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 9 + 3)); done

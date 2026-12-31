@@ -41,8 +41,6 @@ import mx.textgram.cloud.CloudActivity;
 import mx.textgram.notes.ItemRow;
 import mx.textgram.notes.LabelsUi;
 import mx.textgram.notes.MessageNotes;
-import mx.textgram.premium.FeatureGate;
-import mx.textgram.premium.PlanCatalog;
 
 /** Una tarea abierta. Se guarda sola mientras se escribe y al salir, igual que las notas. */
 public final class TaskEditActivity extends BaseFragment implements TasksStore.Listener {
@@ -169,9 +167,6 @@ public final class TaskEditActivity extends BaseFragment implements TasksStore.L
                 change(false);
             }
         }));
-        if (!FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
-            labelsRow.setVisibility(View.GONE);
-        }
         if (task.getOrigin() != null) {
             final ItemRow originRow = addRow(layout, R.drawable.msg_msgbubble3, v -> {
                 save();
@@ -252,6 +247,7 @@ public final class TaskEditActivity extends BaseFragment implements TasksStore.L
         dateRow.setNameColor(dated && task.done == 0 && task.due < System.currentTimeMillis() ? Theme.key_text_RedRegular : Theme.key_windowBackgroundWhiteBlackText);
         repeatRow.setVisibility(dated ? View.VISIBLE : View.GONE);
         repeatRow.setText(TaskDates.formatRepeat(task.getRepeat()), null);
+        labelsRow.setVisibility(LabelsUi.isOpen() || !task.labels.isEmpty() ? View.VISIBLE : View.GONE);
         labelsRow.setText(task.labels.isEmpty() ? getString(R.string.TextGramLabelsAdd) : TextUtils.join(", ", task.labels), null);
     }
 

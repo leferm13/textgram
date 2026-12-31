@@ -34,6 +34,10 @@ import org.telegram.ui.Components.LayoutHelper;
 import java.util.ArrayList;
 import java.util.List;
 
+import mx.textgram.premium.FeatureGate;
+import mx.textgram.premium.PlanCatalog;
+import mx.textgram.premium.PremiumActivity;
+
 /** Los cuadros con los que se ponen, se crean y se cambian las etiquetas. */
 public final class LabelsUi {
 
@@ -42,6 +46,11 @@ public final class LabelsUi {
     }
 
     private LabelsUi() {
+    }
+
+    /** Si el plan deja ponerlas y cambiarlas. Las que ya hay se ven siempre, y también sirven para filtrar. */
+    public static boolean isOpen() {
+        return FeatureGate.isOpen(PlanCatalog.Feature.LABELS);
     }
 
     /** Un círculo del color de la etiqueta. */
@@ -55,6 +64,10 @@ public final class LabelsUi {
 
     /** La lista de etiquetas para ponerle o quitarle a una nota o tarea. Cada toque cuenta de inmediato. */
     public static void choose(BaseFragment fragment, List<String> current, OnChange onChange) {
+        if (!isOpen()) {
+            PremiumActivity.explainClosed(fragment, R.string.TextGramPlanClosedLabels);
+            return;
+        }
         final LabelsStore store = LabelsStore.getInstance();
         store.whenLoaded(() -> {
             final Activity activity = fragment.getParentActivity();

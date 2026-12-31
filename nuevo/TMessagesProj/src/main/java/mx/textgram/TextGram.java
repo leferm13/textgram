@@ -21,6 +21,7 @@ import java.util.HashSet;
 
 import mx.textgram.cloud.Cloud;
 import mx.textgram.notes.NotesDatabase;
+import mx.textgram.premium.EntitlementManager;
 import mx.textgram.tasks.TaskReminders;
 
 /**
@@ -47,6 +48,7 @@ public final class TextGram {
     /** Cada vez que la app pasa al frente. */
     public static void onAppOpened() {
         Analytics.log(Analytics.Event.APP_OPEN);
+        EntitlementManager.onAppOpened();
         TaskReminders.start();
         Cloud.onAppOpened();
         NotesDatabase.retry();

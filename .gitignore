@@ -7,3 +7,6 @@
 *.apk
 __pycache__/
 *.aab
+/servidor/llave-*
+/llave-privada.pem
+/llave-publica.txt

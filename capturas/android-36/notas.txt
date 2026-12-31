@@ -1,5 +1,10 @@
 Android 36, 1080x2400, 420 ppp
-planes: se quitó el aviso «Pixel Launcher no responde»
+recuperar: en esa cuenta no se dejó nada
+recuperar: regresaron las notas y la tarea
+recuperar: y su documento
+recuperar: lo que se escribe después no se sube, y en Drive no cambió nada
+recuperar: al volver a pagar se sube lo que faltaba
+--- recuperar: 292 s
 planes: la pantalla dice: Plan gratis · Usas FERAGA sin pagar, todo el tiempo que quieras. Premium es opcional. · Elige cómo pagar · Mensual · $1.00 al mes · Anual −16% · $10.00 al año · Suscribirme por $10.00 al año · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
 
 Puedes usar FERAGA gratis, sin suscribirte. · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
@@ -14,29 +19,4 @@ planes: WebView com.google.android.webview, 133.0.6943.137
 planes: al terminarse se quitó el navegador
 planes: se quitó el navegador al abrir la app
 planes: el aviso no se repite
---- planes: 911 s
-compra: sin pagar, no está el navegador
-compra: mientras no se paga, sigue cerrado
-compra: a Google se le avisó que la compra se recibió
-compra: todavía no se le avisa a Google
-compra: la licencia se guarda firmada
-compra: la licencia dice {'v': 1, 'package': 'mx.feraga.app', 'period': 'P1M', 'state': 'ACTIVE', 'until': 1801339182680, 'issued': 1798747229945, 'token': 'a708117d58fc10621899ec58345e237302e3d88fb25081f9a464db9c3ee923b8'}
-compra: una licencia cambiada a mano no vale
-compra: si no se arregló el pago, se cierra
-compra: al terminarse, se quita el navegador
---- compra: 507 s
-dosplanes: el chat ofrece las notas
-dosplanes: se quitó la pestaña del navegador
-dosplanes: el chat abierto dejó de ofrecer las notas
-dosplanes: el chat abierto volvió a ofrecer las notas
---- dosplanes: 777 s
-gratis: no está la pestaña del navegador
-gratis: no están las tareas ni los documentos
-gratis: la etiqueta que ya tenía sigue a la vista
-gratis: el menú solo ofrece lo gratis
-gratis: no ofrece etiquetar ni archivar
-gratis: se puede guardar en Notas, pero no crear una tarea
-gratis: se escanea a PDF, pero no a texto ni ofrece las notas
-gratis: el chat no ofrece las notas
-gratis: no lee el documento ni ofrece su texto
---- gratis: 267 s
+--- planes: 725 s

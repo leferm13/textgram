@@ -1,0 +1,77 @@
+Android 30, 1080x2400, 420 ppp
+enlaces: WebView com.google.android.webview, 83.0.4103.106
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: ya no se ofrece el navegador de Telegram
+enlaces: ocupa el lugar de la barra de pestañas
+enlaces: el teclado no tapa el renglón de abajo
+enlaces: teclado fuera
+enlaces: teclado escondido
+enlaces: un correo no se abre en el navegador
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+FALTÓ enlaces a-los-chats: LookupError: no encontré «('Chats',)»; había: 31 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Cerrarme, Checa http://localhost:8123/segunda Received at 14:46 , Emoji, stickers, and GIFs, Es la segunda, Escribe a carlos@ejemplo.mx Received at 14:50 , Go back, La otra parte está aquí Received at 14:48 , Llego en 10 minutos Received at 15:01 , Message, More options, Páginas abiertas, Record voice message, Segunda página, Volver a cargar, Waiting for network..., Web tabs , http://localhost:8123, llegó con · a
+enlaces: los ajustes salen encima
+enlaces: se abrió con el navegador del teléfono, encima del chat
+--- enlaces: 1555 s
+--- tableta: 567 s
+regreso: WebView com.google.android.webview, 83.0.4103.106
+regreso: memoria en los chats: app 231 MB, páginas 135 MB, páginas 128 MB, app 231 MB, páginas 135 MB, páginas 128 MB, app 101 MB, páginas 26 MB, páginas 21 MB
+regreso: cerrada (memoria): el proceso era 32594 y quedó 529
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 825 y quedó -
+regreso: y sin sacar el teclado
+regreso: cerrada (tamaño): el proceso era 1399 y quedó 1399
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 1847 y quedó -
+regreso: memoria con una página: app 294 MB, páginas 143 MB, páginas 136 MB, páginas 128 MB, app 294 MB, páginas 143 MB, páginas 136 MB, páginas 128 MB, app 158 MB, páginas 29 MB, páginas 23 MB, páginas 18 MB
+regreso: cerrada (memoria): el proceso era 2359 y quedó 2925
+regreso: cerrada (detenida): el proceso era 3383 y quedó -
+regreso: cerrada (tamaño): el proceso era 4645 y quedó 4645
+regreso: cerrada (memoria): el proceso era 5674 y quedó 5925
+regreso: cerrada (detenida): el proceso era 6231 y quedó -
+regreso: cerrada (detenida): el proceso era 6779 y quedó -
+regreso: no se cerró por cambiar el ícono
+regreso: cerrada (quitada): el proceso era 7868 y quedó 8119
+regreso: si la persona la quitó de las recientes, empieza en los chats
+regreso: queda anotado el chat
+regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
+regreso: horas después empieza en los chats
+regreso: se usa una sola vez
+regreso: no quedó debajo el otro chat
+regreso: cerrada (memoria): el proceso era 9288 y quedó 9678
+regreso: cerrada (detenida): el proceso era 10016 y quedó -
+regreso: cerrada (tamaño): el proceso era 10764 y quedó 10764
+regreso: memoria recién salida, con una página: app 286 MB, páginas 141 MB, páginas 137 MB, páginas 128 MB, app 286 MB, páginas 141 MB, páginas 137 MB, páginas 128 MB, app 152 MB, páginas 28 MB, páginas 23 MB, páginas 18 MB
+regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 900, 940, 920
+regreso: si se cierran las páginas, la app sigue
+regreso: memoria después de soltar lo que puede: app 286 MB, app 286 MB, app 153 MB
+regreso: dice las últimas veces y por qué
+regreso: Android lo anotó así:
+    timestamp=2026-12-31 19:27:30.105
+              reason=2 (SIGNALED)
+    timestamp=2026-12-31 19:26:59.985
+              reason=1 (EXIT_SELF)
+    timestamp=2026-12-31 19:26:59.845
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 19:26:02.291
+              reason=13 (OTHER KILLS BY SYSTEM)
+    timestamp=2026-12-31 19:26:02.284
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 19:25:46.629
+              reason=13 (OTHER KILLS BY SYSTEM)
+    timestamp=2026-12-31 19:25:46.624
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 19:25:12.834
+              reason=13 (OTHER KILLS BY SYSTEM)
+regreso: abre la información de la app en Android
+--- regreso: 965 s
+desdoblar: el chat quedó a la derecha
+desdoblar: el chat quedó a la derecha
+--- desdoblar: 128 s

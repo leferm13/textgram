@@ -1,0 +1,42 @@
+Android 36, 1080x2400, 420 ppp
+planes: la pantalla dice: Plan gratis · Usas FERAGA sin pagar, todo el tiempo que quieras. Premium es opcional. · Elige cómo pagar · Mensual · $1.00 al mes · Anual, ahorras 16% · $10.00 al año · Suscribirme por $10.00 al año · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
+
+Puedes usar FERAGA gratis, sin suscribirte. · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
+
+Puedes usar FERAGA gratis, sin suscribirte. · Restaurar compra · Restaurar compra · Si ya pagaste Premium en otro teléfono, recupéralo aquí con la misma cuenta de Google. · Si ya pagaste Premium en otro teléfono, recupéralo aquí con la misma cuenta de Google. · Lo que lleva Premium · Navegador · Páginas y enlaces de tus chats sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · FERAGA Premium · Go back · Web tabs  · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · Modo de prueba · Como si Premium ya se vendiera · Como si Premium ya se vendiera · Estado del pago: Nunca ha pagado · Nunca ha pagado · Estado del pago · Los precios son inventados y no se cobra nada. Al apagarlo, todo queda abierto como antes. · Los precios son inventados y no se cobra nada. Al apagarlo, todo queda abierto como antes.
+planes: antes de comprar dice cuánto, cada cuándo, que se renueva sola, cómo se cancela y que se puede usar gratis
+planes: se quitó la pestaña del navegador
+planes: no están los documentos
+planes: el aviso de la tarea llega sin Premium
+planes: todo eso fue sin cerrar la app
+planes: WebView com.google.android.webview, 133.0.6943.137
+planes: al terminarse se quitó el navegador
+planes: se quitó el navegador al abrir la app
+planes: el aviso no se repite
+--- planes: 890 s
+dosplanes: el chat ofrece las notas
+dosplanes: se quitó la pestaña del navegador
+dosplanes: el chat abierto dejó de ofrecer las notas
+dosplanes: el chat abierto volvió a ofrecer las notas
+--- dosplanes: 879 s
+compra: sin pagar, no está el navegador
+compra: mientras no se paga, sigue cerrado
+compra: a Google se le avisó que la compra se recibió
+compra: todavía no se le avisa a Google
+compra: la licencia se guarda firmada
+compra: la licencia dice {'v': 1, 'package': 'mx.feraga.app', 'period': 'P1M', 'state': 'ACTIVE', 'until': 1801335692700, 'issued': 1798743739568, 'token': '9e2b1093cd9206140460a829a5bdf27650550b956a04967e96bd41f702e09e98'}
+compra: una licencia cambiada a mano no vale
+FALTÓ compra en-pausa: LookupError: no encontré «('Premium está en pausa', 'Premium is on hold')»; había: Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos., Arreglar el pago, Buscar dentro de los documentos, Convertir un mensaje en una tarea, con fecha, aviso y repetición., Escanear texto (OCR), Etiquetas y archivo, FERAGA Premium, Go back, Google Play no pudo cobrar. Arréglalo antes del 31 de diciembre de 2026 para no perder Premium., Hay un problema con tu pago, Lo que lleva Premium, Navegador, Notas en cualquier chat, Ordenar notas y tareas por tema, y guar
+FALTÓ compra: si no se arregló el pago, se cierra. 
+compra: al terminarse, se quita el navegador
+--- compra: 513 s
+gratis: no está la pestaña del navegador
+gratis: no están las tareas ni los documentos
+gratis: la etiqueta que ya tenía sigue a la vista
+gratis: el menú solo ofrece lo gratis
+gratis: no ofrece etiquetar ni archivar
+gratis: se puede guardar en Notas, pero no crear una tarea
+gratis: se escanea a PDF, pero no a texto ni ofrece las notas
+gratis: el chat no ofrece las notas
+gratis: no lee el documento ni ofrece su texto
+--- gratis: 264 s

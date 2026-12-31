@@ -57,6 +57,7 @@ import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
 import mx.textgram.premium.FeatureGate;
 import mx.textgram.premium.PlanCatalog;
+import mx.textgram.premium.PremiumActivity;
 import mx.textgram.scan.DocScanner;
 import mx.textgram.scan.ScanText;
 import mx.textgram.tasks.Task;
@@ -156,6 +157,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         super.onFragmentCreate();
         store.addListener(this);
         tasks.addListener(this);
+        tasks.whenLoaded(this::updateItems); // sin Premium, su lista solo está si hay alguna
         LabelsStore.getInstance().whenLoaded(this::updateItems);
         DocumentsStore.getInstance().whenLoaded(this::updateItems);
         NotesBackupUi.deleteSent();
@@ -257,14 +259,12 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         otherItem = menu.addItem(MENU_OTHER, R.drawable.ic_ab_other);
         otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
         if (chat == null) { // desde un chat solo se busca una nota: lo del respaldo está en la pestaña
-            if (Cloud.isOpen()) {
-                otherItem.addSubItem(MENU_CLOUD, R.drawable.textgram_cloud, getString(R.string.TextGramCloud));
-            }
+            otherItem.addSubItem(MENU_CLOUD, R.drawable.textgram_cloud, getString(Cloud.isOpen() ? R.string.TextGramCloud : R.string.TextGramCloudRecover));
             otherItem.addSubItem(MENU_BACKUP, R.drawable.msg_archive, getString(R.string.TextGramBackupCreate));
             otherItem.addSubItem(MENU_RESTORE, R.drawable.msg_unarchive, getString(R.string.TextGramBackupRestore));
             otherItem.addSubItem(MENU_KEEP, R.drawable.msg_download, getString(R.string.TextGramKeepImport));
         }
-        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
+        if (LabelsUi.isOpen()) {
             otherItem.addSubItem(MENU_LABELS, R.drawable.menu_tag_rename, getString(R.string.TextGramLabels));
             otherItem.addSubItem(MENU_SORT, R.drawable.textgram_sort, getString(R.string.TextGramSort));
         } else if (chat != null) {
@@ -311,7 +311,11 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
             if (section == Section.DOCUMENTS) {
                 chooseScan(v);
             } else if (section == Section.TASKS) {
-                presentFragment(new TaskEditActivity(createTask()));
+                if (FeatureGate.isOpen(PlanCatalog.Feature.TASKS)) {
+                    presentFragment(new TaskEditActivity(createTask()));
+                } else {
+                    PremiumActivity.explainClosed(this, R.string.TextGramPlanClosedTasks);
+                }
             } else {
                 openNote(createNote());
             }
@@ -404,10 +408,11 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     /* Lo que se ve */
 
-    private static ArrayList<Section> getSections() {
+    /** Quien dejó de tener Premium sigue viendo las tareas que ya tenía. */
+    private ArrayList<Section> getSections() {
         final ArrayList<Section> result = new ArrayList<>();
         result.add(Section.NOTES);
-        if (FeatureGate.isOpen(PlanCatalog.Feature.TASKS)) {
+        if (FeatureGate.isOpen(PlanCatalog.Feature.TASKS) || !tasks.all().isEmpty()) {
             result.add(Section.TASKS);
         }
         if (FeatureGate.isOpen(PlanCatalog.Feature.DOCUMENT_TEXT)) {
@@ -449,13 +454,12 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         }
         header.setSections(names, all.indexOf(section), index -> setSection(all.get(index)));
 
-        final boolean open = FeatureGate.isOpen(PlanCatalog.Feature.LABELS);
-        final List<Label> labels = open ? LabelsStore.getInstance().getAll() : new ArrayList<>();
+        final LabelsStore labels = LabelsStore.getInstance();
         final boolean archived = section != Section.TASKS && store.hasArchived();
-        if (isArchive() ? !archived : filter != null && (!open || LabelsStore.getInstance().isLoaded() && LabelsStore.getInstance().get(filter) == null)) {
+        if (isArchive() ? !archived : filter != null && labels.isLoaded() && labels.get(filter) == null) {
             filter = null; // se borró, o ya no queda nada archivado
         }
-        header.setFilters(labels, archived, filter, this::setFilter);
+        header.setFilters(labels.getAll(), archived, filter, this::setFilter);
     }
 
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
@@ -556,9 +560,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     @Override
     public void onTasksChanged() {
-        if (section == Section.TASKS) {
-            updateItems(true);
-        }
+        updateItems(section == Section.TASKS); // en las demás, por si aparece su lista
     }
 
     private void setQuery(String newQuery) {
@@ -574,6 +576,10 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
 
     private void updateItems(boolean animated) {
         if (listView == null) {
+            return;
+        }
+        if (!getSections().contains(section)) { // sin Premium, se borró la última tarea
+            setSection(Section.NOTES);
             return;
         }
         listView.adapter.update(animated);
@@ -652,11 +658,15 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
         return true;
     }
 
-    /** Con la etiqueta que se está viendo, para que quede a la vista. */
+    /** Con la etiqueta que se está viendo, para que quede a la vista. Si el plan no deja ponerla, se ven todas. */
     private Note createNote() {
         final Note note = new Note();
         if (getLabel() != null) {
-            note.setLabel(getLabel(), true);
+            if (LabelsUi.isOpen()) {
+                note.setLabel(getLabel(), true);
+            } else {
+                setFilter(null);
+            }
         }
         return note;
     }
@@ -705,7 +715,7 @@ public class NotesActivity extends BaseFragment implements MainTabsActivity.TabF
     }
 
     private void addNoteOptions(ItemOptions options, Note note) {
-        final boolean labels = FeatureGate.isOpen(PlanCatalog.Feature.LABELS);
+        final boolean labels = LabelsUi.isOpen();
         final boolean text = !note.getShareText().isEmpty();
         options
             .add(note.pinned ? R.drawable.msg_unpin : R.drawable.msg_pin, getString(note.pinned ? R.string.UnpinFromTop : R.string.PinToTop), () -> {

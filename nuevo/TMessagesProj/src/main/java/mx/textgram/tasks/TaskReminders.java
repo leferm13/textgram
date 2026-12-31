@@ -32,8 +32,6 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.LaunchActivity;
 
 import mx.textgram.TextGram;
-import mx.textgram.premium.FeatureGate;
-import mx.textgram.premium.PlanCatalog;
 
 /**
  * Avisa de las tareas a su hora, aunque la app esté cerrada. Lo hace el reloj de Android, sin internet: solo se le pide la siguiente
@@ -79,11 +77,12 @@ public final class TaskReminders extends BroadcastReceiver {
         }));
     }
 
-    /** Al abrir la app: si alguien la había detenido desde los ajustes de Android, los avisos se perdieron. */
+    /**
+     * Al abrir la app: si alguien la había detenido desde los ajustes de Android, los avisos se perdieron. No depende del plan: lo que la
+     * persona pidió que se le recordara, se le recuerda.
+     */
     public static void start() {
-        if (FeatureGate.isOpen(PlanCatalog.Feature.TASKS)) {
-            TasksStore.getInstance().whenLoaded(TaskReminders::update);
-        }
+        TasksStore.getInstance().whenLoaded(TaskReminders::update);
     }
 
     /** Avisa de lo que ya toca, quita los avisos que sobran y pide la siguiente fecha. */
@@ -93,10 +92,9 @@ public final class TaskReminders extends BroadcastReceiver {
             return;
         }
         final long now = System.currentTimeMillis();
-        final boolean open = FeatureGate.isOpen(PlanCatalog.Feature.TASKS);
         long next = 0;
         for (Task task : store.all()) {
-            final long time = open ? task.getNoticeTime() : 0;
+            final long time = task.getNoticeTime();
             if (time > now) {
                 next = next == 0 ? time : Math.min(next, time);
             } else if (time > 0) {
@@ -106,12 +104,12 @@ public final class TaskReminders extends BroadcastReceiver {
                 }
             }
         }
-        cancelOld(store, now, open);
+        cancelOld(store, now);
         setAlarm(next);
     }
 
     /** Los de tareas que ya se hicieron, se borraron o se pasaron a otra fecha. */
-    private static void cancelOld(TasksStore store, long now, boolean open) {
+    private static void cancelOld(TasksStore store, long now) {
         try {
             for (StatusBarNotification shown : getManager().getActiveNotifications()) {
                 if (!TAG.equals(shown.getTag())) {
@@ -119,7 +117,7 @@ public final class TaskReminders extends BroadcastReceiver {
                 }
                 boolean needed = false;
                 for (Task task : store.all()) {
-                    needed |= open && number(task.id) == shown.getId() && task.done == 0 && task.due > 0 && task.due <= now;
+                    needed |= number(task.id) == shown.getId() && task.done == 0 && task.due > 0 && task.due <= now;
                 }
                 if (!needed) {
                     getManager().cancel(TAG, shown.getId());

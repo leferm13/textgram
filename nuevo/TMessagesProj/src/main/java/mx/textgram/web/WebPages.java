@@ -75,6 +75,7 @@ public final class WebPages {
     private static final String KEY_PAGES = "pages";
     private static final String KEY_CURRENT = "current";
     private static final String KEY_SHORTCUTS = "shortcuts";
+    private static final String KEY_USED = "used";
 
     private static final ArrayList<Runnable> counterListeners = new ArrayList<>();
     private static int counter;
@@ -190,6 +191,23 @@ public final class WebPages {
         return FeatureGate.isOpen(PlanCatalog.Feature.BROWSER) && getInstance().current != null;
     }
 
+    /** true si hay algo guardado en este teléfono: páginas, o lo que dejaron los sitios. */
+    public static boolean hasData() {
+        final SharedPreferences preferences = WebData.getPreferences();
+        return preferences.getBoolean(KEY_USED, preferences.contains(KEY_PAGES));
+    }
+
+    /** Suelta las páginas sin olvidar cuáles eran: se cargan otra vez si se vuelven a ver. */
+    static void sleep() {
+        if (instance != null) {
+            for (WebPage page : instance.pages) {
+                page.release();
+            }
+            instance.save();
+            instance.checkCounter();
+        }
+    }
+
     void open(String url) {
         add(new WebPage(this, url));
     }
@@ -228,6 +246,7 @@ public final class WebPages {
     }
 
     private void add(WebPage page) {
+        WebData.getPreferences().edit().putBoolean(KEY_USED, true).apply();
         pages.add(0, page);
         if (pages.size() > MAX_OPEN) {
             WebPage oldest = null;
@@ -521,6 +540,7 @@ public final class WebPages {
         save();
         checkCounter();
         WebPrompts.forgetPermissions();
+        WebData.getPreferences().edit().putBoolean(KEY_USED, false).apply();
         if (last.view == null) {
             last.url = null; // solo se necesita la vista
         }

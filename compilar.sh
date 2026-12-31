@@ -55,7 +55,7 @@ else
   if [ -z "${CI:-}" ] && [ -f claves.txt ]; then
     while IFS= read -r linea || [ -n "$linea" ]; do
       case "$linea" in
-        TELEGRAM_API_ID=* | TELEGRAM_API_HASH=* | TEXTGRAM_FIRMA=* | GOOGLE_MAPS_KEY=*) declare "${linea%%=*}=${linea#*=}" ;;
+        TELEGRAM_API_ID=* | TELEGRAM_API_HASH=* | TEXTGRAM_FIRMA=* | GOOGLE_MAPS_KEY=* | TEXTGRAM_PRODUCTS=* | TEXTGRAM_LICENSES_URL=* | TEXTGRAM_LICENSES_KEY=*) declare "${linea%%=*}=${linea#*=}" ;;
       esac
     done < claves.txt
   elif [ -z "${CI:-}" ]; then
@@ -82,6 +82,13 @@ fi
 
 CORREO="$(sed -n 's/^CORREO=//p' datos.txt | tail -n 1 | tr -d '[:space:]')"
 [[ "$CORREO" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || alto "En datos.txt falta CORREO o no parece un correo: $CORREO"
+
+# lo que hace falta para vender Premium (README.md, «Los planes»). Sin eso la app sale igual y no vende nada
+if [ -z "${TEXTGRAM_PRUEBAS:-}" ] && grep -q 'PREMIUM_ON_SALE = true' nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java; then
+  for dato in TEXTGRAM_PRODUCTS TEXTGRAM_LICENSES_URL TEXTGRAM_LICENSES_KEY; do
+    [ -n "${!dato:-}" ] || alto "PlanCatalog.java dice que Premium ya se vende, pero falta $dato (README.md, «Los planes»)."
+  done
+fi
 
 # la política de privacidad aprobada es parte del proyecto. Un borrador se indica aparte y solo sale en el APK
 politica=TMessagesProj/src/main/assets/feraga/politica_es.md
@@ -155,6 +162,9 @@ rm -f "$GRADLE_USER_HOME/gradle.properties"
     # el número de la compilación: GitHub las cuenta. Android no deja instalar una versión encima de otra con un número mayor
     echo "TEXTGRAM_BUILD=${TEXTGRAM_BUILD:-${GITHUB_RUN_NUMBER:-0}}"
     echo "TEXTGRAM_CONTACT=$CORREO"
+    for dato in TEXTGRAM_PRODUCTS TEXTGRAM_LICENSES_URL TEXTGRAM_LICENSES_KEY; do
+      if [ -n "${!dato:-}" ]; then echo "$dato=$(tr -d '[:space:]' <<< "${!dato}")"; fi
+    done
     if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then echo "TEXTGRAM_PUSH=true"; fi
   } > "$GRADLE_USER_HOME/gradle.properties"
 )
@@ -190,9 +200,9 @@ mv "$hecho" "$apk"
 # ---------- 8. El paquete para Google Play, si se pide ----------
 if [ "${TEXTGRAM_TIENDA:-}" = true ]; then
   paquete="${apk%.apk}.aab"
-  # lleva otra firma (ver herramientas/firma.py) y sirve también en teléfonos de 32 bits
+  # lleva otra firma (ver herramientas/firma.py), sirve también en teléfonos de 32 bits y no trae el modo de prueba de Premium
   TEXTGRAM_FIRMA="$TEXTGRAM_FIRMA" "$TRABAJO/python/bin/python" herramientas/firma.py "$TRABAJO/telegram/TMessagesProj/config/release.keystore" "$clave" tienda
-  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a")
+  tienda=("-PTEXTGRAM_ABIS=armeabi-v7a,arm64-v8a" "-PTEXTGRAM_STORE=true")
   echo "Compilando la parte nativa para teléfonos de 32 bits"
   gradle :TMessagesProj:externalNativeBuildRelease "${tienda[@]}" || true
   echo "Armando el paquete para Google Play"

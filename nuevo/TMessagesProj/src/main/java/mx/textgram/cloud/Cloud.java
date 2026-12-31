@@ -43,6 +43,9 @@ import mx.textgram.tasks.TasksStore;
  * La copia y la sincronización en el Google Drive de la persona: cuándo se hacen y cómo van. No hacen nada mientras no conecte su
  * cuenta. Cómo se hacen está en {@link Sync}, y lo que se ve, en {@link CloudActivity}.
  *
+ * Copiar y sincronizar son de Premium. Quien ya no lo tiene puede recuperar lo que guardó, o borrarlo: en ese caso una vuelta solo baja los
+ * documentos que falten, y lo que está en Drive se queda como estaba.
+ *
  * Se usa desde el hilo principal; el trabajo se hace en el suyo, de uno en uno.
  */
 public final class Cloud {
@@ -243,21 +246,28 @@ public final class Cloud {
         return isConnected() && (isSyncOn() || isBackupOn());
     }
 
-    /** Al abrir la app. */
+    /** Lo que se recuperó puede tener documentos esperando al Wi-Fi, aunque lo demás esté apagado. */
+    private static boolean isWaiting() {
+        return isConnected() && getWaitingDocuments() > 0;
+    }
+
+    /** Al abrir la app, y cuando cambia el plan. */
     public static void onAppOpened() {
-        if (!isOn()) {
+        if (!isOn() && !isWaiting()) {
             CloudJob.cancel();
             return;
         }
-        CloudJob.schedulePeriodic();
-        if (Math.abs(System.currentTimeMillis() - getLastTime()) > AT_START) {
+        if (isOn()) {
+            CloudJob.schedulePeriodic();
+        }
+        if (Math.abs(System.currentTimeMillis() - Math.max(getLastTime(), lastRun)) > AT_START) {
             run(false, false, null);
         }
     }
 
     /** Android dice que ya toca, con la app abierta o cerrada. */
     static void onJob(Runnable onDone) {
-        if (isOn()) {
+        if (isOn() || isWaiting()) {
             run(false, false, onDone);
         } else {
             CloudJob.cancel();
@@ -304,7 +314,7 @@ public final class Cloud {
     /** true si ese documento no está aquí pero se puede bajar de Drive. */
     public static boolean has(String fileName) {
         final DocumentsStore documents = DocumentsStore.getInstance();
-        return isOpen() && isConnected() && documents.isMissing(fileName) && documents.getHash(fileName) != null;
+        return isConnected() && documents.isMissing(fileName) && documents.getHash(fileName) != null;
     }
 
     /** Baja los documentos que faltan aunque no haya Wi-Fi: la persona quiere abrir uno. */
@@ -330,12 +340,13 @@ public final class Cloud {
             again = true;
             return;
         }
-        if (!isOpen() || !isConnected()) {
+        if (!isConnected()) {
             copyNext = anyNetworkNext = false;
             finishWaiting();
             return;
         }
         final Sync.Options options = new Sync.Options();
+        options.onlyBring = !isOpen();
         options.sync = isSyncOn();
         options.backup = isBackupOn();
         options.copyNow = copyNext;
@@ -344,14 +355,17 @@ public final class Cloud {
         again = copyNext = anyNetworkNext = changed = false;
         lastRun = System.currentTimeMillis();
         notifyListeners();
-        whenLoaded(() -> work(() -> createSync(any).run(options), Cloud::finish));
+        whenLoaded(() -> work(() -> createSync(any).run(options), (result, problem) -> finish(options, result, problem)));
     }
 
-    private static void finish(Sync.Result result, Problem problem) {
+    private static void finish(Sync.Options options, Sync.Result result, Problem problem) {
         running = false;
         final SharedPreferences.Editor editor = getPreferences().edit();
         if (problem == Problem.NONE) {
-            editor.putLong(KEY_TIME, System.currentTimeMillis()).putInt(KEY_WAITING, result.waiting).putLong(KEY_WAITING_BYTES, result.waitingBytes);
+            editor.putInt(KEY_WAITING, result.waiting).putLong(KEY_WAITING_BYTES, result.waitingBytes);
+            if (!options.onlyBring) {
+                editor.putLong(KEY_TIME, System.currentTimeMillis());
+            }
         }
         editor.putString(KEY_PROBLEM, (problem == Problem.NONE && result.unreadable > 0 ? Problem.NEWER : problem).name()).apply();
         if (problem == Problem.INTERNET || problem == Problem.OTHER) {

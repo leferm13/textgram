@@ -1,2 +1,0 @@
-dex-aab: testOn 0, testCase 0, waitingSince 2
-dex-apk: testOn 1, testCase 1, waitingSince 2

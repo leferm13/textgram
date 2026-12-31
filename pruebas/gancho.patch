@@ -162,17 +162,51 @@ diff --git a/TMessagesProj/src/main/java/mx/textgram/notes/NotesDatabase.java b/
                  work.run(db);
                  db.setTransactionSuccessful();
              } finally {
-diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
---- a/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
-+++ b/TMessagesProj/src/main/java/mx/textgram/premium/EntitlementManager.java
-@@ -11,6 +11,7 @@
+diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java b/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
+--- a/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
++++ b/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java
+@@ -24,7 +24,7 @@
+ 
+     /** true si hay que tener Premium para abrir lo suyo. */
+     static boolean isOnSale() {
+-        return PREMIUM_ON_SALE || TestStore.isOn();
++        return PREMIUM_ON_SALE || TestStore.isOn() || "si".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.venta")); // en las pruebas
      }
  
-     static boolean isEntitled(PlanCatalog.Feature feature) {
-+        if ("gratis".equals(org.telegram.messenger.AndroidUtilities.getSystemProperty("debug.feraga.plan"))) return feature.plan == PlanCatalog.Plan.FREE; // en las pruebas
-         return feature.plan == PlanCatalog.Plan.FREE || !PlanCatalog.PREMIUM_ON_SALE || hasPremium();
+     public enum Plan {
+diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/PlayStore.java b/TMessagesProj/src/main/java/mx/textgram/premium/PlayStore.java
+--- a/TMessagesProj/src/main/java/mx/textgram/premium/PlayStore.java
++++ b/TMessagesProj/src/main/java/mx/textgram/premium/PlayStore.java
+@@ -66,7 +66,7 @@
+ 
+     /** Sin productos, o sin quién confirme las compras, no se vende. */
+     private static boolean isAvailable() {
+-        return !BuildConfig.TEXTGRAM_PRODUCTS.isEmpty() && PurchaseValidator.isAvailable();
++        return true; // en las pruebas: ver pruebas/tienda.mjs
      }
  
+     /* Lo que se sabe */
+diff --git a/TMessagesProj/src/main/java/mx/textgram/premium/PurchaseValidator.java b/TMessagesProj/src/main/java/mx/textgram/premium/PurchaseValidator.java
+--- a/TMessagesProj/src/main/java/mx/textgram/premium/PurchaseValidator.java
++++ b/TMessagesProj/src/main/java/mx/textgram/premium/PurchaseValidator.java
+@@ -57,7 +57,7 @@
+             String license = null;
+             boolean unknown = false;
+             try {
+-                final HttpURLConnection connection = (HttpURLConnection) new URL(BuildConfig.TEXTGRAM_LICENSES_URL).openConnection();
++                final HttpURLConnection connection = (HttpURLConnection) new URL(PlayBilling.SERVER).openConnection();
+                 try {
+                     connection.setConnectTimeout(TIMEOUT);
+                     connection.setReadTimeout(TIMEOUT);
+@@ -108,7 +108,7 @@
+             }
+             final byte[] content = Base64.decode(signed.substring(0, dot), Base64.URL_SAFE);
+             final Signature signature = Signature.getInstance("SHA256withRSA");
+-            signature.initVerify(KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(BuildConfig.TEXTGRAM_LICENSES_KEY, Base64.DEFAULT))));
++            signature.initVerify(KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(PlayBilling.readKey(), Base64.DEFAULT))));
+             signature.update(content);
+             if (!signature.verify(Base64.decode(signed.substring(dot + 1), Base64.URL_SAFE))) {
+                 return null;
 diff --git a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
 --- a/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java
 +++ b/TMessagesProj/src/main/java/mx/textgram/scan/DocScanner.java

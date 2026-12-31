@@ -108,6 +108,8 @@ final class Sync {
 
     /** Qué hacer en una vuelta. */
     static final class Options {
+        /** Bajar los documentos que faltan aquí y no tocar nada de lo que está en Drive. */
+        boolean onlyBring;
         /** Juntar lo de este teléfono con lo de los demás. */
         boolean sync;
         /** Guardar una copia si ya toca. */
@@ -240,6 +242,10 @@ final class Sync {
     Result run(Options options) throws IOException {
         items = drive.list();
         checkKey();
+        if (options.onlyBring) {
+            bringDocuments(phone.getSnapshot());
+            return result;
+        }
         removeRepeated();
         final Snapshot local = options.sync ? join() : phone.getSnapshot();
         local.device = device;

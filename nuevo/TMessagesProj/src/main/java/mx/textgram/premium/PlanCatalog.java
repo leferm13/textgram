@@ -7,19 +7,25 @@ package mx.textgram.premium;
 /**
  * Los planes de FERAGA y lo que lleva cada uno. Es el único lugar donde se decide.
  *
- * Hoy no se vende nada y todo está abierto para todos, también lo que será de Premium. Para llegar a venderlo:
+ * Hoy no se vende nada y todo está abierto para todos, también lo que será de Premium. Para venderlo hace falta:
  *
- * 1. Se programa y se prueba el beneficio, preguntando a FeatureGate en cada lugar por donde se entra, y se agrega a la lista de
- *    abajo. Solo entonces se anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
- * 2. Se conecta el cobro de Google Play en EntitlementManager. Quién pagó lo confirma un servidor, nunca un valor guardado en el
- *    teléfono, que cualquiera puede cambiar.
- * 3. Con la aprobación de la dirección, PREMIUM_ON_SALE pasa a true y se publica una versión nueva. Antes hay que poner al día la
+ * 1. Que cada beneficio pregunte a FeatureGate en todos los lugares por donde se entra, y que esté en la lista de abajo. Solo entonces se
+ *    anuncia, en PremiumActivity: antes, la app no ofrece ni nombra lo que no existe.
+ * 2. Los productos creados en Google Play y el servidor que confirma quién pagó (ver servidor/). Sus datos se dan al compilar.
+ * 3. La aprobación de la dirección. Con ella PREMIUM_ON_SALE pasa a true y se publica una versión nueva. Antes hay que poner al día la
  *    política de privacidad, la sección de seguridad de los datos y la ficha de la tienda.
+ *
+ * Mientras tanto se puede ver cómo quedará con el modo de prueba, en la pantalla de Premium de la app que se instala a mano (TestStore).
  */
 public final class PlanCatalog {
 
     /** Mientras sea false no se cobra nada y lo que ya existe está abierto para todos. */
-    static final boolean PREMIUM_ON_SALE = false;
+    private static final boolean PREMIUM_ON_SALE = false;
+
+    /** true si hay que tener Premium para abrir lo suyo. */
+    static boolean isOnSale() {
+        return PREMIUM_ON_SALE || TestStore.isOn();
+    }
 
     public enum Plan {
         FREE,

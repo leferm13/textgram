@@ -420,7 +420,7 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
 
     private void onMenuClick(int id) {
         if (id == MENU_CLEAR) {
-            confirmClear();
+            confirmClear(this, null);
             return;
         }
         if (id == MENU_LINKS) {
@@ -475,17 +475,21 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         }
     }
 
-    private void confirmClear() {
-        final Activity activity = getParentActivity();
+    /** También desde la pantalla de Premium, para quien ya no lo tiene. */
+    public static void confirmClear(BaseFragment fragment, @Nullable Runnable onDone) {
+        final Activity activity = fragment.getParentActivity();
         if (activity == null) {
             return;
         }
-        showDialog(new AlertDialog.Builder(activity, getResourceProvider())
+        fragment.showDialog(new AlertDialog.Builder(activity, fragment.getResourceProvider())
             .setTitle(getString(R.string.TextGramBrowserClear))
             .setMessage(getString(R.string.TextGramBrowserClearText))
-            .setPositiveButton(getString(R.string.Delete), (dialog, which) -> pages.clear(activity, () -> {
-                if (fragmentView != null) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, getString(R.string.TextGramBrowserCleared)).show();
+            .setPositiveButton(getString(R.string.Delete), (dialog, which) -> WebPages.getInstance().clear(activity, () -> {
+                if (fragment.getFragmentView() != null) {
+                    BulletinFactory.of(fragment).createSimpleBulletin(R.raw.contact_check, getString(R.string.TextGramBrowserCleared)).show();
+                }
+                if (onDone != null) {
+                    onDone.run();
                 }
             }))
             .setNegativeButton(getString(R.string.Cancel), null)
@@ -663,6 +667,18 @@ public class BrowserActivity extends BaseFragment implements MainTabsActivity.Ta
         if (over && getParentActivity() instanceof LaunchActivity && ((LaunchActivity) getParentActivity()).isSplit()) {
             AndroidUtilities.runOnUIThread(this::moveToTab); // se desdobló o se giró, y ya cabe junto al chat
         }
+    }
+
+    /** Premium se terminó: quita las páginas que estén encima de otra pantalla y suelta todas. La pestaña la quita {@link MainTabsActivity}. */
+    public static void closeAll(@Nullable LaunchActivity activity) {
+        if (activity != null) {
+            for (BaseFragment fragment : activity.getOpenFragments()) {
+                if (fragment instanceof BrowserActivity) {
+                    fragment.removeSelfFromStack(true);
+                }
+            }
+        }
+        WebPages.sleep();
     }
 
     private void moveToTab() {

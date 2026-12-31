@@ -22,8 +22,6 @@ import org.telegram.ui.ActionBar.Theme;
 import java.util.ArrayList;
 import java.util.List;
 
-import mx.textgram.premium.FeatureGate;
-import mx.textgram.premium.PlanCatalog;
 
 /** Las etiquetas de una nota o de una tarea en un renglón. Si no caben todas, al final dice cuántas faltan. */
 @SuppressLint("ViewConstructor")
@@ -62,12 +60,9 @@ public final class LabelsLine extends View {
         return Theme.getColor(COLORS[Math.floorMod(color, COLORS.length)], resourcesProvider);
     }
 
-    /** Si las etiquetas están apagadas en este plan no se ven, pero siguen guardadas. */
     public void setLabels(List<String> labels) {
         names.clear();
-        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
-            names.addAll(labels);
-        }
+        names.addAll(labels);
         setContentDescription(TextUtils.join(", ", names));
         setVisibility(names.isEmpty() ? GONE : VISIBLE);
         invalidate();

@@ -90,12 +90,12 @@ test('cada estado de Google', async () => {
   });
   const expected = {
     activa: ['P1M', 'ACTIVE', 20], anual: ['P1Y', 'ACTIVE', 300], otro: ['P1Y', 'ACTIVE', 300], cancelada: ['P1M', 'CANCELED', 9],
-    gracia: ['P1M', 'LATE', 3], detenida: ['P1M', 'LATE', 0], pausada: ['P1M', 'ENDED', 30], vencida: ['P1M', 'ENDED', -2],
+    gracia: ['P1M', 'LATE', 3], detenida: ['P1M', 'LATE', null], pausada: ['P1M', 'ENDED', 30], vencida: ['P1M', 'ENDED', -2],
   };
   for (const [token, [period, state, days]] of Object.entries(expected)) {
     const { status, license } = await server.ask(token);
     assert.equal(status, 200, token);
-    assert.deepEqual([license.period, license.state, license.until, license.issued], [period, state, NOW + days * DAY, NOW], token);
+    assert.deepEqual([license.period, license.state, license.until, license.issued], [period, state, days === null ? 0 : NOW + days * DAY, NOW], token);
   }
   assert.equal(server.calls.access, 1); // el permiso se vuelve a usar
   assert.deepEqual(server.calls.acknowledged, []);

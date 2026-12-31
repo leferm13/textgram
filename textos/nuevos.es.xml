@@ -476,7 +476,7 @@
     <string name="TextGramPlanChoose">Elige cómo pagar</string>
     <string name="TextGramPlanMonthly">Mensual</string>
     <string name="TextGramPlanYearly">Anual</string>
-    <string name="TextGramPlanYearlySaves">Anual, ahorras %1$d%%</string>
+    <string name="TextGramPlanYearlySaves">Anual −%1$d%%</string>
     <string name="TextGramPlanPerMonth">%1$s al mes</string>
     <string name="TextGramPlanPerYear">%1$s al año</string>
     <string name="TextGramPlanBuy">Suscribirme por %1$s</string>
@@ -517,4 +517,5 @@
     <string name="TextGramPlanHoldText">Google Play no pudo cobrar y Premium está en pausa. Arregla el pago para volver a tenerlo. Tus notas, tareas y documentos siguen aquí.</string>
     <string name="TextGramPlanActiveCheck">Se renovaba el %1$s. Falta que Google Play lo confirme.</string>
     <string name="TextGramHelpWhereFree">En este teléfono. No salen de aquí, a menos que tú las compartas o hagas un respaldo.\n\nCerrar sesión no las borra. Desinstalar FERAGA o borrar sus datos en los ajustes de Android sí: antes, crea un respaldo.</string>
+    <string name="TextGramPlanEndedSee">Ver</string>
 </resources>

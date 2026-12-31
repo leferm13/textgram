@@ -322,7 +322,7 @@ public class PremiumActivity extends UniversalFragment implements EntitlementMan
             return;
         }
         if (EntitlementManager.wasEnded()) {
-            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.TextGramPlanEndedNotice), getString(R.string.TextGramPlanSee), Bulletin.DURATION_PROLONG, () -> fragment.presentFragment(new PremiumActivity())).show();
+            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.info, getString(R.string.TextGramPlanEndedNotice), getString(R.string.TextGramPlanEndedSee), Bulletin.DURATION_PROLONG, () -> fragment.presentFragment(new PremiumActivity())).show();
         }
     }
 
@@ -532,6 +532,7 @@ public class PremiumActivity extends UniversalFragment implements EntitlementMan
                 final Store.Offer offer = offers.get(i);
                 items.add(UItem.asRadio(OFFER + i, getName(offer), getPrice(offer)).setChecked(offer.period == chosen));
             }
+            items.get(items.size() - 1).hideDivider = true; // sigue el botón
             final Store.Offer offer = find(chosen);
             buyButton.setText(formatString(R.string.TextGramPlanBuy, getPrice(offer)), false);
             items.add(UItem.asCustom(buyLayout));
@@ -541,7 +542,7 @@ public class PremiumActivity extends UniversalFragment implements EntitlementMan
         items.add(UItem.asShadow(getString(R.string.TextGramPlanRestoreInfo)));
     }
 
-    /** «Anual, ahorras 16%». Se compara con pagar cada mes durante un año. */
+    /** «Anual −16%». Se compara con pagar cada mes durante un año. */
     private String getName(Store.Offer offer) {
         if (offer.period == License.Period.MONTH) {
             return getString(R.string.TextGramPlanMonthly);

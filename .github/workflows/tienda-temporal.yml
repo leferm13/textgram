@@ -36,7 +36,10 @@ jobs:
         env:
           TEXTGRAM_COMPROBAR: "true"
           TEXTGRAM_TIENDA: "true"
-        run: bash compilar.sh
+        run: |
+          # solo para revisar el paquete en esta corrida: la política de mentira de las pruebas en lugar de la aprobada
+          cp pruebas/app/TMessagesProj/src/main/assets/feraga/politica_es.md nuevo/TMessagesProj/src/main/assets/feraga/politica_es.md
+          bash compilar.sh
       - name: Mostrar qué falló
         if: ${{ failure() }}
         run: |

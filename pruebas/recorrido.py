@@ -2869,6 +2869,65 @@ def parte_copia():
     sin_conexion()
 
 
+def parte_recuperar():
+    """Sin Premium, lo que se copió cuando lo había se recupera, y en Drive no cambia nada."""
+    con_permisos_de_raiz()
+    encender_drive()
+    sh("setprop debug.feraga.cuenta ana")
+    pide_a_drive("fallas?de=0")
+    pide_a_drive("negar")
+    for cuenta in ("ana", "beto"):
+        pide_a_drive("vaciar?cuenta=" + cuenta)
+    con_conexion()
+    time.sleep(6)
+    reiniciar(conservar=False)
+    reiniciar()
+    nota_nueva("Mi secreto")
+    atras(1.5)
+    nota_con_pdf("Recibo", "Recibo de luz.pdf", ["Recibo de energía"])
+    base_de_notas("INSERT INTO tasks(id, title, body, due, created, updated) VALUES(1766600000005, 'Pagar', 'antes del cinco', (strftime('%s','now') + 864000) * 1000, 1766600000005, 1766600000005)")
+    reiniciar()
+    a_las_notas()
+    a_la_copia()
+    paso("con-premium", conectar)
+    antes = sorted(pide_a_drive("archivos?cuenta=ana")["archivos"])
+
+    # un teléfono nuevo, ya sin Premium
+    sh("setprop debug.feraga.venta si")
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    paso("desde-el-menu", lambda: toca(MAS, exacto=True), lambda: toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2.5), lambda: busca(("Si tienes copias en tu Google Drive", "If you have copies in your Google Drive")))
+    sh("setprop debug.feraga.cuenta beto")
+    paso("cuenta-sin-copias", lambda: toca(CONECTAR, exacto=True, pausa=5), lambda: busca(("Todavía no hay ninguna copia", "There are no backups")))
+    toca(ACEPTAR, exacto=True, pausa=1.5)
+    comprobar("en esa cuenta no se dejó nada", not pide_a_drive("archivos?cuenta=beto")["archivos"], str(pide_a_drive("archivos?cuenta=beto")))
+    sh("setprop debug.feraga.cuenta ana")
+    paso("ofrece-la-copia", lambda: toca(CONECTAR, exacto=True, pausa=5), lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=10), lambda: busca(("Recuperar", "Restore"), exacto=True, espera=30))
+    paso("recuperada", lambda: toca(("Recuperar", "Restore"), exacto=True, abajo=True, pausa=6))
+    comprobar("regresaron las notas y la tarea", set(base_de_notas("SELECT group_concat(title, '|') FROM notes").split("|")) == {"Mi secreto", "Recibo"} and base_de_notas("SELECT title FROM tasks") == "Pagar", base_de_notas("SELECT title FROM notes"))
+    paso("conectada-sin-premium", lambda: a_la_vista(COPIA) or (a_las_notas(), toca(MAS, exacto=True), toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2.5)), lambda: busca(("Tus copias están en pausa", "Your copies are paused")))
+    if not espera_a(lambda: "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40):  # en algunos teléfonos solo se conecta la red del celular
+        paso("documentos-con-los-datos", lambda: toca(*hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1), pausa=4))
+    comprobar("y su documento", espera_a(lambda: "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40), sh(f"ls {ESCANEOS}"))
+    paso("ver-premium", lambda: toca(*hasta_arriba(VER_PREMIUM), pausa=3), lambda: busca(PLAN_GRATIS, exacto=True))
+    atras(2)
+    atras(2)
+    paso("la-tarea-se-ve", lambda: toca(TAREAS, exacto=True, pausa=2), lambda: busca("Pagar", exacto=True))
+    nota_nueva("Escrita sin Premium")
+    en_reposo()
+    time.sleep(25)
+    comprobar("lo que se escribe después no se sube, y en Drive no cambió nada", sorted(pide_a_drive("archivos?cuenta=ana")["archivos"]) == antes, str(pide_a_drive("archivos?cuenta=ana")))
+
+    # vuelve a pagar: sigue donde se quedó
+    sh("setprop debug.feraga.venta no")
+    reiniciar()
+    a_las_notas()
+    paso("otra-vez-con-premium", a_la_copia, lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=6), al_dia)
+    comprobar("al volver a pagar se sube lo que faltaba", len(en_drive("estado-")) == 2 and len(en_drive("copia-")) == 2, str(en_drive()))
+    sin_conexion()
+
+
 def parte_google():
     """El permiso de Drive con Google de verdad. En estos teléfonos no hay ninguna cuenta: solo se ve que la app lo pide y que sigue ahí al regresar."""
     con_permisos_de_raiz()
@@ -3079,7 +3138,7 @@ def parte_planes():
     al_empezar = proceso()
     paso("apagado", en_premium, lambda: hasta(COMO_SI, 0.97))
     paso("encendido", lambda: toca(*hasta(COMO_SI, 0.97), pausa=4), lambda: hasta(ESTADO_DEL_PAGO, 0.97))
-    paso("plan-gratis", hasta_el_principio, lambda: busca(PLAN_GRATIS, exacto=True), lambda: busca(("Anual, ahorras 16%", "Yearly, save 16%"), exacto=True), lambda: busca(POR_ANO))
+    paso("plan-gratis", hasta_el_principio, lambda: busca(PLAN_GRATIS, exacto=True), lambda: busca(("Anual −16%", "Yearly −16%"), exacto=True), lambda: busca(POR_ANO))
     dice = textos_de_la_pagina()
     anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
     comprobar("antes de comprar dice cuánto, cada cuándo, que se renueva sola, cómo se cancela y que se puede usar gratis", [x for x in dice if all(y in x for y in ("$10.00", "cada año", "se renueva sola", "cancelarla cuando quieras", "gratis, sin suscribirte"))] or [x for x in dice if all(y in x for y in ("$10.00", "every year", "renews automatically", "cancel any time", "for free, without subscribing"))])
@@ -3311,7 +3370,7 @@ def parte_compra():
 
 
 PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "planes": parte_planes, "dosplanes": parte_dosplanes, "compra": parte_compra, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
+CON_INTERNET = {"copia": parte_copia, "recuperar": parte_recuperar, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
 def con_su_carpeta():

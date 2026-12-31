@@ -48,7 +48,7 @@ final class License {
 
     final Period period;
     final State state;
-    /** El día en que se renueva o en que termina, o hasta el que se puede arreglar el pago. */
+    /** El día en que se renueva o en que termina, o hasta el que se puede arreglar el pago: 0 si ese plazo ya pasó. */
     final long until;
 
     License(Period period, State state, long until) {

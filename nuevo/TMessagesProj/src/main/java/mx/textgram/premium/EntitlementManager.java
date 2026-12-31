@@ -106,7 +106,9 @@ public final class EntitlementManager {
                 refresh();
             }
             final long passed = System.currentTimeMillis() - getPreferences().getLong(KEY_CHECKED, 0);
-            if (ending || passed < 0 || passed > EVERY || Store.get().isExpecting()) {
+            final License license = getLicense();
+            final boolean late = license != null && license.state == License.State.LATE; // en cualquier momento arregla su pago
+            if (ending || late || passed < 0 || passed > EVERY || Store.get().isExpecting()) {
                 check(null);
             }
         });

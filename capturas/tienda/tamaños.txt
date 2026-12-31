@@ -1,0 +1,12 @@
+== armeabi-v7a
+1358631 base-xxhdpi.apk
+19378690 base-armeabi_v7a.apk
+41901836 base-master.apk
+MIN,MAX
+46761685,46761685
+== arm64-v8a
+1358631 base-xxhdpi.apk
+20808184 base-arm64_v8a.apk
+41901836 base-master.apk
+MIN,MAX
+48285034,48285034

@@ -1,5 +1,5 @@
 Android 35, 1080x2400, 420 ppp
-planes: la pantalla dice: Plan gratis · Usas FERAGA sin pagar, todo el tiempo que quieras. Premium es opcional. · Elige cómo pagar · Mensual · $1.00 al mes · Anual, ahorras 16% · $10.00 al año · Suscribirme por $10.00 al año · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
+planes: la pantalla dice: Plan gratis · Usas FERAGA sin pagar, todo el tiempo que quieras. Premium es opcional. · Elige cómo pagar · Mensual · $1.00 al mes · Anual −16% · $10.00 al año · Suscribirme por $10.00 al año · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
 
 Puedes usar FERAGA gratis, sin suscribirte. · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
 
@@ -13,23 +13,22 @@ planes: WebView com.google.android.webview, 124.0.6367.219
 planes: al terminarse se quitó el navegador
 planes: se quitó el navegador al abrir la app
 planes: el aviso no se repite
---- planes: 801 s
-dosplanes: el chat ofrece las notas
-dosplanes: se quitó la pestaña del navegador
-dosplanes: el chat abierto dejó de ofrecer las notas
-dosplanes: el chat abierto volvió a ofrecer las notas
---- dosplanes: 603 s
+--- planes: 807 s
 compra: sin pagar, no está el navegador
 compra: mientras no se paga, sigue cerrado
 compra: a Google se le avisó que la compra se recibió
 compra: todavía no se le avisa a Google
 compra: la licencia se guarda firmada
-compra: la licencia dice {'v': 1, 'package': 'mx.feraga.app', 'period': 'P1M', 'state': 'ACTIVE', 'until': 1801335291514, 'issued': 1798743337744, 'token': '61b08efd294da4ea242d5ffa0d3dc775d31179ee3114cfb2fabbcabd33a8cc7a'}
+compra: la licencia dice {'v': 1, 'package': 'mx.feraga.app', 'period': 'P1M', 'state': 'ACTIVE', 'until': 1801339049799, 'issued': 1798747096053, 'token': '636ad415f35210491bed7cd692087a73893a27d275d415a32c6a21129b1094c4'}
 compra: una licencia cambiada a mano no vale
-FALTÓ compra en-pausa: LookupError: no encontré «('Premium está en pausa', 'Premium is on hold')»; había: Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos., Arreglar el pago, Buscar dentro de los documentos, Convertir un mensaje en una tarea, con fecha, aviso y repetición., Escanear texto (OCR), Etiquetas y archivo, FERAGA Premium, Go back, Google Play no pudo cobrar. Arréglalo antes del 31 de diciembre de 2026 para no perder Premium., Hay un problema con tu pago, Lo que lleva Premium, Navegador, Notas en cualquier chat, Ordenar notas y tareas por tema, y guar
-FALTÓ compra: si no se arregló el pago, se cierra. 
+compra: si no se arregló el pago, se cierra
 compra: al terminarse, se quita el navegador
---- compra: 504 s
+--- compra: 497 s
+dosplanes: el chat ofrece las notas
+dosplanes: se quitó la pestaña del navegador
+dosplanes: el chat abierto dejó de ofrecer las notas
+dosplanes: el chat abierto volvió a ofrecer las notas
+--- dosplanes: 601 s
 gratis: no está la pestaña del navegador
 gratis: no están las tareas ni los documentos
 gratis: la etiqueta que ya tenía sigue a la vista
@@ -39,4 +38,4 @@ gratis: se puede guardar en Notas, pero no crear una tarea
 gratis: se escanea a PDF, pero no a texto ni ofrece las notas
 gratis: el chat no ofrece las notas
 gratis: no lee el documento ni ofrece su texto
---- gratis: 249 s
+--- gratis: 248 s

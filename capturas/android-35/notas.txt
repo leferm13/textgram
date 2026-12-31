@@ -1,4 +1,10 @@
 Android 35, 1080x2400, 420 ppp
+recuperar: en esa cuenta no se dejó nada
+recuperar: regresaron las notas y la tarea
+recuperar: y su documento
+recuperar: lo que se escribe después no se sube, y en Drive no cambió nada
+recuperar: al volver a pagar se sube lo que faltaba
+--- recuperar: 286 s
 planes: la pantalla dice: Plan gratis · Usas FERAGA sin pagar, todo el tiempo que quieras. Premium es opcional. · Elige cómo pagar · Mensual · $1.00 al mes · Anual −16% · $10.00 al año · Suscribirme por $10.00 al año · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
 
 Puedes usar FERAGA gratis, sin suscribirte. · Se te cobran $10.00 hoy y después cada año: la suscripción se renueva sola hasta que la canceles. Puedes cancelarla cuando quieras en Google Play y conservas Premium hasta el final de lo que ya pagaste.
@@ -13,29 +19,4 @@ planes: WebView com.google.android.webview, 124.0.6367.219
 planes: al terminarse se quitó el navegador
 planes: se quitó el navegador al abrir la app
 planes: el aviso no se repite
---- planes: 807 s
-compra: sin pagar, no está el navegador
-compra: mientras no se paga, sigue cerrado
-compra: a Google se le avisó que la compra se recibió
-compra: todavía no se le avisa a Google
-compra: la licencia se guarda firmada
-compra: la licencia dice {'v': 1, 'package': 'mx.feraga.app', 'period': 'P1M', 'state': 'ACTIVE', 'until': 1801339049799, 'issued': 1798747096053, 'token': '636ad415f35210491bed7cd692087a73893a27d275d415a32c6a21129b1094c4'}
-compra: una licencia cambiada a mano no vale
-compra: si no se arregló el pago, se cierra
-compra: al terminarse, se quita el navegador
---- compra: 497 s
-dosplanes: el chat ofrece las notas
-dosplanes: se quitó la pestaña del navegador
-dosplanes: el chat abierto dejó de ofrecer las notas
-dosplanes: el chat abierto volvió a ofrecer las notas
---- dosplanes: 601 s
-gratis: no está la pestaña del navegador
-gratis: no están las tareas ni los documentos
-gratis: la etiqueta que ya tenía sigue a la vista
-gratis: el menú solo ofrece lo gratis
-gratis: no ofrece etiquetar ni archivar
-gratis: se puede guardar en Notas, pero no crear una tarea
-gratis: se escanea a PDF, pero no a texto ni ofrece las notas
-gratis: el chat no ofrece las notas
-gratis: no lee el documento ni ofrece su texto
---- gratis: 248 s
+--- planes: 787 s

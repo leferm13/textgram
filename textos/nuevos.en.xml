@@ -516,4 +516,5 @@
     <string name="TextGramTestManageText">Google Play would open here to cancel or change the payment method. To try it, use “Payment status”, at the end of this screen.</string>
     <string name="TextGramPlanHoldText">Google Play could not charge you and Premium is on hold. Fix the payment to get it back. Your notes, tasks and documents are still here.</string>
     <string name="TextGramPlanActiveCheck">It was due to renew on %1$s. Google Play still has to confirm it.</string>
+    <string name="TextGramHelpWhereFree">On this phone. They do not leave it unless you share them or make a backup.\n\nLogging out does not erase them. Uninstalling FERAGA or clearing its data in Android settings does: make a backup first.</string>
 </resources>

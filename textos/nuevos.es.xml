@@ -516,4 +516,5 @@
     <string name="TextGramTestManageText">Aquí se abriría Google Play para cancelar o cambiar la forma de pago. Para probarlo, usa «Estado del pago», al final de esta pantalla.</string>
     <string name="TextGramPlanHoldText">Google Play no pudo cobrar y Premium está en pausa. Arregla el pago para volver a tenerlo. Tus notas, tareas y documentos siguen aquí.</string>
     <string name="TextGramPlanActiveCheck">Se renovaba el %1$s. Falta que Google Play lo confirme.</string>
+    <string name="TextGramHelpWhereFree">En este teléfono. No salen de aquí, a menos que tú las compartas o hagas un respaldo.\n\nCerrar sesión no las borra. Desinstalar FERAGA o borrar sus datos en los ajustes de Android sí: antes, crea un respaldo.</string>
 </resources>

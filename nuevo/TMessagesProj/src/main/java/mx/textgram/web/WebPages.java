@@ -194,7 +194,7 @@ public final class WebPages {
     /** true si hay algo guardado en este teléfono: páginas, o lo que dejaron los sitios. */
     public static boolean hasData() {
         final SharedPreferences preferences = WebData.getPreferences();
-        return preferences.getBoolean(KEY_USED, preferences.getString(KEY_PAGES, "").length() > 2);
+        return preferences.getBoolean(KEY_USED, preferences.contains(KEY_PAGES));
     }
 
     /** Suelta las páginas sin olvidar cuáles eran: se cargan otra vez si se vuelven a ver. */

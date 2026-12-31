@@ -56,7 +56,9 @@ jobs:
           curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar; sha256sum bundletool.jar > r/bundletool.txt
           b() { java -jar bundletool.jar "$@"; }
           { ls -l "$aab" "$apk"; df -h / | tail -n 1; unzip -v "$aab" | grep -E 'lib/|debugsymbols|BUNDLE-METADATA|META-INF' | awk '{print $1, $3, $8}'; } > r/contenido.txt
-          grep -rh TEXTGRAM_TIENDA trabajo/telegram/TMessagesProj/build --include=BuildConfig.java | sort | uniq -c > r/config.txt || true
+          grep -rhE "TEXTGRAM_(STORE|PRODUCTS|LICENSES)" trabajo/telegram/TMessagesProj/build --include=BuildConfig.java | sort | uniq -c > r/config.txt || true
+          mkdir -p dex-aab dex-apk; unzip -q -o "$aab" 'base/dex/*' -d dex-aab; unzip -q -o "$apk" 'classes*.dex' -d dex-apk
+          for d in dex-aab dex-apk; do echo "$d: testOn $(find $d -name '*.dex' -exec strings -n 5 {} + | grep -cx testOn || true), testCase $(find $d -name '*.dex' -exec strings -n 5 {} + | grep -cx testCase || true), waitingSince $(find $d -name '*.dex' -exec strings -n 5 {} + | grep -cx waitingSince || true)"; done > r/modo-de-prueba.txt
           b validate --bundle="$aab" > r/validar.txt 2>&1 || echo "NO VÁLIDO" >> r/validar.txt
           b dump manifest --bundle="$aab" > r/manifiesto-aab.xml
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > r/manifiesto-apk.txt

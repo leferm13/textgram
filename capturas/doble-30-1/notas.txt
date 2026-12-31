@@ -1,0 +1,56 @@
+Android 30, 1080x2400, 420 ppp
+tareas: la tarea lleva el texto y de qué mensaje salió
+tareas: si se repite, al marcarla pasa a la otra semana y sigue pendiente
+tareas: la nueva se guardó con su fecha
+tareas: Android tiene anotada la hora del aviso
+tareas: con la app cerrada, llegó el aviso a su hora
+tareas: ['«Pagar la luz» importance=4 channel=feraga_tareas flags=0x10 flags=0x10 groupKey=0|mx.feraga.app|-848990674|tarea|10167 groupAlertBehavior=0']
+tareas: al posponerlo se quita y queda para dentro de una hora
+tareas: avisa otra vez
+tareas: desde el aviso se marca como hecha
+tareas: se marca desde la lista
+tareas: y se regresa a pendientes
+tareas: deshacer la regresa a pendientes
+tareas: se borran solo las hechas
+tareas: de un mensaje protegido no se hace una tarea
+--- tareas: 436 s
+etiquetas: cada nota tiene las suyas
+etiquetas: al elegir una etiqueta se ven solo sus notas
+etiquetas: la archivada sale de la lista
+etiquetas: por último cambio: ['Azulejos', 'Banco', 'Zapatos']
+etiquetas: ordena por título
+etiquetas: cambiar y borrar una etiqueta cambia sus notas
+etiquetas: se busca también por etiqueta
+--- etiquetas: 253 s
+premium: la pantalla dice: Todo abierto mientras se prueba · Premium todavía no se vende: por ahora puedes usar todo sin pagar. Antes de cobrar, aquí dirá cuánto cuesta y cómo se cancela. · Lo que lleva Premium · Navegador · Páginas y enlaces de tus chats sin salir de la app, con WhatsApp Web siempre a la mano. · Notas en cualquier chat · Abrir tus notas sin salir del chat, poner su texto en el mensaje y mandar sus documentos. · Tareas · Convertir un mensaje en una tarea, con fecha, aviso y repetición. · Etiquetas y archivo · Ordenar notas y tareas por tema, y guardar aparte lo que ya no usas. · Escanear texto (OCR) · Sacar el texto de una hoja al escanearla, para corregirlo, copiarlo o mandarlo. · Buscar dentro de los documentos · El teléfono lee tus escaneos y PDF, para encontrarlos por lo que dicen y copiar su texto. · FERAGA Premium · Go back · Web tabs  · Copia automática y sincronización · Tus notas, tareas y documentos en tu Google Drive y en todos tus teléfonos, cerrados con tu contraseña. · Lo que siempre será gratis · Tu mensajería · Chats, grupos, canales y llamadas. Usar Telegram nunca se va a cobrar. · Notas y escáner · Escribir y buscar notas, guardar mensajes, pasar hojas a PDF y hacer respaldos con contraseña. · Archivos de Google Drive · Mandar a tus chats lo que tienes en tu Drive. · Más cuentas y chats fijados · Hasta 10 cuentas y 20 chats fijados. Los primeros 5 se ven en todos tus aparatos y los demás solo en este teléfono. · Modo de prueba · Como si Premium ya se vendiera · Como si Premium ya se vendiera · Enciéndelo para ver FERAGA como la verá quien no paga y probar la compra. No se cobra nada. Esto no estará en la app de Google Play. · Enciéndelo para ver FERAGA como la verá quien no paga y probar la compra. No se cobra nada. Esto no estará en la app de Google Play.
+premium: al final está el modo de prueba, apagado
+premium: no hay precios ni con qué comprar
+premium: dice qué será siempre gratis
+premium: se anotan las aperturas, las visitas a Premium y la nota que se creó al escanear, y nada más
+--- premium: 331 s
+navegador: WebView com.google.android.webview, 83.0.4103.106
+navegador: la barra dice ['Web tabs ', 'Chats', 'Contacts', 'Notas', 'Navegador', 'Settings', 'Profile']
+navegador: se presenta como un Chrome de teléfono
+navegador: el sitio ve {'ruta': '/', 'agente': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.0.0 Mobile Safari/537.36', 'movil': None, 'sistema': None, 'app': 'mx.feraga.app', 'cookie': None}
+navegador: empieza sin nada guardado y de color claro
+navegador: el teclado no tapa el renglón de abajo
+navegador: al volver de los chats la página sigue como estaba
+navegador: «Contrato armado.pdf» llega entero a Descargas
+navegador: «suelto.txt» llega entero a Descargas
+navegador: «del worker.txt» llega entero a Descargas
+navegador: si ya había uno con ese nombre, no lo encima
+navegador: lo que manda el servidor se baja con la sesión iniciada
+navegador: «Recibo aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: «Armado aparte»: lo que se descarga en otra ventana también llega, y la ventana se cierra
+navegador: si la página tarda en preparar el archivo, llega aunque la persona ya esté en sus chats
+navegador: la vista de computadora es ancha y así se presenta
+navegador: y se regresa a la de teléfono
+navegador: en pantalla completa no hay barra ni encabezado
+navegador: con otra cuenta de Telegram la página sigue abierta
+navegador: al abrir la app otra vez la sesión sigue iniciada
+navegador: al borrar se cierran las páginas y quedan los accesos
+navegador: y ya no queda nada de la sesión
+navegador: no se quedan cargadas más de tres páginas a la vez
+giro 1: SurfaceOrientation: 0 SurfaceOrientation: 1 mCurrentRotation=ROTATION_90 mRotation=1
+giro 0: SurfaceOrientation: 0 mCurrentRotation=ROTATION_0 mRotation=0
+--- navegador: 633 s

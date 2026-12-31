@@ -1,6 +1,6 @@
--rw-r--r-- 1 runner runner 128213803 Dec 31 19:50 FERAGA-13.4.6.aab
--rw-r--r-- 1 runner runner  52132484 Dec 31 19:33 FERAGA-13.4.6.apk
-/dev/mapper/cow-root  145G   63G   83G  44% /
+-rw-r--r-- 1 runner runner 128236062 Dec 31 21:08 FERAGA-13.4.6.aab
+-rw-r--r-- 1 runner runner  52132460 Dec 31 20:48 FERAGA-13.4.6.apk
+/dev/root       145G   66G   79G  46% /
 1019552 437553 BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/liblanguage_id_l2c_jni.so.sym
 34165888 13178550 BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/libtmessages.49.so.sym
 13846336 5103788 BUNDLE-METADATA/com.android.tools.build.debugsymbols/arm64-v8a/libtwidget.so.sym
@@ -9,10 +9,10 @@
 12457880 5486892 BUNDLE-METADATA/com.android.tools.build.debugsymbols/armeabi-v7a/libtwidget.so.sym
 56 52 BUNDLE-METADATA/com.android.tools.build.gradle/app-metadata.properties
 18819 10916 BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb
-222288419 20012239 BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
-2977 2982 BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof
-562 567 BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm
-1834 757 BUNDLE-METADATA/com.android.tools/r8.json
+222701200 20037896 BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map
+2939 2944 BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof
+558 563 BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm
+1834 756 BUNDLE-METADATA/com.android.tools/r8.json
 7112 2630 base/lib/arm64-v8a/libdatastore_shared_counter.so
 1019552 437553 base/lib/arm64-v8a/liblanguage_id_l2c_jni.so
 11064544 4405669 base/lib/arm64-v8a/libmlkit_google_ocr_pipeline.so
@@ -87,6 +87,6 @@
 3 5 base/root/META-INF/services/tk
 3 5 base/root/META-INF/services/uk
 120 118 base/root/META-INF/version-control-info.textproto
-877072 326501 META-INF/TEXTGRAM.SF
-1842 1790 META-INF/TEXTGRAM.RSA
+877072 326511 META-INF/TEXTGRAM.SF
+1842 1791 META-INF/TEXTGRAM.RSA
 877023 322244 META-INF/MANIFEST.MF

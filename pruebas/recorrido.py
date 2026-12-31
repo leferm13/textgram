@@ -2924,7 +2924,7 @@ def parte_recuperar():
     reiniciar()
     a_las_notas()
     paso("otra-vez-con-premium", a_la_copia, lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=6), al_dia)
-    comprobar("al volver a pagar se sube lo que faltaba", len(en_drive("estado-")) == 2 and len(en_drive("copia-")) == 2, str(en_drive()))
+    comprobar("al volver a pagar se sube lo que faltaba", len(en_drive("estado-")) == 2 and len(en_drive("copia-")) == 3, str(en_drive()))  # la del otro, la del día y la que se pidió
     sin_conexion()
 
 

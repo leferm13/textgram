@@ -1,0 +1,21 @@
+Android 35, 1080x2400, 420 ppp
+copia: en Drive quedó: llave, estado-3edf9821, copia-1798742298981-3edf9821, doc-9c8cf0e884e14e38f56c339f6ca4a957ad7bef84
+copia: subió la llave, el documento, cómo está este teléfono y la primera copia
+copia: nada de eso se puede leer sin la contraseña
+copia: con ella, otro programa lee las notas, la tarea y el documento
+copia: este teléfono se llama «sdk_gphone64_x86_64»
+copia: se juntó lo que cambió el otro teléfono
+copia: y bajó su documento
+copia: si se escribió en los dos, quedan las dos versiones
+copia: lo de aquí sube aunque se cierre la app
+copia: la copia a mano se guarda aunque ya hubiera una de hoy
+copia: el documento no se subió
+copia: al aceptar, sí se subió
+copia: regresaron las notas, la tarea y los documentos
+copia: se borró
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a209/74131: 9b1df34 mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: Android puede hacer la copia con la app cerrada
+copia: no se volvió a subir nada
+copia: las notas siguen aquí
+--- copia: 740 s

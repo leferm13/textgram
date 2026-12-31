@@ -1,0 +1,76 @@
+Android 35, 1080x2400, 420 ppp
+enlaces: WebView com.google.android.webview, 124.0.6367.219
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: ya no se ofrece el navegador de Telegram
+enlaces: ocupa el lugar de la barra de pestañas
+enlaces: el teclado no tapa el renglón de abajo
+enlaces: teclado fuera
+enlaces: teclado escondido
+enlaces: un correo no se abre en el navegador
+enlaces: la página de los accesos siguió cargada
+enlaces: sin salir de la app
+enlaces: se abrió con el navegador del teléfono, como otra app
+giro 1: mCurrentRotation=ROTATION_90 mRotation=1 mRotation=ROTATION_90} mRotation=undefined}
+giro 0: mCurrentRotation=ROTATION_0 mRotation=0 mRotation=ROTATION_0} mRotation=undefined}
+enlaces: se abrió con el navegador del teléfono, encima del chat
+enlaces: sin Premium no se ofrece nuestro navegador
+enlaces: ni se puede escoger
+enlaces: se abrió con el navegador del teléfono, como otra app
+enlaces: los ajustes salen encima
+enlaces: se abrió con el navegador del teléfono, encima del chat
+--- enlaces: 1188 s
+--- tableta: 632 s
+regreso: WebView com.google.android.webview, 124.0.6367.219
+regreso: memoria en los chats: app 228 MB, páginas 158 MB, páginas 149 MB, páginas 103 MB, app 228 MB, páginas 103 MB, páginas 158 MB, páginas 149 MB, app 87 MB, páginas 29 MB, páginas 22 MB, páginas 6 MB
+regreso: cerrada (memoria): el proceso era 20413 y quedó 20617
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 20825 y quedó -
+regreso: y sin sacar el teclado
+regreso: cerrada (tamaño): el proceso era 21222 y quedó 21222
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 21582 y quedó -
+regreso: memoria con una página: app 316 MB, páginas 165 MB, páginas 161 MB, páginas 149 MB, páginas 103 MB, app 316 MB, páginas 165 MB, páginas 161 MB, páginas 149 MB, páginas 103 MB, app 126 MB, páginas 29 MB, páginas 25 MB, páginas 20 MB, páginas 6 MB
+regreso: cerrada (memoria): el proceso era 21946 y quedó 22336
+regreso: cerrada (detenida): el proceso era 22578 y quedó -
+regreso: cerrada (tamaño): el proceso era 23241 y quedó 23241
+regreso: cerrada (memoria): el proceso era 23971 y quedó 24129
+regreso: cerrada (detenida): el proceso era 24337 y quedó -
+regreso: cerrada (detenida): el proceso era 24695 y quedó -
+regreso: no se cerró por cambiar el ícono
+regreso: cerrada (quitada): el proceso era 25513 y quedó 25513
+regreso: si la persona la quitó de las recientes, empieza en los chats
+regreso: queda anotado el chat
+regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
+regreso: horas después empieza en los chats
+regreso: se usa una sola vez
+regreso: no quedó debajo el otro chat
+regreso: cerrada (memoria): el proceso era 26431 y quedó 26737
+regreso: cerrada (detenida): el proceso era 26995 y quedó -
+regreso: cerrada (tamaño): el proceso era 27558 y quedó 27558
+regreso: memoria recién salida, con una página: app 316 MB, páginas 162 MB, páginas 161 MB, páginas 149 MB, páginas 103 MB, páginas 103 MB, app 316 MB, páginas 162 MB, páginas 161 MB, páginas 149 MB, app 127 MB, páginas 27 MB, páginas 25 MB, páginas 20 MB, páginas 6 MB
+regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 100, 950, 930, 900
+regreso: si se cierran las páginas, la app sigue
+regreso: memoria después de soltar lo que puede: app 311 MB, app 311 MB, app 128 MB
+regreso: dice las últimas veces y por qué
+regreso: Android lo anotó así:
+    timestamp=2026-12-31 19:21:32.345 pid=27744 realUid=99017 packageUid=10209 definingUid=10151 user=0
+              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+    timestamp=2026-12-31 19:21:32.339 pid=27558 realUid=10209 packageUid=10209 definingUid=10209 user=0
+              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+    timestamp=2026-12-31 19:20:34.790 pid=27402 realUid=99016 packageUid=10209 definingUid=10151 user=0
+              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+    timestamp=2026-12-31 19:20:34.781 pid=27312 realUid=10209 packageUid=10209 definingUid=10209 user=0
+              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+    timestamp=2026-12-31 19:20:17.888 pid=27182 realUid=99015 packageUid=10209 definingUid=10151 user=0
+              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+    timestamp=2026-12-31 19:20:17.882 pid=26995 realUid=10209 packageUid=10209 definingUid=10209 user=0
+              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+    timestamp=2026-12-31 19:19:43.274 pid=26850 realUid=99014 packageUid=10209 definingUid=10151 user=0
+              process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+    timestamp=2026-12-31 19:19:43.267 pid=26737 realUid=10209 packageUid=10209 definingUid=10209 user=0
+              process=mx.feraga.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+regreso: abre la información de la app en Android
+--- regreso: 974 s
+desdoblar: el chat quedó a la derecha
+desdoblar: el chat quedó a la derecha
+--- desdoblar: 145 s

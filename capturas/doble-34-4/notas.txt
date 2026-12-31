@@ -1,0 +1,27 @@
+Android 34, 1080x2400, 420 ppp
+copia: en Drive quedó: llave, doc-cfb806b392b137f893a4b15eb15a4975911a1dd0, estado-901495b1, copia-1798746370364-901495b1
+copia: subió la llave, el documento, cómo está este teléfono y la primera copia
+copia: nada de eso se puede leer sin la contraseña
+copia: con ella, otro programa lee las notas, la tarea y el documento
+copia: este teléfono se llama «sdk_gphone64_x86_64»
+copia: se juntó lo que cambió el otro teléfono
+copia: y bajó su documento
+copia: si se escribió en los dos, quedan las dos versiones
+copia: lo de aquí sube aunque se cierre la app
+copia: la copia a mano se guarda aunque ya hubiera una de hoy
+copia: el documento no se subió
+copia: al aceptar, sí se subió
+copia: regresaron las notas, la tarea y los documentos
+copia: se borró
+copia: regresó con su documento
+copia: trabajos pendientes: JOB #u0a192/74131: 56eb38e mx.feraga.app/mx.textgram.cloud.CloudJob
+copia: Android puede hacer la copia con la app cerrada
+copia: no se volvió a subir nada
+copia: las notas siguen aquí
+--- copia: 701 s
+recuperar: en esa cuenta no se dejó nada
+recuperar: regresaron las notas y la tarea
+recuperar: y su documento
+recuperar: lo que se escribe después no se sube, y en Drive no cambió nada
+FALTÓ recuperar: al volver a pagar se sube lo que faltaba. ['llave', 'doc-2da56a42c34a1d47cade723eecb8d822e6b9309c', 'estado-21142638', 'copia-1798747038782-21142638', 'estado-ddf80c7c', 'copia-1798747187694-ddf80c7c', 'copia-1798747211776-ddf80c7c']
+--- recuperar: 274 s

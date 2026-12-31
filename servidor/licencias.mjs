@@ -22,7 +22,7 @@ const STATES = {
   SUBSCRIPTION_STATE_ACTIVE: 'ACTIVE',
   SUBSCRIPTION_STATE_CANCELED: 'CANCELED',
   SUBSCRIPTION_STATE_IN_GRACE_PERIOD: 'LATE',
-  SUBSCRIPTION_STATE_ON_HOLD: 'LATE', // no se pudo cobrar y ya se venció: la app la cierra y pide arreglar el pago
+  SUBSCRIPTION_STATE_ON_HOLD: 'LATE', // no se pudo cobrar y se acabó el plazo: la app la cierra y pide arreglar el pago
   SUBSCRIPTION_STATE_PAUSED: 'ENDED',
   SUBSCRIPTION_STATE_EXPIRED: 'ENDED', // también si se devolvió el dinero
 };
@@ -87,8 +87,7 @@ export function createServer(settings, net = {}) {
     if (purchase.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING' && state !== 'ENDED') {
       await acknowledge(item.productId, token);
     }
-    const expiry = Date.parse(item.expiryTime);
-    const until = purchase.subscriptionState === 'SUBSCRIPTION_STATE_ON_HOLD' ? Math.min(expiry, now()) : expiry;
+    const until = purchase.subscriptionState === 'SUBSCRIPTION_STATE_ON_HOLD' ? 0 : Date.parse(item.expiryTime);
     return { period: getPeriod(item), state, until };
   }
 

@@ -16,12 +16,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: tareas etiquetas premium navegador}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: enlaces tableta regreso desdoblar}
-          - {android: 35, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: copia}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: tareas etiquetas premium navegador}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: enlaces tableta regreso desdoblar}
-          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: copia}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar notas respaldo mensajes tareas etiquetas}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto enchat tableta formato guardado caida regreso enlaces desdoblar}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: bienvenida compras ayuda medir documentos avisos premium navegador sitios cuentas fijados iconos oscuro}
+          - {android: 36, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: copia recuperar}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar notas respaldo mensajes tareas etiquetas}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto enchat tableta formato guardado caida regreso enlaces desdoblar}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: bienvenida compras ayuda medir documentos avisos premium navegador sitios cuentas fijados iconos oscuro}
+          - {android: 34, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: copia recuperar}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 1, partes: claro carpetas busqueda marcar adjuntar notas respaldo mensajes tareas etiquetas}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 2, partes: lectura texto enchat tableta formato guardado caida regreso enlaces desdoblar}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 3, partes: bienvenida compras ayuda medir documentos avisos premium navegador sitios cuentas fijados iconos oscuro}
+          - {android: 30, imagen: google_apis, idioma: -change-locale es-MX, grupo: 4, partes: copia recuperar}
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd
     steps:
@@ -30,7 +36,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk-de-prueba
-          run-id: 53013483236
+          run-id: 53023265210
           github-token: ${{ github.token }}
 
       - name: Encender el teléfono virtual

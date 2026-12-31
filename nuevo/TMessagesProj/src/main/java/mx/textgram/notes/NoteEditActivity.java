@@ -40,8 +40,6 @@ import java.io.File;
 
 import mx.textgram.cloud.Cloud;
 import mx.textgram.cloud.CloudActivity;
-import mx.textgram.premium.FeatureGate;
-import mx.textgram.premium.PlanCatalog;
 import mx.textgram.scan.DocScanner;
 import mx.textgram.scan.ScanFiles;
 import mx.textgram.scan.ScanText;
@@ -129,10 +127,10 @@ public class NoteEditActivity extends BaseFragment implements NotesStore.Listene
         otherItem.addSubItem(MENU_SEND, R.drawable.msg_forward, getString(R.string.TextGramNoteSend));
         otherItem.addSubItem(MENU_KEEP, R.drawable.msg_openin, getString(R.string.TextGramKeepSend));
         pinItem = otherItem.addSubItem(MENU_PIN, R.drawable.msg_pin, getString(R.string.PinToTop));
-        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS)) {
+        if (LabelsUi.isOpen()) {
             otherItem.addSubItem(MENU_LABELS, R.drawable.menu_tag_edit, getString(R.string.TextGramLabels));
         }
-        if (FeatureGate.isOpen(PlanCatalog.Feature.LABELS) || note.archived) {
+        if (LabelsUi.isOpen() || note.archived) {
             archiveItem = otherItem.addSubItem(MENU_ARCHIVE, R.drawable.msg_archive, getString(R.string.TextGramNoteArchive));
         }
         otherItem.addSubItem(MENU_COPY, R.drawable.msg_copy, getString(R.string.Copy));

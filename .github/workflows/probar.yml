@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Comprobar el servidor de las licencias
+        run: node --test pruebas/servidor.mjs
+
       # si solo cambió el recorrido se usa la misma app y no hay que esperar la compilación
       - name: Buscar la app ya compilada
         id: hecha

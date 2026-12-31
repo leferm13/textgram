@@ -58,7 +58,7 @@ public final class TaskActions {
                     TaskReminders.askExact(fragment);
                 }
             }))
-            .addIf(FeatureGate.isOpen(PlanCatalog.Feature.LABELS), R.drawable.menu_tag_edit, getString(R.string.TextGramLabels), () -> LabelsUi.choose(fragment, task.labels, (name, on) -> {
+            .addIf(LabelsUi.isOpen(), R.drawable.menu_tag_edit, getString(R.string.TextGramLabels), () -> LabelsUi.choose(fragment, task.labels, (name, on) -> {
                 if (task.setLabel(name, on)) {
                     store.save(task, false);
                 }

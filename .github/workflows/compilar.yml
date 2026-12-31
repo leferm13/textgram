@@ -76,6 +76,10 @@ jobs:
           TEXTGRAM_FIRMA: ${{ secrets.TEXTGRAM_FIRMA || secrets.TELEGRAMFIRMA }}
           GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY || secrets.GOOGLEMAPSKEY }}
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON || secrets.GOOGLESERVICES }}
+          # para vender Premium: README.md, «Los planes»
+          TEXTGRAM_PRODUCTS: ${{ secrets.PRODUCTOS }}
+          TEXTGRAM_LICENSES_URL: ${{ secrets.LICENCIASURL }}
+          TEXTGRAM_LICENSES_KEY: ${{ secrets.LICENCIASLLAVE }}
         run: |
           # el borrador se toma del archivo del evento para que no quede escrito en el registro, que es público
           if jq -e '.inputs.politica // "" | length > 0' "$GITHUB_EVENT_PATH" > /dev/null; then

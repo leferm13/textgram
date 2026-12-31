@@ -88,7 +88,20 @@ La tienda no recibe el APK, sino un paquete `.aab`. En GitHub, elige *Actions �
 
 Hoy todo está abierto y no se vende nada. En *Ajustes → FERAGA Premium* la app dice qué será siempre gratis y qué lleva Premium; no anuncia nada que no esté terminado. Usar Telegram nunca se va a cobrar.
 
-Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java). Ahí mismo se puede apagar una función, como la pestaña del navegador, y dice qué hace falta para empezar a vender.
+Qué función es de qué plan se decide en un solo archivo, [`PlanCatalog.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/premium/PlanCatalog.java). Ahí mismo se puede apagar una función, como la pestaña del navegador.
+
+**Verla como si ya se vendiera.** Al final de esa pantalla está el *Modo de prueba*. Con él la app queda como la verá quien no paga, se puede comprar de mentira y ver qué pasa si la suscripción se cancela, falla el cobro o se termina. No cobra nada, los precios son inventados y no viene en el paquete para Google Play.
+
+**Cuando cambia el plan**, las funciones aparecen o se quitan en ese momento, sin cerrar la app. Quien deja de pagar conserva lo que hizo: sus notas y documentos, sus tareas con sus avisos, las etiquetas que ya puso y las copias de su Google Drive, que puede recuperar o borrar. Lo que se cierra es hacer más.
+
+**Cómo se confirma un pago.** Cobra Google Play. La app le manda la clave de la compra a un servidor pequeño, [`servidor/licencias.mjs`](servidor/licencias.mjs), que le pregunta a Google si es de verdad y contesta con una licencia firmada. El teléfono la guarda, así que Premium sigue abierto sin internet, y si alguien la cambia deja de valer. El servidor no guarda nada ni recibe nada más. Si no contesta, quien ya pagó tiene Premium siete días mientras se confirma.
+
+**Para empezar a vender:**
+
+1. En Play Console, con la app ya subida, crea las suscripciones: una mensual y una anual, o una sola con los dos planes.
+2. Haz las llaves con `node servidor/llaves.mjs`, y pon el servidor en Cloudflare Workers, en Firebase o en cualquier lugar que corra JavaScript. Al principio del archivo dice qué datos pide.
+3. Dale a la compilación los identificadores de los productos separados por comas, la dirección del servidor y la llave pública: en tu computadora, en `claves.txt`, como `TEXTGRAM_PRODUCTS`, `TEXTGRAM_LICENSES_URL` y `TEXTGRAM_LICENSES_KEY`; en GitHub, en los secretos `PRODUCTOS`, `LICENCIASURL` y `LICENCIASLLAVE`.
+4. Pon al día la política de privacidad, la sección de seguridad de los datos y la ficha de la tienda, prueba con las cuentas de prueba de Google y, cuando la dirección lo apruebe, cambia `PREMIUM_ON_SALE` a `true` en `PlanCatalog.java`.
 
 ## Las estadísticas de uso
 
@@ -147,7 +160,7 @@ Viene apagada. En Notas → ⋮ → Copia y sincronización se elige la cuenta d
 - **Sincronización.** Cada teléfono sube cómo tiene todo y lee lo de los demás. Si se cambió lo mismo en dos sin que uno supiera del otro, se juntan los cambios; si los dos reescribieron el mismo texto, se guardan las dos versiones.
 - **Documentos.** Se suben una sola vez y, si no se dice otra cosa, solo con Wi-Fi. Si se pide una copia sin Wi-Fi y hay documentos esperando, la app pregunta antes de usar los datos.
 
-FERAGA no tiene servidores: todo pasa entre el teléfono y el Drive de cada persona. Usa la carpeta que Drive aparta para cada app, así que no puede ver nada más. Todo se cifra antes de subirlo, con AES-256 y una clave que solo se abre con la contraseña; **si se olvida, nadie puede abrir la copia**. Se puede cambiar desde cualquier teléfono conectado. Cómo son los archivos está en [`Vault.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Vault.java) y [`Sync.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Sync.java).
+La copia no pasa por ningún servidor de FERAGA: va directo del teléfono al Drive de cada persona. Usa la carpeta que Drive aparta para cada app, así que no puede ver nada más. Todo se cifra antes de subirlo, con AES-256 y una clave que solo se abre con la contraseña; **si se olvida, nadie puede abrir la copia**. Se puede cambiar desde cualquier teléfono conectado. Cómo son los archivos está en [`Vault.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Vault.java) y [`Sync.java`](nuevo/TMessagesProj/src/main/java/mx/textgram/cloud/Sync.java).
 
 **Para que Google lo permita** hay que registrar la app una sola vez, en el proyecto de Google que ya se usa para los avisos (ver [Opcional](#opcional)). No hace falta compilar otra vez.
 
@@ -218,6 +231,7 @@ El código de Telegram no se copia: se descarga la versión indicada en `version
 | `nuevo/` | archivos propios: notas, tareas, documentos, respaldo, copia en Drive, escáner, navegador, Keep, cuentas, chats fijados, planes, ayuda, íconos y los textos que se leen en la app |
 | `parches/` | cambios al código de Telegram, marcados con `[TEXTGRAM]` |
 | `textos/` | textos nuevos, en español e inglés |
+| `servidor/` | el que confirma las compras de Premium. Todavía no se usa |
 | `datos.txt` | tu correo, para la ayuda y para Acerca de FERAGA |
 | `arte/` | el monograma de cada ícono, de donde salen todas las imágenes |
 | `herramientas/` | cambio de nombre, firma, dibujo de los íconos, lector de respaldos y revisión del archivo de Firebase |

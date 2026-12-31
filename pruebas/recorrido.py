@@ -1040,6 +1040,8 @@ def parte_premium():
     dice = textos_de_la_pagina()
     captura("pantalla-abajo")
     anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
+    comprobar("al final está el modo de prueba, apagado", [x for x in dice if x in COMO_SI], repr(dice))
+    dice = dice[:next((i for i, x in enumerate(dice) if x in ("Modo de prueba", "Test mode")), len(dice))]
     comprobar("no hay precios ni con qué comprar", not [x for x in dice if re.search(r"\$|MXN|compr|suscr|subscri|\bbuy\b|purchase", x, re.I)], repr(dice))
     comprobar("dice qué será siempre gratis", [x for x in dice if "nunca se va a cobrar" in x or "will never be charged" in x], repr(dice))
     # cada renglón de Premium abre su función
@@ -2339,7 +2341,7 @@ def parte_enlaces():
         girar(0)
         atras(2)
     # con el plan gratis
-    sh("setprop debug.feraga.plan gratis")
+    sh("setprop debug.feraga.venta si")
     reiniciar()
     paso("gratis-al-tocar", charla, lambda: en_el_enlace(PLAIN, pausa=7), en_chrome)
     paso("gratis-de-regreso", de_chrome, en_la_charla)
@@ -2349,7 +2351,7 @@ def parte_enlaces():
     paso("gratis-ajuste", lambda: enlace("tg://settings/chat/browser", 3), lambda: toca(*hasta(AL_TOCAR), pausa=1.5), lambda: busca(APARTE, exacto=True))
     comprobar("ni se puede escoger", not a_la_vista(EN_EL_NUESTRO))
     paso("gratis-aparte", lambda: toca(APARTE, exacto=True, pausa=1.5), charla, lambda: en_el_enlace(PLAIN, pausa=6), lambda: en_chrome(False))
-    sh("setprop debug.feraga.plan todo")
+    sh("setprop debug.feraga.venta no")
 
     # en una pantalla grande, la página a la izquierda y el chat a la derecha
     reiniciar()
@@ -2867,6 +2869,65 @@ def parte_copia():
     sin_conexion()
 
 
+def parte_recuperar():
+    """Sin Premium, lo que se copió cuando lo había se recupera, y en Drive no cambia nada."""
+    con_permisos_de_raiz()
+    encender_drive()
+    sh("setprop debug.feraga.cuenta ana")
+    pide_a_drive("fallas?de=0")
+    pide_a_drive("negar")
+    for cuenta in ("ana", "beto"):
+        pide_a_drive("vaciar?cuenta=" + cuenta)
+    con_conexion()
+    time.sleep(6)
+    reiniciar(conservar=False)
+    reiniciar()
+    nota_nueva("Mi secreto")
+    atras(1.5)
+    nota_con_pdf("Recibo", "Recibo de luz.pdf", ["Recibo de energía"])
+    base_de_notas("INSERT INTO tasks(id, title, body, due, created, updated) VALUES(1766600000005, 'Pagar', 'antes del cinco', (strftime('%s','now') + 864000) * 1000, 1766600000005, 1766600000005)")
+    reiniciar()
+    a_las_notas()
+    a_la_copia()
+    paso("con-premium", conectar)
+    antes = sorted(pide_a_drive("archivos?cuenta=ana")["archivos"])
+
+    # un teléfono nuevo, ya sin Premium
+    sh("setprop debug.feraga.venta si")
+    reiniciar(conservar=False)
+    reiniciar()
+    a_las_notas()
+    paso("desde-el-menu", lambda: toca(MAS, exacto=True), lambda: toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2.5), lambda: busca(("Si tienes copias en tu Google Drive", "If you have copies in your Google Drive")))
+    sh("setprop debug.feraga.cuenta beto")
+    paso("cuenta-sin-copias", lambda: toca(CONECTAR, exacto=True, pausa=5), lambda: busca(("Todavía no hay ninguna copia", "There are no backups")))
+    toca(ACEPTAR, exacto=True, pausa=1.5)
+    comprobar("en esa cuenta no se dejó nada", not pide_a_drive("archivos?cuenta=beto")["archivos"], str(pide_a_drive("archivos?cuenta=beto")))
+    sh("setprop debug.feraga.cuenta ana")
+    paso("ofrece-la-copia", lambda: toca(CONECTAR, exacto=True, pausa=5), lambda: escribir(CLAVE), lambda: toca(ABRIR, exacto=True, abajo=True, pausa=10), lambda: busca(("Recuperar", "Restore"), exacto=True, espera=30))
+    paso("recuperada", lambda: toca(("Recuperar", "Restore"), exacto=True, abajo=True, pausa=6))
+    comprobar("regresaron las notas y la tarea", set(base_de_notas("SELECT group_concat(title, '|') FROM notes").split("|")) == {"Mi secreto", "Recibo"} and base_de_notas("SELECT title FROM tasks") == "Pagar", base_de_notas("SELECT title FROM notes"))
+    paso("conectada-sin-premium", lambda: a_la_vista(COPIA) or (a_las_notas(), toca(MAS, exacto=True), toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2.5)), lambda: busca(("Tus copias están en pausa", "Your copies are paused")))
+    if not espera_a(lambda: "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40):  # en algunos teléfonos solo se conecta la red del celular
+        paso("documentos-con-los-datos", lambda: toca(*hasta(("Documentos solo con Wi-Fi", "Documents only over Wi-Fi"), 1), pausa=4))
+    comprobar("y su documento", espera_a(lambda: "Recibo de luz.pdf" in sh(f"ls {ESCANEOS}"), 40), sh(f"ls {ESCANEOS}"))
+    paso("ver-premium", lambda: toca(*hasta_arriba(VER_PREMIUM), pausa=3), lambda: busca(PLAN_GRATIS, exacto=True))
+    atras(2)
+    atras(2)
+    paso("la-tarea-se-ve", lambda: toca(TAREAS, exacto=True, pausa=2), lambda: busca("Pagar", exacto=True))
+    nota_nueva("Escrita sin Premium")
+    en_reposo()
+    time.sleep(25)
+    comprobar("lo que se escribe después no se sube, y en Drive no cambió nada", sorted(pide_a_drive("archivos?cuenta=ana")["archivos"]) == antes, str(pide_a_drive("archivos?cuenta=ana")))
+
+    # vuelve a pagar: sigue donde se quedó
+    sh("setprop debug.feraga.venta no")
+    reiniciar()
+    a_las_notas()
+    paso("otra-vez-con-premium", a_la_copia, lambda: toca(("Hacer una copia ahora", "Back up now"), exacto=True, pausa=6), al_dia)
+    comprobar("al volver a pagar se sube lo que faltaba", len(en_drive("estado-")) == 2 and len(en_drive("copia-")) == 3, str(en_drive()))  # la del otro, la del día y la que se pidió
+    sin_conexion()
+
+
 def parte_google():
     """El permiso de Drive con Google de verdad. En estos teléfonos no hay ninguna cuenta: solo se ve que la app lo pide y que sigue ahí al regresar."""
     con_permisos_de_raiz()
@@ -2894,7 +2955,7 @@ def parte_google():
 
 
 def parte_gratis():
-    """Como si Premium ya se vendiera y la persona no lo tuviera: lo de Premium no aparece y lo demás sigue igual."""
+    """Premium ya se vende y la persona no lo tiene: lo de Premium no aparece y lo demás sigue igual. Google Play no contesta."""
     con_permisos_de_raiz()
     reiniciar(conservar=False)
     reiniciar()
@@ -2905,13 +2966,14 @@ def parte_gratis():
     sh("input text Casa")
     time.sleep(1)
     toca(CREAR, exacto=True, abajo=True, pausa=2)
-    sh("setprop debug.feraga.plan gratis")
+    sh("setprop debug.feraga.venta si")
     reiniciar()
     paso("sin-navegador", lambda: comprobar("no está la pestaña del navegador", not a_la_vista(NAVEGADOR)))
     paso("notas", lambda: a_las_notas(), lambda: busca("Con Premium"))
-    comprobar("no están las tareas, los documentos ni las etiquetas", not [x for x in (TAREAS, DOCUMENTOS, ("Casa",)) if a_la_vista(x)])
+    comprobar("no están las tareas ni los documentos", not [x for x in (TAREAS, DOCUMENTOS) if a_la_vista(x)])
+    comprobar("la etiqueta que ya tenía sigue a la vista", a_la_vista(("Casa",)))
     paso("menu", lambda: toca(MAS, exacto=True, pausa=1.5), lambda: busca(CREAR_RESPALDO, exacto=True))
-    comprobar("el menú solo ofrece lo gratis", not [x for x in (COPIA, ETIQUETAS, ("Ordenar", "Sort")) if a_la_vista(x)])
+    comprobar("el menú solo ofrece lo gratis", not [x for x in (COPIA, ETIQUETAS, ("Ordenar", "Sort")) if a_la_vista(x)] and a_la_vista(RECUPERAR_DE_DRIVE))
     atras(1)
     paso("menu-de-la-nota", lambda: toca("Con Premium", largo=True, pausa=1.5))
     comprobar("no ofrece etiquetar ni archivar", not [x for x in (ETIQUETAS, ARCHIVAR) if a_la_vista(x)])
@@ -2930,7 +2992,7 @@ def parte_gratis():
     a_las_notas()
     paso("escanea-sin-preguntar", lambda: toca(ESCANEAR, exacto=True, pausa=5), lambda: busca(".pdf", espera=15))
     comprobar("no lee el documento ni ofrece su texto", not a_la_vista(VER_TEXTO, 3) and base_de_notas("SELECT count(*) FROM documents WHERE state > 0") == "0", base_de_notas("SELECT name, state FROM documents"))
-    sh("setprop debug.feraga.plan todo")
+    sh("setprop debug.feraga.venta no")
     reiniciar()
     paso("otra-vez-con-premium", lambda: a_las_notas(), lambda: busca("Casa", exacto=True), lambda: busca(TAREAS, exacto=True))
 
@@ -3022,8 +3084,293 @@ def parte_oscuro():
     sh("cmd uimode night no")
 
 
-PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
-CON_INTERNET = {"copia": parte_copia, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
+# ---------- Premium cuando ya se vende ----------
+
+COMO_SI, ESTADO_DEL_PAGO = ("Como si Premium ya se vendiera", "As if Premium were on sale"), ("Estado del pago", "Payment status")
+PLAN_GRATIS, TIENES_PREMIUM, PREMIUM_TERMINO, FALLO_EL_PAGO, CONFIRMANDO = ("Plan gratis", "Free plan"), ("Tienes Premium", "You have Premium"), ("Premium terminó", "Premium ended"), ("Hay un problema con tu pago", "There is a problem with your payment"), ("Confirmando tu compra", "Confirming your purchase")
+ES_DE_PREMIUM, VER_PREMIUM, RESTAURAR_COMPRA, BORRAR_NAVEGADOR = ("Es de Premium", "Part of Premium"), ("Ver FERAGA Premium", "See FERAGA Premium"), ("Restaurar compra", "Restore purchase"), ("Borrar datos del navegador", "Clear browsing data")
+MENSUAL, POR_MES, POR_ANO = ("Mensual", "Monthly"), ("Suscribirme por $1.00 al mes", "Subscribe for $1.00 per month"), ("Suscribirme por $10.00 al año", "Subscribe for $10.00 per year")
+SIMULAR, AVISO_DEL_FINAL = ("Simular el pago", "Simulate the payment"), ("Premium terminó. Tus notas", "Premium ended. Your notes")
+
+
+def en_premium():
+    toca(AJUSTES, exacto=True, abajo=True, pausa=2.5)
+    toca(*hasta((PREMIUM,)), pausa=3)
+
+
+def otra_vez_premium():
+    """Sale de la pantalla y vuelve a entrar: es cuando pregunta cómo va el pago."""
+    atras(2)
+    toca(*hasta((PREMIUM,)), pausa=4)
+
+
+def hasta_el_principio():
+    for _ in range(3):
+        arrastra(ANCHO / 2, ALTO * 0.3, ANCHO / 2, ALTO * 0.85, 150, 0.6)
+    time.sleep(1)
+
+
+def estado_del_pago(*cual):
+    toca(*hasta(ESTADO_DEL_PAGO, 0.97), pausa=2)
+    toca(cual, exacto=True, abajo=True, pausa=3)
+    hasta_el_principio()
+
+
+def proceso():
+    return sh(f"pidof {APP}").strip()
+
+
+def parte_planes():
+    """El modo de prueba: como si Premium ya se vendiera. Se compra de mentira, y las funciones aparecen y se quitan sin cerrar la app."""
+    con_permisos_de_raiz()
+    reiniciar(conservar=False)
+    reiniciar()
+    nota_nueva("Con etiqueta")
+    atras(1.5)
+    a_las_notas()
+    etiquetar("Con etiqueta")
+    sh("input text Casa")
+    time.sleep(1)
+    toca(CREAR, exacto=True, abajo=True, pausa=2)
+    sh(f"am force-stop {APP}")
+    base_de_notas("INSERT INTO tasks(id, title, body, due, created, updated) VALUES(1766600000005, 'Pagar la luz', '', (strftime('%s','now') + 200) * 1000, 1766600000005, 1766600000005)")
+    reiniciar()
+    al_empezar = proceso()
+    paso("apagado", en_premium, lambda: hasta(COMO_SI, 0.97))
+    paso("encendido", lambda: toca(*hasta(COMO_SI, 0.97), pausa=4), lambda: hasta(ESTADO_DEL_PAGO, 0.97))
+    paso("plan-gratis", hasta_el_principio, lambda: busca(PLAN_GRATIS, exacto=True), lambda: busca(("Anual −16%", "Yearly −16%"), exacto=True), lambda: busca(POR_ANO))
+    dice = textos_de_la_pagina()
+    anotar(f"{parte}: la pantalla dice: " + " · ".join(dice))
+    comprobar("antes de comprar dice cuánto, cada cuándo, que se renueva sola, cómo se cancela y que se puede usar gratis", [x for x in dice if all(y in x for y in ("$10.00", "cada año", "se renueva sola", "cancelarla cuando quieras", "gratis, sin suscribirte"))] or [x for x in dice if all(y in x for y in ("$10.00", "every year", "renews automatically", "cancel any time", "for free, without subscribing"))])
+    hasta_el_principio()
+    paso("mensual", lambda: toca(MENSUAL, exacto=True, pausa=1.5), lambda: busca(POR_MES), lambda: busca(("cada mes", "every month")))
+    paso("sin-navegador", lambda: atras(2.5), lambda: busca(("Prueba: Plan gratis", "Test: Free plan"), exacto=True))
+    comprobar("se quitó la pestaña del navegador", not a_la_vista(NAVEGADOR))
+    paso("notas", lambda: a_las_notas(), lambda: busca("Con etiqueta", exacto=True), lambda: busca("Casa", exacto=True), lambda: busca(TAREAS, exacto=True))
+    comprobar("no están los documentos", not a_la_vista(DOCUMENTOS))
+    paso("filtra-por-etiqueta", lambda: toca("Casa", exacto=True, pausa=1.5), lambda: busca("Con etiqueta", exacto=True))
+    toca("Casa", exacto=True, pausa=1.5)
+    paso("etiqueta-cerrada", lambda: toca("Con etiqueta", exacto=True, abajo=True, pausa=2.5), lambda: toca("Casa", exacto=True, pausa=1.5), lambda: busca(ES_DE_PREMIUM, exacto=True))
+    paso("ver-premium", lambda: toca(VER_PREMIUM, exacto=True, pausa=3), lambda: busca(PLAN_GRATIS, exacto=True))
+    atras(2)
+    atras(2)
+    paso("tareas", lambda: toca(TAREAS, exacto=True, pausa=2), lambda: busca("Pagar la luz", exacto=True))
+    paso("tarea-cerrada", lambda: toca(TAREA_NUEVA, exacto=True, pausa=1.5), lambda: busca(ES_DE_PREMIUM, exacto=True))
+    toca(CERRAR, exacto=True, pausa=1.5)
+    paso("sin-copia", lambda: toca(MAS, exacto=True), lambda: toca(RECUPERAR_DE_DRIVE, exacto=True, pausa=2.5), lambda: busca(CONECTAR, exacto=True), lambda: busca(VER_PREMIUM, exacto=True))
+    atras(2)
+    comprobar("el aviso de la tarea llega sin Premium", espera_a(lambda: "Pagar la luz" in sh("dumpsys notification --noredact"), 200, 8), sh(f"dumpsys notification --noredact | grep -c {APP}"))
+
+    paso("compra", en_premium, lambda: toca(POR_ANO, pausa=2), lambda: busca(("Compra de prueba", "Test purchase"), exacto=True))
+    paso("arrepentida", lambda: toca(CANCELAR, exacto=True, pausa=2), lambda: busca(PLAN_GRATIS, exacto=True))
+    paso("comprada", lambda: toca(POR_ANO, pausa=2), lambda: toca(SIMULAR, exacto=True, pausa=2), lambda: busca(TIENES_PREMIUM, exacto=True), lambda: busca(("Plan anual. Se renueva el", "Yearly plan. It renews on")))
+    paso("administrar", lambda: toca(("Administrar o cancelar", "Manage or cancel"), exacto=True, pausa=1.5), lambda: busca(("Aquí se abriría Google Play para cancelar", "Google Play would open here to cancel")))
+    toca(ACEPTAR, exacto=True, pausa=1.5)
+    paso("con-navegador", lambda: atras(2.5), lambda: busca(("Prueba: Premium anual", "Test: Yearly Premium"), exacto=True), lambda: busca(NAVEGADOR, exacto=True))
+    paso("notas-con-premium", lambda: a_las_notas(), lambda: busca(DOCUMENTOS, exacto=True))
+    comprobar("todo eso fue sin cerrar la app", al_empezar == proceso(), f"{al_empezar} {proceso()}")
+
+    encender_sitio()
+    paso("pagina", al_navegador, lambda: ir_a("http://localhost:8123/"), lambda: busca("Ver datos", exacto=True))
+    al_inicio()
+    paso("cancelada", en_premium, lambda: estado_del_pago("Cancelado, termina en 3 días", "Canceled, ends in 3 days"), lambda: busca(("Premium hasta el", "Premium until")))
+    paso("fallo-el-cobro", lambda: estado_del_pago("Falló el cobro, quedan 3 días", "Payment failed, 3 days left"), lambda: busca(FALLO_EL_PAGO, exacto=True))
+    paso("sigue-abierto", lambda: atras(2), lambda: busca(NAVEGADOR, exacto=True), lambda: busca(FALLO_EL_PAGO))
+    paso("terminada", en_premium, lambda: estado_del_pago("Terminado", "Ended"), lambda: busca(PREMIUM_TERMINO, exacto=True))
+    paso("datos-del-navegador", lambda: hasta(BORRAR_NAVEGADOR))
+    paso("sin-navegador-otra-vez", lambda: atras(2), lambda: busca(("Prueba: Plan gratis. Premium terminó", "Test: Free plan. Premium ended"), exacto=True))
+    comprobar("al terminarse se quitó el navegador", not a_la_vista(NAVEGADOR))
+    paso("pagada-otra-vez", en_premium, lambda: estado_del_pago("Pagado", "Paid"), lambda: busca(TIENES_PREMIUM, exacto=True))
+    paso("la-pagina-sigue-ahi", lambda: atras(2), al_navegador, lambda: busca(PAGINAS, exacto=True))
+
+    # se termina con la app cerrada
+    sh(f"am force-stop {APP}")
+    sh(f"sed -i '/testCase/s/value=.[0-9]./value=\"4\"/' /data/data/{APP}/shared_prefs/feraga_premium.xml")
+    paso("se-termino-con-la-app-cerrada", lambda: abrir(2), lambda: busca(AVISO_DEL_FINAL, espera=20))
+    comprobar("se quitó el navegador al abrir la app", not a_la_vista(NAVEGADOR))
+    time.sleep(3)
+    sh("input keyevent 3")
+    time.sleep(2)
+    paso("lo-dice-una-vez", lambda: abrir(3), lambda: comprobar("el aviso no se repite", not [n for n in nodos() if n["texto"].startswith(AVISO_DEL_FINAL)]))
+
+    sh("cmd uimode night yes")
+    reiniciar()
+    paso("oscura", en_premium, lambda: busca(PREMIUM_TERMINO, exacto=True))
+    sh("cmd uimode night no")
+    sh(f"wm density {ANCHO * 160 // 320}")
+    reiniciar()
+    paso("angosta", en_premium, lambda: busca(PREMIUM_TERMINO, exacto=True))
+    sh("wm density reset")
+    if API >= 33:
+        sh(f"cmd locale set-app-locales {APP} --locales en-US")
+        reiniciar()
+        paso("en-ingles", en_premium, lambda: busca("Premium ended", exacto=True))
+        en_espanol()
+    reiniciar()
+    paso("se-apaga", en_premium, lambda: toca(*hasta(COMO_SI, 0.97), pausa=4), hasta_el_principio, lambda: busca(("Todo abierto mientras se prueba", "Everything open while it is being tested"), exacto=True))
+    paso("todo-como-antes", lambda: atras(2), lambda: busca(NAVEGADOR, exacto=True))
+
+
+def parte_dosplanes():
+    """Con la pantalla partida en dos, el plan cambia sin cerrar el chat del otro lado."""
+    global DPI
+    reiniciar(conservar=False)
+    reiniciar()
+    de_antes, DPI = DPI, ANCHO * 160 // 800
+    sh(f"wm density {DPI}")
+    def del_chat(que):
+        return [n for n in nodos() if (n["texto"] in que or n["desc"] in que) and centro(n)[0] > ANCHO * 0.42]
+    def en_el_chat():
+        busca("Ana Torres", exacto=True)
+        busca(None, clase="EditText")
+    menu_del_chat = lambda: toca(*centro(del_chat(MAS)[0]), pausa=1.5)
+    try:
+        reiniciar()
+        paso("con-todo", lambda: toca(ANCHO * 0.15, fila(0)[1], pausa=3), en_el_chat, menu_del_chat, lambda: comprobar("el chat ofrece las notas", del_chat(NOTAS)))
+        atras(1)
+        paso("plan-gratis", en_premium, lambda: toca(*hasta(COMO_SI, 0.97), pausa=4), hasta_el_principio, lambda: busca(PLAN_GRATIS, exacto=True))
+        paso("sin-navegador", lambda: atras(2.5), en_el_chat)
+        comprobar("se quitó la pestaña del navegador", not a_la_vista(NAVEGADOR))
+        paso("el-chat-sin-notas", menu_del_chat, lambda: busca(("Silenciar", "Mute")))
+        comprobar("el chat abierto dejó de ofrecer las notas", not del_chat(NOTAS))
+        atras(1)
+        paso("comprada", en_premium, lambda: toca(POR_ANO, pausa=2), lambda: toca(SIMULAR, exacto=True, pausa=2), lambda: busca(TIENES_PREMIUM, exacto=True))
+        paso("con-navegador", lambda: atras(2.5), en_el_chat, lambda: busca(NAVEGADOR, exacto=True))
+        paso("el-chat-con-notas", menu_del_chat, lambda: comprobar("el chat abierto volvió a ofrecer las notas", del_chat(NOTAS)))
+        atras(1)
+    finally:
+        sh("wm density reset")
+        DPI = de_antes
+
+
+tienda = None
+
+
+def encender_tienda():
+    """El Google Play de mentira, con el servidor de licencias verdadero, en http://localhost:8098 también para el teléfono."""
+    global tienda
+    if tienda is None or tienda.poll() is not None:
+        tienda = subprocess.Popen(["node", os.path.join(AQUI, "tienda.mjs"), "/tmp/llave.txt"], stdout=subprocess.DEVNULL, stderr=open(f"{SALIDA}/tienda.txt", "a", encoding="utf-8"))
+        time.sleep(2.5)
+    adb("reverse", "tcp:8098", "tcp:8098")
+
+
+def pide_a_la_tienda(que="nada"):
+    import urllib.request
+    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open("http://127.0.0.1:8098/prueba/" + que, timeout=20) as r:
+        return json.loads(r.read())
+
+
+def telefono_nuevo():
+    """La app recién instalada, con la llave que comprueba las licencias. En la versión de verdad, la llave va dentro."""
+    reiniciar(conservar=False)
+    sh(f"am force-stop {APP}")
+    adb("push", "/tmp/llave.txt", f"/data/data/{APP}/files/llave.txt")
+    sh(f"chown $(stat -c %u:%g /data/data/{APP}/files) /data/data/{APP}/files/llave.txt; chmod 600 /data/data/{APP}/files/llave.txt; restorecon /data/data/{APP}/files/llave.txt")
+
+
+def salir_y_volver(pausa=6):
+    sh("input keyevent 3")
+    time.sleep(2)
+    abrir(pausa)
+
+
+def parte_compra():
+    """Comprar en Google Play, con una tienda de mentira y el servidor de licencias verdadero: lo que sale bien y lo que sale mal."""
+    con_permisos_de_raiz()
+    encender_tienda()
+    pide_a_la_tienda("olvida")
+    telefono_nuevo()
+    sh("setprop debug.feraga.venta si")
+    reiniciar()
+    comprobar("sin pagar, no está el navegador", not a_la_vista(NAVEGADOR))
+    paso("ofertas", en_premium, lambda: busca(PLAN_GRATIS, exacto=True), lambda: busca(POR_ANO))
+    pide_a_la_tienda("pon?alcomprar=cancelar")
+    paso("arrepentida", lambda: toca(POR_ANO, pausa=3), lambda: busca(PLAN_GRATIS, exacto=True), lambda: busca(POR_ANO))
+    pide_a_la_tienda("pon?alcomprar=falla")
+    paso("falla", lambda: toca(POR_ANO, pausa=3), lambda: busca(("No se hizo la compra", "The purchase was not made"), exacto=True))
+    toca(ACEPTAR, exacto=True)
+    pide_a_la_tienda("pon?alcomprar=pendiente")
+    paso("pago-pendiente", lambda: toca(POR_ANO, pausa=3), lambda: busca(("Pago pendiente", "Payment pending"), exacto=True))
+    toca(ACEPTAR, exacto=True)
+    atras(2)
+    paso("todavia-no", salir_y_volver, lambda: comprobar("mientras no se paga, sigue cerrado", not a_la_vista(NAVEGADOR)))
+    pide_a_la_tienda("pon?pagada=si")
+    paso("ya-se-pago", salir_y_volver, lambda: busca(NAVEGADOR, exacto=True))
+    paso("activa", en_premium, lambda: busca(TIENES_PREMIUM, exacto=True), lambda: busca(("Plan anual. Se renueva el", "Yearly plan. It renews on")))
+    comprobar("a Google se le avisó que la compra se recibió", pide_a_la_tienda()["compra"]["reconocida"], str(pide_a_la_tienda()))
+
+    # nuestro servidor no contesta: quien pagó no se queda sin nada
+    pide_a_la_tienda("olvida")
+    telefono_nuevo()
+    reiniciar()
+    pide_a_la_tienda("pon?servidor=caido")
+    paso("sin-servidor", en_premium, lambda: toca(MENSUAL, exacto=True), lambda: toca(POR_MES, pausa=4), lambda: toca(ACEPTAR, exacto=True, pausa=2), lambda: busca(CONFIRMANDO, exacto=True), lambda: busca(("Confirmar ahora", "Confirm now"), exacto=True))
+    comprobar("todavía no se le avisa a Google", not pide_a_la_tienda()["compra"]["reconocida"])
+    paso("sigue-sin-servidor", lambda: toca(("Confirmar ahora", "Confirm now"), exacto=True, pausa=4), lambda: toca(ACEPTAR, exacto=True, pausa=1.5), lambda: busca(CONFIRMANDO, exacto=True))
+    paso("abierto-mientras", lambda: atras(2), lambda: busca(NAVEGADOR, exacto=True))
+    pide_a_la_tienda("pon?servidor=bien")
+    paso("confirmada", salir_y_volver, lambda: a_la_vista((PREMIUM,)) or en_premium(), lambda: a_la_vista(TIENES_PREMIUM) or toca(*hasta((PREMIUM,)), pausa=3), lambda: busca(TIENES_PREMIUM, exacto=True), lambda: busca(("Plan mensual. Se renueva el", "Monthly plan. It renews on")))
+
+    # sin nada de internet, y con la licencia cambiada a mano
+    pide_a_la_tienda("pon?servidor=caido&tienda=caida")
+    reiniciar()
+    paso("sin-internet", lambda: busca(NAVEGADOR, exacto=True), en_premium, lambda: busca(TIENES_PREMIUM, exacto=True))
+    archivo = f"/data/data/{APP}/shared_prefs/feraga_premium.xml"
+    guardada = re.search(r'name="license">([^<]+)<', sh(f"cat {archivo}"))
+    comprobar("la licencia se guarda firmada", bool(guardada), sh(f"cat {archivo}"))
+    if guardada:
+        import base64
+        contenido = guardada[1].split(".")[0]
+        licencia = json.loads(base64.urlsafe_b64decode(contenido + "=" * (-len(contenido) % 4)))
+        anotar(f"{parte}: la licencia dice {licencia}")
+        licencia["until"] += 10 ** 12
+        otra = base64.urlsafe_b64encode(json.dumps(licencia).encode()).decode().rstrip("=")
+        sh(f"am force-stop {APP}; sed -i 's/{contenido}/{otra}/' {archivo}")
+        paso("licencia-falsa", lambda: abrir(12), lambda: comprobar("una licencia cambiada a mano no vale", not a_la_vista(NAVEGADOR)))
+        paso("no-se-pudo-preguntar", en_premium, lambda: busca(("No se pudo preguntar a Google Play.", "Could not ask Google Play."), espera=20))
+        pide_a_la_tienda("pon?servidor=bien&tienda=bien")
+        paso("restaurada", lambda: toca(*hasta(RESTAURAR_COMPRA), pausa=4), hasta_el_principio, lambda: busca(TIENES_PREMIUM, exacto=True))
+    pide_a_la_tienda("pon?servidor=bien&tienda=bien")
+
+    # lo que cambia con el tiempo
+    pide_a_la_tienda("pon?estado=CANCELED&dias=5")
+    paso("cancelada", otra_vez_premium, lambda: busca(("Premium hasta el", "Premium until")), lambda: busca(("Seguir con Premium", "Continue with Premium"), exacto=True))
+    pide_a_la_tienda("pon?estado=IN_GRACE_PERIOD&dias=2")
+    paso("fallo-el-cobro", otra_vez_premium, lambda: busca(FALLO_EL_PAGO, exacto=True), lambda: busca(("Arreglar el pago", "Fix the payment"), exacto=True))
+    pide_a_la_tienda("pon?estado=ON_HOLD&dias=20")
+    paso("en-pausa", otra_vez_premium, lambda: busca(FALLO_EL_PAGO, exacto=True), lambda: busca(("Premium está en pausa", "Premium is on hold")))
+    paso("cerrada-en-pausa", lambda: atras(2), lambda: comprobar("si no se arregló el pago, se cierra", not a_la_vista(NAVEGADOR)))
+    pide_a_la_tienda("pon?estado=ACTIVE&dias=30")
+    paso("pago-arreglado", en_premium, lambda: busca(TIENES_PREMIUM, exacto=True, espera=15))
+    pide_a_la_tienda("pon?oculta=si")
+    paso("otra-cuenta-en-la-tienda", otra_vez_premium, lambda: busca(TIENES_PREMIUM, exacto=True))
+    pide_a_la_tienda("pon?oculta=no&estado=ACTIVE&dias=-2")
+    paso("falta-saber-si-se-renovo", otra_vez_premium, lambda: busca(TIENES_PREMIUM, exacto=True), lambda: busca(("Falta que Google Play lo confirme", "Google Play still has to confirm it")))
+    pide_a_la_tienda("pon?estado=EXPIRED&dias=-3")
+    paso("terminada", otra_vez_premium, lambda: busca(PREMIUM_TERMINO, exacto=True, espera=15), lambda: busca(POR_ANO))
+    paso("cerrada", lambda: atras(2), lambda: comprobar("al terminarse, se quita el navegador", not a_la_vista(NAVEGADOR)))
+    pide_a_la_tienda("pon?alcomprar=ok")
+    paso("comprada-otra-vez", en_premium, lambda: toca(POR_ANO, pausa=4), lambda: busca(TIENES_PREMIUM, exacto=True))
+
+    # venció con la app cerrada: primero pregunta si se renovó
+    pide_a_la_tienda("pon?dias=-8")
+    paso("vencio", otra_vez_premium, lambda: busca(PREMIUM_TERMINO, exacto=True, espera=15))
+    pide_a_la_tienda("pon?dias=30")
+    paso("si-se-renovo-se-abre", otra_vez_premium, lambda: busca(TIENES_PREMIUM, exacto=True, espera=15))
+
+    # un teléfono nuevo con la misma cuenta de Google
+    telefono_nuevo()
+    paso("telefono-nuevo", reiniciar, lambda: busca(NAVEGADOR, exacto=True, espera=20))
+    pide_a_la_tienda("olvida")
+    telefono_nuevo()
+    reiniciar()
+    paso("nada-que-restaurar", en_premium, lambda: toca(*hasta(RESTAURAR_COMPRA), pausa=4), lambda: busca(("No hay una suscripción activa", "There is no active subscription")))
+    sh("setprop debug.feraga.venta no")
+
+
+PARTES = {"claro": parte_claro, "carpetas": parte_carpetas, "busqueda": parte_busqueda, "marcar": parte_marcar, "adjuntar": parte_adjuntar, "notas": parte_notas, "respaldo": parte_respaldo, "mensajes": parte_mensajes, "tareas": parte_tareas, "etiquetas": parte_etiquetas, "lectura": parte_lectura, "texto": parte_texto, "enchat": parte_enchat, "tableta": parte_tableta, "formato": parte_formato, "guardado": parte_guardado, "caida": parte_caida, "regreso": parte_regreso, "enlaces": parte_enlaces, "desdoblar": parte_desdoblar, "bienvenida": parte_bienvenida, "gratis": parte_gratis, "planes": parte_planes, "dosplanes": parte_dosplanes, "compra": parte_compra, "compras": parte_compras, "ayuda": parte_ayuda, "medir": parte_medir, "documentos": parte_documentos, "avisos": parte_avisos, "premium": parte_premium, "navegador": parte_navegador, "sitios": parte_sitios, "cuentas": parte_cuentas, "fijados": parte_fijados, "iconos": parte_iconos, "oscuro": parte_oscuro}
+CON_INTERNET = {"copia": parte_copia, "recuperar": parte_recuperar, "google": parte_google, "whatsapp": parte_whatsapp, "envio": parte_envio, "ubicacion": parte_ubicacion, "teclado": parte_teclado}  # solo si se pide por su nombre
 
 
 def con_su_carpeta():
@@ -3057,7 +3404,7 @@ def main():
         for intento in (1, 2):
             try:
                 inicio = time.time()
-                sh("for p in cuentas muchos plan medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm size reset; wm density reset")  # por si la parte anterior no terminó
+                sh("for p in cuentas muchos venta medir tresrenglones sinpolitica coloros vacia lleno; do setprop debug.feraga.$p no; done; setprop debug.feraga.escaneo ''; setprop debug.feraga.caida ''; wm size reset; wm density reset")  # por si la parte anterior no terminó
                 (PARTES.get(parte) or CON_INTERNET[parte])()
                 anotar(f"--- {parte}: {time.time() - inicio:.0f} s")
                 break

@@ -226,7 +226,7 @@ public class HelpActivity extends UniversalFragment {
                 explain(R.string.TextGramHelpForgot, R.string.TextGramHelpForgotText, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));
                 break;
             case ID_WHERE:
-                explain(R.string.TextGramHelpWhere, R.string.TextGramHelpWhereText, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));
+                explain(R.string.TextGramHelpWhere, Cloud.isOpen() ? R.string.TextGramHelpWhereText : R.string.TextGramHelpWhereFree, R.string.TextGramBackupCreate, () -> NotesBackupUi.create(this));
                 break;
             case ID_DELETE_ACCOUNT:
                 askDeleteAccount(this);

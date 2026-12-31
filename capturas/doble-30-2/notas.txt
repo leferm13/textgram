@@ -1,4 +1,102 @@
 Android 30, 1080x2400, 420 ppp
+lectura: leyó los tres: uno con texto, uno vacío y uno dañado
+lectura: leyó: 'Comisión Federal de Electricidad Recibo de energía eléctrica\nTotal a pagar: 1,250.00 pesos\nFecha límite: 15 de enero\x0cConsumo de los últimos meses\nNoviembre 310 kWh'
+lectura: entendió los acentos y los números
+lectura: los demás no salen
+lectura: el texto quedó en la nota
+lectura: cambió el archivo y la nota, y no lo volvió a leer
+lectura: se borró el archivo y lo que se leyó en él; la nota sigue con su texto
+--- lectura: 193 s
+texto: el texto quedó escrito, para corregirlo
+texto: y se guardó junto con el PDF
+texto: no se ofrece otra vez lo que ya está escrito
+texto: se agregó después de lo que había
+texto: la nota lleva los dos documentos
+texto: no escribió nada en la nota
+texto: tardó en leer cada hoja, en milisegundos: [2997, 297, 2808, 240]
+texto: cada hoja se leyó una sola vez
+texto: está en el campo, listo para corregirlo
+texto: no dejó el PDF ni una nota
+--- texto: 360 s
+enchat: las de este chat van primero, y las demás después
+enchat: no están los respaldos, que van en la pestaña
+enchat: sin documentos, no ofrece enviarlos
+enchat: el texto quedó en el mensaje, sin enviarse
+enchat: se agregó después de lo que había
+enchat: se cerraron la nota y la lista
+enchat: salió una sola vez
+enchat: la nota conserva su documento
+enchat: es el del documento
+enchat: no se perdió lo que ya estaba escrito
+enchat: se abre la nota sin ofrecer lo que no se puede
+enchat: la barra no tapa lo primero de la lista
+enchat: las demás no salen
+--- enchat: 677 s
+--- tableta: 579 s
+formato: en el editor: Avi · ren · Go back · Undo · Redo · AI Editor · Emoji, stickers, and GIFs · Text style · List style · Table · Formula · Attach media · Enviar · Web tabs 
+formato: no ofrece comprar nada
+formato: se quitó el formato y se quedó el texto
+--- formato: 115 s
+guardado: todavía no está guardada
+guardado: al haber espacio se guarda sola
+guardado: se leyó y se volvió a guardar completa
+--- guardado: 99 s
+caida: la app se cerró 2 veces y ya no más
+caida: el dañado quedó sin leer y el otro se leyó
+caida: no quedó nada anotado
+caida: al abrirla otra vez no se cierra
+--- caida: 107 s
+regreso: WebView com.google.android.webview, 83.0.4103.106
+regreso: memoria en los chats: app 230 MB, app 230 MB, app 100 MB
+regreso: cerrada (memoria): el proceso era 1713 y quedó 1997
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 2271 y quedó -
+regreso: y sin sacar el teclado
+regreso: cerrada (tamaño): el proceso era 2827 y quedó 2827
+regreso: y sin sacar el teclado
+regreso: cerrada (detenida): el proceso era 3273 y quedó -
+regreso: memoria con una página: app 292 MB, páginas 142 MB, app 292 MB, páginas 142 MB, app 156 MB, páginas 53 MB
+regreso: cerrada (memoria): el proceso era 3964 y quedó 4896
+regreso: cerrada (detenida): el proceso era 5235 y quedó -
+regreso: cerrada (tamaño): el proceso era 6212 y quedó 6212
+regreso: cerrada (memoria): el proceso era 7241 y quedó 7482
+regreso: cerrada (detenida): el proceso era 7769 y quedó -
+regreso: cerrada (detenida): el proceso era 8300 y quedó -
+regreso: no se cerró por cambiar el ícono
+regreso: cerrada (quitada): el proceso era 9441 y quedó 9688
+regreso: si la persona la quitó de las recientes, empieza en los chats
+regreso: queda anotado el chat
+regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
+regreso: horas después empieza en los chats
+regreso: se usa una sola vez
+regreso: no quedó debajo el otro chat
+regreso: cerrada (memoria): el proceso era 10806 y quedó 11212
+regreso: cerrada (detenida): el proceso era 11550 y quedó -
+regreso: cerrada (tamaño): el proceso era 12310 y quedó 12310
+regreso: memoria recién salida, con una página: app 286 MB, páginas 141 MB, app 286 MB, páginas 141 MB, app 152 MB, páginas 52 MB
+regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 900
+regreso: si se cierran las páginas, la app sigue
+regreso: memoria después de soltar lo que puede: app 286 MB, app 286 MB, app 152 MB
+regreso: dice las últimas veces y por qué
+regreso: Android lo anotó así:
+    timestamp=2026-12-31 20:34:53.139
+              reason=0 (UNKNOWN)
+    timestamp=2026-12-31 20:34:23.659
+              reason=1 (EXIT_SELF)
+    timestamp=2026-12-31 20:34:23.556
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 20:33:30.250
+              reason=13 (OTHER KILLS BY SYSTEM)
+    timestamp=2026-12-31 20:33:30.235
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 20:33:14.886
+              reason=13 (OTHER KILLS BY SYSTEM)
+    timestamp=2026-12-31 20:33:14.882
+              reason=10 (USER REQUESTED)
+    timestamp=2026-12-31 20:32:43.784
+              reason=13 (OTHER KILLS BY SYSTEM)
+regreso: abre la información de la app en Android
+--- regreso: 947 s
 enlaces: WebView com.google.android.webview, 83.0.4103.106
 enlaces: se abrió con el navegador del teléfono, encima del chat
 enlaces: ya no se ofrece el navegador de Telegram
@@ -16,62 +114,10 @@ enlaces: se abrió con el navegador del teléfono, encima del chat
 enlaces: sin Premium no se ofrece nuestro navegador
 enlaces: ni se puede escoger
 enlaces: se abrió con el navegador del teléfono, como otra app
-FALTÓ enlaces a-los-chats: LookupError: no encontré «('Chats',)»; había: 31 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Cerrarme, Checa http://localhost:8123/segunda Received at 14:46 , Emoji, stickers, and GIFs, Es la segunda, Escribe a carlos@ejemplo.mx Received at 14:50 , Go back, La otra parte está aquí Received at 14:48 , Llego en 10 minutos Received at 15:01 , Message, More options, Páginas abiertas, Record voice message, Segunda página, Volver a cargar, Waiting for network..., Web tabs , http://localhost:8123, llegó con · a
+FALTÓ enlaces a-los-chats: LookupError: no encontré «('Chats',)»; había: 31 de diciembre, Attach media, Carlos Méndez, Carlos Méndez Waiting for network..., Cerrarme, Checa http://localhost:8123/segunda Received at 16:45 , Emoji, stickers, and GIFs, Es la segunda, Escribe a carlos@ejemplo.mx Received at 16:49 , Go back, La otra parte está aquí Received at 16:47 , Llego en 10 minutos Received at 17:00 , Message, More options, Páginas abiertas, Record voice message, Segunda página, Volver a cargar, Waiting for network..., Web tabs , http://localhost:8123, llegó con · a
 enlaces: los ajustes salen encima
 enlaces: se abrió con el navegador del teléfono, encima del chat
---- enlaces: 1555 s
---- tableta: 567 s
-regreso: WebView com.google.android.webview, 83.0.4103.106
-regreso: memoria en los chats: app 231 MB, páginas 135 MB, páginas 128 MB, app 231 MB, páginas 135 MB, páginas 128 MB, app 101 MB, páginas 26 MB, páginas 21 MB
-regreso: cerrada (memoria): el proceso era 32594 y quedó 529
-regreso: y sin sacar el teclado
-regreso: cerrada (detenida): el proceso era 825 y quedó -
-regreso: y sin sacar el teclado
-regreso: cerrada (tamaño): el proceso era 1399 y quedó 1399
-regreso: y sin sacar el teclado
-regreso: cerrada (detenida): el proceso era 1847 y quedó -
-regreso: memoria con una página: app 294 MB, páginas 143 MB, páginas 136 MB, páginas 128 MB, app 294 MB, páginas 143 MB, páginas 136 MB, páginas 128 MB, app 158 MB, páginas 29 MB, páginas 23 MB, páginas 18 MB
-regreso: cerrada (memoria): el proceso era 2359 y quedó 2925
-regreso: cerrada (detenida): el proceso era 3383 y quedó -
-regreso: cerrada (tamaño): el proceso era 4645 y quedó 4645
-regreso: cerrada (memoria): el proceso era 5674 y quedó 5925
-regreso: cerrada (detenida): el proceso era 6231 y quedó -
-regreso: cerrada (detenida): el proceso era 6779 y quedó -
-regreso: no se cerró por cambiar el ícono
-regreso: cerrada (quitada): el proceso era 7868 y quedó 8119
-regreso: si la persona la quitó de las recientes, empieza en los chats
-regreso: queda anotado el chat
-regreso: name="lastPlace">{&quot;tab&quot;:0,&quot;user&quot;:9001,&quot;account&quot;:9000,&quot;time&quot;:1766600000000}
-regreso: horas después empieza en los chats
-regreso: se usa una sola vez
-regreso: no quedó debajo el otro chat
-regreso: cerrada (memoria): el proceso era 9288 y quedó 9678
-regreso: cerrada (detenida): el proceso era 10016 y quedó -
-regreso: cerrada (tamaño): el proceso era 10764 y quedó 10764
-regreso: memoria recién salida, con una página: app 286 MB, páginas 141 MB, páginas 137 MB, páginas 128 MB, app 286 MB, páginas 141 MB, páginas 137 MB, páginas 128 MB, app 152 MB, páginas 28 MB, páginas 23 MB, páginas 18 MB
-regreso: prioridad para no cerrarse (más es peor): la app 700, las páginas 900, 940, 920
-regreso: si se cierran las páginas, la app sigue
-regreso: memoria después de soltar lo que puede: app 286 MB, app 286 MB, app 153 MB
-regreso: dice las últimas veces y por qué
-regreso: Android lo anotó así:
-    timestamp=2026-12-31 19:27:30.105
-              reason=2 (SIGNALED)
-    timestamp=2026-12-31 19:26:59.985
-              reason=1 (EXIT_SELF)
-    timestamp=2026-12-31 19:26:59.845
-              reason=10 (USER REQUESTED)
-    timestamp=2026-12-31 19:26:02.291
-              reason=13 (OTHER KILLS BY SYSTEM)
-    timestamp=2026-12-31 19:26:02.284
-              reason=10 (USER REQUESTED)
-    timestamp=2026-12-31 19:25:46.629
-              reason=13 (OTHER KILLS BY SYSTEM)
-    timestamp=2026-12-31 19:25:46.624
-              reason=10 (USER REQUESTED)
-    timestamp=2026-12-31 19:25:12.834
-              reason=13 (OTHER KILLS BY SYSTEM)
-regreso: abre la información de la app en Android
---- regreso: 965 s
+--- enlaces: 1527 s
 desdoblar: el chat quedó a la derecha
 desdoblar: el chat quedó a la derecha
---- desdoblar: 128 s
+--- desdoblar: 130 s

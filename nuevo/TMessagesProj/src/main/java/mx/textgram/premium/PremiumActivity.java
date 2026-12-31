@@ -580,11 +580,15 @@ public class PremiumActivity extends UniversalFragment implements EntitlementMan
                 BrowserActivity.confirmClear(this, () -> listView.adapter.update(true));
                 break;
             case TEST_ON:
-                offers = null;
-                TestStore.setOn(!TestStore.isOn()); // avisa en onPlanChanged
+                if (TestStore.isAvailable()) { // así, del paquete para la tienda se quita todo lo del modo de prueba
+                    offers = null;
+                    TestStore.setOn(!TestStore.isOn()); // avisa en onPlanChanged
+                }
                 break;
             case TEST_CASE:
-                chooseCase();
+                if (TestStore.isAvailable()) {
+                    chooseCase();
+                }
                 break;
         }
     }
